@@ -1,0 +1,500 @@
+<template>
+    <div class="editor">
+      <h1>Editor</h1>
+      <div class="frame">
+        <div class="dot-container">
+          <div v-for="(dot, index) in dots" :key="index"
+            @dblclick="handleDoubleClick(index, dot)"
+            @click="handleClick(index)">
+  
+              <img :src="`/images/${dot.image}`" alt="Mein Bild" />
+  
+          </div>
+        </div>
+      </div>
+        
+      <div class="categories-container">
+        <div class="categories-buttons-container">
+          <div v-for="(cat, index) in AllCats" :key="index" class="cat-container">
+            <div @click="toggleBoom(cat)">
+                <button class="cat" >{{ cat }}</button>
+            </div>
+          </div>        
+        </div>
+  
+          <div class="perlen-button-container" v-if="category">
+            <div class="perlen-button-row">
+              <div v-for="item in AllPerlObjects" :key="item.id" @click="addDot(item, 1)">
+                <div v-if="item.spezial === activeCategorie" class="perlen-button">
+                  <img :src="`/images/${item.image}`" alt="Mein Bild" />
+                </div>
+              </div>
+            </div>
+          </div> 
+  
+          <div :style="{border:'none'}" class="perlen-button-container" v-if="!category">
+  
+            <h2>Anleitung</h2>
+            <p>1.hier kommt eine Anleitung hin</p>
+            <p>2. Wie das erstellen einer Kette geht</p>
+            <p>3. Speicher, usw.</p>
+  
+          </div>
+  
+      </div>
+  
+      <div style="width: 100%; display: flex; justify-content: center;">
+        <table style="width: 40%; border-collapse: collapse; text-align: center;">
+          <tr>
+            <td style="padding: 10px;">
+                <h3 v-if="dataLoaded" >Preis: {{ this.cost.toFixed(2) }}€</h3>
+            </td>
+            <td style="padding: 10px;">
+                <h3 v-if="dataLoaded" >Länge: {{ this.length }}cm</h3>
+            </td>
+          </tr>
+        </table>
+      </div>
+  
+      <div class="button-row">
+        <div>
+          <button class="button" @click="deleteAll()">Alles Löschen</button>
+        </div>
+        <div>
+          <button class="button" @click="saveKetteFirestore" :disabled="!isValidSaveName"> Speichern
+          <input class="input" v-model="saveName" placeholder="Name der Kette" @keyup.enter="saveKetteFirestore"/>
+         </button>
+        </div>
+        <div>
+          <button class="button" @click="addAllDotsToCart(this.dots)">In den Warenkorb</button>
+        </div>
+      </div>
+  
+      <div v-if="errorMsg">
+        <p class="error-msg">{{ errorMsg }}</p>
+      </div>
+  
+      <div v-if="completMsg">
+        <p class="complet-msg">{{ completMsg }}</p>
+      </div>
+
+    </div>
+  </template>
+  
+    
+    
+<script>
+  import { ref, onMounted } from 'vue';
+  import { getAuth } from "firebase/auth";
+  import { collection, getDocs, addDoc, updateDoc } from 'firebase/firestore';
+  import firebaseFirestore from '~/firebase/init.js';
+  
+
+  
+export default {
+
+    data() {
+        return {
+            saveName: "",
+            activeCategorie: null,
+            clickTimeout: null,
+            clickCount: 0,
+            saveSpace: false,
+            saveSpaceIndex: null,
+            dots: [],
+            category: false,
+            maxCounter: 10,
+            counter: 0, 
+            frameWidthCm: 20, 
+            test:[],
+            errorMsg: "",
+            completMsg: "",
+            cost: 10.0,
+            length: 0.0,
+        }
+    },
+
+methods: {
+
+    //speichert einer Kette
+    async saveKetteFirestore() {
+
+    //Überprüfen Sie, ob der Benutzer angemeldet ist
+    if (!getAuth().currentUser ) {
+        console.log('Benutzer nicht angemeldet.');
+        this.errorMsg = "Benutzer nicht angemeldet";
+        return; // Beende die Funktion vorzeitig
+    }
+    //prüft ob die kette mindest eine perle hat
+    if (this.dots.length === 0 ) {
+        console.log('Kein Inhalt in der Kette.');
+        this.errorMsg = "Kein Inhalt in der Kette";
+        return; // Beende die Funktion vorzeitig
+    }
+    //prüft ob ein Speichername da ist
+    if (!this.saveName) {
+        console.log('Kein Namen vergeben');
+        this.errorMsg = "Kein Namen vergeben";
+        return; // Beende die Funktion vorzeitig
+    }
+    else {
+        this.errorMsg = "";
+    }
+
+    // erstellt ein Object einer Kette
+    const myObject = {
+        name: this.saveName,
+        userId: getAuth().currentUser.uid,
+        dots: this.dots,
+    };
+
+    // Verweisen Sie auf die gewünschte Sammlung in Ihrer Firestore-Datenbank
+    const collectionRef = collection(firebaseFirestore, 'customKette'); // Ersetzen Sie 'IhreSammlung' durch den tatsächlichen Namen Ihrer Sammlung
+
+    try {
+        // Fügen Sie das Objekt zur Sammlung hinzu
+        const docRef = await addDoc(collectionRef, myObject);
+        // Greifen Sie auf die automatisch erstellte ID zu und fügen Sie sie als Feld im Dokument hinzu
+        const autoGeneratedId = docRef.id;
+        await updateDoc(docRef, { id: autoGeneratedId });
+
+        console.log('Dokument mit der ID:', docRef.id, 'erfolgreich hinzugefügt.');
+        this.saveName = "";
+    } catch (error) {
+        console.error('Fehler beim Hinzufügen des Dokuments:', error);
+    }
+
+    this.completMsg = "Kette erfolgreich gespeichert";
+
+
+    setTimeout(() => {
+            this.completMsg = "";
+        }, 5000);
+    },
+
+    //fügt dot (perle) der Kette hinzu
+    addDot(image, dotLength) {
+        if ((this.counter + dotLength) <= this.maxCounter) {
+            const noneIndex = this.dots.findIndex(dot => dot.image.image === 'none');
+            if (this.saveSpace) {
+                this.dots.splice(this.saveSpaceIndex, 0, { image: image.image, length: image.length, cost: image.cost });
+            } else if (noneIndex !== -1) {
+                this.dots.splice(noneIndex, 1, { image: image.image, length: image.length, cost: image.cost });
+            } else {
+                this.dots.push({ image: image.image, length: image.length, cost: image.cost });
+            }
+
+            //preis berechnen
+            this.cost = this.cost + image.cost;
+
+            this.updateCounter();
+        }
+        this.saveSpace = false;
+        this.saveSpaceIndex = null;
+
+        //errorMsg bei fehlendem Inhalt entfernen
+        if(this.errorMsg = "Kein Inhalt in der Kette."){
+            this.errorMsg ="";
+        }
+    },
+
+//basic functions
+
+    //fügt dots (perlen) als aktive dots hinzu -> laden einer Kette
+    addDots(){
+        if(this.$store.state.activeDots.dots){
+            this.dots = this.$store.state.activeDots.dots
+        }
+    },
+
+    // einfacher klick auf eine gesetzte Perle -> position wird gemerkt
+    handleSingleClick(index) {
+        if (index !== 0) {
+            this.saveSpace = true;
+            this.saveSpaceIndex = index;
+        }
+    },
+
+    //updatet die counter Variable -> zum berechnen der aktuellen Kettenlänge
+    updateCounter() {
+        this.counter = this.dots.reduce((total, dot) => total + dot.length, 0);
+        this.length = this.counter;
+    },
+
+    //löscht alle dots der aktiven Kette und resetet den Preis & Länge
+    deleteAll() {
+        this.dots.splice(0, this.dots.length);
+        this.updateCounter();
+        this.cost = 10;
+    },
+
+    //öffnet beim Klicken einer Kategorie die dazugehörigen Perlenanzeige
+    toggleBoom(cat) {
+        if(this.activeCategorie == cat){
+            this.category = false;
+            this.activeCategorie = "";
+        }
+        else{
+            this.activeCategorie = cat;
+            this.category = true;
+        }
+    },
+
+    //löschen eines angeklicken dots & ändern der Länge & Preis
+    removeDot(index, cost) {
+        // const length = this.dots[index].length;
+
+        this.cost = this.cost - cost;
+
+        this.dots.splice(index, 1);
+        this.updateCounter();
+    },
+
+    //abwickelung eines Klicks auf ein gesetzten dot (perle)
+    handleClick(index) {
+        this.clickCount++;
+        if (!this.clickTimeout) {
+            this.clickTimeout = setTimeout(() => {
+            if (this.clickCount === 1) {
+                this.handleSingleClick(index)
+            }
+            this.resetClick();
+            }, 300);
+        }
+    },
+
+    //abwickelung eines Doppelklicks auf ein gesetzten dot (perle) -> löscht dot
+    handleDoubleClick(index, dot) {
+        this.saveSpace = false;
+        this.saveSpaceIndex = null;
+
+
+        clearTimeout(this.clickTimeout);
+        this.clickTimeout = null;
+        this.removeDot(index, dot.cost);
+        this.resetClick();
+    },
+
+    //setzt die Variablen beim klicken es dots zurück (wichtig für unterscheidung zwischen doppel/einfach klick)
+    resetClick() {
+        this.clickCount = 0;
+        this.clickTimeout = null;
+    },
+
+    //fügt die Kette zum Warenkorb hinzu
+    addAllDotsToCart(dots) {
+        if (dots.length > 0) {
+            this.$store.commit('addAllDotsToCart', { dots: dots});
+            this.$store.commit('addItemInfo',  { cost: this.cost, description: 'Custom Kette' })
+        }
+        this.completMsg = "Kette zum Warenkorb hinzugefügt!";
+
+        setTimeout(() => {
+            this.completMsg = "";
+        }, 5000);
+    
+    },
+
+    //prüft den eingegebenen Speichername und aktiviert den button nur bei korrekter Eingabe
+    isValidSaveName() {
+    return this.saveName.trim().length > 0;
+    },
+  
+},
+
+setup() {
+
+
+    const AllCats = ref([]);
+    const AllPerlObjects = ref([]);
+    const dataLoaded = ref(false);
+
+    // Funktion, die uniqueNamesArray zurückgibt
+    const getUniqueNamesArray = async () => {
+      const collectionRef = collection(firebaseFirestore, 'perlen');
+      const uniqueNames = new Set();
+
+      try {
+        const querySnapshot = await getDocs(collectionRef);
+        querySnapshot.forEach((doc) => {
+          uniqueNames.add(doc.data().spezial);
+        });
+
+        return Array.from(uniqueNames);
+      } catch (error) {
+        console.error('Error getting unique names: ', error);
+        return []; // Rückgabewert im Fehlerfall anpassen
+      }
+    };
+
+    // Funktion, die imagesArray zurückgibt
+    const getImagesArray = async () => {
+      const collectionRef = collection(firebaseFirestore, 'perlen');
+      const images = new Set();
+
+      try {
+        const querySnapshot = await getDocs(collectionRef);
+        querySnapshot.forEach((doc) => {
+          images.add(doc.data());
+        });
+
+        return Array.from(images);
+      } catch (error) {
+        console.error('Error getting images: ', error);
+        return []; // Rückgabewert im Fehlerfall anpassen
+      }
+    };
+
+
+    //hollt benötigte Daten von firestore
+    const fetchDataFromFirestore = async () => {
+        AllCats.value = await getUniqueNamesArray();
+        AllPerlObjects.value = await getImagesArray(); 
+        dataLoaded.value = true;
+    };
+
+
+
+
+    onMounted(() => {
+      fetchDataFromFirestore();
+      
+    });
+  
+    return {
+        AllCats,
+        AllPerlObjects, 
+        dataLoaded,
+
+    };
+},
+
+};
+
+</script>
+  
+<style scoped>
+.frame {
+  width: 100%;
+  padding: 10px 0;
+  border: 2px solid #000;
+  box-sizing: border-box;
+  overflow: auto;
+  white-space: nowrap;
+  display: flex;
+}
+.dot-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 100%;
+}
+.categories-container {
+  display: flex;
+  margin-top: 10px;
+  min-height: 200px;
+  border-radius: 4px;
+  border: 2px solid #000;
+
+}
+.categories-buttons-container {
+  display: flex;
+  flex-direction: column;
+  width: 20%;
+}
+.perlen-button-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 0.5px solid black;
+  border-radius: 4px;
+  margin: 8px;
+
+}
+.perlen-button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.perlen-button {
+  margin: 5px;
+  background-color: white;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+}
+.cat {
+  background-color: white;
+  border: none;
+  margin: 5px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  font-size: large; 
+
+}
+.button {
+  border: 2px solid black;
+  background-color: white;
+  border-radius: 5px; /* Abgerundete Ecken */
+  font-size: large; 
+}
+
+.button-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.input {
+  font-size: medium; 
+  border: none;
+  text-align: center;
+}
+.editor{
+  padding: 15px;
+
+}
+
+.cat-container{
+  margin: 8px;
+  border-radius: 4px;
+  text-align: center;
+  border: 0.5px solid black;
+}
+
+input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.error-msg {
+  color: red; /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
+  font-size: 16px; /* Ändern Sie die Schriftgröße nach Bedarf */
+  font-weight: bold; /* Fett gedruckte Schrift für Betonung */
+  padding: 10px; /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
+  border: 1px solid red; /* Fügen Sie einen dünnen Rahmen hinzu */
+  border-radius: 5px; /* Runde die Ecken des Rahmens ab */
+  background-color: #f0f8ff; /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
+  margin-top: 10px; /* Fügen Sie etwas Abstand nach oben hinzu */
+  text-align: center; /* Zentrieren Sie den Text */
+}
+
+.complet-msg {
+  color: green; /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
+  font-size: 16px; /* Ändern Sie die Schriftgröße nach Bedarf */
+  font-weight: bold; /* Fett gedruckte Schrift für Betonung */
+  padding: 10px; /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
+  border: 1px solid green; /* Fügen Sie einen dünnen Rahmen hinzu */
+  border-radius: 5px; /* Runde die Ecken des Rahmens ab */
+  background-color: #f0f8ff; /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
+  margin-top: 10px; /* Fügen Sie etwas Abstand nach oben hinzu */
+  text-align: center; /* Zentrieren Sie den Text */
+}
+
+</style>

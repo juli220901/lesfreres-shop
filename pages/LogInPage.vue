@@ -1,0 +1,119 @@
+<template>
+  <div class="container">
+    <div class="content">
+      <h1>Einloggen</h1>
+      <p><input class="input" type="text" placeholder="Email" v-model="email" /></p>
+      <p><input class="input" type="password" placeholder="Passwort" v-model="password" /></p>
+      <p v-if="errMsg">{{ errMsg }}</p>
+      <p><button class="button" @click="login">Einloggen</button></p>
+      <p><button class="button" @click="signInWithGoogle">Anmeldung via Google</button></p>
+      <p><button class="button"> <router-link to="/RegisterPage" class="link">Registrieren</router-link></button></p>
+      <button class="button" @click="handleSignOut" v-if="isLoggedIn">log out</button>
+    </div>
+  </div>
+  </template>
+  
+  <script setup>
+  import { ref, onMounted } from 'vue';
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
+  
+  // Importiere die `getFirestore()` Funktion für den Firestore-Datenbankzugriff
+  import { getFirestore } from 'firebase/firestore';
+  import firebaseFirestore from '~/firebase/init.js'; // Importiere deine Firestore-Ins
+  import { useRouter } from 'vue-router'; // Importiere useRouter
+
+
+  const router = useRouter(); // Erhalte die router-Instanz
+  
+  const email = ref('');
+  const password = ref('');
+  const errMsg = ref(null);
+  const isLoggedIn = ref(false);
+  
+  const auth = getAuth(); // Verwende die `getAuth()` Funktion
+  
+  const login = () => {
+    signInWithEmailAndPassword(auth, email.value, password.value)
+      .then(() => {
+        console.log('Erfolgreich eingelogt');
+        console.log(auth.currentUser.uid);
+
+         router.push('/SavedPage');
+
+      })
+      .catch((error) => {
+        console.log('error ' + error.code);
+        switch (error.code) {
+          case 'auth/invalid-email':
+            errMsg.value = 'Ungültige E-Mail';
+            break;
+          case 'auth/user-not-found':
+            errMsg.value = 'Es wurde kein Konto mit dieser E-Mail gefunden';
+            break;
+          case 'auth/wrong-password':
+            errMsg.value = 'Falsches Passwort';
+            break;
+          default:
+            errMsg.value = 'E-Mail oder Passwort waren inkorrekt';
+            break;
+        }
+      });
+  };
+  
+  const signInWithGoogle = () => {
+    const provider = new GoogleAuthProvider();
+    signInWithPopup(auth, provider)
+      .then(() => {
+        console.log('Erfolgreich eingelogt mit Google');
+        // router.push({ name: 'savedKetten' });
+      })
+      .catch((error) => {
+        console.log('error ' + error.code);
+        alert(error.message);
+      });
+  };
+  
+  onMounted(() => {
+    onAuthStateChanged(auth, (user) => {
+      isLoggedIn.value = !!user;
+    });
+  });
+  
+  const handleSignOut = () => {
+    signOut(auth)
+      .then(() => {
+        // router.push({ name: 'main' });
+      });
+  };
+  
+  </script>
+  
+  <style scoped>
+  .button {
+    font-size: small;
+    border: 2px solid black;
+    background-color: white;
+    border-radius: 5px; /* Abgerundete Ecken */
+  }
+  
+  .input {
+    border: 2px solid black;
+    background-color: white;
+    border-radius: 5px; /* Abgerundete Ecken */
+  }
+
+  .container {
+  display: grid;
+  place-items: center;
+}
+
+.content {
+  text-align: center; /* Optional: Text horizontal zentrieren */
+}
+
+.link {
+  text-decoration: none; /* Entfernt das Unterstreichen */
+  color: black;
+}
+  </style>
+  
