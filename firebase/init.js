@@ -2,14 +2,14 @@ import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyBfKzhlV19fqv2tlHhWYwQJLeSXDvlP9QY",
-    authDomain: "ketteshopfinal.firebaseapp.com",
-    projectId: "ketteshopfinal",
-    storageBucket: "ketteshopfinal.appspot.com",
-    messagingSenderId: "587976268898",
-    appId: "1:587976268898:web:7c7ad5d3088b4bacc5853b",
-    measurementId: "G-WHDVJFEV8S"
-  };
+  apiKey: "AIzaSyCTYRGeSJq7GBZA-ojT483rozEnHOG7OEY",
+  authDomain: "store-58778.firebaseapp.com",
+  projectId: "store-58778",
+  storageBucket: "store-58778.appspot.com",
+  messagingSenderId: "190090436487",
+  appId: "1:190090436487:web:14c087c8698becac56fd22",
+  measurementId: "G-79RKTRF23E"
+}; 
 
 // init firebase
 const firebaseApp = initializeApp(firebaseConfig)
