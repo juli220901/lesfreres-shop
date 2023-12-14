@@ -21,9 +21,9 @@
           <td :style="{ width: '8%' }"><button class="button" @click="deleteCustomKetteById(chainInfo.id)">Löschen</button></td>
           <td :style="{ width: '12%' }"><button class="button" @click="addAllDotsToCart(chainInfo.dots)">In Warenkorb</button></td>
           <td :style="{ width: '65%' }">
-            <div class="dot-container">
+            <div class="dot-container" @click="openEditor(chainInfo.dots)">
               <div v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex">
-                <div @click="navigateToEditor()">
+                <div>
                   <img :src="`/images/${dot.image}`" alt="Mein Bild" />
                 </div>
               </div>
@@ -43,12 +43,21 @@ import { ref, onMounted } from 'vue';
 import { collection, query, where, getDocs, doc, deleteDoc } from 'firebase/firestore';
 import firebaseFirestore from '~/firebase/init.js';
 import { getAuth } from 'firebase/auth';
+import { useDotsStore } from '~/stores/dots';
+import { useRouter } from 'vue-router'; // Importiere useRouter
+import { nextTick } from 'vue';
+
+
 
 
 export default {
   setup() {
     //array aller Ketten eines Users
     const allChainsFromUserId = ref([]);
+    const dotsStore = useDotsStore();
+    const router = useRouter(); // Erhalte die router-Instanz
+
+
 
     //funktion zum hollen aller gespeicherten Ketten eines Users
     const getAllChainsFromUserId = async (userId) => {
@@ -85,6 +94,13 @@ export default {
       }
     };
 
+    //öffnet Editor und übergibt Kette
+    const openEditor = async (dots) => {
+      dotsStore.setDots(dots);
+      router.push({ path: `/EditorPage` });
+
+    };
+
 
 
     //hollt benötigte Daten von firestore
@@ -104,6 +120,7 @@ export default {
     return {
       allChainsFromUserId,
       deleteCustomKetteById,
+      openEditor,
     };
   },
 };

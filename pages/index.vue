@@ -2,7 +2,8 @@
     <div>
       <h1 class="title">Custom Ketten</h1>
       
-      <p>Counter: {{ dots[0] }}</p>
+      <button @click="updateDots">Update Dots</button>
+      <p>Parameter received: {{ $route.params.parameter }}</p>
 
     </div>
   </template>
@@ -16,19 +17,20 @@ import { useDotsStore } from '~/stores/dots';
 
 
 export default {
+  setup() {
+    const dotsStore = useDotsStore();
 
+    const updateDots = () => {
+      console.log("test");
+      //const newArray = ["newItem1", "newItem2", "newItem3"];
+     // dotsStore.setDots(newArray);
+    };
 
-setup() {
-  const storeDots = useDotsStore()
-
-
-  const dots = computed(() => storeDots.dots)
-
-  return {
-    dots
-   // counter,
-  }
-  }
+    return {
+      dotsStore,
+      updateDots,
+    };
+  },
 };
 </script>
 
