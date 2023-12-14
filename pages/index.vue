@@ -2,8 +2,7 @@
     <div>
       <h1 class="title">Custom Ketten</h1>
       
-      <button @click="updateDots">Update Dots</button>
-      <p>Parameter received: {{ $route.params.parameter }}</p>
+<p style="text-align: center;">Hi Joni und Scheidi :)</p>
 
     </div>
   </template>
