@@ -77,7 +77,6 @@
       <div v-if="completMsg">
         <p class="complet-msg">{{ completMsg }}</p>
       </div>
-
     </div>
   </template>
   
@@ -88,7 +87,7 @@
   import { getAuth } from "firebase/auth";
   import { collection, getDocs, addDoc, updateDoc } from 'firebase/firestore';
   import firebaseFirestore from '~/firebase/init.js';
-  
+  import { useDotsStore } from '~/stores/dots';
 
   
 export default {
@@ -101,7 +100,6 @@ export default {
             clickCount: 0,
             saveSpace: false,
             saveSpaceIndex: null,
-            dots: [],
             category: false,
             maxCounter: 10,
             counter: 0, 
@@ -174,7 +172,8 @@ methods: {
 
     //fügt dot (perle) der Kette hinzu
     addDot(image, dotLength) {
-        if ((this.counter + dotLength) <= this.maxCounter) {
+      console.log(this.dots)
+      if ((this.counter + dotLength) <= this.maxCounter) {
             const noneIndex = this.dots.findIndex(dot => dot.image.image === 'none');
             if (this.saveSpace) {
                 this.dots.splice(this.saveSpaceIndex, 0, { image: image.image, length: image.length, cost: image.cost });
@@ -215,17 +214,15 @@ methods: {
         }
     },
 
-    //updatet die counter Variable -> zum berechnen der aktuellen Kettenlänge
-    updateCounter() {
-        this.counter = this.dots.reduce((total, dot) => total + dot.length, 0);
-        this.length = this.counter;
-    },
+
+
 
     //löscht alle dots der aktiven Kette und resetet den Preis & Länge
     deleteAll() {
         this.dots.splice(0, this.dots.length);
         this.updateCounter();
         this.cost = 10;
+
     },
 
     //öffnet beim Klicken einer Kategorie die dazugehörigen Perlenanzeige
@@ -303,11 +300,18 @@ methods: {
 },
 
 setup() {
+  const dotsStore = useDotsStore();
+
 
 
     const AllCats = ref([]);
     const AllPerlObjects = ref([]);
     const dataLoaded = ref(false);
+    const dots = ref([]);
+
+    const counter = ref(0);
+    const length = ref(0);
+
 
     // Funktion, die uniqueNamesArray zurückgibt
     const getUniqueNamesArray = async () => {
@@ -325,6 +329,13 @@ setup() {
         console.error('Error getting unique names: ', error);
         return []; // Rückgabewert im Fehlerfall anpassen
       }
+    };
+
+      //updatet die counter Variable -> zum berechnen der aktuellen Kettenlänge
+      const updateCounter = async () => {
+        counter.value = dots.value.reduce((total, dot) => total + dot.length, 0);
+
+        length.value = counter.value;
     };
 
     // Funktion, die imagesArray zurückgibt
@@ -351,6 +362,9 @@ setup() {
         AllCats.value = await getUniqueNamesArray();
         AllPerlObjects.value = await getImagesArray(); 
         dataLoaded.value = true;
+        dots.value = dotsStore.dots
+        updateCounter()
+
     };
 
 
@@ -365,6 +379,10 @@ setup() {
         AllCats,
         AllPerlObjects, 
         dataLoaded,
+        dots,      
+        updateCounter  ,
+        length,
+        counter
 
     };
 },
