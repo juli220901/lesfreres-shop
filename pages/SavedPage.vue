@@ -45,7 +45,7 @@ import firebaseFirestore from '~/firebase/init.js';
 import { getAuth } from 'firebase/auth';
 import { useDotsStore } from '~/stores/dots';
 import { useRouter } from 'vue-router'; // Importiere useRouter
-import { nextTick } from 'vue';
+import { useShoppingcartStore } from '~/stores/shoppingcart';
 
 
 
@@ -55,6 +55,8 @@ export default {
     //array aller Ketten eines Users
     const allChainsFromUserId = ref([]);
     const dotsStore = useDotsStore();
+    const shoppingcartStore = useShoppingcartStore();
+
     const router = useRouter(); // Erhalte die router-Instanz
 
 
@@ -101,6 +103,14 @@ export default {
 
     };
 
+    const addAllDotsToCart = async (input) => {
+      shoppingcartStore.addItemWithValidation({
+      costItem: 10,
+      allDots: input,
+      description: 'customized',
+      });
+    };
+
 
 
     //hollt benötigte Daten von firestore
@@ -121,6 +131,7 @@ export default {
       allChainsFromUserId,
       deleteCustomKetteById,
       openEditor,
+      addAllDotsToCart
     };
   },
 };

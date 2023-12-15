@@ -66,7 +66,7 @@
          </button>
         </div>
         <div>
-          <button class="button" @click="addAllDotsToCart(this.dots)">In den Warenkorb</button>
+          <button class="button" @click="addAllDotsToCart(dots)">In den Warenkorb</button>
         </div>
       </div>
   
@@ -88,6 +88,7 @@
   import { collection, getDocs, addDoc, updateDoc } from 'firebase/firestore';
   import firebaseFirestore from '~/firebase/init.js';
   import { useDotsStore } from '~/stores/dots';
+  import { useShoppingcartStore } from '~/stores/shoppingcart';
 
   
 export default {
@@ -301,16 +302,14 @@ methods: {
 
 setup() {
   const dotsStore = useDotsStore();
+  const shoppingcartStore = useShoppingcartStore();
+  const AllCats = ref([]);
+  const AllPerlObjects = ref([]);
+  const dataLoaded = ref(false);
+  const dots = ref([]);
 
-
-
-    const AllCats = ref([]);
-    const AllPerlObjects = ref([]);
-    const dataLoaded = ref(false);
-    const dots = ref([]);
-
-    const counter = ref(0);
-    const length = ref(0);
+  const counter = ref(0);
+  const length = ref(0);
 
 
     // Funktion, die uniqueNamesArray zurückgibt
@@ -329,6 +328,15 @@ setup() {
         console.error('Error getting unique names: ', error);
         return []; // Rückgabewert im Fehlerfall anpassen
       }
+    };
+
+    //speichert dots im warenkorb
+    const addAllDotsToCart = async (input) => {
+      shoppingcartStore.addItemWithValidation({
+      costItem: 10,
+      allDots: input,
+      description: 'customized',
+      });
     };
 
       //updatet die counter Variable -> zum berechnen der aktuellen Kettenlänge
@@ -380,9 +388,10 @@ setup() {
         AllPerlObjects, 
         dataLoaded,
         dots,      
-        updateCounter  ,
+        updateCounter,
         length,
-        counter
+        counter,
+        addAllDotsToCart
 
     };
 },
