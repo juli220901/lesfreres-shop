@@ -1,0 +1,33 @@
+import { defineStore } from 'pinia';
+
+type Item = {
+  costItem: number;
+  allDots: string[][];
+  description: string;
+};
+
+type totalCost = number;
+
+export const useShoppingcartStore = defineStore({
+  id: 'shoppingcart',
+  state: () => ({
+    items: [] as Item[], // Array für jedes Element im Einkaufswagen
+    totalCost: 0, // Variable für die Gesamtkosten
+  }),
+
+  actions: {
+    async addItemWithValidation(item: Item) {
+      // Hier kannst du Validierungen durchführen, wenn erforderlich
+      this.items.push(item);
+      this.calculateTotalCost(); // Berechne die Gesamtkosten nach dem Hinzufügen eines Elements
+    },
+
+    removeItemAtIndex(index: number) {
+      this.items.splice(index, 1);
+      this.calculateTotalCost(); // Berechne die Gesamtkosten nach dem Entfernen eines Elements
+    },
+    calculateTotalCost() {
+        this.totalCost = this.items.reduce((total, item) => total + item.costItem, 0);
+      },
+  },
+});

@@ -12,7 +12,7 @@
           <router-link :to="generatePath(index)" class="breadcrumb-item">
             {{ crumb.displayName || crumb }} 
           </router-link>
-          <p>{{ getTotalCostItem() }}€ </p>
+          <p>{{ shoppingcartStore.totalCost }}€ </p>
         </span>
   
         <span v-if="!isLastItem(index)">|</span>
@@ -26,6 +26,8 @@
   </template>
   
   <script>
+  import { useShoppingcartStore } from '~/stores/shoppingcart';
+
   export default {
 
     data() {
@@ -34,12 +36,12 @@
         { path: '/', displayName: 'Startseite' },
         { path: '/EditorPage', displayName: 'Editor' },
         { path: '/SavedPage', displayName: 'Gespeicherte Ketten' },
-     //   { path: '/register', displayName: 'Registieren' },
+     // { path: '/register', displayName: 'Registieren' },
         { path: '/LogInPage', displayName: 'Log in' },
 
 
         // immer letzter Eintrag!
-        { path: '/', displayName: 'Einkaufswagen' }
+        { path: '/ShoppingcartPage', displayName: 'Einkaufswagen' }
       ]
     };
   },
@@ -52,10 +54,14 @@
       isLastItem(index) {
         return index === this.crumbs.length - 1;
       },
-      getTotalCostItem() {
-      //  return this.$store.getters.totalCostItem;
-      },
     },
+    setup(){
+
+      const shoppingcartStore = useShoppingcartStore();
+      return {
+        shoppingcartStore
+      }
+    }
   };
   </script>
   
