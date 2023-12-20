@@ -393,7 +393,7 @@ setup() {
     const totalCost = async (dots) => {
   // Berechnet die Gesamtkosten und stellt sicher, dass das Ergebnis eine Zahl ist
   const cost = dots.reduce((total, dot) => total + dot.cost, 0);
-  return Number(cost); // Verwendet Number, um sicherzustellen, dass es sich um eine Zahl handelt
+  return Number(cost.toFixed(2)); // Verwendet Number, um sicherzustellen, dass es sich um eine Zahl handelt
 }
 
     //speichert dots im warenkorb
