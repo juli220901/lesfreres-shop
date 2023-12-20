@@ -66,6 +66,7 @@ export default {
             console.log(user)
 
             const myObject = {
+                processed: "no",
                 userId: user,
                 item: shoppingcartStore.items,
                 paypalDetails: paypalDetails,
