@@ -1,11 +1,19 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   devtools: { enabled: true },
 
-
+  app: {
+    head: {
+      script: [
+        { src: "https://www.paypal.com/sdk/js?client-id=AdVAdpedPw2EHDvsayWmODOEGrBkbl3GT_wPuEKy70ubV2eZTBHXwjvHVNNAqEbIv-ZEUyDp4rYDDR0B&currency=EUR" } // Ersetzen Sie IHR_CLIENT_ID mit Ihrem PayPal Client-ID
+      ],
+      // Andere head-Konfigurationen
+    },
+  },
+  
   modules: [
-    //manuel geaddet
     '@pinia/nuxt',
-  ]
+    // Andere Module
+  ],
 
+  // Andere Konfigurationen
 })
