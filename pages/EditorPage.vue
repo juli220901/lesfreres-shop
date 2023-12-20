@@ -49,9 +49,11 @@
           <tr>
             <td style="padding: 10px;">
                 <h3 v-if="dataLoaded" >Preis: {{ this.cost.toFixed(2) }}€</h3>
+                <h3 v-else>Preis: 0.00€</h3>
             </td>
             <td style="padding: 10px;">
                 <h3 v-if="dataLoaded" >Länge: {{ this.length }}cm</h3>
+                <h3 v-else>Länge: 0cm</h3>
             </td>
           </tr>
         </table>
@@ -63,7 +65,7 @@
         </div>
         <div>
           <button class="button" @click="saveKetteFirestore" :disabled="!isValidSaveName"> Speichern
-          <input class="input" v-model="saveName" placeholder="Name der Kette" @keyup.enter="saveKetteFirestore"/>
+          <input class="input" v-model="saveName" :maxlength="10" placeholder="Name der Kette" @keyup.enter="saveKetteFirestore"/>
          </button>
         </div>
         <div>
@@ -137,9 +139,9 @@ methods: {
 
     //speichert einer Kette
     async saveKetteFirestore() {
-
+      const loggedIn = await getAuth().currentUser
     //Überprüfen Sie, ob der Benutzer angemeldet ist
-    if (!getAuth().currentUser ) {
+    if (!loggedIn && !this.saveName) {
         console.log('Benutzer nicht angemeldet.');
         this.errorMsg = "Benutzer nicht angemeldet";
         return; // Beende die Funktion vorzeitig
