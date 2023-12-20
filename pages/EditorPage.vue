@@ -63,15 +63,36 @@
         <div>
           <button class="button" @click="deleteAll()">Alles Löschen</button>
         </div>
-        <div>
-          <button class="button" @click="saveKetteFirestore" :disabled="!isValidSaveName"> Speichern
-          <input class="input" v-model="saveName" :maxlength="10" placeholder="Name der Kette" @keyup.enter="saveKetteFirestore"/>
-         </button>
-        </div>
+        <div></div>
         <div>
           <button class="button" @click="addAllDotsToCart(dots)">In den Warenkorb</button>
         </div>
       </div>
+
+      <div class="button-row">
+        <div>          
+          <div class="button" style="min-height: 25px;">
+            <span>Max. Länge:</span>
+            <select id="max-length-select" v-model="selectedMaxLength">
+              <option value="10"><span>10cm</span></option>
+              <option value="12"><span>12cm</span></option>
+              <option value="14"><span>14cm</span></option>
+            </select>
+          </div>        
+        </div>
+        <div></div>
+        <div>
+          <button class="button" @click="saveKetteFirestore" :disabled="!isValidSaveName"> Speichern
+          <input class="input" v-model="saveName" :maxlength="10" placeholder="Name der Kette" @keyup.enter="saveKetteFirestore"/>
+          </button>
+        </div>
+      </div>
+
+
+  
+
+
+
   
       <div v-if="errorMsg">
         <p class="error-msg">{{ errorMsg }}</p>
@@ -80,7 +101,7 @@
       <div v-if="completMsg">
         <p class="complet-msg">{{ completMsg }}</p>
       </div>
-    </div>
+      </div>
   </template>
   
     
@@ -105,7 +126,6 @@ export default {
             saveSpace: false,
             saveSpaceIndex: null,
             category: false,
-            maxCounter: 10,
             counter: 0, 
             frameWidthCm: 20, 
             test:[],
@@ -113,6 +133,8 @@ export default {
             completMsg: "",
             cost: 10.0,
             length: 0.0,
+            selectedMaxLength: '10', // Standardwert
+
         }
     },
 
@@ -132,7 +154,26 @@ export default {
         this.updateCounter(); // Aktualisiert die Länge oder andere Eigenschaften
         this.cost = this.totalCost; // Aktualisiert die Gesamtkosten
       }
+    },
+    errorMsg: {
+      deep: true,
+      handler() {
+        console.log("test")
+       setTimeout(() => {
+        this.errorMsg = "";
+      }, 5000); 
     }
+    },
+    completMsg: {
+      deep: true,
+      handler() {
+        console.log("test")
+       setTimeout(() => {
+        this.completMsg = "";
+      }, 5000); 
+    }
+    }
+    
   },
 
 methods: {
@@ -140,14 +181,15 @@ methods: {
     //speichert einer Kette
     async saveKetteFirestore() {
       const loggedIn = await getAuth().currentUser
+      console.log(!this.saveName)
     //Überprüfen Sie, ob der Benutzer angemeldet ist
-    if (!loggedIn && !this.saveName) {
+    if (!loggedIn && this.saveName) {
         console.log('Benutzer nicht angemeldet.');
         this.errorMsg = "Benutzer nicht angemeldet";
         return; // Beende die Funktion vorzeitig
     }
     //prüft ob die kette mindest eine perle hat
-    if (this.dots.length === 0 ) {
+    if (this.dots.length === 0) {
         console.log('Kein Inhalt in der Kette.');
         this.errorMsg = "Kein Inhalt in der Kette";
         return; // Beende die Funktion vorzeitig
@@ -156,6 +198,11 @@ methods: {
     if (!this.saveName) {
         console.log('Kein Namen vergeben');
         this.errorMsg = "Kein Namen vergeben";
+        return; // Beende die Funktion vorzeitig
+    }
+    if(this.length > this.selectedMaxLength){
+        console.log('Kette zu lang. Perlen entfernen/Kette verlängern');
+        this.errorMsg = "Kette zu Lang";
         return; // Beende die Funktion vorzeitig
     }
     else {
@@ -187,16 +234,12 @@ methods: {
 
     this.completMsg = "Kette erfolgreich gespeichert";
 
-
-    setTimeout(() => {
-            this.completMsg = "";
-        }, 5000);
     },
 
     //fügt dot (perle) der Kette hinzu
     addDot(image, dotLength) {
       console.log(this.dots)
-      if ((this.counter + dotLength) <= this.maxCounter) {
+      if ((this.counter + dotLength) <= this.selectedMaxLength) {
             const noneIndex = this.dots.findIndex(dot => dot.image.image === 'none');
             if (this.saveSpace) {
                 this.dots.splice(this.saveSpaceIndex, 0, { image: image.image, length: image.length, cost: image.cost });
@@ -506,6 +549,7 @@ setup() {
   font-size: medium; 
   border: none;
   text-align: center;
+  min-height: 25px;
 }
 .editor{
   padding: 15px;
@@ -547,5 +591,36 @@ input:focus {
   margin-top: 10px; /* Fügen Sie etwas Abstand nach oben hinzu */
   text-align: center; /* Zentrieren Sie den Text */
 }
+
+#max-length-select {
+  font-size: medium;  /* Schriftgröße */
+  margin: 5px;  /* Außenabstand */
+  background-color: white;  /* Hintergrundfarbe */
+  box-sizing: border-box;  /* Box-Modell */
+  text-align: center;  /* Textausrichtung */
+  outline: none;
+  box-shadow: none;
+  border: none;
+
+}
+
+#max-length-select {
+  -webkit-appearance: none;  /* Entfernt die Standard-Darstellung in WebKit-Browsern */
+  -moz-appearance: none;  /* Entfernt die Standard-Darstellung in Mozilla-Browsern */
+  appearance: none;  /* Entfernt die Standard-Darstellung */
+}
+
+/* Stil für das Pfeilsymbol, falls gewünscht */
+#max-length-select::-ms-expand {
+  display: none;
+}
+
+span {
+  font-family: Arial, sans-serif;  /* Beispiel für eine globale Schriftart */
+  font-size: large;
+  margin-left: 6px;
+}
+
+
 
 </style>

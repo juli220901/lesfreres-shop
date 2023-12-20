@@ -104,8 +104,10 @@ export default {
     };
 
     const addAllDotsToCart = async (input) => {
+      let cost = await input.reduce((total, dot) => total + dot.cost, 0);
+      cost = parseFloat(cost.toFixed(2)); // Rundet auf zwei Nachkommastellen und konvertiert zurück in eine Zahl
       shoppingcartStore.addItemWithValidation({
-      costItem: 10,
+      costItem: cost,
       allDots: input,
       description: 'customized',
       });
