@@ -12,7 +12,7 @@
           <router-link :to="generatePath(index)" class="breadcrumb-item">
             {{ crumb.displayName || crumb }} 
           </router-link>
-          <p>{{ shoppingcartStore.totalCost }}€ </p>
+          <p>{{ shoppingcartStore.totalCost.toFixed(2) }}€ </p>
         </span>
   
         <span v-if="!isLastItem(index)">|</span>

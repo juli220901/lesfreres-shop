@@ -6,6 +6,7 @@
           <div v-for="(dot, index) in dots" :key="index"
             @dblclick="handleDoubleClick(index, dot)"
             @click="handleClick(index)">
+            
   
               <img :src="`/images/${dot.image}`" alt="Mein Bild" />
   
@@ -113,6 +114,25 @@ export default {
         }
     },
 
+
+    computed: {
+    // Berechnete Eigenschaft für die Gesamtkosten
+    totalCost() {
+      return this.dots.reduce((total, dot) => total + dot.cost, 0);
+    }
+  },
+
+  watch: {
+    // Watcher für das dots-Array
+    dots: {
+      deep: true,
+      handler() {
+        this.updateCounter(); // Aktualisiert die Länge oder andere Eigenschaften
+        this.cost = this.totalCost; // Aktualisiert die Gesamtkosten
+      }
+    }
+  },
+
 methods: {
 
     //speichert einer Kette
@@ -184,9 +204,6 @@ methods: {
                 this.dots.push({ image: image.image, length: image.length, cost: image.cost });
             }
 
-            //preis berechnen
-            this.cost = this.cost + image.cost;
-
             this.updateCounter();
         }
         this.saveSpace = false;
@@ -222,7 +239,6 @@ methods: {
     deleteAll() {
         this.dots.splice(0, this.dots.length);
         this.updateCounter();
-        this.cost = 10;
 
     },
 
@@ -242,7 +258,6 @@ methods: {
     removeDot(index, cost) {
         // const length = this.dots[index].length;
 
-        this.cost = this.cost - cost;
 
         this.dots.splice(index, 1);
         this.updateCounter();
@@ -269,7 +284,7 @@ methods: {
 
         clearTimeout(this.clickTimeout);
         this.clickTimeout = null;
-        this.removeDot(index, dot.cost);
+        this.removeDot(index);
         this.resetClick();
     },
 
@@ -330,10 +345,17 @@ setup() {
       }
     };
 
+    const totalCost = async (dots) => {
+  // Berechnet die Gesamtkosten und stellt sicher, dass das Ergebnis eine Zahl ist
+  const cost = dots.reduce((total, dot) => total + dot.cost, 0);
+  return Number(cost); // Verwendet Number, um sicherzustellen, dass es sich um eine Zahl handelt
+}
+
     //speichert dots im warenkorb
     const addAllDotsToCart = async (input) => {
+      const cost = await totalCost(input); // Wartet auf das Ergebnis von totalCost
       shoppingcartStore.addItemWithValidation({
-      costItem: 10,
+      costItem: cost,
       allDots: input,
       description: 'customized',
       });
