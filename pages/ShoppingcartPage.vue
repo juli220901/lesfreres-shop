@@ -30,10 +30,10 @@ import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { useRouter } from 'vue-router'; // Importiere useRouter
 import { useDotsStore } from '~/stores/dots';
 import { ref, onMounted } from 'vue';
-import { getAuth } from "firebase/auth";
 import firebaseFirestore from '~/firebase/init.js';
 import { collection, getDocs, addDoc, updateDoc } from 'firebase/firestore';
-
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth } from '~/plugins/firebase';
 
 
 
@@ -49,16 +49,17 @@ export default {
         const dotsStore = useDotsStore();
         const shoppingcartStore = useShoppingcartStore();
         const price = ref(shoppingcartStore.totalCost); // Preis festlegen
-        const auth = ref(getAuth()); // Auth hier definieren
+        const activeUser = ref(false);
+
 
         const saveOrder = async (paypalDetails) => {
         // erstellt ein Object einer Kette
         let user; // Definieren Sie 'user' außerhalb des if-Blocks
 
 
-            if(auth.currentUser){
+            if(!!activeUser.value){
                 console.log("in")
-                user = await auth.currentUser.uid
+                user = await activeUser.value.uid
             } else{
                 console.log("in")
                 user = "noUser"
@@ -109,6 +110,10 @@ export default {
 
         onMounted(() => {
 
+        onAuthStateChanged(auth, (user) => {
+            activeUser.value = user;
+        });
+
         if (window.paypal) {
             window.paypal.Buttons({
             createOrder: (data, actions) => {
@@ -151,7 +156,7 @@ export default {
             shoppingcartStore,
             removeCostItemAtIndex,
             openEditor,
-
+            activeUser
         }
     }
 }

@@ -46,11 +46,11 @@
 import { ref, onMounted } from 'vue';
 import { collection, query, where, getDocs, doc, deleteDoc } from 'firebase/firestore';
 import firebaseFirestore from '~/firebase/init.js';
-import { getAuth } from 'firebase/auth';
 import { useDotsStore } from '~/stores/dots';
 import { useRouter } from 'vue-router'; // Importiere useRouter
 import { useShoppingcartStore } from '~/stores/shoppingcart';
-
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth } from '~/plugins/firebase';
 
 
 
@@ -81,6 +81,7 @@ export default {
     const dotsStore = useDotsStore();
     const shoppingcartStore = useShoppingcartStore();
     const completMsg = ref("")
+    const activeUser = ref(false);
 
 
     const router = useRouter(); // Erhalte die router-Instanz
@@ -116,7 +117,7 @@ export default {
       try {
         await deleteDoc(collectionRef);
         console.log(`Dokument mit der ID ${chainId} erfolgreich gelöscht.`);
-        fetchDataFromFirestore(getAuth().currentUser.uid);
+        fetchDataFromFirestore(activeUser.value.uid);
       } catch (error) {
         console.error('Fehler beim Löschen des Dokuments:', error);
       }
@@ -149,12 +150,19 @@ export default {
     };
 
     onMounted(() => {
-      if (getAuth().currentUser){
-        fetchDataFromFirestore(getAuth().currentUser.uid)
-      }
-      else{
-        console.log("Bitte einloggen")
-      }
+      onAuthStateChanged(auth, (user) => {
+        
+        activeUser.value = user;
+
+        if (!!activeUser.value){
+          fetchDataFromFirestore(activeUser.value.uid)
+        }
+        else{
+          allChainsFromUserId.value = ""
+          console.log("Bitte einloggen")
+        }
+
+      });
     });
 
     return {
@@ -162,7 +170,8 @@ export default {
       deleteCustomKetteById,
       openEditor,
       addAllDotsToCart,
-      completMsg
+      completMsg,
+      activeUser
     };
   },
 };

@@ -12,8 +12,6 @@
   <script setup>
   import { ref } from 'vue'; 
   import { getAuth, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
-  import { getFirestore } from 'firebase/firestore';
-  import firebaseFirestore from '~/firebase/init.js'; // Importiere deine Firestore-Instanz
   import { useRouter } from 'vue-router'; // Importiere useRouter
 
 

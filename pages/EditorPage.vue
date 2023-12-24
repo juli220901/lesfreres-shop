@@ -103,12 +103,12 @@
     
 <script>
   import { ref, onMounted } from 'vue';
-  import { getAuth } from "firebase/auth";
   import { collection, getDocs, addDoc, updateDoc } from 'firebase/firestore';
   import firebaseFirestore from '~/firebase/init.js';
   import { useDotsStore } from '~/stores/dots';
   import { useShoppingcartStore } from '~/stores/shoppingcart';
-
+  import { onAuthStateChanged } from 'firebase/auth';
+  import { auth } from '~/plugins/firebase';
   
 export default {
 
@@ -128,8 +128,7 @@ export default {
             completMsg: "",
             cost: 10.0,
             length: 0.0,
-            selectedMaxLength: '10', // Standardwert
-
+            selectedMaxLength: '10', // Standardwert,
         }
     },
 
@@ -173,8 +172,7 @@ methods: {
 
     //speichert einer Kette
     async saveKetteFirestore() {
-      const loggedIn = await getAuth().currentUser
-      console.log(!this.saveName)
+      const loggedIn = !!this.activeUser
     //Überprüfen Sie, ob der Benutzer angemeldet ist
     if (!loggedIn && this.saveName) {
         console.log('Benutzer nicht angemeldet.');
@@ -205,7 +203,7 @@ methods: {
     // erstellt ein Object einer Kette
     const myObject = {
         name: this.saveName,
-        userId: getAuth().currentUser.uid,
+        userId: this.activeUser.uid,
         dots: this.dots,
     };
 
@@ -350,6 +348,8 @@ setup() {
   const counter = ref(0);
   const length = ref(0);
   const completMsg = ref("")
+  const activeUser = ref(false);
+
 
 
     // Funktion, die uniqueNamesArray zurückgibt
@@ -431,6 +431,10 @@ setup() {
 
 
     onMounted(() => {
+      onAuthStateChanged(auth, (user) => {
+        activeUser.value = user;
+      });
+
       fetchDataFromFirestore();
       
     });
@@ -444,7 +448,8 @@ setup() {
         length,
         counter,
         addAllDotsToCart,
-        completMsg
+        completMsg,
+        activeUser
 
     };
 },
