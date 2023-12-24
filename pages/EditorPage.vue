@@ -88,11 +88,6 @@
         </div>
       </div>
 
-
-  
-
-
-
   
       <div v-if="errorMsg">
         <p class="error-msg">{{ errorMsg }}</p>
@@ -101,7 +96,7 @@
       <div v-if="completMsg">
         <p class="complet-msg">{{ completMsg }}</p>
       </div>
-      </div>
+    </div>
   </template>
   
     
@@ -158,7 +153,6 @@ export default {
     errorMsg: {
       deep: true,
       handler() {
-        console.log("test")
        setTimeout(() => {
         this.errorMsg = "";
       }, 5000); 
@@ -167,7 +161,6 @@ export default {
     completMsg: {
       deep: true,
       handler() {
-        console.log("test")
        setTimeout(() => {
         this.completMsg = "";
       }, 5000); 
@@ -339,19 +332,6 @@ methods: {
         this.clickTimeout = null;
     },
 
-    //fügt die Kette zum Warenkorb hinzu
-    addAllDotsToCart(dots) {
-        if (dots.length > 0) {
-            this.$store.commit('addAllDotsToCart', { dots: dots});
-            this.$store.commit('addItemInfo',  { cost: this.cost, description: 'Custom Kette' })
-        }
-        this.completMsg = "Kette zum Warenkorb hinzugefügt!";
-
-        setTimeout(() => {
-            this.completMsg = "";
-        }, 5000);
-    
-    },
 
     //prüft den eingegebenen Speichername und aktiviert den button nur bei korrekter Eingabe
     isValidSaveName() {
@@ -367,9 +347,9 @@ setup() {
   const AllPerlObjects = ref([]);
   const dataLoaded = ref(false);
   const dots = ref([]);
-
   const counter = ref(0);
   const length = ref(0);
+  const completMsg = ref("")
 
 
     // Funktion, die uniqueNamesArray zurückgibt
@@ -398,12 +378,17 @@ setup() {
 
     //speichert dots im warenkorb
     const addAllDotsToCart = async (input) => {
+      if(input.length != 0){
       const cost = await totalCost(input); // Wartet auf das Ergebnis von totalCost
       shoppingcartStore.addItemWithValidation({
       costItem: cost,
       allDots: input,
       description: 'customized',
       });
+
+      completMsg.value = "Kette zum Warenkorb hinzugefügt!";
+      }
+      
     };
 
       //updatet die counter Variable -> zum berechnen der aktuellen Kettenlänge
@@ -458,7 +443,8 @@ setup() {
         updateCounter,
         length,
         counter,
-        addAllDotsToCart
+        addAllDotsToCart,
+        completMsg
 
     };
 },

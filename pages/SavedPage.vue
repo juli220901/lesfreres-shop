@@ -2,6 +2,10 @@
   <div>
     <h1>Saved</h1>
 
+      <div v-if="completMsg">
+        <p class="complet-msg">{{ completMsg }}</p>
+      </div>
+
     <table class="invisible-table">
       <thead>
         <tr>
@@ -51,11 +55,33 @@ import { useShoppingcartStore } from '~/stores/shoppingcart';
 
 
 export default {
+  data() {
+        return {
+            completMsg: "",
+        }
+    },
+
+  watch: {
+    // Watcher für das dots-Array
+  
+    completMsg: {
+      deep: true,
+      handler() {
+       setTimeout(() => {
+        this.completMsg = "";
+      }, 5000); 
+    }
+    }
+    
+  },
+
   setup() {
     //array aller Ketten eines Users
     const allChainsFromUserId = ref([]);
     const dotsStore = useDotsStore();
     const shoppingcartStore = useShoppingcartStore();
+    const completMsg = ref("")
+
 
     const router = useRouter(); // Erhalte die router-Instanz
 
@@ -111,6 +137,8 @@ export default {
       allDots: input,
       description: 'customized',
       });
+      completMsg.value = "Kette zum Warenkorb hinzugefügt!";
+      console.log(completMsg.value)
     };
 
 
@@ -133,7 +161,8 @@ export default {
       allChainsFromUserId,
       deleteCustomKetteById,
       openEditor,
-      addAllDotsToCart
+      addAllDotsToCart,
+      completMsg
     };
   },
 };
@@ -179,6 +208,18 @@ export default {
   font-size: 20px; /* Erhöhte Schriftgröße */
   color: black;
   font-family: 'Nunito', sans-serif;
+}
+
+.complet-msg {
+  color: green; /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
+  font-size: 16px; /* Ändern Sie die Schriftgröße nach Bedarf */
+  font-weight: bold; /* Fett gedruckte Schrift für Betonung */
+  padding: 10px; /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
+  border: 1px solid green; /* Fügen Sie einen dünnen Rahmen hinzu */
+  border-radius: 5px; /* Runde die Ecken des Rahmens ab */
+  background-color: #f0f8ff; /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
+  margin-top: 10px; /* Fügen Sie etwas Abstand nach oben hinzu */
+  text-align: center; /* Zentrieren Sie den Text */
 }
 </style>
 

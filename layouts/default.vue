@@ -2,10 +2,17 @@
     <div>
     <div class="breadcrumb">
       <div v-for="(crumb, index) in crumbs" :key="index">
-        <span v-if="!isLastItem(index)">
+        <span v-if="!isLastItem(index) && !isLoginCrumb(crumb)">
           <router-link :to="generatePath(index)" class="breadcrumb-item">
             {{ crumb.displayName || crumb }} 
           </router-link>
+        </span>
+
+        <span v-if="isLoginCrumb(crumb)">
+          <router-link :to="generatePath(index)" class="breadcrumb-item">
+            {{ crumb.displayName || crumb }} 
+          </router-link>
+          hh
         </span>
   
         <span v-if="isLastItem(index)" class="last-breadcrumb-item">
@@ -27,6 +34,9 @@
   
   <script>
   import { useShoppingcartStore } from '~/stores/shoppingcart';
+
+
+
 
   export default {
 
@@ -54,12 +64,16 @@
       isLastItem(index) {
         return index === this.crumbs.length - 1;
       },
+      isLoginCrumb(crumb) {
+        return crumb.displayName === 'Log in';
+      },
     },
     setup(){
 
       const shoppingcartStore = useShoppingcartStore();
       return {
-        shoppingcartStore
+        shoppingcartStore,
+  
       }
     }
   };

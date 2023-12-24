@@ -14,7 +14,7 @@
 
                 </div>
             </div>
-        <h3 class="center">Gesamtkosten: {{ shoppingcartStore.totalCost }}€</h3>
+        <h3 class="center">Gesamtkosten: {{ shoppingcartStore.totalCost.toFixed(2) }}€</h3>
 
         <div class="paymantBox">
             <div class="paymantBoxData">
@@ -51,7 +51,7 @@ export default {
         const price = ref(shoppingcartStore.totalCost); // Preis festlegen
         const auth = ref(getAuth()); // Auth hier definieren
 
-        const saveKetteFirestore = async (paypalDetails) => {
+        const saveOrder = async (paypalDetails) => {
         // erstellt ein Object einer Kette
         let user; // Definieren Sie 'user' außerhalb des if-Blocks
 
@@ -115,18 +115,21 @@ export default {
                 return actions.order.create({
                 purchase_units: [{
                     amount: {
-                    value: price.value // Verwendung des festgelegten Preises
+                    value: price.value.toFixed(2) // Verwendung des festgelegten Preises
                     }
                 }]
                 });
             },
             onApprove: (data, actions) => {
                 return actions.order.capture().then((details) => {
-                console.log("Zahlungsdetails:", details);
-                saveKetteFirestore(details)
+                
                 // Logik für erfolgreiche Zahlung
+                console.log("Zahlungsdetails:", details);
+                saveOrder(details)
+                shoppingcartStore.removeAllItems()
+                router.push('/PurchaseSuccesfullPage');
 
-                //Einkaufswagen zurück setzen  
+
                 //auf bestätigungsseite schicken (mit orderID)
 
 

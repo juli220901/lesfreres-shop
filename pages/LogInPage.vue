@@ -1,5 +1,15 @@
 <template>
-  <div class="container">
+<div class="container">
+  <div class="content" v-if="isLoggedIn">
+    <div class="logged-in-message">
+      <h1>Sie sind eingeloggt!</h1>
+      <p style="margin-bottom: 30px;">Willkommen zurück!</p>
+      <button class="button" @click="handleSignOut">log out</button>
+    </div>
+  </div>
+
+
+  <div v-else>
     <div class="content">
       <h1>Einloggen</h1>
       <p><input class="input" type="text" placeholder="Email" v-model="email" /></p>
@@ -11,98 +21,99 @@
       <button class="button" @click="handleSignOut" v-if="isLoggedIn">log out</button>
     </div>
   </div>
-  </template>
+</div>
+</template>
   
-  <script setup>
-  import { ref, onMounted } from 'vue';
-  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
-  
-  // Importiere die `getFirestore()` Funktion für den Firestore-Datenbankzugriff
-  import { getFirestore } from 'firebase/firestore';
-  import firebaseFirestore from '~/firebase/init.js'; // Importiere deine Firestore-Ins
-  import { useRouter } from 'vue-router'; // Importiere useRouter
+<script setup>
+import { ref, onMounted } from 'vue';
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
+
+// Importiere die `getFirestore()` Funktion für den Firestore-Datenbankzugriff
+import { getFirestore } from 'firebase/firestore';
+import { firebaseFirestore } from '~/plugins/firebase';
+import { useRouter } from 'vue-router'; // Importiere useRouter
 
 
-  const router = useRouter(); // Erhalte die router-Instanz
-  
-  const email = ref('');
-  const password = ref('');
-  const errMsg = ref(null);
-  const isLoggedIn = ref(false);
-  
-  const auth = getAuth(); // Verwende die `getAuth()` Funktion
-  
-  const login = () => {
-    signInWithEmailAndPassword(auth, email.value, password.value)
-      .then(() => {
-        console.log('Erfolgreich eingelogt');
-        console.log(auth.currentUser.uid);
+const router = useRouter(); // Erhalte die router-Instanz
 
-         router.push('/SavedPage');
+const email = ref('');
+const password = ref('');
+const errMsg = ref(null);
+const isLoggedIn = ref(false);
 
-      })
-      .catch((error) => {
-        console.log('error ' + error.code);
-        switch (error.code) {
-          case 'auth/invalid-email':
-            errMsg.value = 'Ungültige E-Mail';
-            break;
-          case 'auth/user-not-found':
-            errMsg.value = 'Es wurde kein Konto mit dieser E-Mail gefunden';
-            break;
-          case 'auth/wrong-password':
-            errMsg.value = 'Falsches Passwort';
-            break;
-          default:
-            errMsg.value = 'E-Mail oder Passwort waren inkorrekt';
-            break;
-        }
-      });
-  };
-  
-  const signInWithGoogle = () => {
-    const provider = new GoogleAuthProvider();
-    signInWithPopup(auth, provider)
-      .then(() => {
-        console.log('Erfolgreich eingelogt mit Google');
-        // router.push({ name: 'savedKetten' });
-      })
-      .catch((error) => {
-        console.log('error ' + error.code);
-        alert(error.message);
-      });
-  };
-  
-  onMounted(() => {
-    onAuthStateChanged(auth, (user) => {
-      isLoggedIn.value = !!user;
+const auth = getAuth(); // Verwende die `getAuth()` Funktion
+
+const login = () => {
+  signInWithEmailAndPassword(auth, email.value, password.value)
+    .then(() => {
+      console.log('Erfolgreich eingelogt');
+      console.log(auth.currentUser.uid);
+
+        router.push('/SavedPage');
+
+    })
+    .catch((error) => {
+      console.log('error ' + error.code);
+      switch (error.code) {
+        case 'auth/invalid-email':
+          errMsg.value = 'Ungültige E-Mail';
+          break;
+        case 'auth/user-not-found':
+          errMsg.value = 'Es wurde kein Konto mit dieser E-Mail gefunden';
+          break;
+        case 'auth/wrong-password':
+          errMsg.value = 'Falsches Passwort';
+          break;
+        default:
+          errMsg.value = 'E-Mail oder Passwort waren inkorrekt';
+          break;
+      }
     });
-  });
-  
-  const handleSignOut = () => {
-    signOut(auth)
-      .then(() => {
-        // router.push({ name: 'main' });
-      });
-  };
-  
-  </script>
-  
-  <style scoped>
-  .button {
-    font-size: small;
-    border: 2px solid black;
-    background-color: white;
-    border-radius: 5px; /* Abgerundete Ecken */
-  }
-  
-  .input {
-    border: 2px solid black;
-    background-color: white;
-    border-radius: 5px; /* Abgerundete Ecken */
-  }
+};
 
-  .container {
+const signInWithGoogle = () => {
+  const provider = new GoogleAuthProvider();
+  signInWithPopup(auth, provider)
+    .then(() => {
+      console.log('Erfolgreich eingelogt mit Google');
+      // router.push({ name: 'savedKetten' });
+    })
+    .catch((error) => {
+      console.log('error ' + error.code);
+      alert(error.message);
+    });
+};
+
+onMounted(() => {
+  onAuthStateChanged(auth, (user) => {
+    isLoggedIn.value = user;
+  });
+});
+
+const handleSignOut = () => {
+  signOut(auth)
+    .then(() => {
+      // router.push({ name: 'main' });
+    });
+};
+
+</script>
+  
+<style scoped>
+.button {
+  font-size: small;
+  border: 2px solid black;
+  background-color: white;
+  border-radius: 5px; /* Abgerundete Ecken */
+}
+
+.input {
+  border: 2px solid black;
+  background-color: white;
+  border-radius: 5px; /* Abgerundete Ecken */
+}
+
+.container {
   display: grid;
   place-items: center;
 }
@@ -115,5 +126,21 @@
   text-decoration: none; /* Entfernt das Unterstreichen */
   color: black;
 }
-  </style>
-  
+
+.login-status {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.logged-in-message h1,
+.logged-out-message h1 {
+  color: #333;
+  font-size: 24px;
+}
+
+
+.logged-out-message {
+  /* Rote Farbe für Fehlermeldung */
+  color: red;
+}
+</style>

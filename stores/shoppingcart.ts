@@ -26,6 +26,11 @@ export const useShoppingcartStore = defineStore({
       this.items.splice(index, 1);
       this.calculateTotalCost(); // Berechne die Gesamtkosten nach dem Entfernen eines Elements
     },
+
+    removeAllItems(){
+      this.items = [];
+      this.calculateTotalCost();
+    },
     calculateTotalCost() {
         this.totalCost = this.items.reduce((total, item) => total + item.costItem, 0);
       },
