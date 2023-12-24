@@ -1,6 +1,8 @@
 // plugins/firebase.js
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
+import { getFirestore } from "firebase/firestore";
+
 
 const firebaseConfig = {
     apiKey: "AIzaSyCTYRGeSJq7GBZA-ojT483rozEnHOG7OEY",
@@ -17,6 +19,9 @@ const app = initializeApp(firebaseConfig);
 
 // Exportiere die Firebase-Authentifizierung
 export const auth = getAuth(app);
+
+export const firebaseFirestore = getFirestore(app)
+
 
 // Das Plugin muss eine Funktion exportieren
 export default ({ app }) => {

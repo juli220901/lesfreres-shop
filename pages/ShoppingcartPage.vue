@@ -30,10 +30,9 @@ import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { useRouter } from 'vue-router'; // Importiere useRouter
 import { useDotsStore } from '~/stores/dots';
 import { ref, onMounted } from 'vue';
-import firebaseFirestore from '~/firebase/init.js';
 import { collection, getDocs, addDoc, updateDoc } from 'firebase/firestore';
 import { onAuthStateChanged } from 'firebase/auth';
-import { auth } from '~/plugins/firebase';
+import { auth, firebaseFirestore } from '~/plugins/firebase';
 
 
 

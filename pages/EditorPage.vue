@@ -104,11 +104,10 @@
 <script>
   import { ref, onMounted } from 'vue';
   import { collection, getDocs, addDoc, updateDoc } from 'firebase/firestore';
-  import firebaseFirestore from '~/firebase/init.js';
   import { useDotsStore } from '~/stores/dots';
   import { useShoppingcartStore } from '~/stores/shoppingcart';
   import { onAuthStateChanged } from 'firebase/auth';
-  import { auth } from '~/plugins/firebase';
+  import { auth, firebaseFirestore } from '~/plugins/firebase';
   
 export default {
 
