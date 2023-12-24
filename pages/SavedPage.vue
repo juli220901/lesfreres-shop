@@ -2,6 +2,10 @@
   <div>
     <h1>Saved</h1>
 
+      <div v-if="completMsg">
+        <p class="complet-msg">{{ completMsg }}</p>
+      </div>
+
     <table class="invisible-table">
       <thead>
         <tr>
@@ -42,20 +46,43 @@
 import { ref, onMounted } from 'vue';
 import { collection, query, where, getDocs, doc, deleteDoc } from 'firebase/firestore';
 import firebaseFirestore from '~/firebase/init.js';
-import { getAuth } from 'firebase/auth';
 import { useDotsStore } from '~/stores/dots';
 import { useRouter } from 'vue-router'; // Importiere useRouter
 import { useShoppingcartStore } from '~/stores/shoppingcart';
-
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth } from '~/plugins/firebase';
 
 
 
 export default {
+  data() {
+        return {
+            completMsg: "",
+        }
+    },
+
+  watch: {
+    // Watcher für das dots-Array
+  
+    completMsg: {
+      deep: true,
+      handler() {
+       setTimeout(() => {
+        this.completMsg = "";
+      }, 5000); 
+    }
+    }
+    
+  },
+
   setup() {
     //array aller Ketten eines Users
     const allChainsFromUserId = ref([]);
     const dotsStore = useDotsStore();
     const shoppingcartStore = useShoppingcartStore();
+    const completMsg = ref("")
+    const activeUser = ref(false);
+
 
     const router = useRouter(); // Erhalte die router-Instanz
 
@@ -90,7 +117,7 @@ export default {
       try {
         await deleteDoc(collectionRef);
         console.log(`Dokument mit der ID ${chainId} erfolgreich gelöscht.`);
-        fetchDataFromFirestore(getAuth().currentUser.uid);
+        fetchDataFromFirestore(activeUser.value.uid);
       } catch (error) {
         console.error('Fehler beim Löschen des Dokuments:', error);
       }
@@ -104,11 +131,15 @@ export default {
     };
 
     const addAllDotsToCart = async (input) => {
+      let cost = await input.reduce((total, dot) => total + dot.cost, 0);
+      cost = parseFloat(cost.toFixed(2)); // Rundet auf zwei Nachkommastellen und konvertiert zurück in eine Zahl
       shoppingcartStore.addItemWithValidation({
-      costItem: 10,
+      costItem: cost,
       allDots: input,
       description: 'customized',
       });
+      completMsg.value = "Kette zum Warenkorb hinzugefügt!";
+      console.log(completMsg.value)
     };
 
 
@@ -119,19 +150,28 @@ export default {
     };
 
     onMounted(() => {
-      if (getAuth().currentUser){
-        fetchDataFromFirestore(getAuth().currentUser.uid)
-      }
-      else{
-        console.log("Bitte einloggen")
-      }
+      onAuthStateChanged(auth, (user) => {
+        
+        activeUser.value = user;
+
+        if (!!activeUser.value){
+          fetchDataFromFirestore(activeUser.value.uid)
+        }
+        else{
+          allChainsFromUserId.value = ""
+          console.log("Bitte einloggen")
+        }
+
+      });
     });
 
     return {
       allChainsFromUserId,
       deleteCustomKetteById,
       openEditor,
-      addAllDotsToCart
+      addAllDotsToCart,
+      completMsg,
+      activeUser
     };
   },
 };
@@ -177,6 +217,18 @@ export default {
   font-size: 20px; /* Erhöhte Schriftgröße */
   color: black;
   font-family: 'Nunito', sans-serif;
+}
+
+.complet-msg {
+  color: green; /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
+  font-size: 16px; /* Ändern Sie die Schriftgröße nach Bedarf */
+  font-weight: bold; /* Fett gedruckte Schrift für Betonung */
+  padding: 10px; /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
+  border: 1px solid green; /* Fügen Sie einen dünnen Rahmen hinzu */
+  border-radius: 5px; /* Runde die Ecken des Rahmens ab */
+  background-color: #f0f8ff; /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
+  margin-top: 10px; /* Fügen Sie etwas Abstand nach oben hinzu */
+  text-align: center; /* Zentrieren Sie den Text */
 }
 </style>
 

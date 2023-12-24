@@ -6,6 +6,7 @@
           <div v-for="(dot, index) in dots" :key="index"
             @dblclick="handleDoubleClick(index, dot)"
             @click="handleClick(index)">
+            
   
               <img :src="`/images/${dot.image}`" alt="Mein Bild" />
   
@@ -48,9 +49,11 @@
           <tr>
             <td style="padding: 10px;">
                 <h3 v-if="dataLoaded" >Preis: {{ this.cost.toFixed(2) }}€</h3>
+                <h3 v-else>Preis: 0.00€</h3>
             </td>
             <td style="padding: 10px;">
                 <h3 v-if="dataLoaded" >Länge: {{ this.length }}cm</h3>
+                <h3 v-else>Länge: 0cm</h3>
             </td>
           </tr>
         </table>
@@ -60,15 +63,31 @@
         <div>
           <button class="button" @click="deleteAll()">Alles Löschen</button>
         </div>
-        <div>
-          <button class="button" @click="saveKetteFirestore" :disabled="!isValidSaveName"> Speichern
-          <input class="input" v-model="saveName" placeholder="Name der Kette" @keyup.enter="saveKetteFirestore"/>
-         </button>
-        </div>
+        <div></div>
         <div>
           <button class="button" @click="addAllDotsToCart(dots)">In den Warenkorb</button>
         </div>
       </div>
+
+      <div class="button-row">
+        <div>          
+          <div class="button" style="min-height: 25px;">
+            <span>Max. Länge:</span>
+            <select id="max-length-select" v-model="selectedMaxLength">
+              <option value="10"><span>10cm</span></option>
+              <option value="12"><span>12cm</span></option>
+              <option value="14"><span>14cm</span></option>
+            </select>
+          </div>        
+        </div>
+        <div></div>
+        <div>
+          <button class="button" @click="saveKetteFirestore" :disabled="!isValidSaveName"> Speichern
+          <input class="input" v-model="saveName" :maxlength="10" placeholder="Name der Kette" @keyup.enter="saveKetteFirestore"/>
+          </button>
+        </div>
+      </div>
+
   
       <div v-if="errorMsg">
         <p class="error-msg">{{ errorMsg }}</p>
@@ -84,12 +103,12 @@
     
 <script>
   import { ref, onMounted } from 'vue';
-  import { getAuth } from "firebase/auth";
   import { collection, getDocs, addDoc, updateDoc } from 'firebase/firestore';
   import firebaseFirestore from '~/firebase/init.js';
   import { useDotsStore } from '~/stores/dots';
   import { useShoppingcartStore } from '~/stores/shoppingcart';
-
+  import { onAuthStateChanged } from 'firebase/auth';
+  import { auth } from '~/plugins/firebase';
   
 export default {
 
@@ -102,7 +121,6 @@ export default {
             saveSpace: false,
             saveSpaceIndex: null,
             category: false,
-            maxCounter: 10,
             counter: 0, 
             frameWidthCm: 20, 
             test:[],
@@ -110,22 +128,59 @@ export default {
             completMsg: "",
             cost: 10.0,
             length: 0.0,
+            selectedMaxLength: '10', // Standardwert,
         }
     },
+
+
+    computed: {
+    // Berechnete Eigenschaft für die Gesamtkosten
+    totalCost() {
+      return this.dots.reduce((total, dot) => total + dot.cost, 0);
+    }
+  },
+
+  watch: {
+    // Watcher für das dots-Array
+    dots: {
+      deep: true,
+      handler() {
+        this.updateCounter(); // Aktualisiert die Länge oder andere Eigenschaften
+        this.cost = this.totalCost; // Aktualisiert die Gesamtkosten
+      }
+    },
+    errorMsg: {
+      deep: true,
+      handler() {
+       setTimeout(() => {
+        this.errorMsg = "";
+      }, 5000); 
+    }
+    },
+    completMsg: {
+      deep: true,
+      handler() {
+       setTimeout(() => {
+        this.completMsg = "";
+      }, 5000); 
+    }
+    }
+    
+  },
 
 methods: {
 
     //speichert einer Kette
     async saveKetteFirestore() {
-
+      const loggedIn = !!this.activeUser
     //Überprüfen Sie, ob der Benutzer angemeldet ist
-    if (!getAuth().currentUser ) {
+    if (!loggedIn && this.saveName) {
         console.log('Benutzer nicht angemeldet.');
         this.errorMsg = "Benutzer nicht angemeldet";
         return; // Beende die Funktion vorzeitig
     }
     //prüft ob die kette mindest eine perle hat
-    if (this.dots.length === 0 ) {
+    if (this.dots.length === 0) {
         console.log('Kein Inhalt in der Kette.');
         this.errorMsg = "Kein Inhalt in der Kette";
         return; // Beende die Funktion vorzeitig
@@ -136,6 +191,11 @@ methods: {
         this.errorMsg = "Kein Namen vergeben";
         return; // Beende die Funktion vorzeitig
     }
+    if(this.length > this.selectedMaxLength){
+        console.log('Kette zu lang. Perlen entfernen/Kette verlängern');
+        this.errorMsg = "Kette zu Lang";
+        return; // Beende die Funktion vorzeitig
+    }
     else {
         this.errorMsg = "";
     }
@@ -143,7 +203,7 @@ methods: {
     // erstellt ein Object einer Kette
     const myObject = {
         name: this.saveName,
-        userId: getAuth().currentUser.uid,
+        userId: this.activeUser.uid,
         dots: this.dots,
     };
 
@@ -165,16 +225,12 @@ methods: {
 
     this.completMsg = "Kette erfolgreich gespeichert";
 
-
-    setTimeout(() => {
-            this.completMsg = "";
-        }, 5000);
     },
 
     //fügt dot (perle) der Kette hinzu
     addDot(image, dotLength) {
       console.log(this.dots)
-      if ((this.counter + dotLength) <= this.maxCounter) {
+      if ((this.counter + dotLength) <= this.selectedMaxLength) {
             const noneIndex = this.dots.findIndex(dot => dot.image.image === 'none');
             if (this.saveSpace) {
                 this.dots.splice(this.saveSpaceIndex, 0, { image: image.image, length: image.length, cost: image.cost });
@@ -183,9 +239,6 @@ methods: {
             } else {
                 this.dots.push({ image: image.image, length: image.length, cost: image.cost });
             }
-
-            //preis berechnen
-            this.cost = this.cost + image.cost;
 
             this.updateCounter();
         }
@@ -222,7 +275,6 @@ methods: {
     deleteAll() {
         this.dots.splice(0, this.dots.length);
         this.updateCounter();
-        this.cost = 10;
 
     },
 
@@ -242,7 +294,6 @@ methods: {
     removeDot(index, cost) {
         // const length = this.dots[index].length;
 
-        this.cost = this.cost - cost;
 
         this.dots.splice(index, 1);
         this.updateCounter();
@@ -269,7 +320,7 @@ methods: {
 
         clearTimeout(this.clickTimeout);
         this.clickTimeout = null;
-        this.removeDot(index, dot.cost);
+        this.removeDot(index);
         this.resetClick();
     },
 
@@ -279,19 +330,6 @@ methods: {
         this.clickTimeout = null;
     },
 
-    //fügt die Kette zum Warenkorb hinzu
-    addAllDotsToCart(dots) {
-        if (dots.length > 0) {
-            this.$store.commit('addAllDotsToCart', { dots: dots});
-            this.$store.commit('addItemInfo',  { cost: this.cost, description: 'Custom Kette' })
-        }
-        this.completMsg = "Kette zum Warenkorb hinzugefügt!";
-
-        setTimeout(() => {
-            this.completMsg = "";
-        }, 5000);
-    
-    },
 
     //prüft den eingegebenen Speichername und aktiviert den button nur bei korrekter Eingabe
     isValidSaveName() {
@@ -307,9 +345,11 @@ setup() {
   const AllPerlObjects = ref([]);
   const dataLoaded = ref(false);
   const dots = ref([]);
-
   const counter = ref(0);
   const length = ref(0);
+  const completMsg = ref("")
+  const activeUser = ref(false);
+
 
 
     // Funktion, die uniqueNamesArray zurückgibt
@@ -330,13 +370,25 @@ setup() {
       }
     };
 
+    const totalCost = async (dots) => {
+  // Berechnet die Gesamtkosten und stellt sicher, dass das Ergebnis eine Zahl ist
+  const cost = dots.reduce((total, dot) => total + dot.cost, 0);
+  return Number(cost.toFixed(2)); // Verwendet Number, um sicherzustellen, dass es sich um eine Zahl handelt
+}
+
     //speichert dots im warenkorb
     const addAllDotsToCart = async (input) => {
+      if(input.length != 0){
+      const cost = await totalCost(input); // Wartet auf das Ergebnis von totalCost
       shoppingcartStore.addItemWithValidation({
-      costItem: 10,
+      costItem: cost,
       allDots: input,
       description: 'customized',
       });
+
+      completMsg.value = "Kette zum Warenkorb hinzugefügt!";
+      }
+      
     };
 
       //updatet die counter Variable -> zum berechnen der aktuellen Kettenlänge
@@ -379,6 +431,10 @@ setup() {
 
 
     onMounted(() => {
+      onAuthStateChanged(auth, (user) => {
+        activeUser.value = user;
+      });
+
       fetchDataFromFirestore();
       
     });
@@ -391,7 +447,9 @@ setup() {
         updateCounter,
         length,
         counter,
-        addAllDotsToCart
+        addAllDotsToCart,
+        completMsg,
+        activeUser
 
     };
 },
@@ -482,6 +540,7 @@ setup() {
   font-size: medium; 
   border: none;
   text-align: center;
+  min-height: 25px;
 }
 .editor{
   padding: 15px;
@@ -523,5 +582,36 @@ input:focus {
   margin-top: 10px; /* Fügen Sie etwas Abstand nach oben hinzu */
   text-align: center; /* Zentrieren Sie den Text */
 }
+
+#max-length-select {
+  font-size: medium;  /* Schriftgröße */
+  margin: 5px;  /* Außenabstand */
+  background-color: white;  /* Hintergrundfarbe */
+  box-sizing: border-box;  /* Box-Modell */
+  text-align: center;  /* Textausrichtung */
+  outline: none;
+  box-shadow: none;
+  border: none;
+
+}
+
+#max-length-select {
+  -webkit-appearance: none;  /* Entfernt die Standard-Darstellung in WebKit-Browsern */
+  -moz-appearance: none;  /* Entfernt die Standard-Darstellung in Mozilla-Browsern */
+  appearance: none;  /* Entfernt die Standard-Darstellung */
+}
+
+/* Stil für das Pfeilsymbol, falls gewünscht */
+#max-length-select::-ms-expand {
+  display: none;
+}
+
+span {
+  font-family: Arial, sans-serif;  /* Beispiel für eine globale Schriftart */
+  font-size: large;
+  margin-left: 6px;
+}
+
+
 
 </style>
