@@ -12,7 +12,6 @@
           <router-link :to="generatePath(index)" class="breadcrumb-item">
             {{ crumb.displayName || crumb }} 
           </router-link>
-          hh
         </span>
   
         <span v-if="isLastItem(index)" class="last-breadcrumb-item">
