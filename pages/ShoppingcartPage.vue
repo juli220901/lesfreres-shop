@@ -2,7 +2,8 @@
     <div>
         <h1 class="center">Einkaufswagen</h1>
             <!-- Iteration über die einzelnen Kosten der Items und somit über alle Items im Warenkorb -->
-            <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="cartItem">
+        <div v-for="(item, index) in shoppingcartStore.items" :key="index">
+            <div class="cartItem">
                 <div class="cartItemContent">
                     <div class="category">Kategorie: {{ item.description }}</div>
                     <div class="price">Preis: {{ item.costItem }}€</div>
@@ -11,9 +12,18 @@
                         <button class="btn" :style="{'margin-right': '10px'}" @click="removeCostItemAtIndex(index)">Löschen</button>
                         <button class="btn" @click="openEditor(index)">Bearbeiten</button>
                     </div>
-
+                    
                 </div>
             </div>
+            <div class="frame">
+                <div class="dot-container">
+                    <div v-for="dot in item.allDots">
+                        <img :src="`/images/${dot.image}`" alt="Mein Bild" :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+                    </div>
+                </div>
+                
+            </div>
+        </div>
         <h3 class="center">Gesamtkosten: {{ shoppingcartStore.totalCost.toFixed(2) }}€</h3>
 
         <div class="paymantBox">
@@ -200,5 +210,21 @@ export default {
 
 .center{
     text-align: center;
+}
+
+.dot-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  width: 100%;
+  padding: 10px 0;
+  border: 2px solid #000;
+  box-sizing: border-box;
+  overflow: auto;
+  white-space: nowrap;
+  display: flex;
 }
 </style>

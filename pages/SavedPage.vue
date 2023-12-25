@@ -25,13 +25,12 @@
           <td :style="{ width: '8%' }"><button class="button" @click="deleteCustomKetteById(chainInfo.id)">Löschen</button></td>
           <td :style="{ width: '12%' }"><button class="button" @click="addAllDotsToCart(chainInfo.dots)">In Warenkorb</button></td>
           <td :style="{ width: '65%' }">
-            <div class="dot-container" @click="openEditor(chainInfo.dots)">
-              <div v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex">
-                <div>
-                  <img :src="`/images/${dot.image}`" alt="Mein Bild" />
+              <div class="dot-container" @click="openEditor(chainInfo.dots)">
+                <div v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex">
+                    <img :src="`/images/${dot.image}`" alt="Mein Bild" :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
                 </div>
-              </div>
             </div>
+           
           </td>
         </tr>
       </tbody>
@@ -182,7 +181,9 @@ export default {
   align-items: center;
   justify-content: center;
   height: 40px;
-  width: 100%;
+  width: 65%;
+  overflow-x: auto; /* Ermöglicht horizontalen Scroll, wenn der Inhalt breiter als der Container ist */
+
 }
 
 .savedItem {
@@ -228,6 +229,15 @@ export default {
   background-color: #f0f8ff; /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
   margin-top: 10px; /* Fügen Sie etwas Abstand nach oben hinzu */
   text-align: center; /* Zentrieren Sie den Text */
+}
+
+.frame {
+  width: 65%;
+  padding: 10px 0;
+  box-sizing: border-box;
+  white-space: nowrap;
+  display: flex;
+
 }
 </style>
 

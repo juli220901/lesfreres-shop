@@ -8,8 +8,8 @@
             @click="handleClick(index)">
             
   
-              <img :src="`/images/${dot.image}`" alt="Mein Bild" />
-  
+            <img :src="`/images/${dot.image}`" alt="Mein Bild" :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+              <!-- pixel * faktor-->
           </div>
         </div>
       </div>
@@ -27,7 +27,7 @@
             <div class="perlen-button-row">
               <div v-for="item in AllPerlObjects" :key="item.id" @click="addDot(item, 1)">
                 <div v-if="item.spezial === activeCategorie" class="perlen-button">
-                  <img :src="`/images/${item.image}`" alt="Mein Bild" />
+                  <img :src="`/images/${item.image}`" alt="Mein Bild" style="width: 35px; height: 35px;" />
                 </div>
               </div>
             </div>
@@ -52,7 +52,7 @@
                 <h3 v-else>Preis: 0.00€</h3>
             </td>
             <td style="padding: 10px;">
-                <h3 v-if="dataLoaded" >Länge: {{ this.length }}cm</h3>
+                <h3 v-if="dataLoaded" >Länge: {{ this.length.toFixed(2) }}cm</h3>
                 <h3 v-else>Länge: 0cm</h3>
             </td>
           </tr>
@@ -135,7 +135,7 @@ export default {
     computed: {
     // Berechnete Eigenschaft für die Gesamtkosten
     totalCost() {
-      return this.dots.reduce((total, dot) => total + dot.cost, 0);
+      return 10 + this.dots.reduce((total, dot) => total + dot.cost, 0);
     }
   },
 
@@ -371,7 +371,7 @@ setup() {
 
     const totalCost = async (dots) => {
   // Berechnet die Gesamtkosten und stellt sicher, dass das Ergebnis eine Zahl ist
-  const cost = dots.reduce((total, dot) => total + dot.cost, 0);
+  const cost = 10 + dots.reduce((total, dot) => total + dot.cost, 0);
   return Number(cost.toFixed(2)); // Verwendet Number, um sicherzustellen, dass es sich um eine Zahl handelt
 }
 
