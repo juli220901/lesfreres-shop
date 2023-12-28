@@ -1,8 +1,7 @@
 <template>
   <div>
     <h1 class="title">Custom Ketten</h1>
-    <p style="text-align: center;">Hi Joni und Scheidi :)</p>
-    <h2 style="text-align: center;">Lukas10</h2>
+    <h2 style="text-align: center;">Beispiel text</h2>
 
   </div>
 </template>

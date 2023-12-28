@@ -2,7 +2,7 @@
     <div>
         <h1 class="center">Einkaufswagen</h1>
             <!-- Iteration über die einzelnen Kosten der Items und somit über alle Items im Warenkorb -->
-        <div v-for="(item, index) in shoppingcartStore.items" :key="index">
+        <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="itemContainer">
             <div class="cartItem">
                 <div class="cartItemContent">
                     <div class="category">Kategorie: {{ item.description }}</div>
@@ -15,6 +15,7 @@
                     
                 </div>
             </div>
+            
             <div class="frame">
                 <div class="dot-container">
                     <div v-for="dot in item.allDots">
@@ -175,10 +176,8 @@ export default {
 
 <style scoped>
 .cartItem {
-  border: 2px solid black;
   margin-bottom: 10px;
   padding: 10px;
-  border-radius: 4px; /* Abgerundete Ecken */
 }
 
 .cartItemContent {
@@ -219,12 +218,20 @@ export default {
 }
 
 .frame {
-  width: 100%;
+  width: auto;
   padding: 10px 0;
-  border: 2px solid #000;
   box-sizing: border-box;
   overflow: auto;
   white-space: nowrap;
   display: flex;
+  margin-left: 10px;
+  margin-right: 15px;
+}
+
+.itemContainer {
+    margin-top: 38px;
+    border: 2px solid black;
+    border-radius: 4px; /* Abgerundete Ecken */
+
 }
 </style>

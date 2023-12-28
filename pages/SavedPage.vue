@@ -1,10 +1,12 @@
 <template>
   <div>
+    
     <h1>Saved</h1>
 
       <div v-if="completMsg">
         <p class="complet-msg">{{ completMsg }}</p>
       </div>
+
 
     <table class="invisible-table">
       <thead>
@@ -16,26 +18,30 @@
         </tr>
       </thead>
     </table>
-    <div :style="{ height: '15px' }"></div>
 
-    <table v-for="(chainInfo, index) in allChainsFromUserId" :key="index" class="invisible-table">
-      <tbody class="savedItem">
-        <tr>
-          <td :style="{ width: '15%'}">{{ chainInfo.name }}</td>
-          <td :style="{ width: '8%' }"><button class="button" @click="deleteCustomKetteById(chainInfo.id)">Löschen</button></td>
-          <td :style="{ width: '12%' }"><button class="button" @click="addAllDotsToCart(chainInfo.dots)">In Warenkorb</button></td>
-          <td :style="{ width: '65%' }">
-              <div class="dot-container" @click="openEditor(chainInfo.dots)">
-                <div v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex">
-                    <img :src="`/images/${dot.image}`" alt="Mein Bild" :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
-                </div>
+
+
+    <div v-for="(chainInfo, index) in allChainsFromUserId" :key="index" class="itemContainer">
+      
+      <div class="cartItem">
+        <div class="cartItemContent">
+          Name: {{ chainInfo.name }}
+          <button class="button" @click="deleteCustomKetteById(chainInfo.id)">Löschen</button>
+          <button class="button" @click="addAllDotsToCart(chainInfo.dots)">In Warenkorb</button>
+        </div>
+      </div>
+
+      <div class="frame">
+        <div class="dot-container" @click="openEditor(chainInfo.dots)">
+          <div v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex">
+            <img :src="`/images/${dot.image}`" alt="Mein Bild" :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
             </div>
-           
-          </td>
-        </tr>
-      </tbody>
-      <div :style="{ height: '10px' }"></div>
-    </table>
+          </div>
+        </div>
+
+    </div>
+
+
   </div>
 </template>
 
@@ -176,15 +182,8 @@ export default {
 </script>
 
 <style scoped>
-.dot-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 40px;
-  width: 65%;
-  overflow-x: auto; /* Ermöglicht horizontalen Scroll, wenn der Inhalt breiter als der Container ist */
 
-}
+
 
 .savedItem {
   border: 2px solid black;
@@ -210,6 +209,21 @@ export default {
   background-color: white;
   border-radius: 5px; /* Abgerundete Ecken */
 }
+.cartItem {
+  margin-bottom: 10px;
+  padding: 10px;
+}
+
+.cartItemContent {
+  display: flex;
+  justify-content: space-between;
+}
+
+.dot-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 .invisible-table td {
   padding: 10px;
@@ -232,11 +246,19 @@ export default {
 }
 
 .frame {
-  width: 65%;
+  width: auto;
   padding: 10px 0;
   box-sizing: border-box;
+  overflow: auto;
   white-space: nowrap;
   display: flex;
+  margin-left: 10px;
+  margin-right: 15px;
+}
+.itemContainer {
+    margin-top: 38px;
+    border: 2px solid black;
+    border-radius: 4px; /* Abgerundete Ecken */
 
 }
 </style>

@@ -3,13 +3,13 @@
       <h1>Editor</h1>
       <div class="frame">
         <div class="dot-container">
-          <div v-for="(dot, index) in dots" :key="index"
-            @dblclick="handleDoubleClick(index, dot)"
-            @click="handleClick(index)">
-            
-  
-            <img :src="`/images/${dot.image}`" alt="Mein Bild" :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
-              <!-- pixel * faktor-->
+          <div class="dot-container">
+            <div v-for="(dot, index) in dots" :key="index"
+              @dblclick="handleDoubleClick(index, dot)"
+              @click="handleClick(index)">
+              <img :src="`/images/${dot.image}`" alt="Mein Bild" :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+                <!-- pixel * faktor-->
+            </div>
           </div>
         </div>
       </div>
@@ -261,7 +261,8 @@ methods: {
 
     // einfacher klick auf eine gesetzte Perle -> position wird gemerkt
     handleSingleClick(index) {
-        if (index !== 0) {
+        if (true) {
+          console.log(index)
             this.saveSpace = true;
             this.saveSpaceIndex = index;
         }
@@ -459,20 +460,19 @@ setup() {
   
 <style scoped>
 .frame {
-  width: 100%;
+  width: auto;
   padding: 10px 0;
-  border: 2px solid #000;
   box-sizing: border-box;
   overflow: auto;
   white-space: nowrap;
   display: flex;
+  margin-left: 10px;
+  margin-right: 15px;
 }
 .dot-container {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  width: 100%;
 }
 .categories-container {
   display: flex;
