@@ -60,9 +60,20 @@
       </div>
   
       <div class="button-row">
+        <div class="leftbutton">
         <div>
           <button class="button" @click="deleteAll()">Alles Löschen</button>
         </div>
+        <div>          
+          <div class="button" style="min-height: 25px;">
+            <span>Anzahl der Perlen pro Klick: </span>
+            <select id="max-length-select" v-model="dotAmount">
+              <option v-for="number in 10" :value="number">{{ number }}</option>
+
+            </select>
+          </div>        
+        </div>
+      </div>
         <div></div>
         <div>
           <button class="button" @click="addAllDotsToCart(dots)">In den Warenkorb</button>
@@ -127,7 +138,8 @@ export default {
             completMsg: "",
             cost: 10.0,
             length: 0.0,
-            selectedMaxLength: '10', // Standardwert,
+            selectedMaxLength: 10, // Standardwert,
+            dotAmount: 1,
         }
     },
 
@@ -229,7 +241,10 @@ methods: {
 
     //fügt dot (perle) der Kette hinzu
     addDot(image, dotLength) {
-      console.log(this.dots)
+      console.log(this.selectedMaxLength)
+      console.log(this.counter)
+      console.log(dotLength)
+      for (let i = 0; i < this.dotAmount; i++) {
       if ((this.counter + dotLength) <= this.selectedMaxLength) {
             const noneIndex = this.dots.findIndex(dot => dot.image.image === 'none');
             if (this.saveSpace) {
@@ -249,6 +264,7 @@ methods: {
         if(this.errorMsg = "Kein Inhalt in der Kette."){
             this.errorMsg ="";
         }
+      }
     },
 
 //basic functions
@@ -530,10 +546,18 @@ setup() {
   font-size: large; 
 }
 
+
+
 .button-row {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-between; /* Adjust this to 'start' to align items to the start of the container */
   margin-top: 20px;
+}
+
+.button-row .button {
+  margin-right: 5px; /* Add a small margin to the right of each button */
+  height: 35px;
+  
 }
 
 .input {
@@ -610,6 +634,11 @@ span {
   font-family: Arial, sans-serif;  /* Beispiel für eine globale Schriftart */
   font-size: large;
   margin-left: 6px;
+}
+
+.leftbutton {
+  display: flex; /* This will make the buttons inside these divs to be in-line */
+
 }
 
 
