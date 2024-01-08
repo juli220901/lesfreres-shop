@@ -204,6 +204,7 @@ methods: {
         name: this.saveName,
         userId: this.activeUser.uid,
         dots: this.dots,
+        cost: parseFloat(this.cost.toFixed(2))
     };
 
     // Verweisen Sie auf die gewünschte Sammlung in Ihrer Firestore-Datenbank

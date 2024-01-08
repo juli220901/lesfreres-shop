@@ -27,7 +27,7 @@
         <div class="cartItemContent">
           Name: {{ chainInfo.name }}
           <button class="button" @click="deleteCustomKetteById(chainInfo.id)">Löschen</button>
-          <button class="button" @click="addAllDotsToCart(chainInfo.dots)">In Warenkorb</button>
+          <button class="button" @click="addAllDotsToCart(chainInfo)">In Warenkorb</button>
         </div>
       </div>
 
@@ -135,11 +135,10 @@ export default {
     };
 
     const addAllDotsToCart = async (input) => {
-      let cost = await input.reduce((total, dot) => total + dot.cost, 0);
-      cost = parseFloat(cost.toFixed(2)); // Rundet auf zwei Nachkommastellen und konvertiert zurück in eine Zahl
+      console.log(input.cost.toFixed(2))
       shoppingcartStore.addItemWithValidation({
-      costItem: cost,
-      allDots: input,
+      costItem: input.cost,
+      allDots: input.dots,
       description: 'customized',
       });
       completMsg.value = "Kette zum Warenkorb hinzugefügt!";
