@@ -25,9 +25,9 @@
   
           <div class="perlen-button-container" v-if="category">
             <div class="perlen-button-row">
-              <div v-for="item in AllPerlObjects" :key="item.id" @click="addDot(item, 1)">
-                <div v-if="item.spezial === activeCategorie" class="perlen-button">
-                  <img :src="`/images/${item.image}`" alt="Mein Bild" style="width: 35px; height: 35px;" />
+              <div v-for="dot in AllPerlObjects" :key="dot.id" @click="addDot(dot)">
+                <div v-if="dot.spezial === activeCategorie" class="perlen-button">
+                  <img :src="`/images/${dot.image}`" alt="Mein Bild" style="width: 35px; height: 35px;" />
                 </div>
               </div>
             </div>
@@ -131,7 +131,6 @@ export default {
             saveSpace: false,
             saveSpaceIndex: null,
             category: false,
-            counter: 0, 
             frameWidthCm: 20, 
             test:[],
             errorMsg: "",
@@ -156,7 +155,7 @@ export default {
     dots: {
       deep: true,
       handler() {
-        this.updateCounter(); // Aktualisiert die Länge oder andere Eigenschaften
+        this.updateChainLength(); // Aktualisiert die Länge oder andere Eigenschaften
         this.cost = this.totalCost; // Aktualisiert die Gesamtkosten
       }
     },
@@ -240,22 +239,19 @@ methods: {
     },
 
     //fügt dot (perle) der Kette hinzu
-    addDot(image, dotLength) {
-      console.log(this.selectedMaxLength)
-      console.log(this.counter)
-      console.log(dotLength)
+    addDot(dot) {
       for (let i = 0; i < this.dotAmount; i++) {
-      if ((this.counter + dotLength) <= this.selectedMaxLength) {
-            const noneIndex = this.dots.findIndex(dot => dot.image.image === 'none');
+      if ((this.length + dot.length) <= this.selectedMaxLength) {
+            const noneIndex = this.dots.findIndex(dot => dot.image === 'none');
             if (this.saveSpace) {
-                this.dots.splice(this.saveSpaceIndex, 0, { image: image.image, length: image.length, cost: image.cost });
+                this.dots.splice(this.saveSpaceIndex, 0, { image: dot.image, length: dot.length, cost: dot.cost });
             } else if (noneIndex !== -1) {
-                this.dots.splice(noneIndex, 1, { image: image.image, length: image.length, cost: image.cost });
+                this.dots.splice(noneIndex, 1, { image: dot.image, length: dot.length, cost: dot.cost });
             } else {
-                this.dots.push({ image: image.image, length: image.length, cost: image.cost });
+                this.dots.push({ image: dot.image, length: dot.length, cost: dot.cost });
             }
 
-            this.updateCounter();
+            this.updateChainLength();
         }
         this.saveSpace = false;
         this.saveSpaceIndex = null;
@@ -279,7 +275,6 @@ methods: {
     // einfacher klick auf eine gesetzte Perle -> position wird gemerkt
     handleSingleClick(index) {
         if (true) {
-          console.log(index)
             this.saveSpace = true;
             this.saveSpaceIndex = index;
         }
@@ -291,7 +286,7 @@ methods: {
     //löscht alle dots der aktiven Kette und resetet den Preis & Länge
     deleteAll() {
         this.dots.splice(0, this.dots.length);
-        this.updateCounter();
+        this.updateChainLength();
 
     },
 
@@ -308,12 +303,9 @@ methods: {
     },
 
     //löschen eines angeklicken dots & ändern der Länge & Preis
-    removeDot(index, cost) {
-        // const length = this.dots[index].length;
-
-
+    removeDot(index) {
         this.dots.splice(index, 1);
-        this.updateCounter();
+        this.updateChainLength();
     },
 
     //abwickelung eines Klicks auf ein gesetzten dot (perle)
@@ -362,7 +354,6 @@ setup() {
   const AllPerlObjects = ref([]);
   const dataLoaded = ref(false);
   const dots = ref([]);
-  const counter = ref(0);
   const length = ref(0);
   const completMsg = ref("")
   const activeUser = ref(false);
@@ -409,10 +400,8 @@ setup() {
     };
 
       //updatet die counter Variable -> zum berechnen der aktuellen Kettenlänge
-      const updateCounter = async () => {
-        counter.value = dots.value.reduce((total, dot) => total + dot.length, 0);
-
-        length.value = counter.value;
+      const updateChainLength = async () => {
+        length.value = dots.value.reduce((total, dot) => total + dot.length, 0);
     };
 
     // Funktion, die imagesArray zurückgibt
@@ -440,7 +429,7 @@ setup() {
         AllPerlObjects.value = await getImagesArray(); 
         dataLoaded.value = true;
         dots.value = dotsStore.dots
-        updateCounter()
+        updateChainLength()
 
     };
 
@@ -461,9 +450,8 @@ setup() {
         AllPerlObjects, 
         dataLoaded,
         dots,      
-        updateCounter,
+        updateChainLength,
         length,
-        counter,
         addAllDotsToCart,
         completMsg,
         activeUser
