@@ -1,39 +1,39 @@
 <template>
   <div>
-  <div class="breadcrumb">
-    <div v-for="(crumb, index) in crumbs" :key="index">
-      <span v-if="!isLastItem(index) && !isLoginCrumb(crumb)">
-        <router-link :to="generatePath(index)" class="breadcrumb-item">
-          {{ crumb.displayName || crumb }} 
-        </router-link>
-      </span>
-
-      <span v-if="isLoginCrumb(crumb)">
-        <span v-if="!!activeUser" class="breadcrumb-item" @click="handleSignOut">
-          Log out        
-        </span>
-        <span  v-else>
+    <div class="breadcrumb">
+      <div v-for="(crumb, index) in crumbs" :key="index">
+        <span v-if="!isLastItem(index) && !isLoginCrumb(crumb)">
           <router-link :to="generatePath(index)" class="breadcrumb-item">
             {{ crumb.displayName || crumb }}
           </router-link>
         </span>
-       
-      </span>
 
-      <span v-if="isLastItem(index)" class="last-breadcrumb-item">
-        <router-link :to="generatePath(index)" class="breadcrumb-item">
-          {{ crumb.displayName || crumb }} 
-        </router-link>
-        <p>{{ shoppingcartStore.totalCost }}€ </p>
-      </span>
+        <span v-if="isLoginCrumb(crumb)">
+          <span v-if="!!activeUser" class="breadcrumb-item" @click="handleSignOut">
+            Log out
+          </span>
+          <span v-else>
+            <router-link :to="generatePath(index)" class="breadcrumb-item">
+              {{ crumb.displayName || crumb }}
+            </router-link>
+          </span>
 
-      <span v-if="!isLastItem(index)">|</span>
-    </div>
+        </span>
 
-  </div>
-      <div>
-          <slot />
+        <span v-if="isLastItem(index)" class="last-breadcrumb-item">
+          <router-link :to="generatePath(index)" class="breadcrumb-item">
+            {{ crumb.displayName || crumb }}
+          </router-link>
+          <p>{{ shoppingcartStore.totalCost }}€ </p>
+        </span>
+
+        <span v-if="!isLastItem(index)">|</span>
       </div>
+
+    </div>
+    <div>
+      <slot />
+    </div>
   </div>
 </template>
 
@@ -48,20 +48,20 @@ import { auth } from '~/plugins/firebase'
 export default {
 
   data() {
-  return {
+    return {
       crumbs: [
-      { path: '/', displayName: 'Startseite' },
-      { path: '/EditorPage', displayName: 'Editor' },
-      { path: '/SavedPage', displayName: 'Gespeicherte Ketten' },
-    // { path: '/register', displayName: 'Registieren' },
-      { path: '/LogInPage', displayName: 'Log in' },
+        { path: '/', displayName: 'Startseite' },
+        { path: '/EditorPage', displayName: 'Editor' },
+        { path: '/SavedPage', displayName: 'Gespeicherte Ketten' },
+        // { path: '/register', displayName: 'Registieren' },
+        { path: '/LogInPage', displayName: 'Log in' },
 
 
-      // immer letzter Eintrag!
-      { path: '/ShoppingcartPage', displayName: 'Einkaufswagen' }
-    ]
-  };
-},
+        // immer letzter Eintrag!
+        { path: '/ShoppingcartPage', displayName: 'Einkaufswagen' }
+      ]
+    };
+  },
   methods: {
     generatePath(index) {
       return {
@@ -75,7 +75,7 @@ export default {
       return crumb.displayName === 'Log in';
     },
   },
-  setup(){
+  setup() {
     const activeUser = ref(false);
     const shoppingcartStore = useShoppingcartStore();
 

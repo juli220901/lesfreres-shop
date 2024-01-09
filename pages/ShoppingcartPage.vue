@@ -1,7 +1,7 @@
 <template>
     <div>
         <h1 class="center">Einkaufswagen</h1>
-            <!-- Iteration über die einzelnen Kosten der Items und somit über alle Items im Warenkorb -->
+        <!-- Iteration über die einzelnen Kosten der Items und somit über alle Items im Warenkorb -->
         <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="itemContainer">
             <div class="cartItem">
                 <div class="cartItemContent">
@@ -9,20 +9,22 @@
                     <div class="price">Preis: {{ item.costItem }}€</div>
                     <div class="itemNumber">Nr: {{ index + 1 }}</div>
                     <div>
-                        <button class="btn" :style="{'margin-right': '10px'}" @click="removeCostItemAtIndex(index)">Löschen</button>
+                        <button class="btn" :style="{ 'margin-right': '10px' }"
+                            @click="removeCostItemAtIndex(index)">Löschen</button>
                         <button class="btn" @click="openEditor(index)">Bearbeiten</button>
                     </div>
-                    
+
                 </div>
             </div>
-            
+
             <div class="frame">
                 <div class="dot-container">
                     <div v-for="dot in item.allDots">
-                        <img :src="`/images/${dot.image}`" alt="Mein Bild" :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+                        <img :src="`/images/${dot.image}`" alt="Mein Bild"
+                            :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
                     </div>
                 </div>
-                
+
             </div>
         </div>
         <h3 class="center">Gesamtkosten: {{ shoppingcartStore.totalCost.toFixed(2) }}€</h3>
@@ -50,9 +52,9 @@ import { auth, firebaseFirestore } from '~/plugins/firebase';
 export default {
 
     methods: {
-        
-    },  
-        
+
+    },
+
 
     setup() {
         const router = useRouter(); // Erhalte die router-Instanz
@@ -63,14 +65,14 @@ export default {
 
 
         const saveOrder = async (paypalDetails) => {
-        // erstellt ein Object einer Kette
-        let user; // Definieren Sie 'user' außerhalb des if-Blocks
+            // erstellt ein Object einer Kette
+            let user; // Definieren Sie 'user' außerhalb des if-Blocks
 
 
-            if(!!activeUser.value){
+            if (!!activeUser.value) {
                 console.log("in")
                 user = await activeUser.value.uid
-            } else{
+            } else {
                 console.log("in")
                 user = "noUser"
             }
@@ -120,43 +122,43 @@ export default {
 
         onMounted(() => {
 
-        onAuthStateChanged(auth, (user) => {
-            activeUser.value = user;
-        });
+            onAuthStateChanged(auth, (user) => {
+                activeUser.value = user;
+            });
 
-        if (window.paypal) {
-            window.paypal.Buttons({
-            createOrder: (data, actions) => {
-                return actions.order.create({
-                purchase_units: [{
-                    amount: {
-                    value: price.value.toFixed(2) // Verwendung des festgelegten Preises
+            if (window.paypal) {
+                window.paypal.Buttons({
+                    createOrder: (data, actions) => {
+                        return actions.order.create({
+                            purchase_units: [{
+                                amount: {
+                                    value: price.value.toFixed(2) // Verwendung des festgelegten Preises
+                                }
+                            }]
+                        });
+                    },
+                    onApprove: (data, actions) => {
+                        return actions.order.capture().then((details) => {
+
+                            // Logik für erfolgreiche Zahlung
+                            console.log("Zahlungsdetails:", details);
+                            saveOrder(details)
+                            shoppingcartStore.removeAllItems()
+                            router.push('/PurchaseSuccesfullPage');
+
+
+                            //auf bestätigungsseite schicken (mit orderID)
+
+
+                        });
+                    },
+                    onError: (err) => {
+                        console.error("PayPal-Zahlungsfehler", err);
+                        alert("Ein Fehler ist aufgetreten: " + err.message);
+                        // Weitere Fehlerbehandlungslogik hier
                     }
-                }]
-                });
-            },
-            onApprove: (data, actions) => {
-                return actions.order.capture().then((details) => {
-                
-                // Logik für erfolgreiche Zahlung
-                console.log("Zahlungsdetails:", details);
-                saveOrder(details)
-                shoppingcartStore.removeAllItems()
-                router.push('/PurchaseSuccesfullPage');
-
-
-                //auf bestätigungsseite schicken (mit orderID)
-
-
-                });
-            },
-            onError: (err) => {
-                console.error("PayPal-Zahlungsfehler", err);
-                alert("Ein Fehler ist aufgetreten: " + err.message);
-                // Weitere Fehlerbehandlungslogik hier
+                }).render('#paypal-button-container');
             }
-            }).render('#paypal-button-container');
-        }
         });
 
 
@@ -176,62 +178,68 @@ export default {
 
 <style scoped>
 .cartItem {
-  margin-bottom: 10px;
-  padding: 10px;
+    margin-bottom: 10px;
+    padding: 10px;
 }
 
 .cartItemContent {
-  display: flex;
-  justify-content: space-between;
+    display: flex;
+    justify-content: space-between;
 }
 
 .itemImage {
-  max-width: 100px; /* Adjust the max-width as needed */
+    max-width: 100px;
+    /* Adjust the max-width as needed */
 }
 
-.btn{
-  border: solid 2px black;
-  background-color: white;
-  border-radius: 4px; /* Abgerundete Ecken */
+.btn {
+    border: solid 2px black;
+    background-color: white;
+    border-radius: 4px;
+    /* Abgerundete Ecken */
 }
 
 .paymantBox {
     display: flex;
-    justify-content: center; /* Zentriert den Inhalt horizontal */
+    justify-content: center;
+    /* Zentriert den Inhalt horizontal */
     width: 100%;
 }
 
 .paymantBoxData {
     display: flex;
-    justify-content: center; /* Zentriert den Inhalt horizontal */
-    width: 100%; /* Stellt sicher, dass der Container die volle Breite einnimmt */
+    justify-content: center;
+    /* Zentriert den Inhalt horizontal */
+    width: 100%;
+    /* Stellt sicher, dass der Container die volle Breite einnimmt */
 }
 
-.center{
+.center {
     text-align: center;
 }
 
 .dot-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .frame {
-  width: auto;
-  padding: 10px 0;
-  box-sizing: border-box;
-  overflow: auto;
-  white-space: nowrap;
-  display: flex;
-  margin-left: 10px;
-  margin-right: 15px;
+    width: auto;
+    padding: 10px 0;
+    box-sizing: border-box;
+    overflow: auto;
+    white-space: nowrap;
+    display: flex;
+    margin-left: 10px;
+    margin-right: 15px;
 }
 
 .itemContainer {
     margin-top: 38px;
     border: 2px solid black;
-    border-radius: 4px; /* Abgerundete Ecken */
+    border-radius: 4px;
+    /* Abgerundete Ecken */
 
 }
 </style>

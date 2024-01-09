@@ -1,27 +1,27 @@
 <template>
-<div class="container">
-  <div class="content" v-if="isLoggedIn">
-    <div class="logged-in-message">
-      <h1>Sie sind eingeloggt!</h1>
-      <p style="margin-bottom: 30px;">Willkommen zurück!</p>
-      <button class="button" @click="handleSignOut">log out</button>
+  <div class="container">
+    <div class="content" v-if="isLoggedIn">
+      <div class="logged-in-message">
+        <h1>Sie sind eingeloggt!</h1>
+        <p style="margin-bottom: 30px;">Willkommen zurück!</p>
+        <button class="button" @click="handleSignOut">log out</button>
+      </div>
     </div>
-  </div>
 
 
-  <div v-else>
-    <div class="content">
-      <h1>Einloggen</h1>
-      <p><input class="input" type="text" placeholder="Email" v-model="email" /></p>
-      <p><input class="input" type="password" placeholder="Passwort" v-model="password" /></p>
-      <p v-if="errMsg">{{ errMsg }}</p>
-      <p><button class="button" @click="login">Einloggen</button></p>
-      <p><button class="button" @click="signInWithGoogle">Anmeldung via Google</button></p>
-      <p><button class="button"> <router-link to="/RegisterPage" class="link">Registrieren</router-link></button></p>
-      <button class="button" @click="handleSignOut" v-if="isLoggedIn">log out</button>
+    <div v-else>
+      <div class="content">
+        <h1>Einloggen</h1>
+        <p><input class="input" type="text" placeholder="Email" v-model="email" /></p>
+        <p><input class="input" type="password" placeholder="Passwort" v-model="password" /></p>
+        <p v-if="errMsg">{{ errMsg }}</p>
+        <p><button class="button" @click="login">Einloggen</button></p>
+        <p><button class="button" @click="signInWithGoogle">Anmeldung via Google</button></p>
+        <p><button class="button"> <router-link to="/RegisterPage" class="link">Registrieren</router-link></button></p>
+        <button class="button" @click="handleSignOut" v-if="isLoggedIn">log out</button>
+      </div>
     </div>
   </div>
-</div>
 </template>
   
 <script setup>
@@ -49,7 +49,7 @@ const login = () => {
       console.log('Erfolgreich eingelogt');
       console.log(auth.currentUser.uid);
 
-        router.push('/SavedPage');
+      router.push('/SavedPage');
 
     })
     .catch((error) => {
@@ -104,13 +104,15 @@ const handleSignOut = () => {
   font-size: small;
   border: 2px solid black;
   background-color: white;
-  border-radius: 5px; /* Abgerundete Ecken */
+  border-radius: 5px;
+  /* Abgerundete Ecken */
 }
 
 .input {
   border: 2px solid black;
   background-color: white;
-  border-radius: 5px; /* Abgerundete Ecken */
+  border-radius: 5px;
+  /* Abgerundete Ecken */
 }
 
 .container {
@@ -119,11 +121,13 @@ const handleSignOut = () => {
 }
 
 .content {
-  text-align: center; /* Optional: Text horizontal zentrieren */
+  text-align: center;
+  /* Optional: Text horizontal zentrieren */
 }
 
 .link {
-  text-decoration: none; /* Entfernt das Unterstreichen */
+  text-decoration: none;
+  /* Entfernt das Unterstreichen */
   color: black;
 }
 

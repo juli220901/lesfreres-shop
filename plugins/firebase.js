@@ -5,14 +5,14 @@ import { getFirestore } from "firebase/firestore";
 
 
 const firebaseConfig = {
-    apiKey: "AIzaSyCTYRGeSJq7GBZA-ojT483rozEnHOG7OEY",
-    authDomain: "store-58778.firebaseapp.com",
-    projectId: "store-58778",
-    storageBucket: "store-58778.appspot.com",
-    messagingSenderId: "190090436487",
-    appId: "1:190090436487:web:14c087c8698becac56fd22",
-    measurementId: "G-79RKTRF23E"
-  }; 
+  apiKey: "AIzaSyCTYRGeSJq7GBZA-ojT483rozEnHOG7OEY",
+  authDomain: "store-58778.firebaseapp.com",
+  projectId: "store-58778",
+  storageBucket: "store-58778.appspot.com",
+  messagingSenderId: "190090436487",
+  appId: "1:190090436487:web:14c087c8698becac56fd22",
+  measurementId: "G-79RKTRF23E"
+};
 
 // Initialisiere Firebase
 const app = initializeApp(firebaseConfig);

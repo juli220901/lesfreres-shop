@@ -1,11 +1,11 @@
 <template>
   <div>
-    
+
     <h1>Saved</h1>
 
-      <div v-if="completMsg">
-        <p class="complet-msg">{{ completMsg }}</p>
-      </div>
+    <div v-if="completMsg">
+      <p class="complet-msg">{{ completMsg }}</p>
+    </div>
 
 
     <table class="invisible-table">
@@ -22,7 +22,7 @@
 
 
     <div v-for="(chainInfo, index) in allChainsFromUserId" :key="index" class="itemContainer">
-      
+
       <div class="cartItem">
         <div class="cartItemContent">
           Name: {{ chainInfo.name }}
@@ -34,10 +34,11 @@
       <div class="frame">
         <div class="dot-container" @click="openEditor(chainInfo.dots)">
           <div v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex">
-            <img :src="`/images/${dot.image}`" alt="Mein Bild" :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
-            </div>
+            <img :src="`/images/${dot.image}`" alt="Mein Bild"
+              :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
           </div>
         </div>
+      </div>
 
     </div>
 
@@ -47,7 +48,7 @@
 
   
   
-  <script>
+<script>
 import { ref, onMounted } from 'vue';
 import { collection, query, where, getDocs, doc, deleteDoc } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
@@ -60,23 +61,23 @@ import { auth, firebaseFirestore } from '~/plugins/firebase';
 
 export default {
   data() {
-        return {
-            completMsg: "",
-        }
-    },
+    return {
+      completMsg: "",
+    }
+  },
 
   watch: {
     // Watcher für das dots-Array
-  
+
     completMsg: {
       deep: true,
       handler() {
-       setTimeout(() => {
-        this.completMsg = "";
-      }, 5000); 
+        setTimeout(() => {
+          this.completMsg = "";
+        }, 5000);
+      }
     }
-    }
-    
+
   },
 
   setup() {
@@ -137,9 +138,9 @@ export default {
     const addAllDotsToCart = async (input) => {
       console.log(input.cost.toFixed(2))
       shoppingcartStore.addItemWithValidation({
-      costItem: input.cost,
-      allDots: input.dots,
-      description: 'customized',
+        costItem: input.cost,
+        allDots: input.dots,
+        description: 'customized',
       });
       completMsg.value = "Kette zum Warenkorb hinzugefügt!";
       console.log(completMsg.value)
@@ -154,13 +155,13 @@ export default {
 
     onMounted(() => {
       onAuthStateChanged(auth, (user) => {
-        
+
         activeUser.value = user;
 
-        if (!!activeUser.value){
+        if (!!activeUser.value) {
           fetchDataFromFirestore(activeUser.value.uid)
         }
-        else{
+        else {
           allChainsFromUserId.value = ""
           console.log("Bitte einloggen")
         }
@@ -181,12 +182,10 @@ export default {
 </script>
 
 <style scoped>
-
-
-
 .savedItem {
   border: 2px solid black;
-  border-radius: 5px; /* Abgerundete Ecken */
+  border-radius: 5px;
+  /* Abgerundete Ecken */
 }
 
 .invisible-table {
@@ -206,8 +205,10 @@ export default {
   font-size: small;
   border: 2px solid black;
   background-color: white;
-  border-radius: 5px; /* Abgerundete Ecken */
+  border-radius: 5px;
+  /* Abgerundete Ecken */
 }
+
 .cartItem {
   margin-bottom: 10px;
   padding: 10px;
@@ -227,21 +228,31 @@ export default {
 .invisible-table td {
   padding: 10px;
   text-align: center;
-  font-size: 20px; /* Erhöhte Schriftgröße */
+  font-size: 20px;
+  /* Erhöhte Schriftgröße */
   color: black;
   font-family: 'Nunito', sans-serif;
 }
 
 .complet-msg {
-  color: green; /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
-  font-size: 16px; /* Ändern Sie die Schriftgröße nach Bedarf */
-  font-weight: bold; /* Fett gedruckte Schrift für Betonung */
-  padding: 10px; /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
-  border: 1px solid green; /* Fügen Sie einen dünnen Rahmen hinzu */
-  border-radius: 5px; /* Runde die Ecken des Rahmens ab */
-  background-color: #f0f8ff; /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
-  margin-top: 10px; /* Fügen Sie etwas Abstand nach oben hinzu */
-  text-align: center; /* Zentrieren Sie den Text */
+  color: green;
+  /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
+  font-size: 16px;
+  /* Ändern Sie die Schriftgröße nach Bedarf */
+  font-weight: bold;
+  /* Fett gedruckte Schrift für Betonung */
+  padding: 10px;
+  /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
+  border: 1px solid green;
+  /* Fügen Sie einen dünnen Rahmen hinzu */
+  border-radius: 5px;
+  /* Runde die Ecken des Rahmens ab */
+  background-color: #f0f8ff;
+  /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
+  margin-top: 10px;
+  /* Fügen Sie etwas Abstand nach oben hinzu */
+  text-align: center;
+  /* Zentrieren Sie den Text */
 }
 
 .frame {
@@ -254,10 +265,12 @@ export default {
   margin-left: 10px;
   margin-right: 15px;
 }
+
 .itemContainer {
-    margin-top: 38px;
-    border: 2px solid black;
-    border-radius: 4px; /* Abgerundete Ecken */
+  margin-top: 38px;
+  border: 2px solid black;
+  border-radius: 4px;
+  /* Abgerundete Ecken */
 
 }
 </style>
