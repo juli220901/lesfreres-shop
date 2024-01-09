@@ -19,7 +19,7 @@
 
             <div class="frame">
                 <div class="dot-container">
-                    <div v-for="dot in item.allDots">
+                    <div v-for="dot in item.allDots" :key="dot">
                         <img :src="`/images/${dot.image}`" alt="Mein Bild"
                             :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
                     </div>
