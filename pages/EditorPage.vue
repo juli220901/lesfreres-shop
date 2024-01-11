@@ -1,14 +1,17 @@
 <template>
   <div class="editor">
     <h1>Editor</h1>
-    <div class="frame">
+    <div style="min-height: 70px;" class="frame">
       <div class="dot-container">
         <div class="dot-container">
           <div v-for="(dot, index) in dots" :key="index" @dblclick="handleDoubleClick(index, dot)"
             @click="handleClick(index)">
-            <img :src="`/images/${dot.image}`" alt="Mein Bild"
-              :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
-            <!-- pixel * faktor-->
+            <div style="display: flex; justify-content: space-around;">
+              <div v-if="index === this.saveSpaceIndex" style="width: 10px;"></div>
+              <img :src="`/images/${dot.image}`" alt="Mein Bild"
+                :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+              <!-- pixel * faktor-->
+            </div>
           </div>
         </div>
       </div>
@@ -72,6 +75,9 @@
 
             </select>
           </div>
+        </div>
+        <div>
+          <button class="button">hier</button>
         </div>
       </div>
       <div></div>
@@ -277,7 +283,13 @@ export default {
     handleSingleClick(index) {
       if (true) {
         this.saveSpace = true;
-        this.saveSpaceIndex = index;
+        if (this.saveSpaceIndex === index) {
+          this.saveSpaceIndex = null;
+          this.saveSpace = null;
+        }
+        else {
+          this.saveSpaceIndex = index;
+        }
       }
     },
 
