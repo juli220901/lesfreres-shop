@@ -77,7 +77,7 @@
           </div>
         </div>
         <div>
-          <button class="button">hier</button>
+          <button class="button" @click="toggleButton">{{ buttonText }}</button>
         </div>
       </div>
       <div></div>
@@ -146,11 +146,17 @@ export default {
       length: 0.0,
       selectedMaxLength: 10, // Standardwert,
       dotAmount: 1,
+      isToggled: false, // Zusätzlicher Zustand für den Toggle-Button
     }
   },
 
 
   computed: {
+
+    buttonText() {
+      return this.isToggled ? 'setzen per klick' : 'Löschen per klick';
+    },
+
     // Berechnete Eigenschaft für die Gesamtkosten
     totalCost() {
       return 10 + this.dots.reduce((total, dot) => total + dot.cost, 0);
@@ -186,6 +192,12 @@ export default {
   },
 
   methods: {
+
+    toggleButton() {
+      this.isToggled = !this.isToggled;
+      this.saveSpaceIndex = null;
+      this.saveSpace = null;
+    },
 
     //speichert einer Kette
     async saveKetteFirestore() {
@@ -247,6 +259,7 @@ export default {
 
     //fügt dot (perle) der Kette hinzu
     addDot(dot) {
+
       for (let i = 0; i < this.dotAmount; i++) {
         if ((this.length + dot.length) <= this.selectedMaxLength) {
           const noneIndex = this.dots.findIndex(dot => dot.image === 'none');
@@ -323,15 +336,22 @@ export default {
 
     //abwickelung eines Klicks auf ein gesetzten dot (perle)
     handleClick(index) {
-      this.clickCount++;
-      if (!this.clickTimeout) {
-        this.clickTimeout = setTimeout(() => {
-          if (this.clickCount === 1) {
-            this.handleSingleClick(index)
-          }
-          this.resetClick();
-        }, 300);
+
+      if (this.isToggled) {
+        this.removeDot(index);
+        console.log("delete")
+      } else {
+        this.clickCount++;
+        if (!this.clickTimeout) {
+          this.clickTimeout = setTimeout(() => {
+            if (this.clickCount === 1) {
+              this.handleSingleClick(index)
+            }
+            this.resetClick();
+          }, 300);
+        }
       }
+
     },
 
     //abwickelung eines Doppelklicks auf ein gesetzten dot (perle) -> löscht dot
