@@ -29,7 +29,7 @@
         </div>
         <h3 class="center">Gesamtkosten: {{ shoppingcartStore.totalCost.toFixed(2) }}€</h3>
 
-        <div class="paymantBox">
+        <div class="paymantBox" v-if="shoppingcartStore.totalCost != 0">
             <div class="paymantBoxData">
                 <div id="paypal-button-container"></div>
             </div>
@@ -126,7 +126,7 @@ export default {
                 activeUser.value = user;
             });
 
-            if (window.paypal) {
+            if (window.paypal && shoppingcartStore.totalCost != 0) {
                 window.paypal.Buttons({
                     createOrder: (data, actions) => {
                         return actions.order.create({

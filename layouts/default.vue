@@ -3,7 +3,7 @@
     <div class="breadcrumb">
       <div v-for="(crumb, index) in crumbs" :key="index">
         <span v-if="!isLastItem(index) && !isLoginCrumb(crumb)">
-          <router-link :to="generatePath(index)" class="breadcrumb-item">
+          <router-link :to="generatePath(index)" :class="{ 'breadcrumb-item': true, 'active-crumb': isActiveCrumb(crumb) }">
             {{ crumb.displayName || crumb }}
           </router-link>
         </span>
@@ -63,6 +63,10 @@ export default {
     };
   },
   methods: {
+
+    isActiveCrumb(crumb) {
+      return this.$route.path === crumb.path;
+    },
     generatePath(index) {
       return {
         path: this.crumbs[index].path || this.crumbs.slice(0, index + 1).join(''),
@@ -128,5 +132,9 @@ export default {
 .last-breadcrumb-item {
   display: flex;
   align-items: center;
+}
+
+.active-crumb {
+  text-decoration: underline;
 }
 </style>
