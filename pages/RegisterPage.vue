@@ -1,10 +1,10 @@
 <template>
-  <div class="container">
+  <div class="containerReg">
     <div class="content">
       <h1>Account erstellen</h1>
       <p><input class="input" type="text" placeholder="Email" v-model="email" /></p>
       <p><input class="input" type="password" placeholder="Passwort" v-model="password" /></p>
-      <p><button class="button" @click="register">Abschicken</button></p>
+      <p><button class="button" @click="register">Registrieren via Email</button></p>
       <p><button class="button" @click="signInWithGoogle">Registrieren mit Google</button></p>
     </div>
   </div>
@@ -50,21 +50,26 @@ const signInWithGoogle = () => {
   
 <style scoped>
 .button {
-  font-size: small;
+  font-size: medium;
   border: 2px solid black;
   background-color: white;
   border-radius: 5px;
+  font-family: Times New Roman, serif;
+
   /* Abgerundete Ecken */
 }
 
 .input {
+  font-size: medium;
+  font-family: Times New Roman, serif;
+
   border: 2px solid black;
   background-color: white;
   border-radius: 5px;
   /* Abgerundete Ecken */
 }
 
-.container {
+.containerReg {
   display: grid;
   place-items: center;
 }

@@ -94,5 +94,7 @@ export default {
     border-radius: 5px;
     /* Abgerundete Ecken */
     font-size: large;
+    font-family: Times New Roman, serif;
+
 }
 </style>

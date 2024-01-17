@@ -15,7 +15,7 @@
         <p><input class="input" type="text" placeholder="Email" v-model="email" /></p>
         <p><input class="input" type="password" placeholder="Passwort" v-model="password" /></p>
         <p v-if="errMsg">{{ errMsg }}</p>
-        <p><button class="button" @click="login">Einloggen</button></p>
+        <button class="button" @click="login">Einloggen</button>
         <p><button class="button" @click="signInWithGoogle">Anmeldung via Google</button></p>
         <p><button class="button"> <router-link to="/RegisterPage" class="link">Neu Registrieren</router-link></button>
         </p>
@@ -102,7 +102,9 @@ const handleSignOut = () => {
   
 <style scoped>
 .button {
-  font-size: small;
+  font-family: Times New Roman, serif;
+
+  font-size: medium;
   border: 2px solid black;
   background-color: white;
   border-radius: 5px;
@@ -110,6 +112,10 @@ const handleSignOut = () => {
 }
 
 .input {
+  font-family: Times New Roman, serif;
+
+  font-size: medium;
+
   border: 2px solid black;
   background-color: white;
   border-radius: 5px;

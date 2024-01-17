@@ -101,7 +101,7 @@
 
     <div style="text-align: center;">
       <button class="buttonClass" @click="saveKetteFirestore" :disabled="!isValidSaveName"> Speichern
-        <input style="text-align: center;" class="select" v-model="saveName" :maxlength="10" placeholder="Name der Kette"
+        <input style="text-align: center;" class="select" v-model="saveName" :maxlength="15" placeholder="Name der Kette"
           @keyup.enter="saveKetteFirestore" />
       </button>
     </div>
@@ -806,6 +806,8 @@ span {
   /* Speziell für WebKit-Browser */
   -moz-appearance: none;
   /* Speziell für Mozilla-Browser */
+  font-family: Times New Roman, serif;
+  font-size: medium;
 }
 
 body {
