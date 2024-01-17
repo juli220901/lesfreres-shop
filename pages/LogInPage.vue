@@ -103,6 +103,7 @@ const handleSignOut = () => {
 <style scoped>
 .button {
   font-family: Times New Roman, serif;
+  color: black;
 
   font-size: medium;
   border: 2px solid black;

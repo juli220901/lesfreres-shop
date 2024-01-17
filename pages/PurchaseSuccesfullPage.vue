@@ -95,6 +95,7 @@ export default {
     /* Abgerundete Ecken */
     font-size: large;
     font-family: Times New Roman, serif;
+    color: black;
 
 }
 </style>

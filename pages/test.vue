@@ -65,6 +65,8 @@ export default {
     /* Abgerundete Ecken */
     font-size: medium;
     height: 30px;
+    color: black;
+
 }
 
 .button-left {

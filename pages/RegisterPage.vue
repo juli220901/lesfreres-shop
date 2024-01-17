@@ -55,6 +55,7 @@ const signInWithGoogle = () => {
   background-color: white;
   border-radius: 5px;
   font-family: Times New Roman, serif;
+  color: black;
 
   /* Abgerundete Ecken */
 }

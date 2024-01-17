@@ -263,6 +263,8 @@ export default {
     background-color: white;
     border-radius: 5px;
     /* Abgerundete Ecken */
+    color: black;
+
 }
 
 .image-container {
