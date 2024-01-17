@@ -208,6 +208,7 @@ export default {
 
 .button {
   font-family: Times New Roman, serif;
+  color: black;
 
   font-size: small;
   border: 2px solid black;
