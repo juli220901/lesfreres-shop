@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h1 class="center">Einkaufswagen</h1>
+        <h1 class="center">Warenkorb</h1>
         <!-- Iteration über die einzelnen Kosten der Items und somit über alle Items im Warenkorb -->
 
 
