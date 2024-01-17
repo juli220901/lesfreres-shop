@@ -15,24 +15,26 @@
         <p class="complet-msg">{{ completMsg }}</p>
       </div>
 
-      <div v-for="(chainInfo, index) in allChainsFromUserId" :key="index" class="itemContainer">
+      <div v-for="(chainInfo, index) in allChainsFromUserId" :key="index" class="itemContainer" style="display: flex;">
 
-        <div class="cartItem">
-          <div class="cartItemContent">
+
+        <div class="cartItem" style="width: auto;">
+          <div style="margin-bottom: 5px; margin-top: -5px;">
             Name: {{ chainInfo.name }}
-            <button class="button" @click="deleteCustomKetteById(chainInfo.id)">Löschen</button>
-            <button class="button" @click="addAllDotsToCart(chainInfo)">In Warenkorb</button>
+          </div>
+          <div style=" display: flex;">
+            <button style="margin-left: 5px;" class="button" @click="deleteCustomKetteById(chainInfo.id)">Löschen</button>
+            <div style="width: 5px;"></div>
+            <button class="button" @click="addAllDotsToCart(chainInfo)">Warenkorb</button>
           </div>
         </div>
 
-        <div class="frame">
-          <div class="dot-container" @click="openEditor(chainInfo.dots)">
-            <div v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex">
-              <img :src="`/images/${dot.image}`" alt="Mein Bild"
-                :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
-            </div>
-          </div>
+
+        <div class="image-container" @click="openEditor(chainInfo.dots)">
+          <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/${dot.image}`" alt="Mein Bild"
+            :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
         </div>
+
 
       </div>
 
@@ -205,8 +207,10 @@ export default {
 }
 
 .cartItem {
-  margin-bottom: 10px;
-  padding: 10px;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  margin-top: 30px;
 }
 
 .cartItemContent {
@@ -218,6 +222,10 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: nowrap;
+  /* verhindert, dass die Elemente umgebrochen werden */
+
+
 }
 
 .invisible-table td {
@@ -259,6 +267,9 @@ export default {
   display: flex;
   margin-left: 10px;
   margin-right: 15px;
+  min-height: 100px;
+  justify-content: center;
+  text-align: center;
 }
 
 .itemContainer {
@@ -266,7 +277,35 @@ export default {
   border: 2px solid black;
   border-radius: 4px;
   /* Abgerundete Ecken */
+  min-height: 90px;
 
+}
+
+.image-container {
+  display: flex;
+  /* Verwendet Flexbox */
+  flex-wrap: nowrap;
+  /* Verhindert das Umbrechen der Elemente */
+  overflow-x: auto;
+  /* Fügt eine horizontale Scrollbar hinzu, wenn nötig */
+  width: 90%;
+  /* Setzt die Breite des Containers */
+  /* Optional: Abstand und Padding */
+  margin: auto;
+  /* Zentriert den Container */
+  /* Innerer Abstand */
+  margin-left: 10px;
+  height: auto;
+  align-items: center;
+}
+
+.image-container img {
+  flex: 0 0 auto;
+  /* Verhindert, dass die Bilder gestreckt oder gestaucht werden */
+  /* Optional: Weitere Stile für die Bilder */
+  margin-right: 0px;
+  /* Abstand zwischen den Bildern */
+  margin-bottom: 5px;
 }
 </style>
 

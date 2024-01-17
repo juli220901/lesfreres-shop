@@ -1,5 +1,6 @@
 <template>
   <div>
+    <h1 style="text-align: center;">Custome Ketten</h1>
     <div v-for="(produkt, index) in produkte">
       <div class="mainContainer" div v-if="index % 2 === 0">
         <div class="chainContainer">

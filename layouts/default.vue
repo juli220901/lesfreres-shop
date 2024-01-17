@@ -57,7 +57,7 @@
         </router-link> <span style="margin-left: 10px; text-decoration: none;">
           <p>
             {{
-              shoppingcartStore.totalCost
+              shoppingcartStore.totalCost.toFixed(2)
             }}€
           </p>
         </span>
