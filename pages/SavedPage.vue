@@ -1,48 +1,42 @@
 <template>
   <div>
 
-    <h1>Saved</h1>
+    <h1 style="text-align: center;">Gespeicherte Ketten</h1>
 
-    <div v-if="completMsg">
-      <p class="complet-msg">{{ completMsg }}</p>
+    <div v-if="!activeUser">
+      <p style="text-align: center;">Bitte anmelden</p>
     </div>
 
-
-    <table class="invisible-table">
-      <thead>
-        <tr>
-          <th :style="{ width: '15%' }">Name</th>
-          <th :style="{ width: '10%' }"></th>
-          <th :style="{ width: '10%' }"></th>
-          <th :style="{ width: '65%' }">Vorschau</th>
-        </tr>
-      </thead>
-    </table>
+    <div v-if="activeUser">
 
 
 
-    <div v-for="(chainInfo, index) in allChainsFromUserId" :key="index" class="itemContainer">
-
-      <div class="cartItem">
-        <div class="cartItemContent">
-          Name: {{ chainInfo.name }}
-          <button class="button" @click="deleteCustomKetteById(chainInfo.id)">Löschen</button>
-          <button class="button" @click="addAllDotsToCart(chainInfo)">In Warenkorb</button>
-        </div>
+      <div v-if="completMsg">
+        <p class="complet-msg">{{ completMsg }}</p>
       </div>
 
-      <div class="frame">
-        <div class="dot-container" @click="openEditor(chainInfo.dots)">
-          <div v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex">
-            <img :src="`/images/${dot.image}`" alt="Mein Bild"
-              :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+      <div v-for="(chainInfo, index) in allChainsFromUserId" :key="index" class="itemContainer">
+
+        <div class="cartItem">
+          <div class="cartItemContent">
+            Name: {{ chainInfo.name }}
+            <button class="button" @click="deleteCustomKetteById(chainInfo.id)">Löschen</button>
+            <button class="button" @click="addAllDotsToCart(chainInfo)">In Warenkorb</button>
           </div>
         </div>
+
+        <div class="frame">
+          <div class="dot-container" @click="openEditor(chainInfo.dots)">
+            <div v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex">
+              <img :src="`/images/${dot.image}`" alt="Mein Bild"
+                :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+            </div>
+          </div>
+        </div>
+
       </div>
 
     </div>
-
-
   </div>
 </template>
 

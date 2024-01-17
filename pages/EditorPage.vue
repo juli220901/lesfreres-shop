@@ -1,6 +1,6 @@
 <template>
   <div class="editor">
-    <h1>Editor</h1>
+    <h1 style="text-align: center;">Editor</h1>
     <div style="min-height: 70px;" class="frame">
       <div class="dot-container">
         <div class="dot-container">
@@ -154,7 +154,7 @@ export default {
   computed: {
 
     buttonText() {
-      return this.isToggled ? 'setzen per klick' : 'Löschen per klick';
+      return this.isToggled ? 'Einsetzen per klick' : 'Löschen per klick';
     },
 
     // Berechnete Eigenschaft für die Gesamtkosten
