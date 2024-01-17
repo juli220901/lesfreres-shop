@@ -2,31 +2,35 @@
     <div>
         <h1 class="center">Einkaufswagen</h1>
         <!-- Iteration über die einzelnen Kosten der Items und somit über alle Items im Warenkorb -->
-        <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="itemContainer">
-            <div class="cartItem">
-                <div class="cartItemContent">
-                    <div class="category">Kategorie: {{ item.description }}</div>
-                    <div class="price">Preis: {{ item.costItem }}€</div>
-                    <div class="itemNumber">Nr: {{ index + 1 }}</div>
-                    <div>
-                        <button class="btn" :style="{ 'margin-right': '10px' }"
-                            @click="removeCostItemAtIndex(index)">Löschen</button>
-                        <button class="btn" @click="openEditor(index)">Bearbeiten</button>
-                    </div>
 
+
+        <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="itemContainer" style="display: flex;">
+
+
+            <div class="cartItem" style="width: auto;">
+                <div style="margin-bottom: 5px; margin-top: -5px;">
+                    Preis: {{ item.costItem }}€
+                </div>
+                <div style=" display: flex;">
+                    <button style="margin-left: 5px;" class="button" @click="removeCostItemAtIndex(index)">Löschen</button>
+                    <div style="width: 5px;"></div>
+                    <button class="button" @click="openEditor(index)">Bearbeiten</button>
                 </div>
             </div>
 
-            <div class="frame">
-                <div class="dot-container">
-                    <div v-for="dot in item.allDots" :key="dot">
-                        <img :src="`/images/${dot.image}`" alt="Mein Bild"
-                            :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
-                    </div>
-                </div>
 
+            <div class="image-container">
+                <img v-for=" (dot, dotIndex) in item.allDots" :key="dotIndex" :src="`/images/${dot.image}`" alt="Mein Bild"
+                    :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
             </div>
+
+
         </div>
+
+
+
+
+
         <h3 class="center">Gesamtkosten: {{ shoppingcartStore.totalCost.toFixed(2) }}€</h3>
 
         <div class="paymantBox" v-if="shoppingcartStore.totalCost != 0">
@@ -177,11 +181,6 @@ export default {
 </script>
 
 <style scoped>
-.cartItem {
-    margin-bottom: 10px;
-    padding: 10px;
-}
-
 .cartItemContent {
     display: flex;
     justify-content: space-between;
@@ -240,6 +239,42 @@ export default {
     border: 2px solid black;
     border-radius: 4px;
     /* Abgerundete Ecken */
+    min-height: 90px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
 
+
+.cartItem {
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.button {
+    font-size: small;
+    border: 2px solid black;
+    background-color: white;
+    border-radius: 5px;
+    /* Abgerundete Ecken */
+}
+
+.image-container {
+    display: flex;
+    /* Verwendet Flexbox */
+    flex-wrap: nowrap;
+    /* Verhindert das Umbrechen der Elemente */
+    overflow-x: auto;
+    /* Fügt eine horizontale Scrollbar hinzu, wenn nötig */
+    width: 90%;
+    /* Setzt die Breite des Containers */
+    /* Optional: Abstand und Padding */
+    margin: auto;
+    /* Zentriert den Container */
+    /* Innerer Abstand */
+    margin-left: 10px;
+    height: auto;
+    align-items: center;
 }
 </style>
