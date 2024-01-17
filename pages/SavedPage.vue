@@ -278,7 +278,8 @@ export default {
   border-radius: 4px;
   /* Abgerundete Ecken */
   min-height: 90px;
-
+  margin-left: 10px;
+  margin-right: 10px;
 }
 
 .image-container {
