@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="main">
 
     <div class="mainContainer">
       <div class="directionContainerleft">

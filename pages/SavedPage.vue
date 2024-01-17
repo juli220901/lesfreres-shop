@@ -124,6 +124,7 @@ export default {
 
     //öffnet Editor und übergibt Kette
     const openEditor = async (dots) => {
+      console.log(dots)
       dotsStore.setDots(dots);
       router.push({ path: `/EditorPage` });
 
