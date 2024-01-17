@@ -13,7 +13,7 @@
               <td></td>
               <td></td>
               <td>
-                <button @click="goToEditor(produkt.dots)" style="margin: 10px;">Bearbeiten</button>
+                <button @click="goToEditor(produkt.dots, produkt.length)" style="margin: 10px;">Bearbeiten</button>
               </td>
             </tr>
           </table>
@@ -36,7 +36,7 @@
               <td></td>
               <td></td>
               <td>
-                <button @click="goToEditor(produkt.dots)" style="margin: 10px;">Bearbeiten</button>
+                <button @click="goToEditor(produkt.dots, produkt.length)" style="margin: 10px;">Bearbeiten</button>
               </td>
             </tr>
           </table>
@@ -80,6 +80,7 @@ export default {
       produkte: [
         {
           name: 'Produkt 1',
+          length: 12,
           preis: 10.50,
           dots: [
             { image: "letterG.png", length: 0.1, cost: 0.1 },
@@ -92,6 +93,7 @@ export default {
         },
         {
           name: 'Produkt 2',
+          length: 12,
           preis: 10.50,
           dots: [
             { image: "letterG.png", length: 0.1, cost: 0.1 },
@@ -105,6 +107,7 @@ export default {
         {
           name: 'Produkt 1',
           preis: 10.50,
+          length: 12,
           dots: [
             { image: "letterH.png", length: 0.1, cost: 0.1 },
             { image: "letterG.png", cost: 0.1, length: 0.1 },
@@ -135,15 +138,16 @@ export default {
     const goToWarenkorb = async (produkt) => {
       console.log("in")
       shoppingcartStore.addItemWithValidation({
+        length: produkt.length,
         costItem: parseFloat(produkt.preis.toFixed(2)),
         allDots: produkt.dots,
         description: 'customized',
       });
     };
 
-    const goToEditor = async (dots) => {
+    const goToEditor = async (dots, length) => {
       console.log("out")
-      dotsStore.setDots(dots);
+      dotsStore.setDots(dots, length);
       router.push({ path: `/EditorPage` });
 
     };

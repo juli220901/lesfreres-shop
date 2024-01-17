@@ -106,7 +106,7 @@ export default {
         const openEditor = async (index) => {
             console.log(index)
             console.log(shoppingcartStore.items[index].allDots)
-            dotsStore.setDots(shoppingcartStore.items[index].allDots);
+            dotsStore.setDots(shoppingcartStore.items[index].allDots, shoppingcartStore.items[index].length);
             router.push({ path: `/EditorPage` });
         };
 

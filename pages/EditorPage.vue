@@ -16,7 +16,7 @@
           <button class="buttonClass">
             Länge:
 
-            <select class="select" v-model="selectedMaxLength">
+            <select class="select" v-model="selectedMaxLength" @change="updateLength($event.target.value)">
               <option class="select" value="10"><span>10cm</span></option>
               <option class="select" value="12"><span>12cm</span></option>
               <option class="select" value="14"><span>14cm</span></option>
@@ -148,7 +148,6 @@ export default {
       completMsg: "",
       cost: 10.0,
       length: 0.0,
-      selectedMaxLength: 10, // Standardwert,
       dotAmount: 1,
       isToggled: false, // Zusätzlicher Zustand für den Toggle-Button
     }
@@ -235,6 +234,7 @@ export default {
 
       // erstellt ein Object einer Kette
       const myObject = {
+        length: this.selectedMaxLength,
         name: this.saveName,
         userId: this.activeUser.uid,
         dots: this.dots,
@@ -293,6 +293,7 @@ export default {
     addDots() {
       if (this.$store.state.activeDots.dots) {
         this.dots = this.$store.state.activeDots.dots
+        this.selectedMaxLength = this.$store.state.activeDots.length
       }
     },
 
@@ -394,8 +395,13 @@ export default {
     const length = ref(0);
     const completMsg = ref("")
     const activeUser = ref(false);
+    const selectedMaxLength = ref(10)
 
-
+    const updateLength = async (length) => {
+      console.log(Number(length))
+      dotsStore.updateLength(Number(length));
+      console.log(dotsStore.length)
+    };
 
     // Funktion, die uniqueNamesArray zurückgibt
     const getUniqueNamesArray = async () => {
@@ -426,6 +432,7 @@ export default {
       if (input.length != 0) {
         const cost = await totalCost(input); // Wartet auf das Ergebnis von totalCost
         shoppingcartStore.addItemWithValidation({
+          length: selectedMaxLength.value,
           costItem: cost,
           allDots: input,
           description: 'customized',
@@ -466,7 +473,9 @@ export default {
       AllPerlObjects.value = await getImagesArray();
       dataLoaded.value = true;
       dots.value = dotsStore.dots
+      selectedMaxLength.value = dotsStore.length
       updateChainLength()
+      console.log("lala:   " + dotsStore.length)
 
     };
 
@@ -491,7 +500,9 @@ export default {
       length,
       addAllDotsToCart,
       completMsg,
-      activeUser
+      activeUser,
+      selectedMaxLength,
+      updateLength
 
     };
   },

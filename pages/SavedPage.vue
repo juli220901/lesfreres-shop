@@ -30,7 +30,7 @@
         </div>
 
 
-        <div class="image-container" @click="openEditor(chainInfo.dots)">
+        <div class="image-container" @click="openEditor(chainInfo.dots, chainInfo.length)">
           <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/${dot.image}`" alt="Mein Bild"
             :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
         </div>
@@ -125,9 +125,8 @@ export default {
     };
 
     //öffnet Editor und übergibt Kette
-    const openEditor = async (dots) => {
-      console.log(dots)
-      dotsStore.setDots(dots);
+    const openEditor = async (dots, length) => {
+      dotsStore.setDots(dots, length);
       router.push({ path: `/EditorPage` });
 
     };
@@ -135,6 +134,7 @@ export default {
     const addAllDotsToCart = async (input) => {
       console.log(input.cost.toFixed(2))
       shoppingcartStore.addItemWithValidation({
+        length: input.length,
         costItem: input.cost,
         allDots: input.dots,
         description: 'customized',

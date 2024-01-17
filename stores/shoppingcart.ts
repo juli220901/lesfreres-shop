@@ -4,6 +4,7 @@ type Item = {
   costItem: number;
   allDots: string[][];
   description: string;
+  length: number;
 };
 
 type totalCost = number;
