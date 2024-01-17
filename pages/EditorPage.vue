@@ -52,7 +52,7 @@
     <div class="categories-container">
 
       <div class="categories-buttons-container">
-        <div v-for="(cat, index) in AllCats" :key="index">
+        <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
           <div :class="{ 'cat-container-bold': cat === activeCategorie, 'cat-container': true }">
             <div @click="toggleBoom(cat)">
               <button :class="{ 'bold': cat === activeCategorie, 'cat': true }">{{ cat }}</button>
@@ -575,6 +575,9 @@ export default {
   display: flex;
   flex-direction: column;
   width: 20%;
+  margin: 8px;
+  min-height: 215px;
+  justify-content: center;
 }
 
 .perlen-button-container {
@@ -584,6 +587,7 @@ export default {
   border: 1px solid black;
   border-radius: 4px;
   margin: 8px;
+  min-height: 215px;
 
 }
 
