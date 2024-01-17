@@ -3,8 +3,10 @@
 
     <h1 style="text-align: center;">Gespeicherte Ketten</h1>
 
-    <div v-if="!activeUser">
-      <p style="text-align: center;">Bitte anmelden</p>
+    <div v-if="!activeUser" style="text-align: center;">
+      <p>Bitte anmelden</p>
+
+      <button @click="opendLogin()" class="button">Hier gehts zum Anmelden!</button>
     </div>
 
     <div v-if="activeUser">
@@ -131,6 +133,11 @@ export default {
 
     };
 
+    const opendLogin = async () => {
+      router.push({ path: `/LogInPage` });
+
+    }
+
     const addAllDotsToCart = async (input) => {
       console.log(input.cost.toFixed(2))
       shoppingcartStore.addItemWithValidation({
@@ -172,7 +179,8 @@ export default {
       openEditor,
       addAllDotsToCart,
       completMsg,
-      activeUser
+      activeUser,
+      opendLogin
     };
   },
 };
