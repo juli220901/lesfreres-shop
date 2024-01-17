@@ -394,14 +394,23 @@ export default {
     const dots = ref([]);
     const length = ref(0);
     const completMsg = ref("")
+    const errorMsg = ref("");
     const activeUser = ref(false);
     const selectedMaxLength = ref(10)
 
-    const updateLength = async (length) => {
-      console.log(Number(length))
-      dotsStore.updateLength(Number(length));
-      console.log(dotsStore.length)
+    const updateLength = async (length_) => {
+      if (length.value < selectedMaxLength.value) {
+        dotsStore.updateLength(Number(length_));
+      }
+      else {
+        selectedMaxLength.value = dotsStore.length;
+        errorMsg.value = "Kette zu lang. Bitte entferne zuerst ein paar Perlen";
+
+      }
+
+
     };
+
 
     // Funktion, die uniqueNamesArray zurückgibt
     const getUniqueNamesArray = async () => {
@@ -502,7 +511,8 @@ export default {
       completMsg,
       activeUser,
       selectedMaxLength,
-      updateLength
+      updateLength,
+      errorMsg
 
     };
   },
