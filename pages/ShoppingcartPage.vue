@@ -2,7 +2,9 @@
     <div>
         <h1 class="center">Warenkorb</h1>
         <!-- Iteration über die einzelnen Kosten der Items und somit über alle Items im Warenkorb -->
-
+        <div style="margin-top: 100px; margin-bottom: 150px;" v-if="shoppingcartStore.totalCost === 0">
+            <p style="text-align: center;">Ihr warenkorb ist leer.</p>
+        </div>
 
         <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="itemContainer" style="display: flex;">
 
