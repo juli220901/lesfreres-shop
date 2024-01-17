@@ -46,16 +46,22 @@
         </div>
       </div>
     </div>
+    <div>
 
-
+    </div>
     <div class="categories-container">
+
       <div class="categories-buttons-container">
-        <div v-for="(cat, index) in AllCats" :key="index" class="cat-container">
-          <div @click="toggleBoom(cat)">
-            <button :class="{ 'bold': cat === activeCategorie, 'cat': true }">{{ cat }}</button>
+        <div v-for="(cat, index) in AllCats" :key="index">
+          <div :class="{ 'cat-container-bold': cat === activeCategorie, 'cat-container': true }">
+            <div @click="toggleBoom(cat)">
+              <button :class="{ 'bold': cat === activeCategorie, 'cat': true }">{{ cat }}</button>
+            </div>
           </div>
         </div>
+
       </div>
+
 
       <div class="perlen-button-container" v-if="category">
         <div class="perlen-button-row">
@@ -660,6 +666,13 @@ input:focus {
   /* Fügen Sie etwas Abstand nach oben hinzu */
   text-align: center;
   /* Zentrieren Sie den Text */
+}
+
+.cat-container-bold {
+  margin: 8px;
+  border-radius: 4px;
+  text-align: center;
+  border: 2px solid black;
 }
 
 .complet-msg {
