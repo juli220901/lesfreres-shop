@@ -1,141 +1,168 @@
 <template>
-    <div class="editor">
-      <h1>Editor</h1>
-      <div class="frame">
-        <div class="dot-container">
-          <div v-for="(dot, index) in dots" :key="index"
-            @dblclick="handleDoubleClick(index, dot)"
-            @click="handleClick(index)">
-            
-  
-              <img :src="`/images/${dot.image}`" alt="Mein Bild" />
-  
-          </div>
-        </div>
-      </div>
-        
-      <div class="categories-container">
-        <div class="categories-buttons-container">
-          <div v-for="(cat, index) in AllCats" :key="index" class="cat-container">
-            <div @click="toggleBoom(cat)">
-                <button class="cat" >{{ cat }}</button>
-            </div>
-          </div>        
-        </div>
-  
-          <div class="perlen-button-container" v-if="category">
-            <div class="perlen-button-row">
-              <div v-for="item in AllPerlObjects" :key="item.id" @click="addDot(item, 1)">
-                <div v-if="item.spezial === activeCategorie" class="perlen-button">
-                  <img :src="`/images/${item.image}`" alt="Mein Bild" />
-                </div>
-              </div>
-            </div>
-          </div> 
-  
-          <div :style="{border:'none'}" class="perlen-button-container" v-if="!category">
-  
-            <h2>Anleitung</h2>
-            <p>1.hier kommt eine Anleitung hin</p>
-            <p>2. Wie das erstellen einer Kette geht</p>
-            <p>3. Speicher, usw.</p>
-  
-          </div>
-  
-      </div>
-  
-      <div style="width: 100%; display: flex; justify-content: center;">
-        <table style="width: 40%; border-collapse: collapse; text-align: center;">
-          <tr>
-            <td style="padding: 10px;">
-                <h3 v-if="dataLoaded" >Preis: {{ this.cost.toFixed(2) }}€</h3>
-                <h3 v-else>Preis: 0.00€</h3>
-            </td>
-            <td style="padding: 10px;">
-                <h3 v-if="dataLoaded" >Länge: {{ this.length }}cm</h3>
-                <h3 v-else>Länge: 0cm</h3>
-            </td>
-          </tr>
-        </table>
-      </div>
-  
-      <div class="button-row">
-        <div>
-          <button class="button" @click="deleteAll()">Alles Löschen</button>
-        </div>
-        <div></div>
-        <div>
-          <button class="button" @click="addAllDotsToCart(dots)">In den Warenkorb</button>
-        </div>
-      </div>
-
-      <div class="button-row">
-        <div>          
-          <div class="button" style="min-height: 25px;">
-            <span>Max. Länge:</span>
-            <select id="max-length-select" v-model="selectedMaxLength">
-              <option value="10"><span>10cm</span></option>
-              <option value="12"><span>12cm</span></option>
-              <option value="14"><span>14cm</span></option>
+  <div class="editor">
+    <h1 style="text-align: center;">Gestalte deine persönliche Kette</h1>
+    <div class="button-row-top" style="margin-bottom: 15px;">
+      <div class="button-row-top">
+        <div class="button-left">
+          <button class="buttonClass" style="margin-right: 10px;">Perlen pro klick:
+            <select class="select" v-model="dotAmount">
+              <option class="select" v-for="number in 10" :key="number" :value="number">{{ number }}</option>
             </select>
-          </div>        
-        </div>
-        <div></div>
-        <div>
-          <button class="button" @click="saveKetteFirestore" :disabled="!isValidSaveName"> Speichern
-          <input class="input" v-model="saveName" :maxlength="10" placeholder="Name der Kette" @keyup.enter="saveKetteFirestore"/>
           </button>
+          <button class="buttonClass" @click="toggleButton">{{ buttonText }}</button>
         </div>
+
+        <div class="button-rigth">
+          <button class="buttonClass">
+            Länge:
+
+            <select class="select" v-model="selectedMaxLength" @change="updateLength($event.target.value)">
+              <option class="select" value="10"><span>10cm</span></option>
+              <option class="select" value="12"><span>12cm</span></option>
+              <option class="select" value="14"><span>14cm</span></option>
+            </select>
+          </button>
+
+          <button @click="deleteAll()" class="buttonClass" style="margin-left: 10px; margin-right: opx;">Alles
+            löschen</button>
+        </div>
+
       </div>
 
-  
-      <div v-if="errorMsg">
-        <p class="error-msg">{{ errorMsg }}</p>
-      </div>
-  
-      <div v-if="completMsg">
-        <p class="complet-msg">{{ completMsg }}</p>
+    </div>
+
+    <div style="min-height: 80px; width: 100%; margin-bottom: 15px;" class="frame">
+      <div class="dot-container">
+        <div class="dot-container">
+          <div v-for="(dot, index) in dots" :key="index" @dblclick="handleDoubleClick(index, dot)"
+            @click="handleClick(index)">
+            <div style="display: flex; justify-content: space-around;">
+              <div v-if="index === this.saveSpaceIndex" style="width: 10px;"></div>
+              <img :src="`/images/${dot.image}`" alt="Mein Bild"
+                :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+              <!-- pixel * faktor-->
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </template>
+    <div>
+
+    </div>
+    <div class="categories-container">
+
+      <div class="categories-buttons-container">
+        <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
+          <div :class="{ 'cat-container-bold': cat === activeCategorie, 'cat-container': true }">
+            <div @click="toggleBoom(cat)">
+              <button :class="{ 'bold': cat === activeCategorie, 'cat': true }">{{ cat }}</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      <div class="perlen-button-container" v-if="category">
+        <div class="perlen-button-row">
+          <div v-for="dot in AllPerlObjects" :key="dot.id" @click="addDot(dot)">
+            <div v-if="dot.spezial === activeCategorie" class="perlen-button">
+              <img :src="`/images/${dot.image}`" alt="Mein Bild" style="width: 35px; height: 35px;" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div :style="{ border: 'none' }" class="perlen-button-container" v-if="!category">
+
+        <h2>Anleitung</h2>
+        <p>1.hier kommt eine Anleitung hin</p>
+        <p>2. Wie das erstellen einer Kette geht</p>
+        <p>3. Speicher, usw.</p>
+
+      </div>
+
+    </div>
+
+    <div style="width: 100%; display: flex; justify-content: center;">
+      <table style="width: 40%; border-collapse: collapse; text-align: center;">
+        <tr>
+          <td style="padding: 10px;">
+            <h3 v-if="dataLoaded">Preis: {{ this.cost.toFixed(2) }}€</h3>
+            <h3 v-else>Preis: 0.00€</h3>
+          </td>
+          <td style="padding: 10px;">
+            <h3 v-if="dataLoaded">Länge: {{ this.length.toFixed(2) }}cm</h3>
+            <h3 v-else>Länge: 0cm</h3>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div style="text-align: center;">
+      <button class="buttonClass" @click="saveKetteFirestore" :disabled="!isValidSaveName"> Speichern
+        <input style="text-align: center;" class="select" v-model="saveName" :maxlength="15" placeholder="Name der Kette"
+          @keyup.enter="saveKetteFirestore" />
+      </button>
+    </div>
+
+    <div style="text-align: center; margin-top: 15px;">
+      <button class="buttonClass" @click="addAllDotsToCart(dots)">In den Warenkorb</button>
+    </div>
+
+
+    <div v-if="errorMsg">
+      <p class="error-msg">{{ errorMsg }}</p>
+    </div>
+
+    <div v-if="completMsg">
+      <p class="complet-msg">{{ completMsg }}</p>
+    </div>
+  </div>
+</template>
   
     
     
 <script>
-  import { ref, onMounted } from 'vue';
-  import { collection, getDocs, addDoc, updateDoc } from 'firebase/firestore';
-  import { useDotsStore } from '~/stores/dots';
-  import { useShoppingcartStore } from '~/stores/shoppingcart';
-  import { onAuthStateChanged } from 'firebase/auth';
-  import { auth, firebaseFirestore } from '~/plugins/firebase';
-  
+import { ref, onMounted } from 'vue';
+import { collection, getDocs, addDoc, updateDoc } from 'firebase/firestore';
+import { useDotsStore } from '~/stores/dots';
+import { useShoppingcartStore } from '~/stores/shoppingcart';
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth, firebaseFirestore } from '~/plugins/firebase';
+
 export default {
 
-    data() {
-        return {
-            saveName: "",
-            activeCategorie: null,
-            clickTimeout: null,
-            clickCount: 0,
-            saveSpace: false,
-            saveSpaceIndex: null,
-            category: false,
-            counter: 0, 
-            frameWidthCm: 20, 
-            test:[],
-            errorMsg: "",
-            completMsg: "",
-            cost: 10.0,
-            length: 0.0,
-            selectedMaxLength: '10', // Standardwert,
-        }
+  data() {
+    return {
+      saveName: "",
+      activeCategorie: null,
+      clickTimeout: null,
+      clickCount: 0,
+      saveSpace: false,
+      saveSpaceIndex: null,
+      category: false,
+      frameWidthCm: 20,
+      test: [],
+      errorMsg: "",
+      completMsg: "",
+      cost: 10.0,
+      length: 0.0,
+      dotAmount: 1,
+      isToggled: false, // Zusätzlicher Zustand für den Toggle-Button
+    }
+  },
+
+
+  computed: {
+
+    buttonText() {
+      return this.isToggled ? 'Einsetzen per klick' : 'Löschen per klick';
     },
 
-
-    computed: {
     // Berechnete Eigenschaft für die Gesamtkosten
     totalCost() {
-      return this.dots.reduce((total, dot) => total + dot.cost, 0);
+      return 10 + this.dots.reduce((total, dot) => total + dot.cost, 0);
     }
   },
 
@@ -144,72 +171,80 @@ export default {
     dots: {
       deep: true,
       handler() {
-        this.updateCounter(); // Aktualisiert die Länge oder andere Eigenschaften
+        this.updateChainLength(); // Aktualisiert die Länge oder andere Eigenschaften
         this.cost = this.totalCost; // Aktualisiert die Gesamtkosten
       }
     },
     errorMsg: {
       deep: true,
       handler() {
-       setTimeout(() => {
-        this.errorMsg = "";
-      }, 5000); 
-    }
+        setTimeout(() => {
+          this.errorMsg = "";
+        }, 5000);
+      }
     },
     completMsg: {
       deep: true,
       handler() {
-       setTimeout(() => {
-        this.completMsg = "";
-      }, 5000); 
+        setTimeout(() => {
+          this.completMsg = "";
+        }, 5000);
+      }
     }
-    }
-    
+
   },
 
-methods: {
+  methods: {
+
+    toggleButton() {
+      this.isToggled = !this.isToggled;
+      this.saveSpaceIndex = null;
+      this.saveSpace = null;
+    },
 
     //speichert einer Kette
     async saveKetteFirestore() {
       const loggedIn = !!this.activeUser
-    //Überprüfen Sie, ob der Benutzer angemeldet ist
-    if (!loggedIn && this.saveName) {
+      //Überprüfen Sie, ob der Benutzer angemeldet ist
+      if (!loggedIn && this.saveName) {
         console.log('Benutzer nicht angemeldet.');
         this.errorMsg = "Benutzer nicht angemeldet";
         return; // Beende die Funktion vorzeitig
-    }
-    //prüft ob die kette mindest eine perle hat
-    if (this.dots.length === 0) {
+      }
+      //prüft ob die kette mindest eine perle hat
+      if (this.dots.length === 0) {
         console.log('Kein Inhalt in der Kette.');
         this.errorMsg = "Kein Inhalt in der Kette";
         return; // Beende die Funktion vorzeitig
-    }
-    //prüft ob ein Speichername da ist
-    if (!this.saveName) {
+      }
+      //prüft ob ein Speichername da ist
+      if (!this.saveName) {
         console.log('Kein Namen vergeben');
         this.errorMsg = "Kein Namen vergeben";
         return; // Beende die Funktion vorzeitig
-    }
-    if(this.length > this.selectedMaxLength){
+      }
+      if (this.length > this.selectedMaxLength) {
         console.log('Kette zu lang. Perlen entfernen/Kette verlängern');
         this.errorMsg = "Kette zu Lang";
         return; // Beende die Funktion vorzeitig
-    }
-    else {
+      }
+      else {
         this.errorMsg = "";
-    }
+      }
 
-    // erstellt ein Object einer Kette
-    const myObject = {
+      // erstellt ein Object einer Kette
+      const myObject = {
+        length: this.selectedMaxLength,
         name: this.saveName,
         userId: this.activeUser.uid,
         dots: this.dots,
-    };
+        cost: parseFloat(this.cost.toFixed(2))
+      };
 
-    // Verweisen Sie auf die gewünschte Sammlung in Ihrer Firestore-Datenbank
-    const collectionRef = collection(firebaseFirestore, 'customKette'); // Ersetzen Sie 'IhreSammlung' durch den tatsächlichen Namen Ihrer Sammlung
+      // Verweisen Sie auf die gewünschte Sammlung in Ihrer Firestore-Datenbank
+      const collectionRef = collection(firebaseFirestore, 'customKette'); // Ersetzen Sie 'IhreSammlung' durch den tatsächlichen Namen Ihrer Sammlung
 
-    try {
+      try {
         // Fügen Sie das Objekt zur Sammlung hinzu
         const docRef = await addDoc(collectionRef, myObject);
         // Greifen Sie auf die automatisch erstellte ID zu und fügen Sie sie als Feld im Dokument hinzu
@@ -218,53 +253,62 @@ methods: {
 
         console.log('Dokument mit der ID:', docRef.id, 'erfolgreich hinzugefügt.');
         this.saveName = "";
-    } catch (error) {
+      } catch (error) {
         console.error('Fehler beim Hinzufügen des Dokuments:', error);
-    }
+      }
 
-    this.completMsg = "Kette erfolgreich gespeichert";
+      this.completMsg = "Kette erfolgreich gespeichert";
 
     },
 
     //fügt dot (perle) der Kette hinzu
-    addDot(image, dotLength) {
-      console.log(this.dots)
-      if ((this.counter + dotLength) <= this.selectedMaxLength) {
-            const noneIndex = this.dots.findIndex(dot => dot.image.image === 'none');
-            if (this.saveSpace) {
-                this.dots.splice(this.saveSpaceIndex, 0, { image: image.image, length: image.length, cost: image.cost });
-            } else if (noneIndex !== -1) {
-                this.dots.splice(noneIndex, 1, { image: image.image, length: image.length, cost: image.cost });
-            } else {
-                this.dots.push({ image: image.image, length: image.length, cost: image.cost });
-            }
+    addDot(dot) {
 
-            this.updateCounter();
+      for (let i = 0; i < this.dotAmount; i++) {
+        if ((this.length + dot.length) <= this.selectedMaxLength) {
+          const noneIndex = this.dots.findIndex(dot => dot.image === 'none');
+          if (this.saveSpace) {
+            this.dots.splice(this.saveSpaceIndex, 0, { image: dot.image, length: dot.length, cost: dot.cost });
+          } else if (noneIndex !== -1) {
+            this.dots.splice(noneIndex, 1, { image: dot.image, length: dot.length, cost: dot.cost });
+          } else {
+            this.dots.push({ image: dot.image, length: dot.length, cost: dot.cost });
+          }
+
+          this.updateChainLength();
         }
         this.saveSpace = false;
         this.saveSpaceIndex = null;
 
         //errorMsg bei fehlendem Inhalt entfernen
-        if(this.errorMsg = "Kein Inhalt in der Kette."){
-            this.errorMsg ="";
+        if (this.errorMsg = "Kein Inhalt in der Kette.") {
+          this.errorMsg = "";
         }
+      }
     },
 
-//basic functions
+    //basic functions
 
     //fügt dots (perlen) als aktive dots hinzu -> laden einer Kette
-    addDots(){
-        if(this.$store.state.activeDots.dots){
-            this.dots = this.$store.state.activeDots.dots
-        }
+    addDots() {
+      if (this.$store.state.activeDots.dots) {
+        this.dots = this.$store.state.activeDots.dots
+        this.selectedMaxLength = this.$store.state.activeDots.length
+      }
     },
 
     // einfacher klick auf eine gesetzte Perle -> position wird gemerkt
     handleSingleClick(index) {
-        if (index !== 0) {
-            this.saveSpace = true;
-            this.saveSpaceIndex = index;
+      if (true) {
+        this.saveSpace = true;
+        if (this.saveSpaceIndex === index) {
+          this.saveSpaceIndex = null;
+          this.saveSpace = null;
         }
+        else {
+          this.saveSpaceIndex = index;
+        }
+      }
     },
 
 
@@ -272,83 +316,100 @@ methods: {
 
     //löscht alle dots der aktiven Kette und resetet den Preis & Länge
     deleteAll() {
-        this.dots.splice(0, this.dots.length);
-        this.updateCounter();
+      this.dots.splice(0, this.dots.length);
+      this.updateChainLength();
 
     },
 
     //öffnet beim Klicken einer Kategorie die dazugehörigen Perlenanzeige
     toggleBoom(cat) {
-        if(this.activeCategorie == cat){
-            this.category = false;
-            this.activeCategorie = "";
-        }
-        else{
-            this.activeCategorie = cat;
-            this.category = true;
-        }
+      if (this.activeCategorie == cat) {
+        this.category = false;
+        this.activeCategorie = "";
+      }
+      else {
+        this.activeCategorie = cat;
+        this.category = true;
+      }
     },
 
     //löschen eines angeklicken dots & ändern der Länge & Preis
-    removeDot(index, cost) {
-        // const length = this.dots[index].length;
-
-
-        this.dots.splice(index, 1);
-        this.updateCounter();
+    removeDot(index) {
+      this.dots.splice(index, 1);
+      this.updateChainLength();
     },
 
     //abwickelung eines Klicks auf ein gesetzten dot (perle)
     handleClick(index) {
+
+      if (this.isToggled) {
+        this.removeDot(index);
+        console.log("delete")
+      } else {
         this.clickCount++;
         if (!this.clickTimeout) {
-            this.clickTimeout = setTimeout(() => {
+          this.clickTimeout = setTimeout(() => {
             if (this.clickCount === 1) {
-                this.handleSingleClick(index)
+              this.handleSingleClick(index)
             }
             this.resetClick();
-            }, 300);
+          }, 300);
         }
+      }
+
     },
 
     //abwickelung eines Doppelklicks auf ein gesetzten dot (perle) -> löscht dot
     handleDoubleClick(index, dot) {
-        this.saveSpace = false;
-        this.saveSpaceIndex = null;
+      this.saveSpace = false;
+      this.saveSpaceIndex = null;
 
 
-        clearTimeout(this.clickTimeout);
-        this.clickTimeout = null;
-        this.removeDot(index);
-        this.resetClick();
+      clearTimeout(this.clickTimeout);
+      this.clickTimeout = null;
+      this.removeDot(index);
+      this.resetClick();
     },
 
     //setzt die Variablen beim klicken es dots zurück (wichtig für unterscheidung zwischen doppel/einfach klick)
     resetClick() {
-        this.clickCount = 0;
-        this.clickTimeout = null;
+      this.clickCount = 0;
+      this.clickTimeout = null;
     },
 
 
     //prüft den eingegebenen Speichername und aktiviert den button nur bei korrekter Eingabe
     isValidSaveName() {
-    return this.saveName.trim().length > 0;
+      return this.saveName.trim().length > 0;
     },
-  
-},
 
-setup() {
-  const dotsStore = useDotsStore();
-  const shoppingcartStore = useShoppingcartStore();
-  const AllCats = ref([]);
-  const AllPerlObjects = ref([]);
-  const dataLoaded = ref(false);
-  const dots = ref([]);
-  const counter = ref(0);
-  const length = ref(0);
-  const completMsg = ref("")
-  const activeUser = ref(false);
+  },
 
+  setup() {
+    const dotsStore = useDotsStore();
+    const shoppingcartStore = useShoppingcartStore();
+    const AllCats = ref([]);
+    const AllPerlObjects = ref([]);
+    const dataLoaded = ref(false);
+    const dots = ref([]);
+    const length = ref(0);
+    const completMsg = ref("")
+    const errorMsg = ref("");
+    const activeUser = ref(false);
+    const selectedMaxLength = ref(10)
+
+    const updateLength = async (length_) => {
+      if (length.value < selectedMaxLength.value) {
+        dotsStore.updateLength(Number(length_));
+      }
+      else {
+        selectedMaxLength.value = dotsStore.length;
+        errorMsg.value = "Kette zu lang. Bitte entferne zuerst ein paar Perlen";
+
+      }
+
+
+    };
 
 
     // Funktion, die uniqueNamesArray zurückgibt
@@ -370,31 +431,30 @@ setup() {
     };
 
     const totalCost = async (dots) => {
-  // Berechnet die Gesamtkosten und stellt sicher, dass das Ergebnis eine Zahl ist
-  const cost = dots.reduce((total, dot) => total + dot.cost, 0);
-  return Number(cost.toFixed(2)); // Verwendet Number, um sicherzustellen, dass es sich um eine Zahl handelt
-}
+      // Berechnet die Gesamtkosten und stellt sicher, dass das Ergebnis eine Zahl ist
+      const cost = 10 + dots.reduce((total, dot) => total + dot.cost, 0);
+      return Number(cost.toFixed(2)); // Verwendet Number, um sicherzustellen, dass es sich um eine Zahl handelt
+    }
 
     //speichert dots im warenkorb
     const addAllDotsToCart = async (input) => {
-      if(input.length != 0){
-      const cost = await totalCost(input); // Wartet auf das Ergebnis von totalCost
-      shoppingcartStore.addItemWithValidation({
-      costItem: cost,
-      allDots: input,
-      description: 'customized',
-      });
+      if (input.length != 0) {
+        const cost = await totalCost(input); // Wartet auf das Ergebnis von totalCost
+        shoppingcartStore.addItemWithValidation({
+          length: selectedMaxLength.value,
+          costItem: cost,
+          allDots: input,
+          description: 'Personalisierte Kette',
+        });
 
-      completMsg.value = "Kette zum Warenkorb hinzugefügt!";
+        completMsg.value = "Kette zum Warenkorb hinzugefügt!";
       }
-      
+
     };
 
-      //updatet die counter Variable -> zum berechnen der aktuellen Kettenlänge
-      const updateCounter = async () => {
-        counter.value = dots.value.reduce((total, dot) => total + dot.length, 0);
-
-        length.value = counter.value;
+    //updatet die counter Variable -> zum berechnen der aktuellen Kettenlänge
+    const updateChainLength = async () => {
+      length.value = dots.value.reduce((total, dot) => total + dot.length, 0);
     };
 
     // Funktion, die imagesArray zurückgibt
@@ -418,11 +478,13 @@ setup() {
 
     //hollt benötigte Daten von firestore
     const fetchDataFromFirestore = async () => {
-        AllCats.value = await getUniqueNamesArray();
-        AllPerlObjects.value = await getImagesArray(); 
-        dataLoaded.value = true;
-        dots.value = dotsStore.dots
-        updateCounter()
+      AllCats.value = await getUniqueNamesArray();
+      AllPerlObjects.value = await getImagesArray();
+      dataLoaded.value = true;
+      dots.value = dotsStore.dots
+      selectedMaxLength.value = dotsStore.length
+      updateChainLength()
+      console.log("lala:   " + dotsStore.length)
 
     };
 
@@ -435,72 +497,110 @@ setup() {
       });
 
       fetchDataFromFirestore();
-      
+
     });
-  
+
     return {
-        AllCats,
-        AllPerlObjects, 
-        dataLoaded,
-        dots,      
-        updateCounter,
-        length,
-        counter,
-        addAllDotsToCart,
-        completMsg,
-        activeUser
+      AllCats,
+      AllPerlObjects,
+      dataLoaded,
+      dots,
+      updateChainLength,
+      length,
+      addAllDotsToCart,
+      completMsg,
+      activeUser,
+      selectedMaxLength,
+      updateLength,
+      errorMsg
 
     };
-},
+  },
 
 };
 
 </script>
   
 <style scoped>
-.frame {
+.buttonClass {
+  /* Abgerundete Ecken */
+  font-size: medium;
+  height: 30px;
+}
+
+.button-left {
+  width: 50%;
+  height: 20px;
+}
+
+.button-rigth {
+  width: 50%;
+  height: 20px;
+  text-align: right;
+}
+
+.button-row-top {
   width: 100%;
-  padding: 10px 0;
-  border: 2px solid #000;
+  height: auto;
+  min-height: 30px;
+  display: flex;
+}
+
+.frame {
+  width: auto;
+  padding-top: 15px;
   box-sizing: border-box;
   overflow: auto;
   white-space: nowrap;
   display: flex;
+  border: 1px solid black;
+  border-radius: 5px;
 }
+
 .dot-container {
   display: flex;
-  align-items: center;
   justify-content: center;
-  height: 40px;
-  width: 100%;
 }
+
 .categories-container {
   display: flex;
   margin-top: 10px;
   min-height: 200px;
   border-radius: 4px;
-  border: 2px solid #000;
+  border: 1px solid #000;
 
 }
+
 .categories-buttons-container {
   display: flex;
   flex-direction: column;
   width: 20%;
+  margin: 8px;
+  min-height: 215px;
+  justify-content: center;
 }
+
 .perlen-button-container {
   flex: 1;
   display: flex;
   flex-direction: column;
-  border: 0.5px solid black;
+  border: 1px solid black;
   border-radius: 4px;
   margin: 8px;
+  min-height: 215px;
 
 }
+
+.bold {
+  font-weight: bold;
+}
+
 .perlen-button-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
 }
+
 .perlen-button {
   margin: 5px;
   background-color: white;
@@ -512,6 +612,7 @@ setup() {
   text-align: center;
 
 }
+
 .cat {
   background-color: white;
   border: none;
@@ -519,75 +620,118 @@ setup() {
   height: 40px;
   align-items: center;
   justify-content: center;
-  font-size: large; 
+  font-size: large;
 
 }
+
 .button {
-  border: 2px solid black;
+  border: 1px solid black;
   background-color: white;
-  border-radius: 5px; /* Abgerundete Ecken */
-  font-size: large; 
+  border-radius: 5px;
+  /* Abgerundete Ecken */
+  font-size: large;
 }
+
+
 
 .button-row {
   display: flex;
   justify-content: space-between;
+  /* Adjust this to 'start' to align items to the start of the container */
   margin-top: 20px;
 }
 
+.button-row .button {
+  margin-right: 5px;
+  /* Add a small margin to the right of each button */
+  height: 35px;
+
+}
+
 .input {
-  font-size: medium; 
+  font-size: medium;
   border: none;
   text-align: center;
   min-height: 25px;
 }
-.editor{
+
+.editor {
   padding: 15px;
 
 }
 
-.cat-container{
+.cat-container {
   margin: 8px;
   border-radius: 4px;
   text-align: center;
-  border: 0.5px solid black;
+  border: 1px solid black;
 }
 
 input:focus {
-    outline: none;
-    box-shadow: none;
+  outline: none;
+  box-shadow: none;
 }
 
 .error-msg {
-  color: red; /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
-  font-size: 16px; /* Ändern Sie die Schriftgröße nach Bedarf */
-  font-weight: bold; /* Fett gedruckte Schrift für Betonung */
-  padding: 10px; /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
-  border: 1px solid red; /* Fügen Sie einen dünnen Rahmen hinzu */
-  border-radius: 5px; /* Runde die Ecken des Rahmens ab */
-  background-color: #f0f8ff; /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
-  margin-top: 10px; /* Fügen Sie etwas Abstand nach oben hinzu */
-  text-align: center; /* Zentrieren Sie den Text */
+  color: red;
+  /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
+  font-size: 16px;
+  /* Ändern Sie die Schriftgröße nach Bedarf */
+  font-weight: bold;
+  /* Fett gedruckte Schrift für Betonung */
+  padding: 10px;
+  /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
+  border: 1px solid red;
+  /* Fügen Sie einen dünnen Rahmen hinzu */
+  border-radius: 5px;
+  /* Runde die Ecken des Rahmens ab */
+  background-color: #f0f8ff;
+  /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
+  margin-top: 10px;
+  /* Fügen Sie etwas Abstand nach oben hinzu */
+  text-align: center;
+  /* Zentrieren Sie den Text */
+}
+
+.cat-container-bold {
+  margin: 8px;
+  border-radius: 4px;
+  text-align: center;
+  border: 2px solid black;
 }
 
 .complet-msg {
-  color: green; /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
-  font-size: 16px; /* Ändern Sie die Schriftgröße nach Bedarf */
-  font-weight: bold; /* Fett gedruckte Schrift für Betonung */
-  padding: 10px; /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
-  border: 1px solid green; /* Fügen Sie einen dünnen Rahmen hinzu */
-  border-radius: 5px; /* Runde die Ecken des Rahmens ab */
-  background-color: #f0f8ff; /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
-  margin-top: 10px; /* Fügen Sie etwas Abstand nach oben hinzu */
-  text-align: center; /* Zentrieren Sie den Text */
+  color: green;
+  /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
+  font-size: 16px;
+  /* Ändern Sie die Schriftgröße nach Bedarf */
+  font-weight: bold;
+  /* Fett gedruckte Schrift für Betonung */
+  padding: 10px;
+  /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
+  border: 1px solid green;
+  /* Fügen Sie einen dünnen Rahmen hinzu */
+  border-radius: 5px;
+  /* Runde die Ecken des Rahmens ab */
+  background-color: #f0f8ff;
+  /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
+  margin-top: 10px;
+  /* Fügen Sie etwas Abstand nach oben hinzu */
+  text-align: center;
+  /* Zentrieren Sie den Text */
 }
 
 #max-length-select {
-  font-size: medium;  /* Schriftgröße */
-  margin: 5px;  /* Außenabstand */
-  background-color: white;  /* Hintergrundfarbe */
-  box-sizing: border-box;  /* Box-Modell */
-  text-align: center;  /* Textausrichtung */
+  font-size: medium;
+  /* Schriftgröße */
+  margin: 5px;
+  /* Außenabstand */
+  background-color: white;
+  /* Hintergrundfarbe */
+  box-sizing: border-box;
+  /* Box-Modell */
+  text-align: center;
+  /* Textausrichtung */
   outline: none;
   box-shadow: none;
   border: none;
@@ -595,9 +739,12 @@ input:focus {
 }
 
 #max-length-select {
-  -webkit-appearance: none;  /* Entfernt die Standard-Darstellung in WebKit-Browsern */
-  -moz-appearance: none;  /* Entfernt die Standard-Darstellung in Mozilla-Browsern */
-  appearance: none;  /* Entfernt die Standard-Darstellung */
+  -webkit-appearance: none;
+  /* Entfernt die Standard-Darstellung in WebKit-Browsern */
+  -moz-appearance: none;
+  /* Entfernt die Standard-Darstellung in Mozilla-Browsern */
+  appearance: none;
+  /* Entfernt die Standard-Darstellung */
 }
 
 /* Stil für das Pfeilsymbol, falls gewünscht */
@@ -606,11 +753,107 @@ input:focus {
 }
 
 span {
-  font-family: Arial, sans-serif;  /* Beispiel für eine globale Schriftart */
+  font-family: Arial, sans-serif;
+  /* Beispiel für eine globale Schriftart */
   font-size: large;
   margin-left: 6px;
 }
 
+.leftbutton {
+  display: flex;
+  /* This will make the buttons inside these divs to be in-line */
 
+}
 
+.select:focus {
+  outline: none;
+}
+
+.buttonClass {
+  border: 1px solid black;
+  background-color: white;
+  border-radius: 5px;
+  /* Abgerundete Ecken */
+  font-size: medium;
+  height: 30px;
+}
+
+.button-left {
+  width: 50%;
+  height: 20px;
+}
+
+.button-rigth {
+  width: 50%;
+  height: 20px;
+  text-align: right;
+}
+
+.button-row-top {
+  width: 100%;
+  height: auto;
+  min-height: 30px;
+  display: flex;
+  margin-top: 10px;
+}
+
+.select {
+  background-color: white;
+  /* Weißer Hintergrund */
+  color: black;
+  /* Schwarzer Text */
+  border: none;
+  /* Kein Rand */
+  appearance: none;
+  /* Standard-Browser-Styling entfernen */
+  -webkit-appearance: none;
+  /* Speziell für WebKit-Browser */
+  -moz-appearance: none;
+  /* Speziell für Mozilla-Browser */
+  font-family: Times New Roman, serif;
+  font-size: medium;
+}
+
+body {
+  font-family: Times New Roman, serif;
+  /* Standard-Schriftart */
+  font-size: 16px;
+  /* Standard-Schriftgröße */
+}
+
+button {
+  font-family: inherit;
+  /* Erbt die Schriftart des Elternelements */
+  font-size: inherit;
+  /* Erbt die Schriftgröße des Elternelements */
+}
+
+select {
+  font-family: inherit;
+  /* Erbt die Schriftart des Elternelements */
+  font-size: inherit;
+  /* Erbt die Schriftgröße des Elternelements */
+}
+
+.select::placeholder {
+  /* Beispiel-Stile für den Placeholder */
+  color: gray;
+
+  font-family: inherit;
+  font-size: inherit;
+  text-align: center;
+
+}
+
+.dotContainerMain {
+  border: 1px solid #000;
+  border-radius: 4px;
+  height: 70px;
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+  align-items: center;
+  width: 100%;
+  margin-top: 25px;
+}
 </style>

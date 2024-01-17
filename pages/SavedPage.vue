@@ -1,48 +1,52 @@
 <template>
   <div>
-    <h1>Saved</h1>
+
+    <h1 style="text-align: center;">Gespeicherte Ketten</h1>
+
+    <div v-if="!activeUser" style="text-align: center;">
+      <p>Bitte anmelden</p>
+
+      <button @click="opendLogin()" class="button">Hier gehts zum Anmelden!</button>
+    </div>
+
+    <div v-if="activeUser">
+
+
 
       <div v-if="completMsg">
         <p class="complet-msg">{{ completMsg }}</p>
       </div>
 
-    <table class="invisible-table">
-      <thead>
-        <tr>
-          <th :style="{ width: '15%' }">Name</th>
-          <th :style="{ width: '10%' }"></th>
-          <th :style="{ width: '10%' }"></th>
-          <th :style="{ width: '65%' }">Vorschau</th>
-        </tr>
-      </thead>
-    </table>
-    <div :style="{ height: '15px' }"></div>
+      <div v-for="(chainInfo, index) in allChainsFromUserId" :key="index" class="itemContainer" style="display: flex;">
 
-    <table v-for="(chainInfo, index) in allChainsFromUserId" :key="index" class="invisible-table">
-      <tbody class="savedItem">
-        <tr>
-          <td :style="{ width: '15%'}">{{ chainInfo.name }}</td>
-          <td :style="{ width: '8%' }"><button class="button" @click="deleteCustomKetteById(chainInfo.id)">Löschen</button></td>
-          <td :style="{ width: '12%' }"><button class="button" @click="addAllDotsToCart(chainInfo.dots)">In Warenkorb</button></td>
-          <td :style="{ width: '65%' }">
-            <div class="dot-container" @click="openEditor(chainInfo.dots)">
-              <div v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex">
-                <div>
-                  <img :src="`/images/${dot.image}`" alt="Mein Bild" />
-                </div>
-              </div>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-      <div :style="{ height: '10px' }"></div>
-    </table>
+
+        <div class="cartItem" style="width: auto;">
+          <div style="margin-bottom: 5px; margin-top: -5px;">
+            Name: {{ chainInfo.name }}
+          </div>
+          <div style=" display: flex;">
+            <button style="margin-left: 5px;" class="button" @click="deleteCustomKetteById(chainInfo.id)">Löschen</button>
+            <div style="width: 5px;"></div>
+            <button class="button" @click="addAllDotsToCart(chainInfo)">Warenkorb</button>
+          </div>
+        </div>
+
+
+        <div class="image-container" @click="openEditor(chainInfo.dots, chainInfo.length)">
+          <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/${dot.image}`" alt="Mein Bild"
+            :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+        </div>
+
+
+      </div>
+
+    </div>
   </div>
 </template>
 
   
   
-  <script>
+<script>
 import { ref, onMounted } from 'vue';
 import { collection, query, where, getDocs, doc, deleteDoc } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
@@ -55,23 +59,23 @@ import { auth, firebaseFirestore } from '~/plugins/firebase';
 
 export default {
   data() {
-        return {
-            completMsg: "",
-        }
-    },
+    return {
+      completMsg: "",
+    }
+  },
 
   watch: {
     // Watcher für das dots-Array
-  
+
     completMsg: {
       deep: true,
       handler() {
-       setTimeout(() => {
-        this.completMsg = "";
-      }, 5000); 
+        setTimeout(() => {
+          this.completMsg = "";
+        }, 5000);
+      }
     }
-    }
-    
+
   },
 
   setup() {
@@ -123,19 +127,24 @@ export default {
     };
 
     //öffnet Editor und übergibt Kette
-    const openEditor = async (dots) => {
-      dotsStore.setDots(dots);
+    const openEditor = async (dots, length) => {
+      dotsStore.setDots(dots, length);
       router.push({ path: `/EditorPage` });
 
     };
 
+    const opendLogin = async () => {
+      router.push({ path: `/LogInPage` });
+
+    }
+
     const addAllDotsToCart = async (input) => {
-      let cost = await input.reduce((total, dot) => total + dot.cost, 0);
-      cost = parseFloat(cost.toFixed(2)); // Rundet auf zwei Nachkommastellen und konvertiert zurück in eine Zahl
+      console.log(input.cost.toFixed(2))
       shoppingcartStore.addItemWithValidation({
-      costItem: cost,
-      allDots: input,
-      description: 'customized',
+        length: input.length,
+        costItem: input.cost,
+        allDots: input.dots,
+        description: 'Personalisierte Kette',
       });
       completMsg.value = "Kette zum Warenkorb hinzugefügt!";
       console.log(completMsg.value)
@@ -150,13 +159,13 @@ export default {
 
     onMounted(() => {
       onAuthStateChanged(auth, (user) => {
-        
+
         activeUser.value = user;
 
-        if (!!activeUser.value){
+        if (!!activeUser.value) {
           fetchDataFromFirestore(activeUser.value.uid)
         }
-        else{
+        else {
           allChainsFromUserId.value = ""
           console.log("Bitte einloggen")
         }
@@ -170,24 +179,18 @@ export default {
       openEditor,
       addAllDotsToCart,
       completMsg,
-      activeUser
+      activeUser,
+      opendLogin
     };
   },
 };
 </script>
 
 <style scoped>
-.dot-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 40px;
-  width: 100%;
-}
-
 .savedItem {
   border: 2px solid black;
-  border-radius: 5px; /* Abgerundete Ecken */
+  border-radius: 5px;
+  /* Abgerundete Ecken */
 }
 
 .invisible-table {
@@ -204,30 +207,116 @@ export default {
 }
 
 .button {
+  font-family: Times New Roman, serif;
+
   font-size: small;
   border: 2px solid black;
   background-color: white;
-  border-radius: 5px; /* Abgerundete Ecken */
+  border-radius: 5px;
+  /* Abgerundete Ecken */
+}
+
+.cartItem {
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.cartItemContent {
+  display: flex;
+  justify-content: space-between;
+}
+
+.dot-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  /* verhindert, dass die Elemente umgebrochen werden */
+
+
 }
 
 .invisible-table td {
   padding: 10px;
   text-align: center;
-  font-size: 20px; /* Erhöhte Schriftgröße */
+  font-size: 20px;
+  /* Erhöhte Schriftgröße */
   color: black;
   font-family: 'Nunito', sans-serif;
 }
 
 .complet-msg {
-  color: green; /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
-  font-size: 16px; /* Ändern Sie die Schriftgröße nach Bedarf */
-  font-weight: bold; /* Fett gedruckte Schrift für Betonung */
-  padding: 10px; /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
-  border: 1px solid green; /* Fügen Sie einen dünnen Rahmen hinzu */
-  border-radius: 5px; /* Runde die Ecken des Rahmens ab */
-  background-color: #f0f8ff; /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
-  margin-top: 10px; /* Fügen Sie etwas Abstand nach oben hinzu */
-  text-align: center; /* Zentrieren Sie den Text */
+  color: green;
+  /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
+  font-size: 16px;
+  /* Ändern Sie die Schriftgröße nach Bedarf */
+  font-weight: bold;
+  /* Fett gedruckte Schrift für Betonung */
+  padding: 10px;
+  /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
+  border: 1px solid green;
+  /* Fügen Sie einen dünnen Rahmen hinzu */
+  border-radius: 5px;
+  /* Runde die Ecken des Rahmens ab */
+  background-color: #f0f8ff;
+  /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
+  margin-top: 10px;
+  /* Fügen Sie etwas Abstand nach oben hinzu */
+  text-align: center;
+  /* Zentrieren Sie den Text */
+}
+
+.frame {
+  width: auto;
+  padding: 10px 0;
+  box-sizing: border-box;
+  overflow: auto;
+  white-space: nowrap;
+  display: flex;
+  margin-left: 10px;
+  margin-right: 15px;
+  min-height: 100px;
+  justify-content: center;
+  text-align: center;
+}
+
+.itemContainer {
+  margin-top: 38px;
+  border: 2px solid black;
+  border-radius: 4px;
+  /* Abgerundete Ecken */
+  min-height: 90px;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.image-container {
+  display: flex;
+  /* Verwendet Flexbox */
+  flex-wrap: nowrap;
+  /* Verhindert das Umbrechen der Elemente */
+  overflow-x: auto;
+  /* Fügt eine horizontale Scrollbar hinzu, wenn nötig */
+  width: 90%;
+  /* Setzt die Breite des Containers */
+  /* Optional: Abstand und Padding */
+  margin: auto;
+  /* Zentriert den Container */
+  /* Innerer Abstand */
+  margin-left: 10px;
+  height: auto;
+  align-items: center;
+}
+
+.image-container img {
+  flex: 0 0 auto;
+  /* Verhindert, dass die Bilder gestreckt oder gestaucht werden */
+  /* Optional: Weitere Stile für die Bilder */
+  margin-right: 0px;
+  /* Abstand zwischen den Bildern */
+  margin-bottom: 5px;
 }
 </style>
 

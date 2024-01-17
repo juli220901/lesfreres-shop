@@ -1,22 +1,41 @@
 <template>
     <div>
-        <h1 class="center">Einkaufswagen</h1>
-            <!-- Iteration über die einzelnen Kosten der Items und somit über alle Items im Warenkorb -->
-            <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="cartItem">
-                <div class="cartItemContent">
-                    <div class="category">Kategorie: {{ item.description }}</div>
-                    <div class="price">Preis: {{ item.costItem }}€</div>
-                    <div class="itemNumber">Nr: {{ index + 1 }}</div>
-                    <div>
-                        <button class="btn" :style="{'margin-right': '10px'}" @click="removeCostItemAtIndex(index)">Löschen</button>
-                        <button class="btn" @click="openEditor(index)">Bearbeiten</button>
-                    </div>
+        <h1 class="center">Warenkorb</h1>
+        <!-- Iteration über die einzelnen Kosten der Items und somit über alle Items im Warenkorb -->
+        <div style="margin-top: 100px; margin-bottom: 150px;" v-if="shoppingcartStore.totalCost === 0">
+            <p style="text-align: center;">Ihr warenkorb ist leer.</p>
+        </div>
 
+        <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="itemContainer" style="display: flex;">
+
+
+            <div class="cartItem" style="width: auto;">
+                <div style="margin-bottom: 5px; margin-top: -5px;">
+                    Preis: {{ item.costItem }}€
+                </div>
+                <div style=" display: flex;">
+                    <button style="margin-left: 5px;" class="button" @click="removeCostItemAtIndex(index)">Löschen</button>
+                    <div style="width: 5px;"></div>
+                    <button class="button" @click="openEditor(index)">Bearbeiten</button>
                 </div>
             </div>
+
+
+            <div class="image-container">
+                <img v-for=" (dot, dotIndex) in item.allDots" :key="dotIndex" :src="`/images/${dot.image}`" alt="Mein Bild"
+                    :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+            </div>
+
+
+        </div>
+
+
+
+
+
         <h3 class="center">Gesamtkosten: {{ shoppingcartStore.totalCost.toFixed(2) }}€</h3>
 
-        <div class="paymantBox">
+        <div class="paymantBox" v-if="shoppingcartStore.totalCost != 0">
             <div class="paymantBoxData">
                 <div id="paypal-button-container"></div>
             </div>
@@ -38,10 +57,6 @@ import { auth, firebaseFirestore } from '~/plugins/firebase';
 
 export default {
 
-    methods: {
-        
-    },  
-        
 
     setup() {
         const router = useRouter(); // Erhalte die router-Instanz
@@ -51,15 +66,16 @@ export default {
         const activeUser = ref(false);
 
 
-        const saveOrder = async (paypalDetails) => {
-        // erstellt ein Object einer Kette
-        let user; // Definieren Sie 'user' außerhalb des if-Blocks
+        const saveOrder = async (paypalDetails, items) => {
+            // erstellt ein Object einer Kette
+            let user; // Definieren Sie 'user' außerhalb des if-Blocks
+            console.log("shoppingcartStore.itmes   " + items)
 
 
-            if(!!activeUser.value){
+            if (!!activeUser.value) {
                 console.log("in")
                 user = await activeUser.value.uid
-            } else{
+            } else {
                 console.log("in")
                 user = "noUser"
             }
@@ -68,9 +84,13 @@ export default {
             const myObject = {
                 processed: "no",
                 userId: user,
-                item: shoppingcartStore.items,
+                item: items,
                 paypalDetails: paypalDetails,
             };
+
+            shoppingcartStore.setPurchaseDetails(myObject)
+
+            console.log("shoppingcartStore.itmes   " + shoppingcartStore.items)
 
             // Verweisen Sie auf die gewünschte Sammlung in Ihrer Firestore-Datenbank
             const collectionRef = collection(firebaseFirestore, 'orders'); // Ersetzen Sie 'IhreSammlung' durch den tatsächlichen Namen Ihrer Sammlung
@@ -93,7 +113,7 @@ export default {
         const openEditor = async (index) => {
             console.log(index)
             console.log(shoppingcartStore.items[index].allDots)
-            dotsStore.setDots(shoppingcartStore.items[index].allDots);
+            dotsStore.setDots(shoppingcartStore.items[index].allDots, shoppingcartStore.items[index].length);
             router.push({ path: `/EditorPage` });
         };
 
@@ -109,43 +129,45 @@ export default {
 
         onMounted(() => {
 
-        onAuthStateChanged(auth, (user) => {
-            activeUser.value = user;
-        });
+            onAuthStateChanged(auth, (user) => {
+                activeUser.value = user;
+            });
 
-        if (window.paypal) {
-            window.paypal.Buttons({
-            createOrder: (data, actions) => {
-                return actions.order.create({
-                purchase_units: [{
-                    amount: {
-                    value: price.value.toFixed(2) // Verwendung des festgelegten Preises
+            if (window.paypal && shoppingcartStore.totalCost != 0) {
+                window.paypal.Buttons({
+                    createOrder: (data, actions) => {
+                        return actions.order.create({
+                            purchase_units: [{
+                                amount: {
+                                    value: price.value.toFixed(2) // Verwendung des festgelegten Preises
+                                }
+                            }]
+                        });
+                    },
+                    onApprove: (data, actions) => {
+                        return actions.order.capture().then((details) => {
+
+                            // Logik für erfolgreiche Zahlung
+                            console.log("Zahlungsdetails:", details);
+                            saveOrder(details, shoppingcartStore.items)
+                            console.log(typeof details)
+
+                            shoppingcartStore.removeAllItems()
+                            router.push('/PurchaseSuccesfullPage');
+
+
+                            //auf bestätigungsseite schicken (mit orderID)
+
+
+                        });
+                    },
+                    onError: (err) => {
+                        console.error("PayPal-Zahlungsfehler", err);
+                        alert("Ein Fehler ist aufgetreten: " + err.message);
+                        // Weitere Fehlerbehandlungslogik hier
                     }
-                }]
-                });
-            },
-            onApprove: (data, actions) => {
-                return actions.order.capture().then((details) => {
-                
-                // Logik für erfolgreiche Zahlung
-                console.log("Zahlungsdetails:", details);
-                saveOrder(details)
-                shoppingcartStore.removeAllItems()
-                router.push('/PurchaseSuccesfullPage');
-
-
-                //auf bestätigungsseite schicken (mit orderID)
-
-
-                });
-            },
-            onError: (err) => {
-                console.error("PayPal-Zahlungsfehler", err);
-                alert("Ein Fehler ist aufgetreten: " + err.message);
-                // Weitere Fehlerbehandlungslogik hier
+                }).render('#paypal-button-container');
             }
-            }).render('#paypal-button-container');
-        }
         });
 
 
@@ -164,41 +186,100 @@ export default {
 </script>
 
 <style scoped>
-.cartItem {
-  border: 2px solid black;
-  margin-bottom: 10px;
-  padding: 10px;
-  border-radius: 4px; /* Abgerundete Ecken */
-}
-
 .cartItemContent {
-  display: flex;
-  justify-content: space-between;
+    display: flex;
+    justify-content: space-between;
 }
 
 .itemImage {
-  max-width: 100px; /* Adjust the max-width as needed */
+    max-width: 100px;
+    /* Adjust the max-width as needed */
 }
 
-.btn{
-  border: solid 2px black;
-  background-color: white;
-  border-radius: 4px; /* Abgerundete Ecken */
+.btn {
+    border: solid 2px black;
+    background-color: white;
+    border-radius: 4px;
+    /* Abgerundete Ecken */
 }
 
 .paymantBox {
     display: flex;
-    justify-content: center; /* Zentriert den Inhalt horizontal */
+    justify-content: center;
+    /* Zentriert den Inhalt horizontal */
     width: 100%;
 }
 
 .paymantBoxData {
     display: flex;
-    justify-content: center; /* Zentriert den Inhalt horizontal */
-    width: 100%; /* Stellt sicher, dass der Container die volle Breite einnimmt */
+    justify-content: center;
+    /* Zentriert den Inhalt horizontal */
+    width: 100%;
+    /* Stellt sicher, dass der Container die volle Breite einnimmt */
 }
 
-.center{
+.center {
     text-align: center;
+}
+
+.dot-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.frame {
+    width: auto;
+    padding: 10px 0;
+    box-sizing: border-box;
+    overflow: auto;
+    white-space: nowrap;
+    display: flex;
+    margin-left: 10px;
+    margin-right: 15px;
+}
+
+.itemContainer {
+    margin-top: 38px;
+    border: 2px solid black;
+    border-radius: 4px;
+    /* Abgerundete Ecken */
+    min-height: 90px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+
+.cartItem {
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.button {
+    font-size: small;
+    border: 2px solid black;
+    background-color: white;
+    border-radius: 5px;
+    /* Abgerundete Ecken */
+}
+
+.image-container {
+    display: flex;
+    /* Verwendet Flexbox */
+    flex-wrap: nowrap;
+    /* Verhindert das Umbrechen der Elemente */
+    overflow-x: auto;
+    /* Fügt eine horizontale Scrollbar hinzu, wenn nötig */
+    width: 90%;
+    /* Setzt die Breite des Containers */
+    /* Optional: Abstand und Padding */
+    margin: auto;
+    /* Zentriert den Container */
+    /* Innerer Abstand */
+    margin-left: 10px;
+    height: auto;
+    align-items: center;
 }
 </style>
