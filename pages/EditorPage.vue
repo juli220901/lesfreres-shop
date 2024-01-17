@@ -1,7 +1,37 @@
 <template>
   <div class="editor">
     <h1 style="text-align: center;">Editor</h1>
-    <div style="min-height: 70px;" class="frame">
+    <div class="button-row-top" style="margin-bottom: 15px;">
+      <div class="button-row-top">
+        <div class="button-left">
+          <button class="buttonClass" style="margin-right: 10px;">Perlen pro klick:
+            <select class="select" v-model="dotAmount">
+              <option class="select" v-for="number in 10" :key="number" :value="number">{{ number }}</option>
+            </select>
+          </button>
+          <button class="buttonClass" @click="toggleButton">{{ buttonText }}</button>
+        </div>
+
+        <div class="button-rigth">
+          <button class="buttonClass">
+            Länge:
+
+            <select class="select" v-model="selectedMaxLength">
+              <option class="select" value="10"><span>10cm</span></option>
+              <option class="select" value="12"><span>12cm</span></option>
+              <option class="select" value="14"><span>14cm</span></option>
+            </select>
+          </button>
+
+          <button @click="deleteAll()" class="buttonClass" style="margin-left: 10px; margin-right: opx;">Alles
+            löschen</button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div style="min-height: 80px; width: 100%; margin-bottom: 15px;" class="frame">
       <div class="dot-container">
         <div class="dot-container">
           <div v-for="(dot, index) in dots" :key="index" @dblclick="handleDoubleClick(index, dot)"
@@ -17,11 +47,12 @@
       </div>
     </div>
 
+
     <div class="categories-container">
       <div class="categories-buttons-container">
         <div v-for="(cat, index) in AllCats" :key="index" class="cat-container">
           <div @click="toggleBoom(cat)">
-            <button class="cat">{{ cat }}</button>
+            <button :class="{ 'bold': cat === activeCategorie, 'cat': true }">{{ cat }}</button>
           </div>
         </div>
       </div>
@@ -62,48 +93,15 @@
       </table>
     </div>
 
-    <div class="button-row">
-      <div class="leftbutton">
-        <div>
-          <button class="button" @click="deleteAll()">Alles Löschen</button>
-        </div>
-        <div>
-          <div class="button" style="min-height: 25px;">
-            <span>Anzahl der Perlen pro Klick: </span>
-            <select id="max-length-select" v-model="dotAmount">
-              <option v-for="number in 10" :key="number" :value="number">{{ number }}</option>
-
-            </select>
-          </div>
-        </div>
-        <div>
-          <button class="button" @click="toggleButton">{{ buttonText }}</button>
-        </div>
-      </div>
-      <div></div>
-      <div>
-        <button class="button" @click="addAllDotsToCart(dots)">In den Warenkorb</button>
-      </div>
+    <div style="text-align: center;">
+      <button class="buttonClass" @click="saveKetteFirestore" :disabled="!isValidSaveName"> Speichern
+        <input style="text-align: center;" class="select" v-model="saveName" :maxlength="10" placeholder="Name der Kette"
+          @keyup.enter="saveKetteFirestore" />
+      </button>
     </div>
 
-    <div class="button-row">
-      <div>
-        <div class="button" style="min-height: 25px;">
-          <span>Max. Länge:</span>
-          <select id="max-length-select" v-model="selectedMaxLength">
-            <option value="10"><span>10cm</span></option>
-            <option value="12"><span>12cm</span></option>
-            <option value="14"><span>14cm</span></option>
-          </select>
-        </div>
-      </div>
-      <div></div>
-      <div>
-        <button class="button" @click="saveKetteFirestore" :disabled="!isValidSaveName"> Speichern
-          <input class="input" v-model="saveName" :maxlength="10" placeholder="Name der Kette"
-            @keyup.enter="saveKetteFirestore" />
-        </button>
-      </div>
+    <div style="text-align: center; margin-top: 15px;">
+      <button class="buttonClass" @click="addAllDotsToCart(dots)">In den Warenkorb</button>
     </div>
 
 
@@ -497,20 +495,43 @@ export default {
 </script>
   
 <style scoped>
+.buttonClass {
+  /* Abgerundete Ecken */
+  font-size: medium;
+  height: 30px;
+}
+
+.button-left {
+  width: 50%;
+  height: 20px;
+}
+
+.button-rigth {
+  width: 50%;
+  height: 20px;
+  text-align: right;
+}
+
+.button-row-top {
+  width: 100%;
+  height: auto;
+  min-height: 30px;
+  display: flex;
+}
+
 .frame {
   width: auto;
-  padding: 10px 0;
+  padding-top: 15px;
   box-sizing: border-box;
   overflow: auto;
   white-space: nowrap;
   display: flex;
-  margin-left: 10px;
-  margin-right: 15px;
+  border: 1px solid black;
+  border-radius: 5px;
 }
 
 .dot-container {
   display: flex;
-  align-items: center;
   justify-content: center;
 }
 
@@ -519,7 +540,7 @@ export default {
   margin-top: 10px;
   min-height: 200px;
   border-radius: 4px;
-  border: 2px solid #000;
+  border: 1px solid #000;
 
 }
 
@@ -533,10 +554,14 @@ export default {
   flex: 1;
   display: flex;
   flex-direction: column;
-  border: 0.5px solid black;
+  border: 1px solid black;
   border-radius: 4px;
   margin: 8px;
 
+}
+
+.bold {
+  font-weight: bold;
 }
 
 .perlen-button-row {
@@ -569,7 +594,7 @@ export default {
 }
 
 .button {
-  border: 2px solid black;
+  border: 1px solid black;
   background-color: white;
   border-radius: 5px;
   /* Abgerundete Ecken */
@@ -608,7 +633,7 @@ export default {
   margin: 8px;
   border-radius: 4px;
   text-align: center;
-  border: 0.5px solid black;
+  border: 1px solid black;
 }
 
 input:focus {
@@ -700,5 +725,95 @@ span {
   display: flex;
   /* This will make the buttons inside these divs to be in-line */
 
+}
+
+.select:focus {
+  outline: none;
+}
+
+.buttonClass {
+  border: 1px solid black;
+  background-color: white;
+  border-radius: 5px;
+  /* Abgerundete Ecken */
+  font-size: medium;
+  height: 30px;
+}
+
+.button-left {
+  width: 50%;
+  height: 20px;
+}
+
+.button-rigth {
+  width: 50%;
+  height: 20px;
+  text-align: right;
+}
+
+.button-row-top {
+  width: 100%;
+  height: auto;
+  min-height: 30px;
+  display: flex;
+  margin-top: 10px;
+}
+
+.select {
+  background-color: white;
+  /* Weißer Hintergrund */
+  color: black;
+  /* Schwarzer Text */
+  border: none;
+  /* Kein Rand */
+  appearance: none;
+  /* Standard-Browser-Styling entfernen */
+  -webkit-appearance: none;
+  /* Speziell für WebKit-Browser */
+  -moz-appearance: none;
+  /* Speziell für Mozilla-Browser */
+}
+
+body {
+  font-family: Times New Roman, serif;
+  /* Standard-Schriftart */
+  font-size: 16px;
+  /* Standard-Schriftgröße */
+}
+
+button {
+  font-family: inherit;
+  /* Erbt die Schriftart des Elternelements */
+  font-size: inherit;
+  /* Erbt die Schriftgröße des Elternelements */
+}
+
+select {
+  font-family: inherit;
+  /* Erbt die Schriftart des Elternelements */
+  font-size: inherit;
+  /* Erbt die Schriftgröße des Elternelements */
+}
+
+.select::placeholder {
+  /* Beispiel-Stile für den Placeholder */
+  color: gray;
+
+  font-family: inherit;
+  font-size: inherit;
+  text-align: center;
+
+}
+
+.dotContainerMain {
+  border: 1px solid #000;
+  border-radius: 4px;
+  height: 70px;
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+  align-items: center;
+  width: 100%;
+  margin-top: 25px;
 }
 </style>
