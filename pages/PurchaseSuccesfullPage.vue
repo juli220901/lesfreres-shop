@@ -15,26 +15,39 @@
                     }} €
                     </p>
                 </div>
-            </div>
 
+            </div>
         </div>
+        <div style="display: flex; margin-top: 25px; width: 100%; justify-content: center;">
+            <button @click="goToStart" class="button">Zur
+                Startseite</button>
+        </div>
+
+
     </div>
 </template>
 <script>
+import { useRouter } from 'vue-router'; // Importiere useRouter
 
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 export default {
 
     setup() {
+        const router = useRouter(); // Erhalte die router-Instanz
 
 
         const shoppingcartStore = useShoppingcartStore();
         const test = async () => {
             console.log(shoppingcartStore.purchaseDetails)
         }
+
+        const goToStart = async () => {
+            router.push({ path: `/` });
+        }
         return {
             test,
-            shoppingcartStore
+            shoppingcartStore,
+            goToStart
         }
     }
 }
@@ -73,5 +86,13 @@ export default {
     width: auto;
     justify-content: center;
     display: flex;
+}
+
+.button {
+    border: 2px solid black;
+    background-color: white;
+    border-radius: 5px;
+    /* Abgerundete Ecken */
+    font-size: large;
 }
 </style>
