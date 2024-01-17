@@ -1,5 +1,5 @@
 <template>
-  <div class="container">
+  <div class="containerLogIn">
     <div class="content" v-if="isLoggedIn">
       <div class="logged-in-message">
         <h1>Sie sind eingeloggt!</h1>
@@ -17,7 +17,8 @@
         <p v-if="errMsg">{{ errMsg }}</p>
         <p><button class="button" @click="login">Einloggen</button></p>
         <p><button class="button" @click="signInWithGoogle">Anmeldung via Google</button></p>
-        <p><button class="button"> <router-link to="/RegisterPage" class="link">Registrieren</router-link></button></p>
+        <p><button class="button"> <router-link to="/RegisterPage" class="link">Neu Registrieren</router-link></button>
+        </p>
         <button class="button" @click="handleSignOut" v-if="isLoggedIn">log out</button>
       </div>
     </div>
@@ -115,7 +116,7 @@ const handleSignOut = () => {
   /* Abgerundete Ecken */
 }
 
-.container {
+.containerLogIn {
   display: grid;
   place-items: center;
 }
