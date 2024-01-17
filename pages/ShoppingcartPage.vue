@@ -55,10 +55,6 @@ import { auth, firebaseFirestore } from '~/plugins/firebase';
 
 export default {
 
-    methods: {
-
-    },
-
 
     setup() {
         const router = useRouter(); // Erhalte die router-Instanz
@@ -68,9 +64,10 @@ export default {
         const activeUser = ref(false);
 
 
-        const saveOrder = async (paypalDetails) => {
+        const saveOrder = async (paypalDetails, items) => {
             // erstellt ein Object einer Kette
             let user; // Definieren Sie 'user' außerhalb des if-Blocks
+            console.log("shoppingcartStore.itmes   " + items)
 
 
             if (!!activeUser.value) {
@@ -85,9 +82,13 @@ export default {
             const myObject = {
                 processed: "no",
                 userId: user,
-                item: shoppingcartStore.items,
+                item: items,
                 paypalDetails: paypalDetails,
             };
+
+            shoppingcartStore.setPurchaseDetails(myObject)
+
+            console.log("shoppingcartStore.itmes   " + shoppingcartStore.items)
 
             // Verweisen Sie auf die gewünschte Sammlung in Ihrer Firestore-Datenbank
             const collectionRef = collection(firebaseFirestore, 'orders'); // Ersetzen Sie 'IhreSammlung' durch den tatsächlichen Namen Ihrer Sammlung
@@ -146,7 +147,9 @@ export default {
 
                             // Logik für erfolgreiche Zahlung
                             console.log("Zahlungsdetails:", details);
-                            saveOrder(details)
+                            saveOrder(details, shoppingcartStore.items)
+                            console.log(typeof details)
+
                             shoppingcartStore.removeAllItems()
                             router.push('/PurchaseSuccesfullPage');
 

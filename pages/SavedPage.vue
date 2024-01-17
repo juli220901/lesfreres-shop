@@ -137,7 +137,7 @@ export default {
         length: input.length,
         costItem: input.cost,
         allDots: input.dots,
-        description: 'customized',
+        description: 'Personalisierte Kette',
       });
       completMsg.value = "Kette zum Warenkorb hinzugefügt!";
       console.log(completMsg.value)

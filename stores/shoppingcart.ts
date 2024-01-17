@@ -7,6 +7,8 @@ type Item = {
   length: number;
 };
 
+type Details = any;
+
 type totalCost = number;
 
 export const useShoppingcartStore = defineStore({
@@ -14,9 +16,14 @@ export const useShoppingcartStore = defineStore({
   state: () => ({
     items: [] as Item[], // Array für jedes Element im Einkaufswagen
     totalCost: 0, // Variable für die Gesamtkosten
+    purchaseDetails: [] as Details[],
   }),
 
   actions: {
+    async setPurchaseDetails(details: Details) {
+      this.purchaseDetails = [];
+      this.purchaseDetails = details;
+    },
     async addItemWithValidation(item: Item) {
       // Hier kannst du Validierungen durchführen, wenn erforderlich
       this.items.push(item);

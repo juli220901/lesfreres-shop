@@ -444,7 +444,7 @@ export default {
           length: selectedMaxLength.value,
           costItem: cost,
           allDots: input,
-          description: 'customized',
+          description: 'Personalisierte Kette',
         });
 
         completMsg.value = "Kette zum Warenkorb hinzugefügt!";
