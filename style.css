@@ -1,0 +1,120 @@
+button {
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 5px;
+    font-family: Times New Roman, serif;
+    font-size: 16px;
+    color: black;
+
+}
+
+body {
+    font-family: Times New Roman, serif;
+    /* Standard-Schriftart */
+    font-size: 16px;
+    /* Standard-Schriftgröße */
+
+}
+
+p {
+    color: black;
+}
+
+/* für router-link */
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.dot-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.error-msg {
+    color: red;
+    /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
+    font-size: 16px;
+    /* Ändern Sie die Schriftgröße nach Bedarf */
+    font-weight: bold;
+    /* Fett gedruckte Schrift für Betonung */
+    padding: 10px;
+    /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
+    border: 1px solid red;
+    /* Fügen Sie einen dünnen Rahmen hinzu */
+    border-radius: 5px;
+    /* Runde die Ecken des Rahmens ab */
+    background-color: #f0f8ff;
+    /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
+    margin-top: 10px;
+    /* Fügen Sie etwas Abstand nach oben hinzu */
+    text-align: center;
+    /* Zentrieren Sie den Text */
+}
+
+.complet-msg {
+    color: green;
+    /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
+    font-size: 16px;
+    /* Ändern Sie die Schriftgröße nach Bedarf */
+    font-weight: bold;
+    /* Fett gedruckte Schrift für Betonung */
+    padding: 10px;
+    /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
+    border: 1px solid green;
+    /* Fügen Sie einen dünnen Rahmen hinzu */
+    border-radius: 5px;
+    /* Runde die Ecken des Rahmens ab */
+    background-color: #f0f8ff;
+    /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
+    margin-top: 10px;
+    /* Fügen Sie etwas Abstand nach oben hinzu */
+    text-align: center;
+    /* Zentrieren Sie den Text */
+}
+
+/* Zeigt Perlen darstellung außerhalb vom editor*/
+.image-container {
+    display: flex;
+    /* Verwendet Flexbox */
+    flex-wrap: nowrap;
+    /* Verhindert das Umbrechen der Elemente */
+    overflow-x: auto;
+    /* Fügt eine horizontale Scrollbar hinzu, wenn nötig */
+    width: 90%;
+    /* Setzt die Breite des Containers */
+    /* Optional: Abstand und Padding */
+    margin: auto;
+    /* Zentriert den Container */
+    /* Innerer Abstand */
+    margin-left: 10px;
+    height: auto;
+    align-items: center;
+}
+
+.cartItem {
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.itemContainer {
+    margin-top: 38px;
+    border: 2px solid black;
+    border-radius: 4px;
+    /* Abgerundete Ecken */
+    min-height: 90px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.inputOnly {
+    font-size: medium;
+    border: 2px solid black;
+    background-color: white;
+    border-radius: 5px;
+    /* Abgerundete Ecken */
+}

@@ -14,9 +14,9 @@
                     Preis: {{ item.costItem }}€
                 </div>
                 <div style=" display: flex;">
-                    <button style="margin-left: 5px;" class="button" @click="removeCostItemAtIndex(index)">Löschen</button>
+                    <button style="margin-left: 5px;" @click="removeCostItemAtIndex(index)">Löschen</button>
                     <div style="width: 5px;"></div>
-                    <button class="button" @click="openEditor(index)">Bearbeiten</button>
+                    <button @click="openEditor(index)">Bearbeiten</button>
                 </div>
             </div>
 
@@ -196,13 +196,6 @@ export default {
     /* Adjust the max-width as needed */
 }
 
-.btn {
-    border: solid 2px black;
-    background-color: white;
-    border-radius: 4px;
-    /* Abgerundete Ecken */
-}
-
 .paymantBox {
     display: flex;
     justify-content: center;
@@ -222,12 +215,6 @@ export default {
     text-align: center;
 }
 
-.dot-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
 .frame {
     width: auto;
     padding: 10px 0;
@@ -237,51 +224,5 @@ export default {
     display: flex;
     margin-left: 10px;
     margin-right: 15px;
-}
-
-.itemContainer {
-    margin-top: 38px;
-    border: 2px solid black;
-    border-radius: 4px;
-    /* Abgerundete Ecken */
-    min-height: 90px;
-    margin-left: 10px;
-    margin-right: 10px;
-}
-
-
-.cartItem {
-    justify-content: center;
-    text-align: center;
-    align-items: center;
-    margin-top: 30px;
-}
-
-.button {
-    font-size: small;
-    border: 2px solid black;
-    background-color: white;
-    border-radius: 5px;
-    /* Abgerundete Ecken */
-    color: black;
-
-}
-
-.image-container {
-    display: flex;
-    /* Verwendet Flexbox */
-    flex-wrap: nowrap;
-    /* Verhindert das Umbrechen der Elemente */
-    overflow-x: auto;
-    /* Fügt eine horizontale Scrollbar hinzu, wenn nötig */
-    width: 90%;
-    /* Setzt die Breite des Containers */
-    /* Optional: Abstand und Padding */
-    margin: auto;
-    /* Zentriert den Container */
-    /* Innerer Abstand */
-    margin-left: 10px;
-    height: auto;
-    align-items: center;
 }
 </style>

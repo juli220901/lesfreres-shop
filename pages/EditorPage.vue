@@ -4,16 +4,16 @@
     <div class="button-row-top" style="margin-bottom: 15px;">
       <div class="button-row-top">
         <div class="button-left">
-          <button class="buttonClass" style="margin-right: 10px;">Perlen pro klick:
+          <button style="margin-right: 10px;">Perlen pro klick:
             <select class="select" v-model="dotAmount">
               <option class="select" v-for="number in 10" :key="number" :value="number">{{ number }}</option>
             </select>
           </button>
-          <button class="buttonClass" @click="toggleButton">{{ buttonText }}</button>
+          <button @click="toggleButton">{{ buttonText }}</button>
         </div>
 
         <div class="button-rigth">
-          <button class="buttonClass">
+          <button>
             Länge:
 
             <select class="select" v-model="selectedMaxLength" @change="updateLength($event.target.value)">
@@ -23,7 +23,7 @@
             </select>
           </button>
 
-          <button @click="deleteAll()" class="buttonClass" style="margin-left: 10px; margin-right: opx;">Alles
+          <button @click="deleteAll()" style="margin-left: 10px; margin-right: opx;">Alles
             löschen</button>
         </div>
 
@@ -100,14 +100,14 @@
     </div>
 
     <div style="text-align: center;">
-      <button class="buttonClass" @click="saveKetteFirestore" :disabled="!isValidSaveName"> Speichern
+      <button @click="saveKetteFirestore" :disabled="!isValidSaveName"> Speichern
         <input style="text-align: center;" class="select" v-model="saveName" :maxlength="15" placeholder="Name der Kette"
           @keyup.enter="saveKetteFirestore" />
       </button>
     </div>
 
     <div style="text-align: center; margin-top: 15px;">
-      <button class="buttonClass" @click="addAllDotsToCart(dots)">In den Warenkorb</button>
+      <button @click="addAllDotsToCart(dots)">In den Warenkorb</button>
     </div>
 
 
@@ -522,11 +522,8 @@ export default {
 </script>
   
 <style scoped>
-.buttonClass {
-  /* Abgerundete Ecken */
-  font-size: medium;
+button {
   height: 30px;
-  color: black;
 }
 
 .button-left {
@@ -556,11 +553,6 @@ export default {
   display: flex;
   border: 1px solid black;
   border-radius: 5px;
-}
-
-.dot-container {
-  display: flex;
-  justify-content: center;
 }
 
 .categories-container {
@@ -626,16 +618,6 @@ export default {
 
 }
 
-.button {
-  border: 1px solid black;
-  background-color: white;
-  border-radius: 5px;
-  /* Abgerundete Ecken */
-  font-size: large;
-}
-
-
-
 .button-row {
   display: flex;
   justify-content: space-between;
@@ -643,12 +625,7 @@ export default {
   margin-top: 20px;
 }
 
-.button-row .button {
-  margin-right: 5px;
-  /* Add a small margin to the right of each button */
-  height: 35px;
 
-}
 
 .input {
   font-size: medium;
@@ -659,7 +636,6 @@ export default {
 
 .editor {
   padding: 15px;
-
 }
 
 .cat-container {
@@ -674,53 +650,13 @@ input:focus {
   box-shadow: none;
 }
 
-.error-msg {
-  color: red;
-  /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
-  font-size: 16px;
-  /* Ändern Sie die Schriftgröße nach Bedarf */
-  font-weight: bold;
-  /* Fett gedruckte Schrift für Betonung */
-  padding: 10px;
-  /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
-  border: 1px solid red;
-  /* Fügen Sie einen dünnen Rahmen hinzu */
-  border-radius: 5px;
-  /* Runde die Ecken des Rahmens ab */
-  background-color: #f0f8ff;
-  /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
-  margin-top: 10px;
-  /* Fügen Sie etwas Abstand nach oben hinzu */
-  text-align: center;
-  /* Zentrieren Sie den Text */
-}
+
 
 .cat-container-bold {
   margin: 8px;
   border-radius: 4px;
   text-align: center;
   border: 2px solid black;
-}
-
-.complet-msg {
-  color: green;
-  /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
-  font-size: 16px;
-  /* Ändern Sie die Schriftgröße nach Bedarf */
-  font-weight: bold;
-  /* Fett gedruckte Schrift für Betonung */
-  padding: 10px;
-  /* Fügen Sie etwas Polsterung hinzu, um den Text abzuheben */
-  border: 1px solid green;
-  /* Fügen Sie einen dünnen Rahmen hinzu */
-  border-radius: 5px;
-  /* Runde die Ecken des Rahmens ab */
-  background-color: #f0f8ff;
-  /* Fügen Sie einen Hintergrund hinzu, um die Nachricht hervorzuheben */
-  margin-top: 10px;
-  /* Fügen Sie etwas Abstand nach oben hinzu */
-  text-align: center;
-  /* Zentrieren Sie den Text */
 }
 
 #max-length-select {
@@ -771,14 +707,6 @@ span {
   outline: none;
 }
 
-.buttonClass {
-  border: 1px solid black;
-  background-color: white;
-  border-radius: 5px;
-  /* Abgerundete Ecken */
-  font-size: medium;
-  height: 30px;
-}
 
 .button-left {
   width: 50%;
@@ -816,19 +744,7 @@ span {
   font-size: medium;
 }
 
-body {
-  font-family: Times New Roman, serif;
-  /* Standard-Schriftart */
-  font-size: 16px;
-  /* Standard-Schriftgröße */
-}
 
-button {
-  font-family: inherit;
-  /* Erbt die Schriftart des Elternelements */
-  font-size: inherit;
-  /* Erbt die Schriftgröße des Elternelements */
-}
 
 select {
   font-family: inherit;
