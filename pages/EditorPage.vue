@@ -622,6 +622,7 @@ export default {
   align-items: center;
   justify-content: center;
   font-size: large;
+  color: black;
 
 }
 
