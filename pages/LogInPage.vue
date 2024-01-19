@@ -100,7 +100,7 @@ const handleSignOut = () => {
 
 </script>
   
-<style scoped>
+<style scoped lang="scss">
 .containerLogIn {
   display: grid;
   place-items: center;

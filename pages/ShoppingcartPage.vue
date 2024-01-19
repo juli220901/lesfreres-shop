@@ -185,7 +185,7 @@ export default {
 
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .cartItemContent {
     display: flex;
     justify-content: space-between;

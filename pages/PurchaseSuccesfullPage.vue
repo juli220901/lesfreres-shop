@@ -53,7 +53,9 @@ export default {
 }
 </script>
 
-<style scope>
+<style scope lang="scss">
+@import '~/style.scss';
+
 .container {
     width: 140px;
     padding-left: 10px;
@@ -61,7 +63,7 @@ export default {
 
 .containerOutside {
     border: 1px solid black;
-    background-color: white;
+    background-color: $primary-color;
     border-radius: 5px;
     margin-bottom: 5px;
 }
@@ -69,7 +71,7 @@ export default {
 .containerOutsideGesamt {
     margin-top: 10px;
     border: 2px solid black;
-    background-color: white;
+    background-color: $primary-color;
     border-radius: 5px;
 }
 
@@ -80,6 +82,8 @@ export default {
     width: 250px;
     border: 2px solid black;
     padding: 10px;
+    background-color: $primary-color;
+    border-radius: 5px;
 }
 
 .mainContainerOutside {
