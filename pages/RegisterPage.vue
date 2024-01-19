@@ -2,10 +2,10 @@
   <div class="containerReg">
     <div class="content">
       <h1>Account erstellen</h1>
-      <p><input class="input" type="text" placeholder="Email" v-model="email" /></p>
-      <p><input class="input" type="password" placeholder="Passwort" v-model="password" /></p>
-      <p><button class="button" @click="register">Registrieren via Email</button></p>
-      <p><button class="button" @click="signInWithGoogle">Registrieren mit Google</button></p>
+      <p><input class="inputOnly" type="text" placeholder="Email" v-model="email" /></p>
+      <p><input class="inputOnly" type="password" placeholder="Passwort" v-model="password" /></p>
+      <p><button @click="register">Registrieren via Email</button></p>
+      <p><button @click="signInWithGoogle">Registrieren mit Google</button></p>
     </div>
   </div>
 </template>
@@ -60,16 +60,6 @@ const signInWithGoogle = () => {
   /* Abgerundete Ecken */
 }
 
-.input {
-  font-size: medium;
-  font-family: Times New Roman, serif;
-
-  border: 2px solid black;
-  background-color: white;
-  border-radius: 5px;
-  /* Abgerundete Ecken */
-}
-
 .containerReg {
   display: grid;
   place-items: center;
@@ -77,7 +67,6 @@ const signInWithGoogle = () => {
 
 .content {
   text-align: center;
-  /* Optional: Text horizontal zentrieren */
 }
 </style>
   

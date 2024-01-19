@@ -4,7 +4,7 @@
       <div class="logged-in-message">
         <h1>Sie sind eingeloggt!</h1>
         <p style="margin-bottom: 30px;">Willkommen zurück!</p>
-        <button class="button" @click="handleSignOut">log out</button>
+        <button @click="handleSignOut">log out</button>
       </div>
     </div>
 
@@ -12,14 +12,14 @@
     <div v-else>
       <div class="content">
         <h1>Einloggen</h1>
-        <p><input class="input" type="text" placeholder="Email" v-model="email" /></p>
-        <p><input class="input" type="password" placeholder="Passwort" v-model="password" /></p>
+        <p><input class="inputOnly" type="text" placeholder="Email" v-model="email" /></p>
+        <p><input class="inputOnly" type="password" placeholder="Passwort" v-model="password" /></p>
         <p v-if="errMsg">{{ errMsg }}</p>
-        <button class="button" @click="login">Einloggen</button>
-        <p><button class="button" @click="signInWithGoogle">Anmeldung via Google</button></p>
-        <p><button class="button"> <router-link to="/RegisterPage" class="link">Neu Registrieren</router-link></button>
+        <button @click="login">Einloggen</button>
+        <p><button @click="signInWithGoogle">Anmeldung via Google</button></p>
+        <p><button> <router-link to="/RegisterPage">Neu Registrieren</router-link></button>
         </p>
-        <button class="button" @click="handleSignOut" v-if="isLoggedIn">log out</button>
+        <button @click="handleSignOut" v-if="isLoggedIn">log out</button>
       </div>
     </div>
   </div>
@@ -101,28 +101,6 @@ const handleSignOut = () => {
 </script>
   
 <style scoped>
-.button {
-  font-family: Times New Roman, serif;
-  color: black;
-
-  font-size: medium;
-  border: 2px solid black;
-  background-color: white;
-  border-radius: 5px;
-  /* Abgerundete Ecken */
-}
-
-.input {
-  font-family: Times New Roman, serif;
-
-  font-size: medium;
-
-  border: 2px solid black;
-  background-color: white;
-  border-radius: 5px;
-  /* Abgerundete Ecken */
-}
-
 .containerLogIn {
   display: grid;
   place-items: center;
@@ -133,26 +111,8 @@ const handleSignOut = () => {
   /* Optional: Text horizontal zentrieren */
 }
 
-.link {
-  text-decoration: none;
-  /* Entfernt das Unterstreichen */
-  color: black;
-}
-
 .login-status {
   text-align: center;
   margin-top: 50px;
-}
-
-.logged-in-message h1,
-.logged-out-message h1 {
-  color: #333;
-  font-size: 24px;
-}
-
-
-.logged-out-message {
-  /* Rote Farbe für Fehlermeldung */
-  color: red;
 }
 </style>

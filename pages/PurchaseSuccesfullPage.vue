@@ -19,7 +19,7 @@
             </div>
         </div>
         <div style="display: flex; margin-top: 25px; width: 100%; justify-content: center;">
-            <button @click="goToStart" class="button">Zur
+            <button @click="goToStart">Zur
                 Startseite</button>
         </div>
 
@@ -86,16 +86,5 @@ export default {
     width: auto;
     justify-content: center;
     display: flex;
-}
-
-.button {
-    border: 2px solid black;
-    background-color: white;
-    border-radius: 5px;
-    /* Abgerundete Ecken */
-    font-size: large;
-    font-family: Times New Roman, serif;
-    color: black;
-
 }
 </style>

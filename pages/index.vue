@@ -65,7 +65,6 @@
 </template>
 
 <script>
-
 import { onMounted, ref } from 'vue';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '~/plugins/firebase';
@@ -162,13 +161,6 @@ export default {
 </script>
 
 <style scoped>
-button {
-  font-size: small;
-  border: 2px solid black;
-  border-radius: 5px;
-  background-color: white;
-}
-
 td {
   width: 100%;
 }
@@ -188,7 +180,6 @@ td {
   height: 220px;
   border-radius: 5px;
   border: 2px solid black;
-
 }
 
 .blocker {
@@ -202,6 +193,5 @@ td {
   text-align: center;
   border-radius: 5px;
   border: 2px solid black;
-
 }
 </style>
