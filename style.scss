@@ -1,5 +1,23 @@
+$primary-color: white;
+
+$button-select-input-color: white;
+
+$main-background-color: rgb(210, 210, 242);
+
+
+
+
+body {
+    font-family: Times New Roman, serif;
+    /* Standard-Schriftart */
+    font-size: 16px;
+    /* Standard-Schriftgröße */
+    background-color: $main-background-color;
+
+}
+
 button {
-    background-color: white;
+    background-color: $button-select-input-color;
     border: 2px solid black;
     border-radius: 5px;
     font-family: Times New Roman, serif;
@@ -8,12 +26,12 @@ button {
 
 }
 
-body {
-    font-family: Times New Roman, serif;
-    /* Standard-Schriftart */
-    font-size: 16px;
-    /* Standard-Schriftgröße */
+input {
+    background-color: $button-select-input-color;
+}
 
+select {
+    background-color: $button-select-input-color;
 }
 
 p {
@@ -92,6 +110,7 @@ a {
     margin-left: 10px;
     height: auto;
     align-items: center;
+    margin-right: 10px;
 }
 
 .cartItem {
@@ -109,12 +128,13 @@ a {
     min-height: 90px;
     margin-left: 10px;
     margin-right: 10px;
+    background-color: $primary-color;
 }
 
 .inputOnly {
     font-size: medium;
     border: 2px solid black;
-    background-color: white;
+    background-color: $button-select-input-color;
     border-radius: 5px;
     /* Abgerundete Ecken */
 }

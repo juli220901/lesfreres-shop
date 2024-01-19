@@ -160,7 +160,10 @@ export default {
 };
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+@import '~/style.scss';
+
+
 td {
   width: 100%;
 }
@@ -175,7 +178,7 @@ td {
 }
 
 .chainContainer {
-  background-color: white;
+  background-color: $primary-color;
   width: 69%;
   height: 220px;
   border-radius: 5px;
@@ -187,7 +190,7 @@ td {
 }
 
 .infoContainer {
-  background-color: white;
+  background-color: $primary-color;
   width: 29%;
   height: 220px;
   text-align: center;

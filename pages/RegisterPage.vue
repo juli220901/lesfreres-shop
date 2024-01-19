@@ -48,7 +48,7 @@ const signInWithGoogle = () => {
 };
 </script>
   
-<style scoped>
+<style scoped lang="scss">
 .button {
   font-size: medium;
   border: 2px solid black;

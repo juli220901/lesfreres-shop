@@ -521,7 +521,9 @@ export default {
 
 </script>
   
-<style scoped>
+<style scoped lang="scss">
+@import '~/style.scss';
+
 button {
   height: 30px;
 }
@@ -553,6 +555,7 @@ button {
   display: flex;
   border: 1px solid black;
   border-radius: 5px;
+  background-color: $primary-color;
 }
 
 .categories-container {
@@ -561,6 +564,7 @@ button {
   min-height: 200px;
   border-radius: 4px;
   border: 1px solid #000;
+  background-color: $primary-color;
 
 }
 
@@ -571,6 +575,7 @@ button {
   margin: 8px;
   min-height: 215px;
   justify-content: center;
+
 }
 
 .perlen-button-container {
@@ -581,7 +586,6 @@ button {
   border-radius: 4px;
   margin: 8px;
   min-height: 215px;
-
 }
 
 .bold {
@@ -596,7 +600,6 @@ button {
 
 .perlen-button {
   margin: 5px;
-  background-color: white;
   width: 50px;
   height: 50px;
   display: flex;
@@ -607,7 +610,7 @@ button {
 }
 
 .cat {
-  background-color: white;
+  background-color: $primary-color;
   border: none;
   margin: 5px;
   height: 40px;
@@ -643,6 +646,7 @@ button {
   border-radius: 4px;
   text-align: center;
   border: 1px solid black;
+  background-color: $primary-color;
 }
 
 input:focus {
@@ -728,7 +732,6 @@ span {
 }
 
 .select {
-  background-color: white;
   /* Weißer Hintergrund */
   color: black;
   /* Schwarzer Text */

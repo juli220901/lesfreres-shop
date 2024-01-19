@@ -1,7 +1,7 @@
 <template>
   <div class="main">
 
-    <div class="mainContainer">
+    <div class="mainContainerHeader">
       <div class="directionContainerleft">
         <div class="directionContainer" style="margin-left: 20px;">
           <router-link :to="{ path: '/' }" :class="{ 'active-direction': isActive('/') }">
@@ -62,14 +62,6 @@
     </div>
 
 
-
-
-
-
-
-
-
-
     <div>
       <slot />
     </div>
@@ -77,7 +69,7 @@
 </template>
 
 <script>
-import '~/style.css';
+import '~/style.scss';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onMounted, ref } from 'vue';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
@@ -135,7 +127,9 @@ export default {
 };
 </script>
 
-<style scoped>
+<style lang="scss">
+@import '~/style.scss';
+
 .active-direction {
   font-weight: bold;
 }
@@ -146,7 +140,7 @@ export default {
   margin: 5px;
 }
 
-.mainContainer {
+.mainContainerHeader {
   border: 1px solid #000;
   border-radius: 4px;
   height: 50px;
@@ -156,6 +150,7 @@ export default {
   align-items: center;
   width: 96%;
   margin-top: 25px;
+  background-color: $primary-color;
 }
 
 
