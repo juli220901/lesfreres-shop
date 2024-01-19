@@ -73,7 +73,7 @@
         </div>
       </div>
 
-      <div :style="{ border: 'none' }" class="perlen-button-container" v-if="!category">
+      <div :style="{ border: 'none' }" class="perlen-button-container-info" v-if="!category">
 
         <h2>Anleitung</h2>
         <p>1.hier kommt eine Anleitung hin</p>
@@ -586,6 +586,17 @@ button {
   border-radius: 4px;
   margin: 8px;
   min-height: 215px;
+  background-color: $primary-color-2;
+}
+
+.perlen-button-container-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid black;
+  border-radius: 4px;
+  margin: 8px;
+  min-height: 215px;
 }
 
 .bold {
@@ -610,7 +621,7 @@ button {
 }
 
 .cat {
-  background-color: $primary-color;
+  background-color: $primary-color-2;
   border: none;
   margin: 5px;
   height: 40px;
@@ -646,7 +657,7 @@ button {
   border-radius: 4px;
   text-align: center;
   border: 1px solid black;
-  background-color: $primary-color;
+  background-color: $primary-color-2;
 }
 
 input:focus {
