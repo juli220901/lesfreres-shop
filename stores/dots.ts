@@ -6,9 +6,10 @@ type DotsType = Array<string>;
 
 // Verwende defineStore mit Generikum Ref<DotsType>
 export const useDotsStore = defineStore('dots', {
-  state: (): { dots: DotsType, length: number } => ({
+  state: (): { dots: DotsType, length: number, saveName: string } => ({
     dots: [],
     length: 10,
+    saveName: "",
   }),
 
   actions: {
@@ -17,6 +18,9 @@ export const useDotsStore = defineStore('dots', {
       // Weise newDots direkt zu
       this.dots = newDots;
       this.length = length_;
+    },
+    setSaveName(saveName: string) {
+      this.saveName = saveName;
     },
     async updateLength(length_: number) {
       this.length = length_;
