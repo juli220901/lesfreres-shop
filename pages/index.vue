@@ -116,6 +116,19 @@ export default {
           ]
 
         },
+        {
+          name: 'Produkt 1',
+          preis: 10.50,
+          length: 12,
+          dots: [
+            { image: "letterH.png", length: 0.1, cost: 0.1 },
+            { image: "letterG.png", cost: 0.1, length: 0.1 },
+            { length: 0.1, image: "letterG.png", cost: 0.1 },
+            { length: 0.1, cost: 0.1, image: "letterG.png" },
+            { cost: 0.1, image: "letterG.png", length: 0.1 }
+          ]
+
+        },
         // Weitere Produkte
       ]
     };

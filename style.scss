@@ -17,6 +17,7 @@ body {
     /* Standard-Schriftgröße */
     background-color: $main-background-color;
 
+    margin-bottom: 0px;
 }
 
 button {
@@ -76,6 +77,7 @@ a {
 }
 
 .complet-msg {
+    height: 20px;
     color: green;
     /* Ändern Sie die Farbe auf grün oder eine andere passende Farbe */
     font-size: 16px;

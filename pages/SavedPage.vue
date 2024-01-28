@@ -32,9 +32,9 @@
         </div>
 
 
-        <div class="image-container" @click="openEditor(chainInfo.dots, chainInfo.length)">
-          <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/${dot.image}`" alt="Mein Bild"
-            :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+        <div class="image-container" @click="openEditor(chainInfo.dots, chainInfo.length, chainInfo.name)">
+          <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/perlen/${dot.image}`"
+            alt="Mein Bild" :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
         </div>
 
 
@@ -127,8 +127,9 @@ export default {
     };
 
     //öffnet Editor und übergibt Kette
-    const openEditor = async (dots, length) => {
+    const openEditor = async (dots, length, saveName) => {
       dotsStore.setDots(dots, length);
+      dotsStore.setSaveName(saveName)
       router.push({ path: `/EditorPage` });
 
     };
