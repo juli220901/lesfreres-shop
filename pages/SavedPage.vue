@@ -33,8 +33,8 @@
 
 
         <div class="image-container" @click="openEditor(chainInfo.dots, chainInfo.length, chainInfo.name)">
-          <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/${dot.image}`" alt="Mein Bild"
-            :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+          <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/perlen/${dot.image}`"
+            alt="Mein Bild" :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
         </div>
 
 

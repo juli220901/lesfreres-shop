@@ -22,7 +22,8 @@
 
 
             <div class="image-container">
-                <img v-for=" (dot, dotIndex) in item.allDots" :key="dotIndex" :src="`/images/${dot.image}`" alt="Mein Bild"
+                <img v-for=" (dot, dotIndex) in item.allDots" :key="dotIndex" :src="`/images/perlen/${dot.image}`"
+                    alt="Mein Bild"
                     :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
             </div>
 

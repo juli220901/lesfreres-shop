@@ -38,7 +38,7 @@
             @click="handleClick(index)">
             <div style="display: flex; justify-content: space-around;">
               <div v-if="index === this.saveSpaceIndex" style="width: 10px;"></div>
-              <img :src="`/images/${dot.image}`" alt="Mein Bild"
+              <img :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                 :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
               <!-- pixel * faktor-->
             </div>
@@ -67,7 +67,7 @@
         <div class="perlen-button-row">
           <div v-for="dot in AllPerlObjects" :key="dot.id" @click="addDot(dot)">
             <div v-if="dot.spezial === activeCategorie" class="perlen-button">
-              <img :src="`/images/${dot.image}`" alt="Mein Bild" style="width: 35px; height: 35px;" />
+              <img :src="`/images/perlen/${dot.image}`" alt="Mein Bild" style="width: 35px; height: 35px;" />
             </div>
           </div>
         </div>
@@ -102,7 +102,7 @@
     <div style="text-align: center;">
       <button @click="saveKetteFirestore" :disabled="!isValidSaveName"> Speichern
         <input style="text-align: center;" class="select" v-model="saveName" :maxlength="15" placeholder="Name der Kette"
-          @keyup.enter="saveKetteFirestore" />
+          @keyup.space.prevent @keyup.enter="saveKetteFirestore" />
       </button>
     </div>
 
@@ -110,14 +110,17 @@
       <button @click="addAllDotsToCart(dots)">In den Warenkorb</button>
     </div>
 
+    <div style="height: 48px; width:100%;">
+      <div v-if="errorMsg">
+        <p class="error-msg">{{ errorMsg }}</p>
+      </div>
 
-    <div v-if="errorMsg">
-      <p class="error-msg">{{ errorMsg }}</p>
+      <div v-if="completMsg">
+        <p class="complet-msg">{{ completMsg }}</p>
+      </div>
+
     </div>
 
-    <div v-if="completMsg">
-      <p class="complet-msg">{{ completMsg }}</p>
-    </div>
   </div>
 </template>
   
@@ -293,14 +296,14 @@ export default {
 
           this.updateChainLength();
         }
-        this.saveSpace = false;
-        this.saveSpaceIndex = null;
 
         //errorMsg bei fehlendem Inhalt entfernen
         if (this.errorMsg = "Kein Inhalt in der Kette.") {
           this.errorMsg = "";
         }
       }
+      this.saveSpace = false;
+      this.saveSpaceIndex = null;
     },
 
     //basic functions
