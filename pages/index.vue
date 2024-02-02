@@ -176,7 +176,6 @@ export default {
 <style scoped lang="scss">
 @import '~/style.scss';
 
-
 td {
   width: 100%;
 }
