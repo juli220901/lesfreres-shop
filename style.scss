@@ -7,8 +7,10 @@ $button-select-input-color: white;
 
 $main-background-color: rgb(210, 210, 242);
 
-
-
+button:hover {
+    background-color: rgb(196, 196, 212);
+    /* Farbe beim Hover */
+}
 
 body {
     font-family: Times New Roman, serif;
@@ -28,14 +30,7 @@ button {
     font-size: 16px;
     color: black;
 
-}
 
-input {
-    background-color: $button-select-input-color;
-}
-
-select {
-    background-color: $button-select-input-color;
 }
 
 p {
