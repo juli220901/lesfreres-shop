@@ -4,24 +4,39 @@
     <div class="button-row-top" style="margin-bottom: 15px;">
       <div class="button-row-top">
         <div class="button-left">
-          <button style="margin-right: 10px;">Perlen pro klick:
-            <select class="select" v-model="dotAmount">
-              <option class="select" v-for="number in 10" :key="number" :value="number">{{ number }}</option>
-            </select>
-          </button>
+          <div class="dropdown" style="margin-right: 10px;">
+            <button class="dropdown-button" @click="toggleDropdown2">
+              Perlen pro Klick: {{ dotAmount }}
+            </button>
+            <div class="dropdown-content" v-if="dropdownOpen2">
+              <p @click="updateDotAmount(1)">1</p>
+              <p @click="updateDotAmount(2)">2</p>
+              <p @click="updateDotAmount(3)">3</p>
+              <p @click="updateDotAmount(4)">4</p>
+              <p @click="updateDotAmount(5)">5</p>
+              <p @click="updateDotAmount(6)">6</p>
+              <p @click="updateDotAmount(7)">7</p>
+              <p @click="updateDotAmount(8)">8</p>
+              <p @click="updateDotAmount(9)">9</p>
+              <p @click="updateDotAmount(10)">10</p>
+            </div>
+          </div>
+
           <button @click="toggleButton">{{ buttonText }}</button>
         </div>
 
         <div class="button-rigth">
-          <button>
-            Länge:
 
-            <select class="select" v-model="selectedMaxLength" @change="updateLength($event.target.value)">
-              <option class="select" value="10"><span>10cm</span></option>
-              <option class="select" value="12"><span>12cm</span></option>
-              <option class="select" value="14"><span>14cm</span></option>
-            </select>
-          </button>
+          <div class="dropdown">
+            <button class="dropdown-button" @click="toggleDropdown1">
+              Länge: {{ selectedMaxLength }}cm
+            </button>
+            <div class="dropdown-content" v-if="dropdownOpen1">
+              <p @click="updateLength(10)">10cm</p>
+              <p @click="updateLength(12)">12cm</p>
+              <p @click="updateLength(14)">14cm</p>
+            </div>
+          </div>
 
           <button @click="deleteAll()" style="margin-left: 10px; margin-right: opx;">Alles
             löschen</button>
@@ -152,6 +167,8 @@ export default {
       cost: 10.0,
       length: 0.0,
       dotAmount: 1,
+      dropdownOpen1: false,
+      dropdownOpen2: false,
       isToggled: false, // Zusätzlicher Zustand für den Toggle-Button
     }
   },
@@ -198,6 +215,19 @@ export default {
   },
 
   methods: {
+
+    updateDotAmount(amount) {
+      this.dotAmount = amount;
+      this.dropdownOpen2 = false;
+    },
+
+    toggleDropdown1() {
+      this.dropdownOpen1 = !this.dropdownOpen1;
+    },
+
+    toggleDropdown2() {
+      this.dropdownOpen2 = !this.dropdownOpen2;
+    },
 
     toggleButton() {
       this.isToggled = !this.isToggled;
@@ -417,20 +447,23 @@ export default {
     const errorMsg = ref("");
     const activeUser = ref(false);
     const selectedMaxLength = ref(10)
+    const dropdownOpen1 = ref(false)
+    const dropdownOpen2 = ref(false)
+
 
     const updateLength = async (length_) => {
+      selectedMaxLength.value = length_;
       if (length.value < selectedMaxLength.value) {
         dotsStore.updateLength(Number(length_));
       }
       else {
         selectedMaxLength.value = dotsStore.length;
         errorMsg.value = "Kette zu lang. Bitte entferne zuerst ein paar Perlen";
-
       }
+      dropdownOpen1.value = false; // Schließt das Dropdown nach der Auswahl
 
 
     };
-
 
     // Funktion, die uniqueNamesArray zurückgibt
     const getUniqueNamesArray = async () => {
@@ -534,7 +567,9 @@ export default {
       selectedMaxLength,
       updateLength,
       errorMsg,
-      saveName
+      saveName,
+      dropdownOpen1,
+      dropdownOpen2
 
     };
   },

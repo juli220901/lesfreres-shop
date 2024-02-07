@@ -138,3 +138,44 @@ a {
     border-radius: 5px;
     /* Abgerundete Ecken */
 }
+
+
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-button {
+    background-color: $button-select-input-color;
+    border: 2px solid black;
+    border-radius: 5px;
+    font-family: Times New Roman, serif;
+    font-size: 16px;
+    color: black;
+}
+
+.dropdown-content {
+    position: absolute;
+    background-color: $button-select-input-color;
+    border: 2px solid black;
+    border-radius: 5px;
+    font-family: Times New Roman, serif;
+    font-size: 16px;
+    color: black;
+    z-index: 1;
+    min-width: 60px;
+    right: 0;
+}
+
+.dropdown-content p {
+    color: black;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    margin: 9px;
+}
+
+.dropdown-content p:hover {
+    background-color: rgb(196, 196, 212)
+}
