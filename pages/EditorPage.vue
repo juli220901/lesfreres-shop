@@ -53,7 +53,7 @@
             @click="handleClick(index)">
             <div style="display: flex; justify-content: space-around;">
               <div v-if="index === this.saveSpaceIndex" style="width: 10px;"></div>
-              <img :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
+              <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                 :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
               <!-- pixel * faktor-->
             </div>
@@ -80,9 +80,10 @@
 
       <div class="perlen-button-container" v-if="category">
         <div class="perlen-button-row">
-          <div v-for="dot in AllPerlObjects" :key="dot.id" @click="addDot(dot)">
+          <div v-for="(dot, index) in AllPerlObjects" :key="dot.id" @click="addDot(dot)">
             <div v-if="dot.spezial === activeCategorie" class="perlen-button">
-              <img :src="`/images/perlen/${dot.image}`" alt="Mein Bild" style="width: 35px; height: 35px;" />
+              <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
+                style="width: 35px; height: 35px;" />
             </div>
           </div>
         </div>
