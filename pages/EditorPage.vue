@@ -395,7 +395,6 @@ export default {
 
       if (this.isToggled) {
         this.removeDot(index);
-        console.log("delete")
       } else {
         this.clickCount++;
         if (!this.clickTimeout) {
@@ -540,7 +539,6 @@ export default {
       saveName.value = dotsStore.saveName;
       selectedMaxLength.value = dotsStore.length;
       updateChainLength()
-      console.log("lala:   " + dotsStore.length)
 
     };
 
