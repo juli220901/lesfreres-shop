@@ -152,7 +152,9 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { auth, firebaseFirestore } from '~/plugins/firebase';
 
 export default {
-
+  asyncData() {
+    console.log("Test")
+  },
   data() {
     return {
       saveName: "",
@@ -395,7 +397,6 @@ export default {
 
       if (this.isToggled) {
         this.removeDot(index);
-        console.log("delete")
       } else {
         this.clickCount++;
         if (!this.clickTimeout) {
@@ -540,7 +541,6 @@ export default {
       saveName.value = dotsStore.saveName;
       selectedMaxLength.value = dotsStore.length;
       updateChainLength()
-      console.log("lala:   " + dotsStore.length)
 
     };
 
