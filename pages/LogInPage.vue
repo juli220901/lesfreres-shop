@@ -1,5 +1,6 @@
 <template>
   <div class="containerLogIn">
+    <title>Log In</title>
     <div class="content" v-if="isLoggedIn">
       <div class="logged-in-message">
         <h1>Sie sind eingeloggt!</h1>

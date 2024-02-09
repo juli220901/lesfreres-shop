@@ -1,5 +1,6 @@
 <template>
   <div>
+    <title>Gespeicherte Ketten</title>
 
     <h1 style="text-align: center;">Gespeicherte Ketten</h1>
 

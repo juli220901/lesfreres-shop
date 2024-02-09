@@ -1,5 +1,6 @@
 <template>
     <div>
+        <title>AGB</title>
         <div class="container">
             <h1>Allgemeine Geschäftsbedingungen [Ihr Firmenname]</h1>
 
