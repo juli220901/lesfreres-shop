@@ -91,8 +91,8 @@
         <p>|</p>
       </div>
       <a class="footerItemLogo" href="https://www.instagram.com/naturbilder079/" target="_blank">
-        <p style="margin-right: 20px;">Instagram</p>
-        <NuxtImg alt="instaIcon" class="icon" format="webp" src="/images/icons/instaLogo.png" />
+        <p style="margin-right: 15px;">Instagram</p>
+        <NuxtImg alt="instaIcon" sizes="22 sm:50vw md:22" format="webp" src="/images/icons/instaLogo.png" />
 
       </a>
     </div>
@@ -246,11 +246,5 @@ export default {
   /* Aktiviert Flexbox */
   align-items: center;
   /* Zentriert die Elemente vertikal */
-}
-
-.icon {
-  width: 22px;
-  height: 22px;
-
 }
 </style>
