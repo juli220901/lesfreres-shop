@@ -152,7 +152,9 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { auth, firebaseFirestore } from '~/plugins/firebase';
 
 export default {
-
+  asyncData() {
+    console.log("Test")
+  },
   data() {
     return {
       saveName: "",

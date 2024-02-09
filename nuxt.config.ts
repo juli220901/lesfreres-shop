@@ -22,10 +22,8 @@ export default defineNuxtConfig({
     },
   },
 
-  modules: [
-    '@pinia/nuxt',
-    // Andere Module
-  ],
+  modules: [// Andere Module
+  '@pinia/nuxt', "@nuxt/image"],
 
   // Andere Konfigurationen
 })
