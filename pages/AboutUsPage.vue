@@ -1,5 +1,6 @@
 <template>
     <div>
+        <title>Über Uns</title>
         <div class="container">
             <h1>Über [Ihr Firmenname]</h1>
 

@@ -1,5 +1,6 @@
 <template>
   <div class="editor">
+    <title>Gestalte deine persönliche Kette</title>
     <h1 style="text-align: center;">Gestalte deine persönliche Kette</h1>
     <div class="button-row-top" style="margin-bottom: 15px;">
       <div class="button-row-top">

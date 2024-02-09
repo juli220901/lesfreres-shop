@@ -1,5 +1,6 @@
 <template>
     <div>
+        <title>Warenkorb</title>
         <h1 class="center">Warenkorb</h1>
         <!-- Iteration über die einzelnen Kosten der Items und somit über alle Items im Warenkorb -->
         <div style="margin-top: 100px; margin-bottom: 150px;" v-if="shoppingcartStore.totalCost === 0">
