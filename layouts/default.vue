@@ -92,7 +92,8 @@
       </div>
       <a class="footerItemLogo" href="https://www.instagram.com/naturbilder079/" target="_blank">
         <p style="margin-right: 15px;">Instagram</p>
-        <NuxtImg alt="instaIcon" sizes="22 sm:50vw md:22" format="webp" src="/images/icons/instaLogo.png" />
+        <NuxtImg alt="instaIcon" style="width: 22px; height: 22px;" sizes="22 sm:50vw md:22" format="webp"
+          src="/images/icons/instaLogo.png" />
 
       </a>
     </div>
