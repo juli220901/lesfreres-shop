@@ -18,6 +18,10 @@
         <p class="complet-msg">{{ completMsg }}</p>
       </div>
 
+      <div v-if="errorMsg">
+        <p class="error-msg">{{ errorMsg }}</p>
+      </div>
+
       <div v-for="(chainInfo, index) in allChainsFromUserId" :key="index" class="itemContainer" style="display: flex;">
 
 
@@ -62,6 +66,7 @@ export default {
   data() {
     return {
       completMsg: "",
+      errorMsg: "",
     }
   },
 
@@ -75,6 +80,15 @@ export default {
           this.completMsg = "";
         }, 5000);
       }
+    },
+
+    errorMsg: {
+      deep: true,
+      handler() {
+        setTimeout(() => {
+          this.errorMsg = "";
+        }, 5000);
+      }
     }
 
   },
@@ -85,6 +99,7 @@ export default {
     const dotsStore = useDotsStore();
     const shoppingcartStore = useShoppingcartStore();
     const completMsg = ref("")
+    const errorMsg = ref("")
     const activeUser = ref(false);
 
 
@@ -141,15 +156,23 @@ export default {
     }
 
     const addAllDotsToCart = async (input) => {
-      console.log(input.cost.toFixed(2))
-      shoppingcartStore.addItemWithValidation({
-        length: input.length,
-        costItem: input.cost,
-        allDots: input.dots,
-        description: 'Personalisierte Kette',
-      });
-      completMsg.value = "Kette zum Warenkorb hinzugefügt!";
-      console.log(completMsg.value)
+      console.log(input.length)
+      console.log()
+      if ((input.length - 1) <= (input.dots.reduce((total, dot) => total + dot.length, 0))) {
+        shoppingcartStore.addItemWithValidation({
+          length: input.length,
+          costItem: input.cost,
+          allDots: input.dots,
+          description: 'Personalisierte Kette',
+        });
+        completMsg.value = "Kette zum Warenkorb hinzugefügt!";
+        console.log(completMsg.value)
+      }
+      else {
+        errorMsg.value = "Zu wenig Perlen ausgewählt"
+
+      }
+
     };
 
 
@@ -181,6 +204,7 @@ export default {
       openEditor,
       addAllDotsToCart,
       completMsg,
+      errorMsg,
       activeUser,
       opendLogin
     };

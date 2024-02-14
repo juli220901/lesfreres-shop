@@ -152,9 +152,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { auth, firebaseFirestore } from '~/plugins/firebase';
 
 export default {
-  asyncData() {
-    console.log("Test")
-  },
+
   data() {
     return {
       saveName: "",
@@ -494,7 +492,7 @@ export default {
 
     //speichert dots im warenkorb
     const addAllDotsToCart = async (input) => {
-      if (input.length != 0) {
+      if (input.length != 0 && length.value >= (selectedMaxLength.value - 1)) {
         const cost = await totalCost(input); // Wartet auf das Ergebnis von totalCost
         shoppingcartStore.addItemWithValidation({
           length: selectedMaxLength.value,
@@ -504,6 +502,9 @@ export default {
         });
 
         completMsg.value = "Kette zum Warenkorb hinzugefügt!";
+      }
+      else {
+        errorMsg.value = "Zu wenig Perlen ausgewählt"
       }
 
     };
