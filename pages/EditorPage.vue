@@ -81,7 +81,7 @@
 
       <div class="perlen-button-container" v-if="category">
         <div class="perlen-button-row">
-          <div v-for="(dot, index) in AllPerlObjects" :key="dot.id" @click="addDot(dot)">
+          <div v-for="(dot, index) in AllPerlen" :key="dot.id" @click="addDot(dot)">
             <div v-if="dot.spezial === activeCategorie" class="perlen-button">
               <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                 style="width: 35px; height: 35px;" />
@@ -135,9 +135,7 @@
       <div v-if="completMsg">
         <p class="complet-msg">{{ completMsg }}</p>
       </div>
-
     </div>
-
   </div>
 </template>
   
@@ -150,6 +148,7 @@ import { useDotsStore } from '~/stores/dots';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth, firebaseFirestore } from '~/plugins/firebase';
+import { useData } from '~/stores/data';
 
 export default {
 
@@ -159,6 +158,8 @@ export default {
       activeCategorie: null,
       clickTimeout: null,
       clickCount: 0,
+      AllCats: [],
+      AllPerlen: [],
       saveSpace: false,
       saveSpaceIndex: null,
       category: false,
@@ -173,6 +174,13 @@ export default {
       dropdownOpen2: false,
       isToggled: false, // Zusätzlicher Zustand für den Toggle-Button
     }
+  },
+
+  mounted() {
+    const dataStore = useData();
+
+    this.AllCats = dataStore.categories;
+    this.AllPerlen = dataStore.perlen;
   },
 
 
@@ -438,8 +446,6 @@ export default {
   setup() {
     const dotsStore = useDotsStore();
     const shoppingcartStore = useShoppingcartStore();
-    const AllCats = ref([]);
-    const AllPerlObjects = ref([]);
     const dataLoaded = ref(false);
     const dots = ref([]);
     const saveName = ref("")
@@ -464,24 +470,6 @@ export default {
       dropdownOpen1.value = false; // Schließt das Dropdown nach der Auswahl
 
 
-    };
-
-    // Funktion, die uniqueNamesArray zurückgibt
-    const getUniqueNamesArray = async () => {
-      const collectionRef = collection(firebaseFirestore, 'perlen');
-      const uniqueNames = new Set();
-
-      try {
-        const querySnapshot = await getDocs(collectionRef);
-        querySnapshot.forEach((doc) => {
-          uniqueNames.add(doc.data().spezial);
-        });
-
-        return Array.from(uniqueNames);
-      } catch (error) {
-        console.error('Error getting unique names: ', error);
-        return []; // Rückgabewert im Fehlerfall anpassen
-      }
     };
 
     const totalCost = async (dots) => {
@@ -514,29 +502,8 @@ export default {
       length.value = dots.value.reduce((total, dot) => total + dot.length, 0);
     };
 
-    // Funktion, die imagesArray zurückgibt
-    const getImagesArray = async () => {
-      const collectionRef = collection(firebaseFirestore, 'perlen');
-      const images = new Set();
-
-      try {
-        const querySnapshot = await getDocs(collectionRef);
-        querySnapshot.forEach((doc) => {
-          images.add(doc.data());
-        });
-
-        return Array.from(images);
-      } catch (error) {
-        console.error('Error getting images: ', error);
-        return []; // Rückgabewert im Fehlerfall anpassen
-      }
-    };
-
-
     //hollt benötigte Daten von firestore
     const fetchDataFromFirestore = async () => {
-      AllCats.value = await getUniqueNamesArray();
-      AllPerlObjects.value = await getImagesArray();
       dataLoaded.value = true;
       dots.value = dotsStore.dots;
       saveName.value = dotsStore.saveName;
@@ -558,8 +525,6 @@ export default {
     });
 
     return {
-      AllCats,
-      AllPerlObjects,
       dataLoaded,
       dots,
       updateChainLength,
@@ -572,7 +537,7 @@ export default {
       errorMsg,
       saveName,
       dropdownOpen1,
-      dropdownOpen2
+      dropdownOpen2,
 
     };
   },
