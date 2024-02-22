@@ -145,7 +145,6 @@
 import { ref, onMounted } from 'vue';
 import { collection, getDocs, addDoc, updateDoc, query, where } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
-import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth, firebaseFirestore } from '~/plugins/firebase';
 import { useData } from '~/stores/data';
@@ -445,7 +444,6 @@ export default {
 
   setup() {
     const dotsStore = useDotsStore();
-    const shoppingcartStore = useShoppingcartStore();
     const dataLoaded = ref(false);
     const dots = ref([]);
     const saveName = ref("")
@@ -478,24 +476,22 @@ export default {
       return Number(cost.toFixed(2)); // Verwendet Number, um sicherzustellen, dass es sich um eine Zahl handelt
     }
 
+
+
+    const { $addAllDotsToCart } = useNuxtApp();
+
     //speichert dots im warenkorb
     const addAllDotsToCart = async (input) => {
-      if (input.length != 0 && length.value >= (selectedMaxLength.value - 1)) {
-        const cost = await totalCost(input); // Wartet auf das Ergebnis von totalCost
-        shoppingcartStore.addItemWithValidation({
-          length: selectedMaxLength.value,
-          costItem: cost,
-          allDots: input,
-          description: 'Personalisierte Kette',
-        });
-
-        completMsg.value = "Kette zum Warenkorb hinzugefügt!";
+      const resultMessage = ref('');
+      const cost = await totalCost(input); // Wartet auf das Ergebnis von totalCost
+      resultMessage.value = await $addAllDotsToCart(input, cost, selectedMaxLength.value, length.value);
+      if (resultMessage.value === "Kette zum Warenkorb hinzugefügt!") {
+        completMsg.value = resultMessage.value;
+      } else {
+        errorMsg.value = resultMessage.value;
       }
-      else {
-        errorMsg.value = "Zu wenig Perlen ausgewählt"
-      }
+    }
 
-    };
 
     //updatet die counter Variable -> zum berechnen der aktuellen Kettenlänge
     const updateChainLength = async () => {

@@ -56,7 +56,6 @@ import { ref, onMounted } from 'vue';
 import { collection, query, where, getDocs, doc, deleteDoc } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
 import { useRouter } from 'vue-router'; // Importiere useRouter
-import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth, firebaseFirestore } from '~/plugins/firebase';
 
@@ -97,7 +96,6 @@ export default {
     //array aller Ketten eines Users
     const allChainsFromUserId = ref([]);
     const dotsStore = useDotsStore();
-    const shoppingcartStore = useShoppingcartStore();
     const completMsg = ref("")
     const errorMsg = ref("")
     const activeUser = ref(false);
@@ -155,26 +153,17 @@ export default {
 
     }
 
+    const { $addAllDotsToCart } = useNuxtApp();
+
     const addAllDotsToCart = async (input) => {
-      console.log(input.length)
-      console.log()
-      if ((input.length - 1) <= (input.dots.reduce((total, dot) => total + dot.length, 0))) {
-        shoppingcartStore.addItemWithValidation({
-          length: input.length,
-          costItem: input.cost,
-          allDots: input.dots,
-          description: 'Personalisierte Kette',
-        });
-        completMsg.value = "Kette zum Warenkorb hinzugefügt!";
-        console.log(completMsg.value)
+      const resultMessage = ref('');
+      resultMessage.value = await $addAllDotsToCart(input.dots, input.cost, input.length, (input.dots.reduce((total, dot) => total + dot.length, 0)));
+      if (resultMessage.value === "Kette zum Warenkorb hinzugefügt!") {
+        completMsg.value = resultMessage.value;
+      } else {
+        errorMsg.value = resultMessage.value;
       }
-      else {
-        errorMsg.value = "Zu wenig Perlen ausgewählt"
-
-      }
-
-    };
-
+    }
 
 
     //hollt benötigte Daten von firestore
