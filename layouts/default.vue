@@ -105,7 +105,6 @@ import '~/style.scss';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onMounted, ref } from 'vue';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { auth } from '~/plugins/firebase'
 
 
 
@@ -136,16 +135,17 @@ export default {
   setup() {
     const activeUser = ref(false);
     const shoppingcartStore = useShoppingcartStore();
+    const { $auth } = useNuxtApp();
 
 
     const handleSignOut = () => {
-      signOut(auth)
+      signOut($auth)
         .then(() => {
         });
     };
 
     onMounted(() => {
-      onAuthStateChanged(auth, (user) => {
+      onAuthStateChanged($auth, (user) => {
         activeUser.value = user;
       });
     });

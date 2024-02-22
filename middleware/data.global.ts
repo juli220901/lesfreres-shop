@@ -1,5 +1,4 @@
-import { collection, getDocs } from 'firebase/firestore';
-import { firebaseFirestore } from '~/plugins/firebase';
+import { collection, getDocs, Firestore } from 'firebase/firestore';
 import { useData } from '~/stores/data';
 
 type Perle = {
@@ -16,9 +15,13 @@ type Perlen = Perle[];
 
 export default defineNuxtRouteMiddleware(async (to, from) => {
     const dataStore = useData();
+    const nuxtApp = useNuxtApp();
+
+    const $firebaseFirestore = nuxtApp.$firebaseFirestore as Firestore;
+
 
     const getUniqueNamesArray = async (): Promise<string[]> => {
-        const collectionRef = collection(firebaseFirestore, 'perlen');
+        const collectionRef = collection($firebaseFirestore, 'perlen');
         const uniqueNames = new Set<string>();
 
         try {
@@ -38,7 +41,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
 
 
     const getImagesArray = async (): Promise<Perlen> => {
-        const collectionRef = collection(firebaseFirestore, 'perlen');
+        const collectionRef = collection($firebaseFirestore, 'perlen');
         const images = new Set<Perle>(); // Stellen Sie sicher, dass der Typ hier korrekt ist
 
         try {

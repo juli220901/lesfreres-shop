@@ -68,7 +68,6 @@
 <script>
 import { onMounted, ref } from 'vue';
 import { onAuthStateChanged } from 'firebase/auth';
-import { auth } from '~/plugins/firebase';
 import { useDotsStore } from '~/stores/dots';
 import { useRouter } from 'vue-router'; // Importiere useRouter
 
@@ -140,16 +139,16 @@ export default {
     const shoppingcartStore = useShoppingcartStore();
     const dotsStore = useDotsStore();
     const router = useRouter(); // Erhalte die router-Instanz
+    const { $auth } = useNuxtApp();
 
 
     onMounted(() => {
-      onAuthStateChanged(auth, (user) => {
+      onAuthStateChanged($auth, (user) => {
         activeUser.value = user;
       });
     });
 
     const goToWarenkorb = async (produkt) => {
-      console.log("in")
       shoppingcartStore.addItemWithValidation({
         length: produkt.length,
         costItem: parseFloat(produkt.preis.toFixed(2)),

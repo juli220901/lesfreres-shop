@@ -3,7 +3,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
 
   plugins: [
-    '~/plugins/firebase.js',
+    '~/plugins/firebase.ts',
     '~/plugins/addToCart.ts',
   ],
 

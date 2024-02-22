@@ -31,8 +31,7 @@ import { ref, onMounted } from 'vue';
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 
 // Importiere die `getFirestore()` Funktion für den Firestore-Datenbankzugriff
-import { getFirestore } from 'firebase/firestore';
-import { firebaseFirestore } from '~/plugins/firebase';
+
 import { useRouter } from 'vue-router'; // Importiere useRouter
 
 

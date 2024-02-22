@@ -57,7 +57,6 @@ import { collection, query, where, getDocs, doc, deleteDoc } from 'firebase/fire
 import { useDotsStore } from '~/stores/dots';
 import { useRouter } from 'vue-router'; // Importiere useRouter
 import { onAuthStateChanged } from 'firebase/auth';
-import { auth, firebaseFirestore } from '~/plugins/firebase';
 
 
 
@@ -99,6 +98,7 @@ export default {
     const completMsg = ref("")
     const errorMsg = ref("")
     const activeUser = ref(false);
+    const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
 
 
     const router = useRouter(); // Erhalte die router-Instanz
@@ -107,7 +107,7 @@ export default {
 
     //funktion zum hollen aller gespeicherten Ketten eines Users
     const getAllChainsFromUserId = async (userId) => {
-      const collectionRef = collection(firebaseFirestore, 'customKette');
+      const collectionRef = collection($firebaseFirestore, 'customKette');
       const q = query(collectionRef, where('userId', '==', userId));
 
       try {
@@ -129,7 +129,7 @@ export default {
     //funktion zum löschen einer Kette eines Users an Hand der chainId
     const deleteCustomKetteById = async (chainId) => {
 
-      const collectionRef = doc(firebaseFirestore, 'customKette', chainId);
+      const collectionRef = doc($firebaseFirestore, 'customKette', chainId);
 
       try {
         await deleteDoc(collectionRef);
@@ -153,8 +153,6 @@ export default {
 
     }
 
-    const { $addAllDotsToCart } = useNuxtApp();
-
     const addAllDotsToCart = async (input) => {
       const resultMessage = ref('');
       resultMessage.value = await $addAllDotsToCart(input.dots, input.cost, input.length, (input.dots.reduce((total, dot) => total + dot.length, 0)));
@@ -172,7 +170,7 @@ export default {
     };
 
     onMounted(() => {
-      onAuthStateChanged(auth, (user) => {
+      onAuthStateChanged($auth, (user) => {
 
         activeUser.value = user;
 
