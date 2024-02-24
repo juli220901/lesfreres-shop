@@ -6,7 +6,7 @@
 
 <script setup>
 import { collection, getDocs, addDoc, updateDoc } from 'firebase/firestore';
-import { auth, firebaseFirestore } from '~/plugins/firebase';
+const { $firebaseFirestore } = useNuxtApp();
 
 const images = ["letterA.png"
     , "letterB.png"
@@ -49,7 +49,7 @@ const add = async () => {
         };
 
         // Verweisen Sie auf die gewünschte Sammlung in Ihrer Firestore-Datenbank
-        const collectionRef = collection(firebaseFirestore, 'perlen'); // Ersetzen Sie 'IhreSammlung' durch den tatsächlichen Namen Ihrer Sammlung
+        const collectionRef = collection($firebaseFirestore, 'perlen'); // Ersetzen Sie 'IhreSammlung' durch den tatsächlichen Namen Ihrer Sammlung
 
         try {
             // Fügen Sie das Objekt zur Sammlung hinzu

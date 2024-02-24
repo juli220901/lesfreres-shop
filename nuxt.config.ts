@@ -3,7 +3,8 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
 
   plugins: [
-    '~/plugins/firebase.js'
+    '~/plugins/firebase.ts',
+    '~/plugins/addToCart.ts',
   ],
 
   app: {
@@ -13,7 +14,7 @@ export default defineNuxtConfig({
       },
       script: [
         {
-          src: "https://www.paypal.com/sdk/js?client-id=AdVAdpedPw2EHDvsayWmODOEGrBkbl3GT_wPuEKy70ubV2eZTBHXwjvHVNNAqEbIv-ZEUyDp4rYDDR0B&currency=EUR",
+          src: `https://www.paypal.com/sdk/js?client-id=${process.env.PAYPAL_CLIENT_ID}&currency=EUR`,
           async: true // oder defer: true, je nachdem, was für deine Anwendung am besten geeignet ist
 
         } // Ersetzen Sie IHR_CLIENT_ID mit Ihrem PayPal Client-ID
@@ -23,7 +24,7 @@ export default defineNuxtConfig({
   },
 
   modules: [// Andere Module
-  '@pinia/nuxt', "@nuxt/image"],
+    '@pinia/nuxt', "@nuxt/image"],
 
   // Andere Konfigurationen
 })

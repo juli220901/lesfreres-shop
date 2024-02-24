@@ -53,7 +53,6 @@ import { useDotsStore } from '~/stores/dots';
 import { ref, onMounted } from 'vue';
 import { collection, getDocs, addDoc, updateDoc } from 'firebase/firestore';
 import { onAuthStateChanged } from 'firebase/auth';
-import { auth, firebaseFirestore } from '~/plugins/firebase';
 
 
 
@@ -66,6 +65,7 @@ export default {
         const shoppingcartStore = useShoppingcartStore();
         const price = ref(shoppingcartStore.totalCost); // Preis festlegen
         const activeUser = ref(false);
+        const { $auth, $firebaseFirestore } = useNuxtApp();
 
 
         const saveOrder = async (paypalDetails, items) => {
@@ -95,7 +95,7 @@ export default {
             console.log("shoppingcartStore.itmes   " + shoppingcartStore.items)
 
             // Verweisen Sie auf die gewünschte Sammlung in Ihrer Firestore-Datenbank
-            const collectionRef = collection(firebaseFirestore, 'orders'); // Ersetzen Sie 'IhreSammlung' durch den tatsächlichen Namen Ihrer Sammlung
+            const collectionRef = collection($firebaseFirestore, 'orders'); // Ersetzen Sie 'IhreSammlung' durch den tatsächlichen Namen Ihrer Sammlung
 
             try {
                 // Fügen Sie das Objekt zur Sammlung hinzu
@@ -131,7 +131,7 @@ export default {
 
         onMounted(() => {
 
-            onAuthStateChanged(auth, (user) => {
+            onAuthStateChanged($auth, (user) => {
                 activeUser.value = user;
             });
 
