@@ -232,6 +232,7 @@ const totalCost = async () => {
 // Berechnen Sie den Preis asynchron und aktualisieren Sie cost, wenn die Berechnung abgeschlossen ist
 const calculateTotalCost = async () => {
   cost.value = await totalCost();
+  console.log(cost.value)
 };
 
 

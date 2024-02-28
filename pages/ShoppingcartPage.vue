@@ -12,7 +12,7 @@
 
             <div class="cartItem" style="width: auto;">
                 <div style="margin-bottom: 5px; margin-top: -5px;">
-                    Preis: {{ item.costItem }}€
+                    Preis: {{ item.costItem.toFixed(2) }}€
                 </div>
                 <div style=" display: flex;">
                     <button style="margin-left: 5px;" @click="removeCostItemAtIndex(index)">Löschen</button>
