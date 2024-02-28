@@ -105,7 +105,7 @@
       <table style="width: 40%; border-collapse: collapse; text-align: center;">
         <tr>
           <td style="padding: 10px;">
-            <h3 v-if="dataLoaded">Preis: {{ totalcost }}€</h3>
+            <h3 v-if="dataLoaded">Preis: {{ cost.toFixed(2) }}€</h3>
             <h3 v-else>Preis: 0.00€</h3>
           </td>
           <td style="padding: 10px;">
@@ -139,11 +139,9 @@
   </div>
 </template>
   
-<script setup>
 
-</script>
     
-<script>
+<script setup>
 import { ref, onMounted } from 'vue';
 import { collection, getDocs, addDoc, updateDoc, query, where } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
@@ -151,460 +149,347 @@ import { onAuthStateChanged } from 'firebase/auth';
 //import { auth, firebaseFirestore } from '~/plugins/firebase';
 import { useData } from '~/stores/data';
 
-export default {
+const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
+const saveName = ref("");
+const clickTimeout = ref(null);
+const clickCount = ref(0);
+const AllCats = ref([]);
+const AllPerlen = ref([]);
+const saveSpace = ref(false);
+const saveSpaceIndex = ref(false);
+const category = ref(false);
+const frameWidthCm = ref(20);
+const test = ref([]);
+const errorMsg = ref("");
+const completMsg = ref("");
+const cost = ref(10);
+const length = ref(0.0);
+const dotAmount = ref(1);
+const dropdownOpen1 = ref(false);
+const dropdownOpen2 = ref(false);
+const isToggled = ref(false); // Zusätzlicher Zustand für den Toggle-Button
+const dots = ref([]);
+const dataLoaded = ref(false)
+const activeUser = ref(false)
+const selectedMaxLength = ref(10)
+const activeCategorie = ref(null)
 
-  data() {
-    return {
-      saveName: "",
-      activeCategorie: null,
-      clickTimeout: null,
-      clickCount: 0,
-      AllCats: [],
-      AllPerlen: [],
-      saveSpace: false,
-      saveSpaceIndex: null,
-      category: false,
-      frameWidthCm: 20,
-      test: [],
-      errorMsg: "",
-      completMsg: "",
-      cost: 10.0,
-      length: 0.0,
-      dotAmount: 1,
-      dropdownOpen1: false,
-      dropdownOpen2: false,
-      isToggled: false, // Zusätzlicher Zustand für den Toggle-Button
+// Store und Firestore initialisieren
+const dataStore = useData();
+const dotsStore = useDotsStore();
+
+
+onMounted(() => {
+  onAuthStateChanged($auth, (user) => {
+    activeUser.value = user;
+  });
+  AllCats.value = dataStore.categories;
+  AllPerlen.value = dataStore.perlen;
+  fetchDataFromFirestore();
+
+});
+
+
+
+// Watcher für das dots-Array
+watch(dots, () => {
+  updateChainLength(); // Aktualisiert die Länge oder andere Eigenschaften
+  calculateTotalCost(); // Hier sollte die Logik sein, um die Gesamtkosten zu aktualisieren
+}, { deep: true });
+
+
+
+
+// Watcher für errorMsg
+watch(errorMsg, () => {
+  setTimeout(() => {
+    errorMsg.value = "";
+  }, 5000);
+}, { deep: true });
+
+// Watcher für completMsg
+watch(completMsg, () => {
+  setTimeout(() => {
+    completMsg.value = "";
+  }, 5000);
+}, { deep: true });
+
+//butons
+
+//prüft den eingegebenen Speichername und aktiviert den button nur bei korrekter Eingabe
+const isValidSaveName = async () => {
+  return saveName.trim().length > 0;
+};
+
+const buttonText = computed(() => {
+  return isToggled.value ? 'Einsetzen per Klick' : 'Löschen per Klick';
+});
+
+const totalCost = async () => {
+  return 10 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+};
+
+// Berechnen Sie den Preis asynchron und aktualisieren Sie cost, wenn die Berechnung abgeschlossen ist
+const calculateTotalCost = async () => {
+  cost.value = await totalCost();
+};
+
+
+const toggleDropdown1 = async () => {
+  dropdownOpen1.value = !dropdownOpen1.value;
+};
+
+const toggleDropdown2 = async () => {
+  dropdownOpen2.value = !dropdownOpen2.value;
+};
+
+const toggleButton = async () => {
+  isToggled.value = !isToggled.value;
+  saveSpaceIndex.value = null;
+  saveSpace.value = null;
+};
+
+//abwickelung eines Klicks auf ein gesetzten dot (perle)
+const handleClick = async (index) => {
+  console.log("now")
+  if (isToggled.value) {
+    removeDot(index);
+  } else {
+    clickCount.value++;
+    if (!clickTimeout.value) {
+      clickTimeout.value = setTimeout(() => {
+        if (clickCount.value === 1) {
+          handleSingleClick(index)
+          console.log("jo")
+        }
+        resetClick();
+      }, 300);
     }
-  },
-
-  mounted() {
-    const dataStore = useData();
-
-    this.AllCats = dataStore.categories;
-    this.AllPerlen = dataStore.perlen;
-  },
-
-
-  computed: {
-
-
-
-
-  },
-
-
-
-
-
-
-  methods: {
-
-
-
-
-
-
-
-
-
-
-    //löschen eines angeklicken dots & ändern der Länge & Preis
-
-
-
-
-
-
-
-
-
-
-  },
-
-  setup() {
-    const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
-    const saveName = ref("");
-    const clickTimeout = ref(null);
-    const clickCount = ref(0);
-    const AllCats = ref([]);
-    const AllPerlen = ref([]);
-    const saveSpace = ref(false);
-    const saveSpaceIndex = ref(false);
-    const category = ref(false);
-    const frameWidthCm = ref(20);
-    const test = ref([]);
-    const errorMsg = ref("");
-    const completMsg = ref("");
-    const cost = ref(10.00);
-    const length = ref(0.0);
-    const dotAmount = ref(1);
-    const dropdownOpen1 = ref(false);
-    const dropdownOpen2 = ref(false);
-    const isToggled = ref(false); // Zusätzlicher Zustand für den Toggle-Button
-    const dots = ref([]);
-    const dataLoaded = ref(false)
-    const activeUser = ref(false)
-    const selectedMaxLength = ref(10)
-    const activeCategorie = ref(null)
-
-    // Store und Firestore initialisieren
-    const dataStore = useData();
-    const dotsStore = useDotsStore();
-
-    // Watcher für das dots-Array
-    watch(dots, () => {
-      updateChainLength(); // Aktualisiert die Länge oder andere Eigenschaften
-      console.log(totalCost)
-      cost.value = totalCost; // Hier sollte die Logik sein, um die Gesamtkosten zu aktualisieren
-    }, { deep: true });
-
-
-
-
-    // Watcher für errorMsg
-    watch(errorMsg, () => {
-      setTimeout(() => {
-        errorMsg.value = "";
-      }, 5000);
-    }, { deep: true });
-
-    // Watcher für completMsg
-    watch(completMsg, () => {
-      setTimeout(() => {
-        completMsg.value = "";
-      }, 5000);
-    }, { deep: true });
-
-    //butons
-
-    //prüft den eingegebenen Speichername und aktiviert den button nur bei korrekter Eingabe
-    const isValidSaveName = async () => {
-      return saveName.trim().length > 0;
-    };
-
-    const buttonText = computed(() => {
-      return isToggled.value ? 'Einsetzen per Klick' : 'Löschen per Klick';
-    });
-
-    const totalCost = computed(() => {
-      return (10 + dots.value.reduce((total, dot) => total + dot.cost, 0)).toFixed(2);
-    });
-
-    const toggleDropdown1 = async () => {
-      dropdownOpen1.value = !dropdownOpen1.value;
-    };
-
-    const toggleDropdown2 = async () => {
-      dropdownOpen2.value = !dropdownOpen2.value;
-    };
-
-    const toggleButton = async () => {
-      isToggled.value = !isToggled.value;
-      saveSpaceIndex.value = null;
-      saveSpace.value = null;
-    };
-
-    //abwickelung eines Klicks auf ein gesetzten dot (perle)
-    const handleClick = async (index) => {
-      console.log("now")
-      if (isToggled.value) {
-        removeDot(index);
-      } else {
-        clickCount.value++;
-        if (!clickTimeout.value) {
-          clickTimeout.value = setTimeout(() => {
-            if (clickCount.value === 1) {
-              handleSingleClick(index)
-              console.log("jo")
-            }
-            resetClick();
-          }, 300);
-        }
-      }
-
-    };
-
-
-    //löscht alle dots der aktiven Kette und resetet den Preis & Länge
-    const deleteAll = async () => {
-      dots.value.splice(0, dots.values.length);
-      updateChainLength();
-
-    };
-
-    //öffnet beim Klicken einer Kategorie die dazugehörigen Perlenanzeige
-    const toggleBoom = async (cat) => {
-      if (activeCategorie.value == cat) {
-        category.value = false;
-        activeCategorie.value = "";
-      }
-      else {
-        activeCategorie.value = cat;
-        category.value = true;
-      }
-    };
-
-
-    //setzt die Variablen beim klicken es dots zurück (wichtig für unterscheidung zwischen doppel/einfach klick)
-    const resetClick = async () => {
-      clickCount.value = 0;
-      clickTimeout.value = null;
-    };
-
-    //abwickelung eines Doppelklicks auf ein gesetzten dot (perle) -> löscht dot
-    const handleDoubleClick = async (index, dot) => {
-      saveSpace.value = false;
-      saveSpaceIndex.value = null;
-
-
-      clearTimeout(clickTimeout.value);
-      clickTimeout.value = null;
-      removeDot(index);
-      resetClick();
-    };
-
-    const removeDot = async (index) => {
-      dots.value.splice(index, 1);
-      updateChainLength();
-    };
-
-    // einfacher klick auf eine gesetzte Perle -> position wird gemerkt
-    const handleSingleClick = async (index) => {
-      if (true) {
-        saveSpace.value = true;
-        if (saveSpaceIndex.value === index) {
-
-          saveSpaceIndex.value = null;
-          saveSpace.value = null;
-        }
-        else {
-          saveSpaceIndex.value = index;
-          console
-        }
-      }
-    };
-
-
-    //Ketten builder
-
-    const updateDotAmount = async (amount) => {
-      dotAmount.value = amount;
-      dropdownOpen2.value = false;
-    };
-
-    //fügt dot (perle) der Kette hinzu
-    const addDot = async (dot) => {
-
-      for (let i = 0; i < dotAmount.value; i++) {
-        if ((length.value + dot.length) <= selectedMaxLength.value) {
-          const noneIndex = dots.value.findIndex(dot => dot.image === 'none');
-          if (saveSpace.value) {
-            dots.value.splice(saveSpaceIndex.value, 0, { image: dot.image, length: dot.length, cost: dot.cost });
-          } else if (noneIndex !== -1) {
-            dots.value.splice(noneIndex, 1, { image: dot.image, length: dot.length, cost: dot.cost });
-          } else {
-            dots.value.push({ image: dot.image, length: dot.length, cost: dot.cost });
-          }
-
-          updateChainLength();
-        }
-
-        //errorMsg bei fehlendem Inhalt entfernen
-        if (errorMsg.value = "Kein Inhalt in der Kette.") {
-          errorMsg.value = "";
-        }
-      }
-      saveSpace.value = false;
-      saveSpaceIndex.value = null;
-    };
-
-    //basic functions
-
-    //fügt dots (perlen) als aktive dots hinzu -> laden einer Kette
-    const addDots = async () => {
-      if ($store.state.activeDots.dots) {
-        dots.value = $store.state.activeDots.dots
-        selectedMaxLength.value = $store.state.activeDots.length
-      }
-    };
-
-
-    const updateLength = async (length_) => {
-      selectedMaxLength.value = length_;
-      if (length.value < selectedMaxLength.value) {
-        dotsStore.updateLength(Number(length_));
-      }
-      else {
-        selectedMaxLength.value = dotsStore.length;
-        errorMsg.value = "Kette zu lang. Bitte entferne zuerst ein paar Perlen";
-      }
-      dropdownOpen1.value = false; // Schließt das Dropdown nach der Auswahl
-
-
-    };
-
-
-
-
-
-    //speichert einer Kette
-    const saveKetteFirestore = async (input) => {
-      const loggedIn = !!activeUser.value
-      //Überprüfen Sie, ob der Benutzer angemeldet ist
-      if (!loggedIn && saveName.value) {
-        console.log('Benutzer nicht angemeldet.');
-        errorMsg.value = "Benutzer nicht angemeldet";
-        return; // Beende die Funktion vorzeitig
-      }
-      //prüft ob die kette mindest eine perle hat
-      if (input.length === 0) {
-        console.log('Kein Inhalt in der Kette.');
-        errorMsg.value = "Kein Inhalt in der Kette";
-        return; // Beende die Funktion vorzeitig
-      }
-      //prüft ob ein Speichername da ist
-      if (!saveName.value) {
-        console.log('Kein Namen vergeben');
-        errorMsg.value = "Kein Namen vergeben";
-        return; // Beende die Funktion vorzeitig
-      }
-      if (length.value > selectedMaxLength.value) {
-        console.log('Kette zu lang. Perlen entfernen/Kette verlängern');
-        errorMsg.value = "Kette zu Lang";
-        return; // Beende die Funktion vorzeitig
-      }
-      else {
-        errorMsg.value = "";
-      }
-
-      // Überprüfen, ob ein Dokument mit demselben Namen und userId bereits vorhanden ist
-      const collectionRef = collection($firebaseFirestore, 'customKette');
-      const queryRef = query(collectionRef, where('name', '==', saveName.value), where('userId', '==', activeUser.value.uid));
-      const querySnapshot = await getDocs(queryRef);
-
-      if (!querySnapshot.empty) {
-        // Ein passendes Dokument gefunden, das vorhandene Dokument aktualisieren
-        const doc = querySnapshot.docs[0];
-        await updateDoc(doc.ref, {
-          length: selectedMaxLength.value,
-          dots: input,
-          cost: totalCost.value
-        });
-        console.log('Dokument erfolgreich aktualisiert.');
-      } else {
-        // Kein passendes Dokument gefunden, ein neues Dokument hinzufügen
-        const myObject = {
-          length: selectedMaxLength.value,
-          name: saveName.value,
-          userId: activeUser.value.uid,
-          dots: input,
-          cost: totalCost.value, // Wartet auf das Ergebnis von totalCost
-
-        };
-
-        try {
-          // Fügen Sie das Objekt zur Sammlung hinzu
-          const docRef = await addDoc(collectionRef, myObject);
-          // Greifen Sie auf die automatisch erstellte ID zu und fügen Sie sie als Feld im Dokument hinzu
-          const autoGeneratedId = docRef.id;
-          await updateDoc(docRef, { id: autoGeneratedId });
-
-          console.log('Dokument mit der ID:', docRef.id, 'erfolgreich hinzugefügt.');
-        } catch (error) {
-          console.error('Fehler beim Hinzufügen des Dokuments:', error);
-        }
-      }
-
-      saveName.value = "";
-
-      useDotsStore().setSaveName("")
-
-      completMsg.value = "Kette erfolgreich gespeichert";
-
-    };
-
-
-
-
-    //speichert dots im warenkorb
-    const addAllDotsToCart = async (input) => {
-      const resultMessage = ref('');
-      const cost = totalCost.value; // Wartet auf das Ergebnis von totalCost
-      resultMessage.value = await $addAllDotsToCart(input, cost, selectedMaxLength.value, length.value);
-      if (resultMessage.value === "Kette zum Warenkorb hinzugefügt!") {
-        completMsg.value = resultMessage.value;
-      } else {
-        errorMsg.value = resultMessage.value;
-      }
-    }
-
-
-    //updatet die counter Variable -> zum berechnen der aktuellen Kettenlänge
-    const updateChainLength = async () => {
-      length.value = dots.value.reduce((total, dot) => total + dot.length, 0);
-    };
-
-    //hollt benötigte Daten von firestore
-    const fetchDataFromFirestore = async () => {
-      dataLoaded.value = true;
-      dots.value = dotsStore.dots;
-      saveName.value = dotsStore.saveName;
-      selectedMaxLength.value = dotsStore.length;
-      updateChainLength()
-
-    };
-
-
-
-
-    onMounted(() => {
-      onAuthStateChanged($auth, (user) => {
-        activeUser.value = user;
-      });
-
-      fetchDataFromFirestore();
-
-    });
-
-    return {
-      dataLoaded,
-      category,
-      activeCategorie,
-      dots,
-      updateChainLength,
-      length,
-      addAllDotsToCart,
-      completMsg,
-      activeUser,
-      selectedMaxLength,
-      updateLength,
-      errorMsg,
-      saveName,
-      dropdownOpen1,
-      dropdownOpen2,
-      saveKetteFirestore,
-      handleClick,
-      handleDoubleClick,
-      saveSpaceIndex,
-      addDot,
-      addDots,
-      updateDotAmount,
-      dotAmount,
-      toggleBoom,
-      deleteAll,
-      toggleDropdown1,
-      toggleDropdown2,
-      toggleButton,
-      buttonText,
-      cost,
-      totalCost,
-      isValidSaveName
-
-
-    };
-  },
+  }
 
 };
+
+
+//löscht alle dots der aktiven Kette und resetet den Preis & Länge
+const deleteAll = async () => {
+  dots.value = [];
+  updateChainLength();
+
+};
+
+//öffnet beim Klicken einer Kategorie die dazugehörigen Perlenanzeige
+const toggleBoom = async (cat) => {
+  if (activeCategorie.value == cat) {
+    category.value = false;
+    activeCategorie.value = "";
+  }
+  else {
+    activeCategorie.value = cat;
+    category.value = true;
+  }
+};
+
+
+//setzt die Variablen beim klicken es dots zurück (wichtig für unterscheidung zwischen doppel/einfach klick)
+const resetClick = async () => {
+  clickCount.value = 0;
+  clickTimeout.value = null;
+};
+
+//abwickelung eines Doppelklicks auf ein gesetzten dot (perle) -> löscht dot
+const handleDoubleClick = async (index, dot) => {
+  saveSpace.value = false;
+  saveSpaceIndex.value = null;
+
+
+  clearTimeout(clickTimeout.value);
+  clickTimeout.value = null;
+  removeDot(index);
+  resetClick();
+};
+
+const removeDot = async (index) => {
+  dots.value.splice(index, 1);
+  updateChainLength();
+};
+
+// einfacher klick auf eine gesetzte Perle -> position wird gemerkt
+const handleSingleClick = async (index) => {
+  if (true) {
+    saveSpace.value = true;
+    if (saveSpaceIndex.value === index) {
+
+      saveSpaceIndex.value = null;
+      saveSpace.value = null;
+    }
+    else {
+      saveSpaceIndex.value = index;
+      console
+    }
+  }
+};
+
+
+//Ketten builder
+
+const updateDotAmount = async (amount) => {
+  dotAmount.value = amount;
+  dropdownOpen2.value = false;
+};
+
+//fügt dot (perle) der Kette hinzu
+const addDot = async (dot) => {
+
+  for (let i = 0; i < dotAmount.value; i++) {
+    if ((length.value + dot.length) <= selectedMaxLength.value) {
+      const noneIndex = dots.value.findIndex(dot => dot.image === 'none');
+      if (saveSpace.value) {
+        dots.value.splice(saveSpaceIndex.value, 0, { image: dot.image, length: dot.length, cost: dot.cost });
+      } else if (noneIndex !== -1) {
+        dots.value.splice(noneIndex, 1, { image: dot.image, length: dot.length, cost: dot.cost });
+      } else {
+        dots.value.push({ image: dot.image, length: dot.length, cost: dot.cost });
+      }
+
+      updateChainLength();
+    }
+
+    //errorMsg bei fehlendem Inhalt entfernen
+    if (errorMsg.value = "Kein Inhalt in der Kette.") {
+      errorMsg.value = "";
+    }
+  }
+  saveSpace.value = false;
+  saveSpaceIndex.value = null;
+};
+
+//basic function
+
+
+const updateLength = async (length_) => {
+  selectedMaxLength.value = length_;
+  if (length.value < selectedMaxLength.value) {
+    dotsStore.updateLength(Number(length_));
+  }
+  else {
+    selectedMaxLength.value = dotsStore.length;
+    errorMsg.value = "Kette zu lang. Bitte entferne zuerst ein paar Perlen";
+  }
+  dropdownOpen1.value = false; // Schließt das Dropdown nach der Auswahl
+
+
+};
+
+
+
+
+
+//speichert einer Kette
+const saveKetteFirestore = async (input) => {
+  const loggedIn = !!activeUser.value
+  //Überprüfen Sie, ob der Benutzer angemeldet ist
+  if (!loggedIn && saveName.value) {
+    console.log('Benutzer nicht angemeldet.');
+    errorMsg.value = "Benutzer nicht angemeldet";
+    return; // Beende die Funktion vorzeitig
+  }
+  //prüft ob die kette mindest eine perle hat
+  if (input.length === 0) {
+    console.log('Kein Inhalt in der Kette.');
+    errorMsg.value = "Kein Inhalt in der Kette";
+    return; // Beende die Funktion vorzeitig
+  }
+  //prüft ob ein Speichername da ist
+  if (!saveName.value) {
+    console.log('Kein Namen vergeben');
+    errorMsg.value = "Kein Namen vergeben";
+    return; // Beende die Funktion vorzeitig
+  }
+  if (length.value > selectedMaxLength.value) {
+    console.log('Kette zu lang. Perlen entfernen/Kette verlängern');
+    errorMsg.value = "Kette zu Lang";
+    return; // Beende die Funktion vorzeitig
+  }
+  else {
+    errorMsg.value = "";
+  }
+
+  // Überprüfen, ob ein Dokument mit demselben Namen und userId bereits vorhanden ist
+  const collectionRef = collection($firebaseFirestore, 'customKette');
+  const queryRef = query(collectionRef, where('name', '==', saveName.value), where('userId', '==', activeUser.value.uid));
+  const querySnapshot = await getDocs(queryRef);
+
+  if (!querySnapshot.empty) {
+    // Ein passendes Dokument gefunden, das vorhandene Dokument aktualisieren
+    const doc = querySnapshot.docs[0];
+    await updateDoc(doc.ref, {
+      length: selectedMaxLength.value,
+      dots: input,
+      cost: cost.value
+    });
+    console.log('Dokument erfolgreich aktualisiert.');
+  } else {
+    // Kein passendes Dokument gefunden, ein neues Dokument hinzufügen
+    const myObject = {
+      length: selectedMaxLength.value,
+      name: saveName.value,
+      userId: activeUser.value.uid,
+      dots: input,
+      cost: cost.value
+
+    };
+
+    try {
+      // Fügen Sie das Objekt zur Sammlung hinzu
+      const docRef = await addDoc(collectionRef, myObject);
+      // Greifen Sie auf die automatisch erstellte ID zu und fügen Sie sie als Feld im Dokument hinzu
+      const autoGeneratedId = docRef.id;
+      await updateDoc(docRef, { id: autoGeneratedId });
+
+      console.log('Dokument mit der ID:', docRef.id, 'erfolgreich hinzugefügt.');
+    } catch (error) {
+      console.error('Fehler beim Hinzufügen des Dokuments:', error);
+    }
+  }
+
+  saveName.value = "";
+
+  useDotsStore().setSaveName("")
+
+  completMsg.value = "Kette erfolgreich gespeichert";
+
+};
+
+
+
+
+//speichert dots im warenkorb
+const addAllDotsToCart = async (input) => {
+  const resultMessage = ref('');
+  resultMessage.value = await $addAllDotsToCart(input, cost.value, selectedMaxLength.value, length.value);
+  if (resultMessage.value === "Kette zum Warenkorb hinzugefügt!") {
+    completMsg.value = resultMessage.value;
+  } else {
+    errorMsg.value = resultMessage.value;
+  }
+}
+
+
+//updatet die counter Variable -> zum berechnen der aktuellen Kettenlänge
+const updateChainLength = async () => {
+  length.value = dots.value.reduce((total, dot) => total + dot.length, 0);
+};
+
+//hollt benötigte Daten von firestore
+const fetchDataFromFirestore = async () => {
+  dataLoaded.value = true;
+  dots.value = dotsStore.dots;
+  saveName.value = dotsStore.saveName;
+  selectedMaxLength.value = dotsStore.length;
+  updateChainLength()
+
+};
+
 
 </script>
   

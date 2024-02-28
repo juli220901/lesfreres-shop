@@ -108,6 +108,7 @@ const fetchDataFromFirestore = async (userId) => {
 };
 
 onMounted(() => {
+  console.log("ztest")
   onAuthStateChanged($auth, (user) => {
     activeUser.value = !!user;
     if (user) {
