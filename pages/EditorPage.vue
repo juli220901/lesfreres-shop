@@ -204,7 +204,7 @@ onMounted(() => {
   //fügt eine gruppe/Kategorie hinzu für gebündelte perlen
   AllCats.value.push("Gruppen")
 
-
+  //aktiviert gruppen
   addGroupes(["a", "b"]);
 
 
