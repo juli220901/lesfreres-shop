@@ -87,6 +87,18 @@
                 style="width: 35px; height: 35px;" />
             </div>
           </div>
+
+
+          <div v-if="'Gruppen' === activeCategorie" class="perlen-button">
+            <div v-for="(gruppe, gruppenName) in  gruppenObjekt " :key="gruppenName">
+              <div v-for="(detail, index) in gruppe.details" :key="index" class="perlen-button"
+                @click="addDotRandom(gruppe.dotGroup)">
+                <img :alt="`perlenCat${detail.name}`" :src="`/images/perlen/${detail.image}`" alt="Mein Bild"
+                  style="width: 35px; height: 35px;" />
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -118,8 +130,8 @@
 
     <div style="text-align: center;">
       <button @click="saveKetteFirestore(dots)" :disabled="!isValidSaveName"> Speichern
-        <input style="text-align: center;" class="select" v-model="saveName" :maxlength="15" placeholder="Name der Kette"
-          @keyup.space.prevent @keyup.enter="saveKetteFirestore(dots)" />
+        <input style="text-align: center;" class="select" v-model="saveName" :maxlength="15"
+          placeholder="Name der Kette" @keyup.space.prevent @keyup.enter="saveKetteFirestore(dots)" />
       </button>
     </div>
 
@@ -138,17 +150,17 @@
     </div>
   </div>
 </template>
-  
 
-    
+
+
 <script setup>
 import { ref, onMounted } from 'vue';
 import { collection, getDocs, addDoc, updateDoc, query, where } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
 import { onAuthStateChanged } from 'firebase/auth';
-//import { auth, firebaseFirestore } from '~/plugins/firebase';
 import { useData } from '~/stores/data';
 
+const selectedPerlen = ref([]);
 const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
 const saveName = ref("");
 const clickTimeout = ref(null);
@@ -158,8 +170,6 @@ const AllPerlen = ref([]);
 const saveSpace = ref(false);
 const saveSpaceIndex = ref(false);
 const category = ref(false);
-const frameWidthCm = ref(20);
-const test = ref([]);
 const errorMsg = ref("");
 const completMsg = ref("");
 const cost = ref(10);
@@ -173,6 +183,9 @@ const dataLoaded = ref(false)
 const activeUser = ref(false)
 const selectedMaxLength = ref(10)
 const activeCategorie = ref(null)
+const gruppenObjekt = ref({});
+
+
 
 // Store und Firestore initialisieren
 const dataStore = useData();
@@ -180,11 +193,21 @@ const dotsStore = useDotsStore();
 
 
 onMounted(() => {
+
+
   onAuthStateChanged($auth, (user) => {
     activeUser.value = user;
   });
   AllCats.value = dataStore.categories;
   AllPerlen.value = dataStore.perlen;
+
+  //fügt eine gruppe/Kategorie hinzu für gebündelte perlen
+  AllCats.value.push("Gruppen")
+
+
+  addGroupes(["a", "b"]);
+
+
   fetchDataFromFirestore();
 
 });
@@ -216,6 +239,28 @@ watch(completMsg, () => {
 
 //butons
 
+const addGroupes = async (groupes) => {
+  let gruppenSchlüssel = groupes; // Definieren Sie hier alle Ihre Gruppenschlüssel
+
+  // Initialisiere `gruppenObjekt.value` mit den Gruppenschlüsseln
+  gruppenSchlüssel.forEach(schlüssel => {
+    gruppenObjekt.value[schlüssel] = { details: [], dotGroup: [] };
+
+    gruppenObjekt.value[schlüssel].details.push({ name: schlüssel, image: schlüssel + ".png" });
+  });
+
+  AllPerlen.value.forEach(perle => {
+    if (perle.gruppe && Array.isArray(perle.gruppe)) {
+      perle.gruppe.forEach(gruppenSchlüssel => {
+        if (gruppenObjekt.value[gruppenSchlüssel]) { // Überprüfe, ob die Gruppe existiert
+          // Hier könnten Sie entscheiden, ob die Perle zu `details` oder `dotGroup` hinzugefügt werden soll
+          gruppenObjekt.value[gruppenSchlüssel].dotGroup.push(perle); // Beispiel für das Hinzufügen zu `dotGroup`
+        }
+      });
+    }
+  });
+}
+
 //prüft den eingegebenen Speichername und aktiviert den button nur bei korrekter Eingabe
 const isValidSaveName = async () => {
   return saveName.trim().length > 0;
@@ -232,7 +277,6 @@ const totalCost = async () => {
 // Berechnen Sie den Preis asynchron und aktualisieren Sie cost, wenn die Berechnung abgeschlossen ist
 const calculateTotalCost = async () => {
   cost.value = await totalCost();
-  console.log(cost.value)
 };
 
 
@@ -252,7 +296,6 @@ const toggleButton = async () => {
 
 //abwickelung eines Klicks auf ein gesetzten dot (perle)
 const handleClick = async (index) => {
-  console.log("now")
   if (isToggled.value) {
     removeDot(index);
   } else {
@@ -261,7 +304,6 @@ const handleClick = async (index) => {
       clickTimeout.value = setTimeout(() => {
         if (clickCount.value === 1) {
           handleSingleClick(index)
-          console.log("jo")
         }
         resetClick();
       }, 300);
@@ -338,18 +380,32 @@ const updateDotAmount = async (amount) => {
   dropdownOpen2.value = false;
 };
 
+const addDotRandom = async (dots) => {
+  addDot(dots)
+}
+
 //fügt dot (perle) der Kette hinzu
 const addDot = async (dot) => {
 
   for (let i = 0; i < dotAmount.value; i++) {
-    if ((length.value + dot.length) <= selectedMaxLength.value) {
-      const noneIndex = dots.value.findIndex(dot => dot.image === 'none');
+
+    let dot_ = []
+    if (dot.length >= 1) {
+      const randomIndex = Math.floor(Math.random() * dot.length);
+      dot_ = dot[randomIndex]
+    }
+    else {
+      dot_ = dot
+    }
+
+    if ((length.value + dot_.length) <= selectedMaxLength.value) {
+      const noneIndex = dots.value.findIndex(dot_ => dot_.image === 'none');
       if (saveSpace.value) {
-        dots.value.splice(saveSpaceIndex.value, 0, { image: dot.image, length: dot.length, cost: dot.cost });
+        dots.value.splice(saveSpaceIndex.value, 0, { image: dot_.image, length: dot_.length, cost: dot_.cost });
       } else if (noneIndex !== -1) {
-        dots.value.splice(noneIndex, 1, { image: dot.image, length: dot.length, cost: dot.cost });
+        dots.value.splice(noneIndex, 1, { image: dot_.image, length: dot_.length, cost: dot_.cost });
       } else {
-        dots.value.push({ image: dot.image, length: dot.length, cost: dot.cost });
+        dots.value.push({ image: dot_.image, length: dot_.length, cost: dot_.cost });
       }
 
       updateChainLength();
@@ -493,7 +549,7 @@ const fetchDataFromFirestore = async () => {
 
 
 </script>
-  
+
 <style scoped lang="scss">
 @import '~/style.scss';
 
