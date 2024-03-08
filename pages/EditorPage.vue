@@ -201,8 +201,11 @@ onMounted(() => {
   AllCats.value = dataStore.categories;
   AllPerlen.value = dataStore.perlen;
 
+
   //fügt eine gruppe/Kategorie hinzu für gebündelte perlen
-  AllCats.value.push("Gruppen")
+  if (AllCats.value.includes("Gruppe")) {
+    AllCats.value.push("Gruppen")
+  }
 
   //aktiviert gruppen
   addGroupes(["a", "b"]);
