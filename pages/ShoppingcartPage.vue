@@ -102,11 +102,27 @@ onMounted(() => {
                 return actions.order.create({
                     purchase_units: [{
                         amount: {
-                            value: price.value.toFixed(2)
-                        }
+                            currency_code: "EUR", // oder eine andere Währung
+                            value: price.value.toFixed(2), // der Gesamtwert aller Artikel
+                            breakdown: {
+                                item_total: { // Gesamtbetrag für alle Artikel
+                                    currency_code: "EUR",
+                                    value: price.value.toFixed(2)
+                                }
+                            }
+                        },
+                        items: shoppingcartStore.items.map(item => ({
+                            name: item.description, // Name des Artikels
+                            unit_amount: {
+                                currency_code: "EUR",
+                                value: item.costItem.toFixed(2) // Preis des einzelnen Artikels
+                            },
+                            quantity: 1 // Menge des Artikels
+                        }))
                     }]
                 });
             },
+
             onApprove: async (data, actions) => {
                 const details = await actions.order.capture();
                 saveOrder(details, shoppingcartStore.items);

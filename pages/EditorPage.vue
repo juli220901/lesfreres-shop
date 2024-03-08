@@ -53,7 +53,7 @@
           <div v-for="(dot, index) in dots" :key="index" @dblclick="handleDoubleClick(index, dot)"
             @click="handleClick(index)">
             <div style="display: flex; justify-content: space-around;">
-              <div v-if="index === this.saveSpaceIndex" style="width: 10px;"></div>
+              <div v-if="index === saveSpaceIndex" style="width: 10px;"></div>
               <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                 :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
               <!-- pixel * faktor-->
@@ -189,6 +189,10 @@ const gruppenObjekt = ref({});
 
 // Store und Firestore initialisieren
 const dataStore = useData();
+
+if (!dataStore.categories.includes("Gruppen")) {
+  dataStore.categories.push("Gruppen")
+}
 const dotsStore = useDotsStore();
 
 
@@ -198,14 +202,13 @@ onMounted(() => {
   onAuthStateChanged($auth, (user) => {
     activeUser.value = user;
   });
+
+
   AllCats.value = dataStore.categories;
   AllPerlen.value = dataStore.perlen;
 
 
-  //fügt eine gruppe/Kategorie hinzu für gebündelte perlen
-  if (AllCats.value.includes("Gruppe")) {
-    AllCats.value.push("Gruppen")
-  }
+
 
   //aktiviert gruppen
   addGroupes(["a", "b"]);
