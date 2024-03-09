@@ -45,7 +45,9 @@ const add = async () => {
             cost: 0.1,
             image: image,
             length: 0.1,
-            spezial: "Buchstaben",
+            special: "Buchstaben",
+            sizeX: 0.1,
+            sizeY: 0.1,
         };
 
         // Verweisen Sie auf die gewünschte Sammlung in Ihrer Firestore-Datenbank
@@ -54,6 +56,7 @@ const add = async () => {
         try {
             // Fügen Sie das Objekt zur Sammlung hinzu
             const docRef = await addDoc(collectionRef, myObject);
+            console.log("done")
             // Greifen Sie auf die automatisch erstellte ID zu und fügen Sie sie als Feld im Dokument hinzu
 
         } catch (error) {
