@@ -53,7 +53,7 @@
           <div v-for="(dot, index) in dots" :key="index" @dblclick="handleDoubleClick(index, dot)"
             @click="handleClick(index)">
             <div style="display: flex; justify-content: space-around;">
-              <div v-if="index === saveSpaceIndex" style="width: 10px;"></div>
+              <div v-show="index === saveSpaceIndex" style="width: 10px;"></div>
               <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                 :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
               <!-- pixel * faktor-->

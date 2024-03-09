@@ -125,7 +125,7 @@ const goToWarenkorb = async (produkt) => {
     length: produkt.length,
     costItem: parseFloat(produkt.preis.toFixed(2)),
     allDots: produkt.dots,
-    description: 'customized',
+    description: 'Kette',
   });
 };
 
@@ -173,5 +173,3 @@ td {
   border: 2px solid black;
 }
 </style>
-
-
