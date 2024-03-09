@@ -26,8 +26,8 @@
               <p>|</p>
             </div>
 
-            <div class="directionContainer"> <router-link :to="{ path: '/SavedPage' }"
-                :class="{ 'active-direction': isActive('/SavedPage') }">
+            <div class="directionContainer">
+              <router-link :to="{ path: '/SavedPage' }" :class="{ 'active-direction': isActive('/SavedPage') }">
                 <p>Gespeicherte Ketten</p>
               </router-link>
             </div>
@@ -36,9 +36,11 @@
               <p>|</p>
             </div>
 
-            <div class="directionContainer"> <span v-if="!!activeUser" class="breadcrumb-item" @click="handleSignOut">
+            <div class="directionContainer">
+              <span v-if="!!activeUser" class="breadcrumb-item" @click="handleSignOut">
                 <p :class="{ 'active-direction': isActive('/LogInPage') }">
-                  Log out</p>
+                  Log out
+                </p>
               </span>
               <span v-else>
                 <router-link :to="{ path: '/LogInPage' }" :class="{ 'active-direction': isActive('/LogInPage') }">
@@ -52,9 +54,9 @@
           <div class="directionContainer" style="display: flex; margin-right: 20px;">
             <router-link :to="{ path: '/ShoppingcartPage' }"
               :class="{ 'active-direction': isActive('/ShoppingcartPage') }" style="display: flex;">
-              <p>
-                Warenkorb </p>
-            </router-link> <span style="margin-left: 10px; text-decoration: none;">
+              <p>Warenkorb</p>
+            </router-link>
+            <span style="margin-left: 10px; text-decoration: none;">
               <p>
                 {{
                   shoppingcartStore.totalCost.toFixed(2)
@@ -63,10 +65,7 @@
             </span>
           </div>
         </div>
-        <!-- <div class="blockerHeader"></div> -->
-
       </div>
-
 
       <div>
         <slot />
@@ -94,70 +93,36 @@
         <p style="margin-right: 15px;">Instagram</p>
         <NuxtImg alt="instaIcon" style="width: 22px; height: 22px;" sizes="22 sm:50vw md:22" format="webp"
           src="/images/icons/instaLogo.png" />
-
       </a>
     </div>
   </div>
 </template>
 
-<script>
+<script setup>
 import '~/style.scss';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onMounted, ref } from 'vue';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 
+const activeUser = ref(false);
+const shoppingcartStore = useShoppingcartStore();
+const { $auth } = useNuxtApp();
+const router = useRouter();
 
+const isActive = (path) => router.currentRoute.value.path === path;
 
-export default {
-
-  data() {
-    return {
-      crumbs: [
-        { path: '/', displayName: 'Startseite' },
-        { path: '/EditorPage', displayName: 'Editor' },
-        { path: '/SavedPage', displayName: 'Gespeicherte Ketten' },
-        // { path: '/register', displayName: 'Registieren' },
-        { path: '/LogInPage', displayName: 'Log in' },
-
-
-        // immer letzter Eintrag!
-        { path: '/ShoppingcartPage', displayName: 'Einkaufswagen' }
-      ]
-    };
-  },
-  methods: {
-
-
-    isActive(path) {
-      return this.$route.path === path;
-    },
-  },
-  setup() {
-    const activeUser = ref(false);
-    const shoppingcartStore = useShoppingcartStore();
-    const { $auth } = useNuxtApp();
-
-
-    const handleSignOut = () => {
-      signOut($auth)
-        .then(() => {
-        });
-    };
-
-    onMounted(() => {
-      onAuthStateChanged($auth, (user) => {
-        activeUser.value = user;
-      });
-    });
-
-    return {
-      shoppingcartStore,
-      activeUser,
-      handleSignOut
-    }
-  }
+const handleSignOut = () => {
+  signOut($auth)
+    .then(() => { });
 };
+
+onMounted(() => {
+  onAuthStateChanged($auth, (user) => {
+    activeUser.value = !!user;
+  });
+});
 </script>
+
 
 <style lang="scss">
 @import '~/style.scss';

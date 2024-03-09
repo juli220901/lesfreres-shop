@@ -4,7 +4,7 @@
 
         <div class="mainContainerOutside">
             <div class="mainContainer1">
-                <div v-for="(item, index) in shoppingcartStore.purchaseDetails.item" key="index" class="containerOutside"
+                <div v-for="(item, index) in shoppingcartStore.purchaseDetails.item" :key="index" class="containerOutside"
                     style="display: flex;">
                     <p class="container" style="margin-right: 10px; text-align: center;">{{ item.description }}</p>
                     <p class="container">{{ item.costItem.toFixed(2) }} €</p>
@@ -12,46 +12,33 @@
                 <div class="containerOutsideGesamt" style="display: flex;">
                     <p class="container" style="margin-right: 10px; text-align: center;">Gesamtpreis: </p>
                     <p class="container">{{ shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.value
-                    }} €
-                    </p>
+                    }} €</p>
                 </div>
-
             </div>
         </div>
         <div style="display: flex; margin-top: 25px; width: 100%; justify-content: center;">
-            <button @click="goToStart">Zur
-                Startseite</button>
+            <button @click="goToStart">Zur Startseite</button>
         </div>
-
-
     </div>
 </template>
-<script>
+
+<script setup>
 import { useRouter } from 'vue-router'; // Importiere useRouter
-
 import { useShoppingcartStore } from '~/stores/shoppingcart';
-export default {
 
-    setup() {
-        const router = useRouter(); // Erhalte die router-Instanz
+const router = useRouter(); // Erhalte die router-Instanz
+const shoppingcartStore = useShoppingcartStore();
 
+// Diese Funktion scheint nur zu Testzwecken zu existieren. Wenn sie nicht benötigt wird, kann sie entfernt werden.
+const test = async () => {
+    console.log(shoppingcartStore.purchaseDetails);
+};
 
-        const shoppingcartStore = useShoppingcartStore();
-        const test = async () => {
-            console.log(shoppingcartStore.purchaseDetails)
-        }
-
-        const goToStart = async () => {
-            router.push({ path: `/` });
-        }
-        return {
-            test,
-            shoppingcartStore,
-            goToStart
-        }
-    }
-}
+const goToStart = async () => {
+    router.push({ path: `/` });
+};
 </script>
+
 
 <style scope lang="scss">
 @import '~/style.scss';

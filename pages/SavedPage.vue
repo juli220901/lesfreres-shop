@@ -51,153 +51,75 @@
 
   
   
-<script>
+<script setup>
 import { ref, onMounted } from 'vue';
 import { collection, query, where, getDocs, doc, deleteDoc } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
-import { useRouter } from 'vue-router'; // Importiere useRouter
+import { useRouter } from 'vue-router';
 import { onAuthStateChanged } from 'firebase/auth';
+import { useNuxtApp } from '#imports';
 
+const dotsStore = useDotsStore();
+const router = useRouter();
+const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
 
+const completMsg = ref("");
+const errorMsg = ref("");
+const allChainsFromUserId = ref([]);
+const activeUser = ref(false);
 
-export default {
-  data() {
-    return {
-      completMsg: "",
-      errorMsg: "",
-    }
-  },
-
-  watch: {
-    // Watcher für das dots-Array
-
-    completMsg: {
-      deep: true,
-      handler() {
-        setTimeout(() => {
-          this.completMsg = "";
-        }, 5000);
-      }
-    },
-
-    errorMsg: {
-      deep: true,
-      handler() {
-        setTimeout(() => {
-          this.errorMsg = "";
-        }, 5000);
-      }
-    }
-
-  },
-
-  setup() {
-    //array aller Ketten eines Users
-    const allChainsFromUserId = ref([]);
-    const dotsStore = useDotsStore();
-    const completMsg = ref("")
-    const errorMsg = ref("")
-    const activeUser = ref(false);
-    const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
-
-
-    const router = useRouter(); // Erhalte die router-Instanz
-
-
-
-    //funktion zum hollen aller gespeicherten Ketten eines Users
-    const getAllChainsFromUserId = async (userId) => {
-      const collectionRef = collection($firebaseFirestore, 'customKette');
-      const q = query(collectionRef, where('userId', '==', userId));
-
-      try {
-        const querySnapshot = await getDocs(q);
-        const dataArray = [];
-
-        querySnapshot.forEach((doc) => {
-          dataArray.push(doc.data());
-        });
-
-        return dataArray;
-      } catch (error) {
-        console.error('Fehler beim Abrufen der Daten:', error);
-        return [];
-      }
-    };
-
-
-    //funktion zum löschen einer Kette eines Users an Hand der chainId
-    const deleteCustomKetteById = async (chainId) => {
-
-      const collectionRef = doc($firebaseFirestore, 'customKette', chainId);
-
-      try {
-        await deleteDoc(collectionRef);
-        console.log(`Dokument mit der ID ${chainId} erfolgreich gelöscht.`);
-        fetchDataFromFirestore(activeUser.value.uid);
-      } catch (error) {
-        console.error('Fehler beim Löschen des Dokuments:', error);
-      }
-    };
-
-    //öffnet Editor und übergibt Kette
-    const openEditor = async (dots, length, saveName) => {
-      dotsStore.setDots(dots, length);
-      dotsStore.setSaveName(saveName)
-      router.push({ path: `/EditorPage` });
-
-    };
-
-    const opendLogin = async () => {
-      router.push({ path: `/LogInPage` });
-
-    }
-
-    const addAllDotsToCart = async (input) => {
-      const resultMessage = ref('');
-      resultMessage.value = await $addAllDotsToCart(input.dots, input.cost, input.length, (input.dots.reduce((total, dot) => total + dot.length, 0)));
-      if (resultMessage.value === "Kette zum Warenkorb hinzugefügt!") {
-        completMsg.value = resultMessage.value;
-      } else {
-        errorMsg.value = resultMessage.value;
-      }
-    }
-
-
-    //hollt benötigte Daten von firestore
-    const fetchDataFromFirestore = async (userId) => {
-      allChainsFromUserId.value = await getAllChainsFromUserId(userId);
-    };
-
-    onMounted(() => {
-      onAuthStateChanged($auth, (user) => {
-
-        activeUser.value = user;
-
-        if (!!activeUser.value) {
-          fetchDataFromFirestore(activeUser.value.uid)
-        }
-        else {
-          allChainsFromUserId.value = ""
-          console.log("Bitte einloggen")
-        }
-
-      });
-    });
-
-    return {
-      allChainsFromUserId,
-      deleteCustomKetteById,
-      openEditor,
-      addAllDotsToCart,
-      completMsg,
-      errorMsg,
-      activeUser,
-      opendLogin
-    };
-  },
+const opendLogin = () => {
+  router.push({ path: `/LogInPage` });
 };
+
+const openEditor = (dots, length, saveName) => {
+  dotsStore.setDots(dots, length);
+  dotsStore.setSaveName(saveName);
+  router.push({ path: `/EditorPage` });
+};
+
+const addAllDotsToCart = async (input) => {
+  const resultMessage = await $addAllDotsToCart(input.dots, input.cost, input.length, input.dots.reduce((total, dot) => total + dot.length, 0));
+  if (resultMessage === "Kette zum Warenkorb hinzugefügt!") {
+    completMsg.value = resultMessage;
+  } else {
+    errorMsg.value = resultMessage;
+  }
+};
+
+const deleteCustomKetteById = async (chainId) => {
+  try {
+    await deleteDoc(doc($firebaseFirestore, 'customKette', chainId));
+    completMsg.value = `Dokument mit der ID ${chainId} erfolgreich gelöscht.`;
+    fetchDataFromFirestore(activeUser.value.uid);
+  } catch (error) {
+    errorMsg.value = `Fehler beim Löschen des Dokuments: ${error.message}`;
+  }
+};
+
+const fetchDataFromFirestore = async (userId) => {
+  const q = query(collection($firebaseFirestore, 'customKette'), where('userId', '==', userId));
+  try {
+    const querySnapshot = await getDocs(q);
+    allChainsFromUserId.value = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  } catch (error) {
+    errorMsg.value = `Fehler beim Abrufen der Daten: ${error.message}`;
+  }
+};
+
+onMounted(() => {
+  console.log("ztest")
+  onAuthStateChanged($auth, (user) => {
+    activeUser.value = !!user;
+    if (user) {
+      fetchDataFromFirestore(user.uid);
+    } else {
+      allChainsFromUserId.value = [];
+    }
+  });
+});
 </script>
+
 
 <style scoped lang="scss"></style>
 
