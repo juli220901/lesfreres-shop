@@ -55,7 +55,7 @@
             <div style="display: flex; justify-content: space-around;">
               <div v-show="index === saveSpaceIndex" style="width: 10px;"></div>
               <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+                :style="{ width: `${20 + (dot.sizeX * 100)}px`, height: `${20 + (dot.sizeY * 100)}px` }" />
               <!-- pixel * faktor-->
             </div>
           </div>
@@ -82,9 +82,9 @@
       <div class="perlen-button-container" v-if="category">
         <div class="perlen-button-row">
           <div v-for="(dot, index) in AllPerlen" :key="dot.id" @click="addDot(dot)">
-            <div v-if="dot.spezial === activeCategorie" class="perlen-button">
+            <div v-if="dot.special === activeCategorie" class="perlen-button">
               <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                style="width: 35px; height: 35px;" />
+                :style="{ width: `${30 + (dot.sizeX * 100)}px`, height: `${30 + (dot.sizeY * 100)}px` }" />
             </div>
           </div>
 
@@ -206,6 +206,8 @@ onMounted(() => {
 
   AllCats.value = dataStore.categories;
   AllPerlen.value = dataStore.perlen;
+  AllPerlen.value.sort((a, b) => a.order - b.order);
+
 
 
 
@@ -407,11 +409,11 @@ const addDot = async (dot) => {
     if ((length.value + dot_.length) <= selectedMaxLength.value) {
       const noneIndex = dots.value.findIndex(dot_ => dot_.image === 'none');
       if (saveSpace.value) {
-        dots.value.splice(saveSpaceIndex.value, 0, { image: dot_.image, length: dot_.length, cost: dot_.cost });
+        dots.value.splice(saveSpaceIndex.value, 0, { image: dot_.image, length: dot_.length, cost: dot_.cost, sizeX: dot_.sizeX, sizeY: dot_.sizeY });
       } else if (noneIndex !== -1) {
-        dots.value.splice(noneIndex, 1, { image: dot_.image, length: dot_.length, cost: dot_.cost });
+        dots.value.splice(noneIndex, 1, { image: dot_.image, length: dot_.length, cost: dot_.cost, sizeX: dot_.sizeX, sizeY: dot_.sizeY });
       } else {
-        dots.value.push({ image: dot_.image, length: dot_.length, cost: dot_.cost });
+        dots.value.push({ image: dot_.image, length: dot_.length, cost: dot_.cost, sizeX: dot_.sizeX, sizeY: dot_.sizeY });
       }
 
       updateChainLength();

@@ -4,7 +4,7 @@ type Cats = string[];
 
 type Perle = {
   length: number;
-  spezial: string;
+  special: string;
   name: string;
   image: string;
   cost: number;

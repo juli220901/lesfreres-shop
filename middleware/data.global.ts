@@ -3,7 +3,7 @@ import { useData } from '~/stores/data';
 
 type Perle = {
     length: number;
-    spezial: string;
+    special: string;
     name: string;
     image: string;
     cost: number;
@@ -27,9 +27,9 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
         try {
             const querySnapshot = await getDocs(collectionRef);
             querySnapshot.forEach((doc) => {
-                const spezial = doc.data().spezial;
-                if (typeof spezial === 'string') { // Stellen Sie sicher, dass spezial ein String ist
-                    uniqueNames.add(spezial);
+                const special = doc.data().special;
+                if (typeof special === 'string') { // Stellen Sie sicher, dass special ein String ist
+                    uniqueNames.add(special);
                 }
             });
             return Array.from(uniqueNames);
