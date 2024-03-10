@@ -213,7 +213,7 @@ onMounted(() => {
 
 
   //aktiviert gruppen
-  addGroupes(["a", "b"]);
+  addGroupes(["blau"]);
 
 
   fetchDataFromFirestore();
