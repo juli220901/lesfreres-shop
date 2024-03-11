@@ -457,11 +457,7 @@ const addDot = async (dot) => {
 
 function scrollRight() {
   const container = document.getElementById('scrollBox');
-
-
-
   container.scrollLeft = container.scrollWidth;
-
 }
 
 
