@@ -11,18 +11,24 @@ type Details = any;
 
 type totalCost = number;
 
+type itemCount = [];
+
 export const useShoppingcartStore = defineStore({
   id: 'shoppingcart',
   state: () => ({
     items: [] as Item[], // Array für jedes Element im Einkaufswagen
     totalCost: 0, // Variable für die Gesamtkosten
     purchaseDetails: [] as Details[],
+    itemCount: {} as Record<number, number>, // Verwende ein Objekt, um Zähler für jedes Item zu speichern
   }),
 
   actions: {
     async setPurchaseDetails(details: Details) {
       this.purchaseDetails = [];
       this.purchaseDetails = details;
+    },
+    async setItemCount(itemCount_: []) {
+      this.itemCount = itemCount_;
     },
     async addItemWithValidation(item: Item) {
       // Hier kannst du Validierungen durchführen, wenn erforderlich
@@ -40,7 +46,15 @@ export const useShoppingcartStore = defineStore({
       this.calculateTotalCost();
     },
     calculateTotalCost() {
-      this.totalCost = this.items.reduce((total, item) => total + item.costItem, 0);
+      this.totalCost = 0;
+      this.items.forEach((item, index) => {
+        if (this.itemCount[index] == null) {
+          this.itemCount[index] = 1
+        }
+        this.totalCost = this.totalCost + item.costItem * this.itemCount[index]
+      });
+
+
     },
   },
 });
