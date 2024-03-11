@@ -229,7 +229,9 @@ watch(dots, () => {
 }, { deep: true });
 
 
-
+watch(selectedMaxLength, () => {
+  calculateTotalCost(); // Hier sollte die Logik sein, um die Gesamtkosten zu aktualisieren
+}, { deep: true });
 
 // Watcher für errorMsg
 watch(errorMsg, () => {
@@ -279,7 +281,16 @@ const buttonText = computed(() => {
 });
 
 const totalCost = async () => {
-  return 10 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+  if (selectedMaxLength.value == 10) {
+    return 20 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+  }
+  else if (selectedMaxLength.value == 12) {
+    return 22 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+  } else if (selectedMaxLength.value == 14) {
+    return 24 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+  } else {
+    return 30 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+  }
 };
 
 // Berechnen Sie den Preis asynchron und aktualisieren Sie cost, wenn die Berechnung abgeschlossen ist
