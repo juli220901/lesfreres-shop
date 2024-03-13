@@ -129,6 +129,7 @@ const openEditor = async (index) => {
 
 const removeCostItemAtIndex = (index) => {
     shoppingcartStore.removeItemAtIndex(index);
+
 };
 
 onMounted(() => {
