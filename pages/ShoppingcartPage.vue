@@ -114,6 +114,7 @@ const saveOrder = async (paypalDetails, items) => {
     shoppingcartStore.setPurchaseDetails(myObject);
 
     const collectionRef = collection($firebaseFirestore, 'orders');
+
     try {
         const docRef = await addDoc(collectionRef, myObject);
         await updateDoc(docRef, { id: docRef.id });
