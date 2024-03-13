@@ -6,9 +6,7 @@
         <div style="margin-top: 100px; margin-bottom: 150px;" v-if="shoppingcartStore.totalCost === 0">
             <p style="text-align: center;">Ihr warenkorb ist leer.</p>
         </div>
-
         <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="itemContainer" style="display: flex;">
-
 
             <div class="cartItem" style="width: auto;">
                 <div style="margin-bottom: 5px; margin-top: -5px;">
@@ -18,11 +16,24 @@
                     <button style="margin-left: 5px;" @click="removeCostItemAtIndex(index)">Löschen</button>
                     <div style="width: 5px;"></div>
                     <button @click="openEditor(index)">Bearbeiten</button>
+                    <div style="width: 5px;"></div>
+
+                    <div class="dropdown">
+                        <button class="dropdown-button" @click="toggleDropdown(index)">
+                            Menge: {{ selectedCounts[index] }}
+                        </button>
+                        <div class="dropdown-content" v-if="dropdownStates[index]">
+                            <p @click="updateCount(1, index)">1</p>
+                            <p @click="updateCount(2, index)">2</p>
+                            <p @click="updateCount(3, index)">3</p>
+                        </div>
+                    </div>
                 </div>
+                <div style="height: 10px;"></div>
             </div>
 
 
-            <div class="image-container">
+            <div class="image-container" style="height: 100px;">
                 <img v-for=" (dot, dotIndex) in item.allDots" :key="dotIndex" :src="`/images/perlen/${dot.image}`"
                     alt="Mein Bild"
                     :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
@@ -61,10 +72,35 @@ const shoppingcartStore = useShoppingcartStore();
 const price = ref(shoppingcartStore.totalCost);
 const activeUser = ref(false);
 const { $auth, $firebaseFirestore } = useNuxtApp();
+const selectedCount = ref(1)
+const dropdownOpen1 = ref(false);
+const dropdownStates = ref({});
+const selectedCounts = ref([])
+
+
 
 onAuthStateChanged($auth, (user) => {
     activeUser.value = user;
 });
+
+const toggleDropdown1 = async () => {
+    dropdownOpen1.value = !dropdownOpen1.value;
+};
+
+const toggleDropdown = (index) => {
+    // Umschalten zwischen true und false für das spezifische Dropdown
+    dropdownStates.value[index] = !dropdownStates.value[index];
+};
+
+const updateCount = async (count, index) => {
+    selectedCounts.value[index] = count;
+    // Schließe das Dropdown für das spezifische Item
+    dropdownStates.value[index] = false;
+
+    shoppingcartStore.setItemCount(selectedCounts.value)
+
+    shoppingcartStore.calculateTotalCost()
+};
 
 const saveOrder = async (paypalDetails, items) => {
     let user = activeUser.value ? activeUser.value.uid : "noUser";
@@ -78,6 +114,7 @@ const saveOrder = async (paypalDetails, items) => {
     shoppingcartStore.setPurchaseDetails(myObject);
 
     const collectionRef = collection($firebaseFirestore, 'orders');
+
     try {
         const docRef = await addDoc(collectionRef, myObject);
         await updateDoc(docRef, { id: docRef.id });
@@ -93,9 +130,18 @@ const openEditor = async (index) => {
 
 const removeCostItemAtIndex = (index) => {
     shoppingcartStore.removeItemAtIndex(index);
+
 };
 
 onMounted(() => {
+    if (shoppingcartStore.itemCount) {
+        selectedCounts.value = shoppingcartStore.itemCount
+    }
+    shoppingcartStore.items.forEach((_, index) => {
+        dropdownStates.value[index] = false; // Initialisiere alle Dropdowns als geschlossen
+        //selectedCounts.value[index] = 1; // Initialisiere alle Counts mit 1
+    });
+
     if (window.paypal && shoppingcartStore.totalCost != 0) {
         window.paypal.Buttons({
             createOrder: (data, actions) => {

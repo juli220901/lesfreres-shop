@@ -47,17 +47,15 @@
 
     </div>
 
-    <div style="min-height: 80px; width: 100%; margin-bottom: 15px;" class="frame">
+    <div style="min-height: 80px; width: 100%; margin-bottom: 15px;" class="frame" id="scrollBox">
       <div class="dot-container">
-        <div class="dot-container">
-          <div v-for="(dot, index) in dots" :key="index" @dblclick="handleDoubleClick(index, dot)"
-            @click="handleClick(index)">
-            <div style="display: flex; justify-content: space-around;">
-              <div v-show="index === saveSpaceIndex" style="width: 10px;"></div>
-              <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                :style="{ width: `${20 + (dot.sizeX * 100)}px`, height: `${20 + (dot.sizeY * 100)}px` }" />
-              <!-- pixel * faktor-->
-            </div>
+        <div v-for="(dot, index) in dots" :key="index" @dblclick="handleDoubleClick(index, dot)"
+          @click="handleClick(index)">
+          <div style="display: flex; justify-content: space-around;">
+            <div v-show="index === saveSpaceIndex" style="width: 10px;"></div>
+            <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
+              :style="{ width: `${20 + (dot.sizeX * 100)}px`, height: `${20 + (dot.sizeY * 100)}px` }" />
+            <!-- pixel * faktor-->
           </div>
         </div>
       </div>
@@ -154,6 +152,7 @@
 
 
 <script setup>
+import { nextTick } from 'vue';
 import { ref, onMounted } from 'vue';
 import { collection, getDocs, addDoc, updateDoc, query, where } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
@@ -184,6 +183,9 @@ const activeUser = ref(false)
 const selectedMaxLength = ref(10)
 const activeCategorie = ref(null)
 const gruppenObjekt = ref({});
+const dotContainerRef = ref(null);
+const deletePressed = ref(false)
+
 
 
 
@@ -213,7 +215,7 @@ onMounted(() => {
 
 
   //aktiviert gruppen
-  addGroupes(["a", "b"]);
+  addGroupes(["blau"]);
 
 
   fetchDataFromFirestore();
@@ -224,12 +226,26 @@ onMounted(() => {
 
 // Watcher für das dots-Array
 watch(dots, () => {
+
+
+  if (!saveSpace.value && !deletePressed.value) {
+    setTimeout(scrollRight, 10); // Wartet 3 Sekunden, dann wird scrollRight aufgerufen
+  }
+
+  deletePressed.value = false;
+
+
+
+
+  saveSpace.value = false;
   updateChainLength(); // Aktualisiert die Länge oder andere Eigenschaften
   calculateTotalCost(); // Hier sollte die Logik sein, um die Gesamtkosten zu aktualisieren
 }, { deep: true });
 
 
-
+watch(selectedMaxLength, () => {
+  calculateTotalCost(); // Hier sollte die Logik sein, um die Gesamtkosten zu aktualisieren
+}, { deep: true });
 
 // Watcher für errorMsg
 watch(errorMsg, () => {
@@ -279,7 +295,16 @@ const buttonText = computed(() => {
 });
 
 const totalCost = async () => {
-  return 10 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+  if (selectedMaxLength.value == 10) {
+    return 20 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+  }
+  else if (selectedMaxLength.value == 12) {
+    return 22 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+  } else if (selectedMaxLength.value == 14) {
+    return 24 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+  } else {
+    return 30 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+  }
 };
 
 // Berechnen Sie den Preis asynchron und aktualisieren Sie cost, wenn die Berechnung abgeschlossen ist
@@ -360,6 +385,7 @@ const handleDoubleClick = async (index, dot) => {
 };
 
 const removeDot = async (index) => {
+  deletePressed.value = true;
   dots.value.splice(index, 1);
   updateChainLength();
 };
@@ -424,9 +450,16 @@ const addDot = async (dot) => {
       errorMsg.value = "";
     }
   }
-  saveSpace.value = false;
   saveSpaceIndex.value = null;
+
+
 };
+
+function scrollRight() {
+  const container = document.getElementById('scrollBox');
+  container.scrollLeft = container.scrollWidth;
+}
+
 
 //basic function
 

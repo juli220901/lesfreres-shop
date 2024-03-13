@@ -59,8 +59,8 @@
             <span style="margin-left: 10px; text-decoration: none;">
               <p>
                 {{
-                  shoppingcartStore.totalCost.toFixed(2)
-                }}€
+                shoppingcartStore.totalCost.toFixed(2)
+              }}€
               </p>
             </span>
           </div>
@@ -84,6 +84,12 @@
       <div class="footerItem">
         <router-link :to="{ path: '/AboutUsPage' }" :class="{ 'active-direction': isActive('/AboutUsPage') }">
           <p>Über uns</p>
+        </router-link>
+      </div>
+      <p>|</p>
+      <div class="footerItem">
+        <router-link :to="{ path: '/SupportPage' }" :class="{ 'active-direction': isActive('/SupportPage') }">
+          <p>Support</p>
         </router-link>
       </div>
       <div>

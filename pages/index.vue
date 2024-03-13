@@ -4,7 +4,9 @@
     <h1 style="text-align: center;">Custome Ketten</h1>
     <div v-for="(produkt, index) in produkte" :key="index">
       <div class="mainContainer" v-if="index % 2 === 0">
-        <div class="chainContainer"></div>
+        <div class="chainContainer">
+          <img :src="`/images/produkte/${produkt.image}`" />
+        </div>
         <div class="blocker"></div>
         <div class="infoContainer">
           <table style="text-align: center; width: 100%; max-height: 220px;">
@@ -57,6 +59,7 @@ const produkte = ref([
     name: 'Produkt 1',
     length: 12,
     preis: 10.50,
+    image: "produkt1.png",
     dots: [
       { image: "letterG.png", length: 0.1, cost: 0.1 },
       { image: "letterG.png", cost: 0.1, length: 0.1 },
@@ -125,7 +128,7 @@ const goToWarenkorb = async (produkt) => {
     length: produkt.length,
     costItem: parseFloat(produkt.preis.toFixed(2)),
     allDots: produkt.dots,
-    description: 'Kette',
+    description: 'Kette ' + produkt.name,
   });
 };
 
@@ -171,5 +174,14 @@ td {
   text-align: center;
   border-radius: 5px;
   border: 2px solid black;
+}
+
+.chainContainer img {
+  width: 100%;
+  /* stellt sicher, dass das Bild die volle Breite des Containers einnimmt */
+  max-height: 100%;
+  /* stellt sicher, dass die maximale Höhe des Bildes nicht größer als der Container ist */
+  object-fit: cover;
+  /* sorgt dafür, dass das Bild den Container bedeckt, ohne seine Seitenverhältnisse zu verzerren */
 }
 </style>

@@ -39,7 +39,8 @@
 
         <div class="image-container" @click="openEditor(chainInfo.dots, chainInfo.length, chainInfo.name)">
           <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/perlen/${dot.image}`"
-            alt="Mein Bild" :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+            alt="Mein Bild"
+            :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
         </div>
 
 
@@ -49,8 +50,8 @@
   </div>
 </template>
 
-  
-  
+
+
 <script setup>
 import { ref, onMounted } from 'vue';
 import { collection, query, where, getDocs, doc, deleteDoc } from 'firebase/firestore';
@@ -108,9 +109,8 @@ const fetchDataFromFirestore = async (userId) => {
 };
 
 onMounted(() => {
-  console.log("ztest")
   onAuthStateChanged($auth, (user) => {
-    activeUser.value = !!user;
+    activeUser.value = user;
     if (user) {
       fetchDataFromFirestore(user.uid);
     } else {
@@ -122,4 +122,3 @@ onMounted(() => {
 
 
 <style scoped lang="scss"></style>
-
