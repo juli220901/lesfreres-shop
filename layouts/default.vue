@@ -72,34 +72,57 @@
       </div>
     </div>
 
-    <div class="footerContainer">
-      <div class="footerItem">
-        <router-link :to="{ path: '/AGBsPage' }" :class="{ 'active-direction': isActive('/AGBsPage') }">
-          <p>AGBs</p>
-        </router-link>
+
+
+    <div class="footerContainer1">
+      <div class="footerContainer2">
+        <div class="footerContent">
+          <h3>Legal</h3>
+
+          <div class="linkContainer"> <router-link :to="{ path: '/AGBsPage' }"
+              :class="{ 'active-direction': isActive('/AGBsPage') }">AGBs
+            </router-link>
+          </div>
+        </div>
+        <div class="linkContainer"> <router-link :to="{ path: '/ImprintPage' }"
+            :class="{ 'active-direction': isActive('/ImprintPage') }">Imprint
+          </router-link>
+        </div>
       </div>
-      <div>
-        <p>|</p>
+      <div class="footerContainer2">
+        <div class="footerContent">
+          <h3>Service</h3>
+          <div class="linkContainer"> <router-link :to="{ path: '/SupportPage' }"
+              :class="{ 'active-direction': isActive('/SupportPage') }">Support
+            </router-link>
+          </div>
+          <div class="linkContainer"> <router-link :to="{ path: '/ReturnsPage' }"
+              :class="{ 'active-direction': isActive('/ReturnsPage') }">Returns
+            </router-link>
+          </div>
+          <div class="linkContainer"> <router-link :to="{ path: '/ShippingPage' }"
+              :class="{ 'active-direction': isActive('/ShippingPage') }">Shipping
+            </router-link>
+          </div>
+        </div>
       </div>
-      <div class="footerItem">
-        <router-link :to="{ path: '/AboutUsPage' }" :class="{ 'active-direction': isActive('/AboutUsPage') }">
-          <p>Über uns</p>
-        </router-link>
+      <div class="footerContainer2">
+        <div class="footerContent">
+          <h3>About</h3>
+          <div class="linkContainer"> <router-link :to="{ path: '/AboutUsPage' }"
+              :class="{ 'active-direction': isActive('/AboutUsPage') }">
+              Über uns
+            </router-link>
+          </div>
+          <div class="linkContainer" style="  flex-direction: column;">
+            <a href="https://www.instagram.com/naturbilder079/" target="_blank" class="contentImage">
+              Instagram
+              <NuxtImg alt="instaIcon" style="margin-left: 10px; width: 22px; height: 22px;" sizes="22 sm:50vw md:22"
+                format="webp" src="/images/icons/instaLogo.png" />
+            </a>
+          </div>
+        </div>
       </div>
-      <p>|</p>
-      <div class="footerItem">
-        <router-link :to="{ path: '/SupportPage' }" :class="{ 'active-direction': isActive('/SupportPage') }">
-          <p>Support</p>
-        </router-link>
-      </div>
-      <div>
-        <p>|</p>
-      </div>
-      <a class="footerItemLogo" href="https://www.instagram.com/naturbilder079/" target="_blank">
-        <p style="margin-right: 15px;">Instagram</p>
-        <NuxtImg alt="instaIcon" style="width: 22px; height: 22px;" sizes="22 sm:50vw md:22" format="webp"
-          src="/images/icons/instaLogo.png" />
-      </a>
     </div>
   </div>
 </template>
@@ -132,6 +155,43 @@ onMounted(() => {
 
 <style lang="scss">
 @import '~/style.scss';
+
+.contentImage {
+  display: flex;
+  /* Aktiviert Flexbox */
+  flex-direction: row;
+  /* Legt die Hauptachse horizontal */
+}
+
+.linkContainer {
+  margin-bottom: 10px;
+}
+
+.footerContainer2 {
+  width: 33%;
+  margin-left: 10%;
+  margin-right: 10%;
+}
+
+.footerContent {
+  display: flex;
+  /* Aktiviert Flexbox */
+  flex-direction: column;
+  /* Legt die Hauptachse vertikal */
+}
+
+
+.footerContainer1 {
+  margin-top: 50px;
+  display: flex;
+  /* Aktiviert Flexbox */
+  flex-direction: row;
+  /* Legt die Hauptachse horizontal */
+  border: 1px solid #000;
+  border-radius: 4px;
+  margin-bottom: 5px;
+  background-color: white;
+}
 
 .active-direction {
   font-weight: bold;
@@ -190,29 +250,7 @@ onMounted(() => {
   // Stellen Sie sicher, dass keine zusätzlichen Margins oder Paddings den Footer nach unten drücken
 }
 
-.footerContainer {
-  width: 100%;
-  height: 60px;
-  background-color: white;
-  border: 2px solid black;
-  border-radius: 5px;
-  margin-top: 40px;
-  margin-bottom: 15px;
-  display: flex;
-  align-items: center; // Dies zentriert die footerItems vertikal
-
-}
-
-.footerItem {
-  height: auto;
-  margin-left: 20px;
-  margin-right: 20px;
-
-}
-
 .footerItemLogo {
-  height: auto;
-  margin-left: 20px;
   margin-right: 20px;
   display: flex;
   /* Aktiviert Flexbox */

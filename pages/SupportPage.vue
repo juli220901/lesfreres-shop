@@ -13,6 +13,9 @@
                 <div>
                     <button class="btn" type="submit">Absenden</button>
                 </div>
+                <div v-if="showBanner">
+                    <p class="complet-msg">Danke für Ihre Support-Anfrage</p>
+                </div>
             </form>
         </div>
     </div>
@@ -26,9 +29,10 @@ import { useNuxtApp } from '#imports';
 // Firebase Firestore injizieren
 const { $firebaseFirestore } = useNuxtApp();
 
-// Refs für Formulardaten
+// Refs für Formulardaten und Banner-Anzeigestatus
 const email = ref('');
 const message = ref('');
+const showBanner = ref(false); // Steuert die Anzeige des Banners
 
 // Funktion zum Absenden des Formulars
 const submitForm = async () => {
@@ -46,6 +50,12 @@ const submitForm = async () => {
 
         console.log("Dokument geschrieben mit ID: ", docRef.id);
 
+        // Banner anzeigen
+        showBanner.value = true;
+        setTimeout(() => {
+            showBanner.value = false;
+        }, 5000); // Nach 5 Sekunden ausblenden
+
         // Formulardaten zurücksetzen
         email.value = '';
         message.value = '';
@@ -53,6 +63,7 @@ const submitForm = async () => {
         console.error("Fehler beim Hinzufügen des Dokuments: ", error);
     }
 };
+
 </script>
 
 <style scoped lang="scss">
