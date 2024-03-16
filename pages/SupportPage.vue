@@ -3,6 +3,8 @@
         <title>Support</title>
         <h1 class="center">Support</h1>
         <div class="container">
+            <p>Wenn Sie ein anliegen oder Fragen zu Ihrere Bestellung haben verwenden Sie gerne diese Formular. Wir
+                werden uns schnellstmöglich um die Bearbeitung Ihrer Anfrage kümmern. </p>
             <form @submit.prevent="submitForm">
                 <div>
                     <input class="mailInput" type="email" v-model="email" placeholder="Deine E-Mail-Adresse" />
