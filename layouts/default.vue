@@ -118,7 +118,6 @@
       </div>
       <div class="footerContainer2Icon">
         <a href="https://www.instagram.com/naturbilder079/" target="_blank" class="contentImage">
-
           <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
             src="/images/icons/instaLogo.png" />
         </a>
