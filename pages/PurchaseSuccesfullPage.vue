@@ -4,15 +4,17 @@
 
         <div class="mainContainerOutside">
             <div class="mainContainer1">
-                <div v-for="(item, index) in shoppingcartStore.purchaseDetails.item" :key="index" class="containerOutside"
-                    style="display: flex;">
+                <div v-for="(item, index) in shoppingcartStore.purchaseDetails.item" :key="index"
+                    class="containerOutside" style="display: flex;">
                     <p class="container" style="margin-right: 10px; text-align: center;">{{ item.description }}</p>
-                    <p class="container">{{ item.costItem.toFixed(2) }} €</p>
+                    <p class="container">{{ item.costItem.toFixed(2) - item.costItem.toFixed(2) *
+                    shoppingcartStore.purchaseSale }} €</p>
                 </div>
                 <div class="containerOutsideGesamt" style="display: flex;">
                     <p class="container" style="margin-right: 10px; text-align: center;">Gesamtpreis: </p>
-                    <p class="container">{{ shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.value
-                    }} €</p>
+                    <p class="container">{{
+                    shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.value
+                        }} €</p>
                 </div>
             </div>
         </div>
