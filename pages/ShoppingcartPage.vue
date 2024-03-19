@@ -42,8 +42,22 @@
 
         </div>
 
+        <div v-if="shoppingcartStore.voucher.sale != 0">
+            <h2 class="center">Gesamtkosten:
+                <span style="text-decoration: line-through; margin-right: 10px;">
+                    {{ shoppingcartStore.totalCostNormal.toFixed(2) }}€</span>
+                <span style="color: green;">{{ shoppingcartStore.totalCost.toFixed(2) }}€</span>
+            </h2>
+        </div>
+        <div v-else>
+            <h2 class="center">Gesamtkosten:
+                <span>
+                    {{ shoppingcartStore.totalCost.toFixed(2) }}€</span>
+            </h2>
+        </div>
 
-        <h2 class="center">Gesamtkosten: {{ shoppingcartStore.totalCost.toFixed(2) }}€</h2>
+
+
 
 
         <div style="text-align: center; margin-top: 20px; margin-bottom: 20px;">
