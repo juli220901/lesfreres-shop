@@ -43,7 +43,7 @@
         </div>
 
 
-
+        <button @click="deactivateVoucher(shoppingcartStore.voucher.code)">sadsdas</button>
 
 
         <h2 class="center">Gesamtkosten: {{ shoppingcartStore.totalCost.toFixed(2) }}€</h2>
@@ -197,21 +197,27 @@ const removeCostItemAtIndex = (index) => {
 
 const deactivateVoucher = async (code) => {
     const vouchersRef = collection($firebaseFirestore, 'vouchers');
-    const q = query(vouchersRef, where("code", "==", code));
-    const querySnapshot = await getDocs(q);
+    const q = query(vouchersRef, where("code", "==", code), where("reuse", "==", false));
 
-    if (!querySnapshot.empty) {
-        const doc = querySnapshot.docs[0]; // Nehmen wir an, Gutscheincodes sind eindeutig, daher nehmen wir das erste Dokument
-        const voucherRef = doc.ref;
+    try {
+        const querySnapshot = await getDocs(q);
+        if (!querySnapshot.empty) {
+            const doc = querySnapshot.docs[0]; // Nehme das erste Dokument aus der Abfrage
+            const voucherRef = doc.ref;
 
-        // Aktualisiere den 'active'-Status des Gutscheins auf false
-        await updateDoc(voucherRef, {
-            active: false
-        });
-    } else {
-        console.log('Gutscheincode nicht gefunden oder bereits deaktiviert.');
+            // Aktualisiere den 'active'-Status des Gutscheins auf false
+            await updateDoc(voucherRef, {
+                active: false
+            });
+            console.log('Gutschein erfolgreich deaktiviert.');
+        } else {
+            console.log('Gutscheincode nicht gefunden oder bereits deaktiviert.');
+        }
+    } catch (error) {
+        console.error("Fehler beim Deaktivieren des Gutscheins:", error);
     }
 };
+
 
 
 onMounted(() => {
