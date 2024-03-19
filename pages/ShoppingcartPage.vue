@@ -43,9 +43,6 @@
         </div>
 
 
-        <button @click="deactivateVoucher(shoppingcartStore.voucher.code)">sadsdas</button>
-
-
         <h2 class="center">Gesamtkosten: {{ shoppingcartStore.totalCost.toFixed(2) }}€</h2>
 
 
@@ -263,7 +260,6 @@ onMounted(() => {
                 saveOrder(details, shoppingcartStore.items, shoppingcartStore.voucher.sale);
 
                 //deaktiviere den Gutschein
-                //hier soll in der fire base sammlung voucher das element mit dem wert = shoppingcartStore.voucher.code so geändert werden das der wert active auf false gesetzt wird
                 deactivateVoucher(shoppingcartStore.voucher.code)
 
 
