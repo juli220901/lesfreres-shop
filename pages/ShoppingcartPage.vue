@@ -42,11 +42,30 @@
 
         </div>
 
+        <div v-if="shoppingcartStore.voucher.sale != 0">
+            <h2 class="center">Gesamtkosten:
+                <span style="text-decoration: line-through; margin-right: 10px;">
+                    {{ shoppingcartStore.totalCostNormal.toFixed(2) }}€</span>
+                <span style="color: green;">{{ shoppingcartStore.totalCost.toFixed(2) }}€</span>
+            </h2>
+        </div>
+        <div v-else>
+            <h2 class="center">Gesamtkosten:
+                <span>
+                    {{ shoppingcartStore.totalCost.toFixed(2) }}€</span>
+            </h2>
+        </div>
 
 
 
 
-        <h3 class="center">Gesamtkosten: {{ shoppingcartStore.totalCost.toFixed(2) }}€</h3>
+
+        <div style="text-align: center; margin-top: 20px; margin-bottom: 20px;">
+            <input style="text-align: center;" class="inputVoucher" v-model="voucherCode" :maxlength="15"
+                placeholder="Gutschein-Code eingeben" type="text" @keyup.space.prevent @keyup.enter="applyVoucher" />
+        </div>
+
+
 
         <div class="paymantBox" v-if="shoppingcartStore.totalCost != 0">
             <div class="paymantBoxData">
@@ -63,19 +82,71 @@ import { useRouter } from 'vue-router';
 import { useDotsStore } from '~/stores/dots';
 import { ref, onMounted } from 'vue';
 import { onAuthStateChanged } from 'firebase/auth';
-import { collection, addDoc, updateDoc } from 'firebase/firestore';
+import { collection, addDoc, updateDoc, query, where, getDocs } from 'firebase/firestore';
 import { useNuxtApp } from '#imports';
+
 
 const router = useRouter();
 const dotsStore = useDotsStore();
 const shoppingcartStore = useShoppingcartStore();
-const price = ref(shoppingcartStore.totalCost);
 const activeUser = ref(false);
 const { $auth, $firebaseFirestore } = useNuxtApp();
 const selectedCount = ref(1)
 const dropdownOpen1 = ref(false);
 const dropdownStates = ref({});
 const selectedCounts = ref([])
+const voucherCode = ref('');
+
+
+
+const checkVoucherCode = async (code) => {
+    // Referenz zur 'vouchers'-Sammlung
+    const vouchersRef = collection($firebaseFirestore, 'vouchers');
+
+    // Erstelle eine Abfrage, um nach dem Gutscheincode zu suchen, der aktiv ist
+    const q = query(vouchersRef, where("code", "==", code), where("active", "==", true));
+
+    try {
+        // Führe die Abfrage aus
+        const querySnapshot = await getDocs(q);
+        if (querySnapshot.empty) {
+            // Kein Dokument gefunden oder Gutscheincode nicht aktiv
+            console.log('Ungültiger oder inaktiver Gutscheincode');
+        } else {
+            const doc = querySnapshot.docs[0]; // Nehme das erste Dokument aus der Abfrage
+
+
+
+            console.log('Gefundenes Dokument: ', doc.data()); // Gibt das Objekt des Dokuments in der Konsole aus
+            shoppingcartStore.setVoucher(doc.data())
+
+
+            console.log('Der Gutscheincode wurde erfolgreich angewendet!');
+            // Hier können Sie Logik zum Anwenden des Gutscheincodes hinzufügen,
+            // z.B. Rabatt auf den Gesamtbetrag anwenden
+        }
+    } catch (error) {
+        console.error("Fehler bei der Gutscheincodesuche:", error);
+    }
+};
+
+
+
+const applyVoucher = () => {
+    // Hier Logik zur Überprüfung und Anwendung des Gutscheincodes einfügen
+    console.log('Eingegebener Gutscheincode:', voucherCode.value);
+
+    if (voucherCode.value.trim() !== '') {
+        checkVoucherCode(voucherCode.value);
+    } else {
+        alert('Bitte geben Sie einen Gutscheincode ein.');
+    }
+
+    voucherCode.value = null;
+
+    console.log("sdasdasda:     " + shoppingcartStore.totalCost)
+};
+
 
 
 
@@ -100,9 +171,11 @@ const updateCount = async (count, index) => {
     shoppingcartStore.setItemCount(selectedCounts.value)
 
     shoppingcartStore.calculateTotalCost()
+
+    console.log(shoppingcartStore.totalCost)
 };
 
-const saveOrder = async (paypalDetails, items) => {
+const saveOrder = async (paypalDetails, items, sale) => {
     let user = activeUser.value ? activeUser.value.uid : "noUser";
     const myObject = {
         processed: "no",
@@ -111,7 +184,7 @@ const saveOrder = async (paypalDetails, items) => {
         paypalDetails: paypalDetails,
     };
 
-    shoppingcartStore.setPurchaseDetails(myObject);
+    shoppingcartStore.setPurchaseDetails(myObject, sale);
 
     const collectionRef = collection($firebaseFirestore, 'orders');
 
@@ -133,6 +206,39 @@ const removeCostItemAtIndex = (index) => {
 
 };
 
+const deactivateVoucher = async (code) => {
+    const vouchersRef = collection($firebaseFirestore, 'vouchers');
+    const q = query(vouchersRef, where("code", "==", code), where("reuse", "==", false));
+
+    try {
+        const querySnapshot = await getDocs(q);
+        if (!querySnapshot.empty) {
+            const doc = querySnapshot.docs[0]; // Nehme das erste Dokument aus der Abfrage
+            const voucherRef = doc.ref;
+
+            // Aktualisiere den 'active'-Status des Gutscheins auf false
+            await updateDoc(voucherRef, {
+                active: false
+            });
+            console.log('Gutschein erfolgreich deaktiviert.');
+        } else {
+            console.log('Gutscheincode nicht gefunden oder bereits deaktiviert.');
+        }
+    } catch (error) {
+        console.error("Fehler beim Deaktivieren des Gutscheins:", error);
+    }
+};
+
+
+test()
+
+
+function test() {
+    console.log("test")
+}
+
+
+
 onMounted(() => {
     if (shoppingcartStore.itemCount) {
         selectedCounts.value = shoppingcartStore.itemCount
@@ -145,25 +251,27 @@ onMounted(() => {
     if (window.paypal && shoppingcartStore.totalCost != 0) {
         window.paypal.Buttons({
             createOrder: (data, actions) => {
+
                 return actions.order.create({
                     purchase_units: [{
                         amount: {
-                            currency_code: "EUR", // oder eine andere Währung
-                            value: price.value.toFixed(2), // der Gesamtwert aller Artikel
+                            currency_code: "EUR",
+                            value: shoppingcartStore.totalCost.toFixed(2), // der Gesamtwert aller Artikel
                             breakdown: {
                                 item_total: { // Gesamtbetrag für alle Artikel
                                     currency_code: "EUR",
-                                    value: price.value.toFixed(2)
+                                    value: shoppingcartStore.totalCost.toFixed(2)
                                 }
                             }
                         },
-                        items: shoppingcartStore.items.map(item => ({
+                        items: shoppingcartStore.items.map((item, index) => ({
                             name: item.description, // Name des Artikels
                             unit_amount: {
                                 currency_code: "EUR",
-                                value: item.costItem.toFixed(2) // Preis des einzelnen Artikels
+
+                                value: (item.costItem.toFixed(2) - item.costItem.toFixed(2) * shoppingcartStore.voucher.sale).toFixed(2) // Preis des einzelnen Artikels
                             },
-                            quantity: 1 // Menge des Artikels
+                            quantity: shoppingcartStore.itemCount[index] // Menge des Artikels
                         }))
                     }]
                 });
@@ -171,20 +279,32 @@ onMounted(() => {
 
             onApprove: async (data, actions) => {
                 const details = await actions.order.capture();
-                saveOrder(details, shoppingcartStore.items);
+                saveOrder(details, shoppingcartStore.items, shoppingcartStore.voucher.sale);
+
+                //deaktiviere den Gutschein
+                deactivateVoucher(shoppingcartStore.voucher.code)
+
+
                 shoppingcartStore.removeAllItems();
                 router.push('/PurchaseSuccesfullPage');
             },
             onError: (err) => {
                 console.error("PayPal-Zahlungsfehler", err);
                 alert("Ein Fehler ist aufgetreten: " + err.message);
-            }
+            },
+            shipping: {
+                address: {
+                    country_code: 'DE' // Hier kannst du das Land für den Versand angeben, in diesem Fall Deutschland (DE)
+                }
+            },
         }).render('#paypal-button-container');
     }
 });
 </script>
 
 <style scoped lang="scss">
+@import '~/style.scss';
+
 .cartItemContent {
     display: flex;
     justify-content: space-between;
@@ -223,5 +343,27 @@ onMounted(() => {
     display: flex;
     margin-left: 10px;
     margin-right: 15px;
+}
+
+
+.inputVoucher {
+    font-family: inherit;
+    /* Erbt die Schriftart des Elternelements */
+    /* Erbt die Schriftgröße des Elternelements */
+    background-color: $button-select-input-color;
+    border: 2px solid black;
+    border-radius: 5px;
+    font-size: 20px;
+    color: black;
+}
+
+.inputVoucher::placeholder {
+    /* Beispiel-Stile für den Placeholder */
+    color: gray;
+
+    font-family: inherit;
+    font-size: inherit;
+    text-align: center;
+
 }
 </style>

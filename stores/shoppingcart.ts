@@ -7,28 +7,37 @@ type Item = {
   length: number;
 };
 
+type Voucher = {
+  code: string;
+  sale: number;
+  active: boolean;
+}
+
 type Details = any;
-
-type totalCost = number;
-
-type itemCount = [];
 
 export const useShoppingcartStore = defineStore({
   id: 'shoppingcart',
   state: () => ({
     items: [] as Item[], // Array für jedes Element im Einkaufswagen
     totalCost: 0, // Variable für die Gesamtkosten
+    totalCostNormal: 0,
     purchaseDetails: [] as Details[],
+    purchaseSale: 0,
+    voucher: { code: '', sale: 0, active: false } as Voucher,
     itemCount: [] as number[], // Definiere itemCount als Array von Zahlen
   }),
 
   actions: {
-    async setPurchaseDetails(details: Details) {
-      this.purchaseDetails = [];
+    async setPurchaseDetails(details: Details, sale: number) {
+      this.purchaseSale = sale;
       this.purchaseDetails = details;
     },
     async setItemCount(itemCount_: []) {
       this.itemCount = itemCount_;
+    },
+    async setVoucher(voucher_: Voucher) {
+      this.voucher = voucher_;
+      this.calculateTotalCost();
     },
     async addItemWithValidation(item: Item) {
       // Hier kannst du Validierungen durchführen, wenn erforderlich
@@ -50,15 +59,20 @@ export const useShoppingcartStore = defineStore({
 
     removeAllItems() {
       this.items = [];
+      this.itemCount = [];
       this.calculateTotalCost();
+      this.voucher = { code: '', sale: 0, active: false };
     },
     calculateTotalCost() {
       this.totalCost = 0;
+      this.totalCostNormal = 0;
+      const sale = this.voucher?.sale ?? 0; // Standardwert 0, falls `sale` null oder undefined ist
+
       this.items.forEach((item, index) => {
-        this.totalCost += item.costItem * this.itemCount[index];
+        this.totalCost += (item.costItem - item.costItem * sale) * this.itemCount[index];
+        this.totalCostNormal += item.costItem * this.itemCount[index];
+
       });
-
-
     },
   },
 });

@@ -4,15 +4,23 @@
 
         <div class="mainContainerOutside">
             <div class="mainContainer1">
-                <div v-for="(item, index) in shoppingcartStore.purchaseDetails.item" :key="index" class="containerOutside"
-                    style="display: flex;">
+                <div v-for="(item, index) in shoppingcartStore.purchaseDetails.item" :key="index"
+                    class="containerOutside" style="display: flex; align-items: center;">
                     <p class="container" style="margin-right: 10px; text-align: center;">{{ item.description }}</p>
-                    <p class="container">{{ item.costItem.toFixed(2) }} €</p>
+                    <div>
+                        <p class="container" style="text-align: center;">{{ item.costItem.toFixed(2) -
+                    item.costItem.toFixed(2) *
+                    shoppingcartStore.purchaseSale }} €</p>
+                        <p class="container" style="text-align: center;">Menge: {{
+                    shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].items[index].quantity }}
+                        </p>
+                    </div>
                 </div>
                 <div class="containerOutsideGesamt" style="display: flex;">
-                    <p class="container" style="margin-right: 10px; text-align: center;">Gesamtpreis: </p>
-                    <p class="container">{{ shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.value
-                    }} €</p>
+                    <p class="container" style=" text-align: center;">Gesamtpreis: </p>
+                    <p class="container">{{
+                    shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.value
+                        }} €</p>
                 </div>
             </div>
         </div>
@@ -66,7 +74,7 @@ const goToStart = async () => {
     height: auto;
     justify-content: center;
     /* Horizontale Zentrierung */
-    width: 250px;
+    width: 300px;
     border: 2px solid black;
     padding: 10px;
     background-color: $primary-color;

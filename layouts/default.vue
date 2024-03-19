@@ -110,17 +110,24 @@
         <div class="footerContent">
           <h3>About</h3>
           <div class="linkContainer"> <router-link :to="{ path: '/AboutUsPage' }"
-              :class="{ 'active-direction': isActive('/AboutUsPage') }">
+              :class="{ 'active-direction': isActive('/AboutUsPage') }" class="nospace">
               Über uns
             </router-link>
           </div>
-          <div class="linkContainer" style="  flex-direction: column;">
-            <a href="https://www.instagram.com/naturbilder079/" target="_blank" class="contentImage">
-              Instagram
-              <NuxtImg alt="instaIcon" style="margin-left: 10px; width: 22px; height: 22px;" sizes="22 sm:50vw md:22"
-                format="webp" src="/images/icons/instaLogo.png" />
-            </a>
-          </div>
+        </div>
+      </div>
+      <div class="footerContainer2Icon">
+        <a href="https://www.instagram.com/naturbilder079/" target="_blank" class="contentImage">
+          <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
+            src="/images/icons/instaLogo.png" />
+        </a>
+        <div style="height: 20px;"></div>
+        <a href="https://www.tiktok.com/" target="_blank" class="contentImage">
+
+          <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
+            src="/images/icons/tiktokLogo.jpg" />
+        </a>
+        <div class="footerContent">
         </div>
       </div>
     </div>
@@ -156,6 +163,24 @@ onMounted(() => {
 <style lang="scss">
 @import '~/style.scss';
 
+.nospace {
+  white-space: nowrap;
+
+  /* Verhindert den Zeilenumbruch */
+}
+
+
+.footerContainer2Icon {
+  width: 40%;
+  margin-left: 10%;
+  margin-right: 10%;
+  display: flex;
+  /* Flex-Container aktivieren */
+  flex-direction: column;
+  /* Setzt die Hauptachse auf vertikal */
+  justify-content: center;
+}
+
 .contentImage {
   display: flex;
   /* Aktiviert Flexbox */
@@ -168,7 +193,7 @@ onMounted(() => {
 }
 
 .footerContainer2 {
-  width: 33%;
+  width: 20%;
   margin-left: 10%;
   margin-right: 10%;
 }
