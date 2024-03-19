@@ -23,14 +23,12 @@ export const useShoppingcartStore = defineStore({
     totalCostNormal: 0,
     purchaseDetails: [] as Details[],
     purchaseSale: 0,
-    voucher: null as Voucher | null,
+    voucher: { code: '', sale: 0, active: false } as Voucher,
     itemCount: [] as number[], // Definiere itemCount als Array von Zahlen
   }),
 
   actions: {
     async setPurchaseDetails(details: Details, sale: number) {
-      this.purchaseDetails = [];
-      this.purchaseSale = 0;
       this.purchaseSale = sale;
       this.purchaseDetails = details;
     },
@@ -61,8 +59,9 @@ export const useShoppingcartStore = defineStore({
 
     removeAllItems() {
       this.items = [];
+      this.itemCount = [];
       this.calculateTotalCost();
-      this.voucher = null;
+      this.voucher = { code: '', sale: 0, active: false };
     },
     calculateTotalCost() {
       this.totalCost = 0;

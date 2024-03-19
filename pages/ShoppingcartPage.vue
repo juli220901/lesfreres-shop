@@ -78,7 +78,6 @@ import { useNuxtApp } from '#imports';
 const router = useRouter();
 const dotsStore = useDotsStore();
 const shoppingcartStore = useShoppingcartStore();
-const price = ref(shoppingcartStore.totalCost);
 const activeUser = ref(false);
 const { $auth, $firebaseFirestore } = useNuxtApp();
 const selectedCount = ref(1)
@@ -161,6 +160,8 @@ const updateCount = async (count, index) => {
     shoppingcartStore.setItemCount(selectedCounts.value)
 
     shoppingcartStore.calculateTotalCost()
+
+    console.log(shoppingcartStore.totalCost)
 };
 
 const saveOrder = async (paypalDetails, items, sale) => {
@@ -225,28 +226,27 @@ onMounted(() => {
     if (window.paypal && shoppingcartStore.totalCost != 0) {
         window.paypal.Buttons({
             createOrder: (data, actions) => {
-                console.log("tsda")
-                console.log(price.value.toFixed(2),)
 
                 return actions.order.create({
                     purchase_units: [{
                         amount: {
-                            currency_code: "EUR", // oder eine andere Währung
-                            value: price.value.toFixed(2), // der Gesamtwert aller Artikel
+                            currency_code: "EUR",
+                            value: shoppingcartStore.totalCost.toFixed(2), // der Gesamtwert aller Artikel
                             breakdown: {
                                 item_total: { // Gesamtbetrag für alle Artikel
                                     currency_code: "EUR",
-                                    value: price.value.toFixed(2)
+                                    value: shoppingcartStore.totalCost.toFixed(2)
                                 }
                             }
                         },
-                        items: shoppingcartStore.items.map(item => ({
+                        items: shoppingcartStore.items.map((item, index) => ({
                             name: item.description, // Name des Artikels
                             unit_amount: {
                                 currency_code: "EUR",
+
                                 value: (item.costItem.toFixed(2) - item.costItem.toFixed(2) * shoppingcartStore.voucher.sale).toFixed(2) // Preis des einzelnen Artikels
                             },
-                            quantity: 1 // Menge des Artikels
+                            quantity: shoppingcartStore.itemCount[index] // Menge des Artikels
                         }))
                     }]
                 });
