@@ -230,6 +230,14 @@ const deactivateVoucher = async (code) => {
 };
 
 
+test()
+
+
+function test() {
+    console.log("test")
+}
+
+
 
 onMounted(() => {
     if (shoppingcartStore.itemCount) {
@@ -283,7 +291,12 @@ onMounted(() => {
             onError: (err) => {
                 console.error("PayPal-Zahlungsfehler", err);
                 alert("Ein Fehler ist aufgetreten: " + err.message);
-            }
+            },
+            shipping: {
+                address: {
+                    country_code: 'DE' // Hier kannst du das Land für den Versand angeben, in diesem Fall Deutschland (DE)
+                }
+            },
         }).render('#paypal-button-container');
     }
 });
