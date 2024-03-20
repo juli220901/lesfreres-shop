@@ -19,6 +19,14 @@ export default defineNuxtConfig({
 
         } // Ersetzen Sie IHR_CLIENT_ID mit Ihrem PayPal Client-ID
       ],
+      meta: [
+        // Andere Meta-Tags...
+        {
+          hid: 'google-site-verification',
+          name: 'google-site-verification',
+          content: 'eAccgXAtMZdUMp36yYYiyI8xGaNRgC74CUk7RyyOg6I'
+        }
+      ],
       // Andere head-Konfigurationen
     },
   },
