@@ -89,10 +89,11 @@
 
           <div v-if="'Gruppen' === activeCategorie" class="perlen-button">
             <div v-for="(gruppe, gruppenName) in  gruppenObjekt " :key="gruppenName">
-              <div v-for="(detail, index) in gruppe.details" :key="index" class="perlen-button"
+              <div v-for="(detail, index) in gruppe.details" :key="index" class="perlenContainer"
                 @click="addDotRandom(gruppe.dotGroup)">
                 <img :alt="`perlenCat${detail.name}`" :src="`/images/perlen/${detail.image}`" alt="Mein Bild"
                   style="width: 35px; height: 35px;" />
+                <p style="margin-top: 0px;">test</p>
               </div>
             </div>
           </div>
@@ -676,6 +677,21 @@ button {
 .perlen-button-row {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
+}
+
+
+.perlenContainer {
+  padding: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid black;
+  border-radius: 4px;
+  /* Flex-Container aktivieren */
+  flex-direction: column;
+  /* Setzt die Hauptachse auf vertikal */
   justify-content: center;
 }
 
