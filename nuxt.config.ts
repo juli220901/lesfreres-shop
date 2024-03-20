@@ -1,5 +1,16 @@
 export default defineNuxtConfig({
 
+
+  sitemap: {
+    xslTips: false,
+
+    xslColumns: [
+      // URL column must always be set, no value needed
+      { label: 'URL', width: '75%' },
+      //{ label: 'Last Modified', select: 'sitemap:lastmod', width: '25%' },
+    ],
+  },
+
   devtools: { enabled: true },
 
   plugins: [
@@ -32,7 +43,7 @@ export default defineNuxtConfig({
   },
 
   modules: [// Andere Module
-    '@pinia/nuxt', "@nuxt/image"],
+    '@pinia/nuxt', "@nuxt/image", 'nuxt-simple-sitemap'],
 
   // Andere Konfigurationen
 })
