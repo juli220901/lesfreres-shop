@@ -42,7 +42,7 @@
 
         </div>
 
-        <div v-if="shoppingcartStore.voucher.sale != 0">
+        <div v-if="shoppingcartStore.voucher.sale != 0 && shoppingcartStore.totalCost != 0">
             <h2 class="center">Gesamtkosten:
                 <span style="text-decoration: line-through; margin-right: 10px;">
                     {{ shoppingcartStore.totalCostNormal.toFixed(2) }}€</span>
@@ -57,9 +57,6 @@
         </div>
 
 
-
-
-
         <div style="text-align: center; margin-top: 20px; margin-bottom: 20px;">
             <input style="text-align: center;" class="inputVoucher" v-model="voucherCode" :maxlength="15"
                 placeholder="Gutschein-Code eingeben" type="text" @keyup.space.prevent @keyup.enter="applyVoucher" />
@@ -67,7 +64,7 @@
 
 
 
-        <div class="paymantBox" v-if="shoppingcartStore.totalCost != 0">
+        <div style="margin-top: 5%;" class="paymantBox" v-if="shoppingcartStore.totalCost != 0">
             <div class="paymantBoxData">
                 <div id="paypal-button-container"></div>
             </div>
@@ -353,7 +350,10 @@ onMounted(() => {
     background-color: $button-select-input-color;
     border: 2px solid black;
     border-radius: 5px;
-    font-size: 20px;
+    font-size: 18px;
+    padding-left: 10px;
+    padding-right: 10px;
+    height: 25px;
     color: black;
 }
 
