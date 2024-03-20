@@ -5,7 +5,7 @@
     <div v-for="(produkt, index) in produkte" :key="index">
       <div class="mainContainer" v-if="index % 2 === 0">
         <div class="chainContainer">
-          <img :src="`/images/produkte/${produkt.image}`" />
+          <img :src="`/images/produkte/${produkt.image}`" :alt="produkt.image" />
         </div>
         <div class="blocker"></div>
         <div class="infoContainer">
