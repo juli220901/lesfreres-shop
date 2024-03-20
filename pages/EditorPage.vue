@@ -80,7 +80,7 @@
       <div class="perlen-button-container" v-if="category">
         <div class="perlen-button-row">
           <div v-for="(dot, index) in AllPerlen" :key="dot.id" @click="addDot(dot)">
-            <div v-if="dot.special === activeCategorie" class="perlen-button">
+            <div v-if="dot.special === activeCategorie" class="perlenContainer"> <!--perlen-button-->
               <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                 :style="{ width: `${30 + (dot.sizeX * 100)}px`, height: `${30 + (dot.sizeY * 100)}px` }" />
             </div>
@@ -93,7 +93,7 @@
                 @click="addDotRandom(gruppe.dotGroup)">
                 <img :alt="`perlenCat${detail.name}`" :src="`/images/perlen/${detail.image}`" alt="Mein Bild"
                   style="width: 35px; height: 35px;" />
-                <p style="margin-top: 0px;">test</p>
+                <p style="margin-top: 0px;">{{ gruppenName }}</p>
               </div>
             </div>
           </div>
@@ -217,6 +217,7 @@ onMounted(() => {
 
   //aktiviert gruppen
   addGroupes(["blau"]);
+  addGroupes(["c"]);
 
 
   fetchDataFromFirestore();
@@ -658,7 +659,14 @@ button {
   margin: 8px;
   min-height: 215px;
   background-color: $primary-color-2;
+  overflow: hidden;
+  /* oder overflow: auto; je nach Bedarf */
+  padding: 16px;
+  /* Stelle genug Padding ein, um den Innenabstand zu berücksichtigen */
+  box-sizing: border-box;
+  /* Damit Padding und Border nicht zur Gesamtbreite hinzugefügt werden */
 }
+
 
 .perlen-button-container-info {
   flex: 1;
@@ -680,19 +688,27 @@ button {
   justify-content: center;
 }
 
+.perlenContainer p {
+  margin-bottom: 0px;
+}
 
 .perlenContainer {
   padding: 5px;
+  padding-left: 10px;
+  padding-right: 10px;
+  margin-right: 5px;
+  margin-left: 5px;
+  background-color: $primary-color;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
   border: 1px solid black;
   border-radius: 4px;
-  /* Flex-Container aktivieren */
   flex-direction: column;
-  /* Setzt die Hauptachse auf vertikal */
-  justify-content: center;
+  margin-top: 10px;
+  box-sizing: border-box;
+  /* Damit Padding und Border nicht zur Gesamtbreite hinzugefügt werden */
 }
 
 .perlen-button {
