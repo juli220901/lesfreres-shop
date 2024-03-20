@@ -1,4 +1,5 @@
 <template>
+  <meta name="description" content="Hier kommt deine Beschreibung, die die Seite kurz zusammenfasst.">
   <div class="editor">
     <title>Gestalte deine persönliche Kette</title>
     <h1 style="text-align: center;">Gestalte deine persönliche Kette</h1>
