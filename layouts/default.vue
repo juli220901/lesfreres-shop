@@ -114,6 +114,11 @@
               Über uns
             </router-link>
           </div>
+          <div class="linkContainer"> <router-link :to="{ path: '/SizePage' }"
+              :class="{ 'active-direction': isActive('/SizePage') }" class="nospace">
+              Maße
+            </router-link>
+          </div>
         </div>
       </div>
       <div class="footerContainer2Icon">
