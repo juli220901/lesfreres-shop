@@ -218,6 +218,9 @@ const dataStore = useData();
 if (!dataStore.categories.includes("Gruppen")) {
   dataStore.categories.push("Gruppen")
 }
+if (!dataStore.categoriesUnique.includes("Gruppen")) {
+  dataStore.categoriesUnique.push("Gruppen")
+}
 const dotsStore = useDotsStore();
 
 

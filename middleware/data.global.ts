@@ -8,6 +8,7 @@ type Perle = {
     image: string;
     cost: number;
     color: string;
+    categoriesArray: [];
 }
 
 type Perlen = Perle[];
@@ -39,6 +40,28 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
         }
     };
 
+    const getUniqueCategoriesArray = async (): Promise<string[]> => {
+        const collectionRef = collection($firebaseFirestore, 'perlen');
+        const uniqueNames = new Set<string>();
+        try {
+            const querySnapshot = await getDocs(collectionRef);
+            querySnapshot.forEach((doc) => {
+                const categories = doc.data().categories;
+                if (Array.isArray(categories)) { // Überprüfen, ob special ein Array ist
+                    categories.forEach((item) => {
+                        if (typeof item === 'string') { // Stellen Sie sicher, dass jeder Eintrag im Array ein String ist
+                            uniqueNames.add(item);
+                        }
+                    });
+                }
+            });
+            return Array.from(uniqueNames);
+        } catch (error) {
+            console.error('Error getting unique names: ', error);
+            return []; // Ein leeres Array zurückgeben, falls ein Fehler auftritt
+        }
+    };
+
 
     const getImagesArray = async (): Promise<Perlen> => {
         const collectionRef = collection($firebaseFirestore, 'perlen');
@@ -59,10 +82,13 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
     }
 
 
-    if (dataStore.categories.length === 0 || dataStore.perlen.length === 0) {
+    if (dataStore.categories.length === 0 || dataStore.perlen.length === 0 || dataStore.categoriesUnique.length === 0) {
+
         // Laden Sie hier Ihre Daten und speichern Sie sie im Store
         const cats = await getUniqueNamesArray(); // Warten auf das Promise, um es aufzulösen
+        const categories = await getUniqueCategoriesArray();
         await dataStore.setCats(cats);
+        await dataStore.setCategoriesUnique(categories);
 
         const perlen = await getImagesArray();
         await dataStore.setPerlen(perlen);

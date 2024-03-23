@@ -2,6 +2,9 @@ import { defineStore } from 'pinia';
 
 type Cats = string[];
 
+type Categories = string[];
+
+
 type Perle = {
   length: number;
   special: string;
@@ -18,6 +21,7 @@ export const useData = defineStore({
   state: () => ({
     categories: [] as Cats,
     perlen: [] as Perlen,
+    categoriesUnique: [] as Categories,
   }),
 
   actions: {
@@ -28,6 +32,10 @@ export const useData = defineStore({
 
     async setCats(cats_: Cats) {
       this.categories = cats_;
+    },
+
+    async setCategoriesUnique(categories: Categories) {
+      this.categoriesUnique = categories;
     },
   },
 });
