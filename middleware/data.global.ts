@@ -8,6 +8,7 @@ type Perle = {
     image: string;
     cost: number;
     color: string;
+    categoriesArray: [];
 }
 
 type Perlen = Perle[];
@@ -20,16 +21,20 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
     const $firebaseFirestore = nuxtApp.$firebaseFirestore as Firestore;
 
 
-    const getUniqueNamesArray = async (): Promise<string[]> => {
+    const getUniqueCategoriesArray = async (): Promise<string[]> => {
         const collectionRef = collection($firebaseFirestore, 'perlen');
         const uniqueNames = new Set<string>();
-
         try {
+
             const querySnapshot = await getDocs(collectionRef);
             querySnapshot.forEach((doc) => {
-                const special = doc.data().special;
-                if (typeof special === 'string') { // Stellen Sie sicher, dass special ein String ist
-                    uniqueNames.add(special);
+                const categories = doc.data().categories;
+                if (Array.isArray(categories)) { // Überprüfen, ob special ein Array ist
+                    categories.forEach((item) => {
+                        if (typeof item === 'string') { // Stellen Sie sicher, dass jeder Eintrag im Array ein String ist
+                            uniqueNames.add(item);
+                        }
+                    });
                 }
             });
             return Array.from(uniqueNames);
@@ -59,10 +64,11 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
     }
 
 
-    if (dataStore.categories.length === 0 || dataStore.perlen.length === 0) {
+    if (dataStore.perlen.length === 0 || dataStore.categoriesUnique.length === 0) {
+
         // Laden Sie hier Ihre Daten und speichern Sie sie im Store
-        const cats = await getUniqueNamesArray(); // Warten auf das Promise, um es aufzulösen
-        await dataStore.setCats(cats);
+        const categories = await getUniqueCategoriesArray();
+        await dataStore.setCategoriesUnique(categories);
 
         const perlen = await getImagesArray();
         await dataStore.setPerlen(perlen);

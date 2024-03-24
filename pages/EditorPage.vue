@@ -27,6 +27,15 @@
           <button @click="toggleButton">{{ buttonText }}</button>
         </div>
 
+        <div class="zoomBtn">
+          <div class="button-mid">
+            <button class="noBtn" style="margin-right: 5px; width: 40px;" @click="zoomOut">-</button>
+            <p @click="zoomBack" style="text-align: center; margin: 0px;">Zoom</p>
+            <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="zoomIn">+</button>
+          </div>
+        </div>
+
+
         <div class="button-rigth">
 
           <div class="dropdown">
@@ -49,13 +58,15 @@
     </div>
 
     <div style="min-height: 80px; width: 100%; margin-bottom: 15px;" class="frame" id="scrollBox">
+
+
       <div class="dot-container">
         <div v-for="(dot, index) in dots" :key="index" @dblclick="handleDoubleClick(index, dot)"
           @click="handleClick(index)">
           <div style="display: flex; justify-content: space-around;">
             <div v-show="index === saveSpaceIndex" style="width: 10px;"></div>
             <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-              :style="{ width: `${20 + (dot.sizeX * 100)}px`, height: `${20 + (dot.sizeY * 100)}px` }" />
+              :style="{ width: `${20 + (zoom * dot.sizeX * 100)}px`, height: `${20 + (zoom * dot.sizeY * 100)}px` }" />
             <!-- pixel * faktor-->
           </div>
         </div>
@@ -80,12 +91,14 @@
 
       <div class="perlen-button-container" v-if="category">
         <div class="perlen-button-row">
+
           <div v-for="(dot, index) in AllPerlen" :key="dot.id" @click="addDot(dot)">
-            <div v-if="dot.special === activeCategorie" class="perlenContainer"> <!--perlen-button-->
+            <div v-if="dot.categories.includes(activeCategorie)" class="perlenContainer">
               <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                 :style="{ width: `${30 + (dot.sizeX * 100)}px`, height: `${30 + (dot.sizeY * 100)}px` }" />
             </div>
           </div>
+
 
 
           <div v-if="'Gruppen' === activeCategorie" class="perlen-button">
@@ -139,6 +152,7 @@
       <button @click="addAllDotsToCart(dots)">In den Warenkorb</button>
     </div>
 
+
     <div style="height: 48px; width:100%;">
       <div v-if="errorMsg">
         <p class="error-msg">{{ errorMsg }}</p>
@@ -154,14 +168,12 @@
 
 
 <script setup>
-import { nextTick } from 'vue';
 import { ref, onMounted } from 'vue';
 import { collection, getDocs, addDoc, updateDoc, query, where } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useData } from '~/stores/data';
 
-const selectedPerlen = ref([]);
 const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
 const saveName = ref("");
 const clickTimeout = ref(null);
@@ -187,15 +199,26 @@ const activeCategorie = ref(null)
 const gruppenObjekt = ref({});
 const dotContainerRef = ref(null);
 const deletePressed = ref(false)
+const zoom = ref(1)
 
+const zoomIn = () => {
+  zoom.value = zoom.value + 0.1;
+}
 
+const zoomOut = () => {
+  zoom.value = zoom.value - 0.1;
+}
+
+const zoomBack = () => {
+  zoom.value = 1;
+}
 
 
 // Store und Firestore initialisieren
 const dataStore = useData();
 
-if (!dataStore.categories.includes("Gruppen")) {
-  dataStore.categories.push("Gruppen")
+if (!dataStore.categoriesUnique.includes("Gruppen")) {
+  dataStore.categoriesUnique.push("Gruppen")
 }
 const dotsStore = useDotsStore();
 
@@ -207,8 +230,7 @@ onMounted(() => {
     activeUser.value = user;
   });
 
-
-  AllCats.value = dataStore.categories;
+  AllCats.value = dataStore.categoriesUnique;
   AllPerlen.value = dataStore.perlen;
   AllPerlen.value.sort((a, b) => a.order - b.order);
 
@@ -612,6 +634,11 @@ button {
   text-align: right;
 }
 
+.noBtn {
+  text-decoration: none;
+  border: none;
+}
+
 .button-row-top {
   width: 100%;
   height: auto;
@@ -619,16 +646,24 @@ button {
   display: flex;
 }
 
+.zoomBtn {
+  border: 2px solid black;
+  border-radius: 5px;
+  background-color: $primary-color;
+}
+
+
 .frame {
   width: auto;
   padding-top: 15px;
   box-sizing: border-box;
   overflow: auto;
   white-space: nowrap;
-  display: flex;
   border: 1px solid black;
   border-radius: 5px;
   background-color: $primary-color;
+  display: flex;
+  /* Aktiviert Flexbox */
 }
 
 .categories-container {
@@ -861,7 +896,17 @@ span {
   font-size: medium;
 }
 
-
+.button-mid {
+  text-align: center;
+  display: flex;
+  /* Aktiviert Flexbox */
+  flex-direction: row;
+  /* Legt die Hauptachse horizontal */
+  /* Aktiviert Flexbox für die horizontale Anordnung */
+  align-items: center;
+  /* Zentriert die Inhalte vertikal auf der gleichen Achse */
+  justify-content: center;
+}
 
 select {
   font-family: inherit;
