@@ -12,6 +12,7 @@ type Perle = {
   image: string;
   cost: number;
   color: string;
+  categoriesArray: [];
 }
 
 type Perlen = Perle[];

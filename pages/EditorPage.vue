@@ -91,12 +91,14 @@
 
       <div class="perlen-button-container" v-if="category">
         <div class="perlen-button-row">
+
           <div v-for="(dot, index) in AllPerlen" :key="dot.id" @click="addDot(dot)">
-            <div v-if="dot.special === activeCategorie" class="perlenContainer"> <!--perlen-button-->
+            <div v-if="dot.categories.includes(activeCategorie)" class="perlenContainer">
               <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                 :style="{ width: `${30 + (dot.sizeX * 100)}px`, height: `${30 + (dot.sizeY * 100)}px` }" />
             </div>
           </div>
+
 
 
           <div v-if="'Gruppen' === activeCategorie" class="perlen-button">
@@ -231,8 +233,7 @@ onMounted(() => {
     activeUser.value = user;
   });
 
-
-  AllCats.value = dataStore.categories;
+  AllCats.value = dataStore.categoriesUnique;
   AllPerlen.value = dataStore.perlen;
   AllPerlen.value.sort((a, b) => a.order - b.order);
 

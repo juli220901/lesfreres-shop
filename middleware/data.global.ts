@@ -44,13 +44,20 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
         const collectionRef = collection($firebaseFirestore, 'perlen');
         const uniqueNames = new Set<string>();
         try {
+
             const querySnapshot = await getDocs(collectionRef);
             querySnapshot.forEach((doc) => {
                 const categories = doc.data().categories;
+                console.log(categories)
                 if (Array.isArray(categories)) { // Überprüfen, ob special ein Array ist
+                    console.log("in1")
+
                     categories.forEach((item) => {
+                        console.log("in2")
                         if (typeof item === 'string') { // Stellen Sie sicher, dass jeder Eintrag im Array ein String ist
                             uniqueNames.add(item);
+                            console.log("hier...    " + item)
+
                         }
                     });
                 }
