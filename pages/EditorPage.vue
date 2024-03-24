@@ -217,9 +217,6 @@ const zoomBack = () => {
 // Store und Firestore initialisieren
 const dataStore = useData();
 
-if (!dataStore.categories.includes("Gruppen")) {
-  dataStore.categories.push("Gruppen")
-}
 if (!dataStore.categoriesUnique.includes("Gruppen")) {
   dataStore.categoriesUnique.push("Gruppen")
 }

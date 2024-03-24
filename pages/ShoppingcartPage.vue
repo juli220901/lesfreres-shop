@@ -140,8 +140,6 @@ const applyVoucher = () => {
     }
 
     voucherCode.value = null;
-
-    console.log("sdasdasda:     " + shoppingcartStore.totalCost)
 };
 
 
@@ -225,14 +223,6 @@ const deactivateVoucher = async (code) => {
         console.error("Fehler beim Deaktivieren des Gutscheins:", error);
     }
 };
-
-
-test()
-
-
-function test() {
-    console.log("test")
-}
 
 
 
