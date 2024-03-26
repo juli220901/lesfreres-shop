@@ -3,14 +3,39 @@
         <title>Produkte</title>
         <h1 style="text-align: center;">Produkte</h1>
         <div class="container">
+            <div class="filterContainer">
+                <div class="dropdown" style="margin-right: 10px; min-width: 150px;">
+                    <button class="dropdown-button" @click="toggleDropdown1" style="min-width: 150px;">
+                        Filter
+                    </button>
+                    <div style="min-width: 150px;" class="dropdown-content" v-if="dropdownOpen1">
+                        <div class="input" v-for="(item, index) in productStore.activeProductCategories" :key="index">
+                            <label :for="'checkbox-' + index">{{ item }}</label>
+                            <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
+                                :checked="activeCategorie.includes(item)" @change="updateCategorie(item, 'close')">
+                        </div>
+                    </div>
+                </div>
+                <button @click="setBack()" style="max-height: 27px;">zurücksetzen</button>
+                <div class="horizontal" v-show="activeCategorie.length != 0">
+                    <p style="margin-left: 10px; text-align: center">gefiltert nach: </p>
+                    <div v-for=" (item, index) in activeCategorie" :key="index">
+                        <p @click="updateCategorie(item, 'noclose')" style="margin-left: 10px; text-align: center;">{{
+                        item }}</p>
+                    </div>
+                </div>
+
+
+            </div>
             <div class="containerProduct">
-                <div v-for="(item, index) in productStore.products" :key="index" class="item-container">
+                <div v-for="(item, index) in filteredProducts" :key="index" class="item-container">
                     <div @click="goToProduct(index)">
                         <img :src="`/images/produkte/${item.image}`" :alt="item.image" />
                         <h2 style="text-align: center;">{{ item.name }}</h2>
                         <h4 style="text-align: center;">{{ item.cost }}€</h4>
                     </div>
                 </div>
+
             </div>
         </div>
     </div>
@@ -20,9 +45,65 @@
 import { useProductStore } from '~/stores/product';
 import { useRouter } from 'vue-router';
 
-
+const dropdownOpen1 = ref(false);
 const router = useRouter();
 const productStore = useProductStore();
+const activeCategorie = ref([])
+
+import { computed } from 'vue';
+
+const filteredProducts = computed(() => {
+    return productStore.products.filter(item =>
+        isActiveProduct(item.productCategories)
+    );
+});
+
+
+const isActiveProduct = (categoriesProduct) => {
+    if (activeCategorie.value.length > 0) {
+        for (const category of categoriesProduct) {
+            if (activeCategorie.value.includes(category)) {
+                console.log(1)
+
+                return true;
+
+            }
+        }
+        console.log(2)
+
+        return false;
+    }
+    console.log(3)
+
+    return true;
+};
+
+
+
+const setBack = async () => {
+    activeCategorie.value = [];
+}
+
+const toggleDropdown1 = async () => {
+    dropdownOpen1.value = !dropdownOpen1.value;
+};
+
+const updateCategorie = async (productCategorie, close) => {
+
+    if (activeCategorie.value.includes(productCategorie)) {
+        const index = activeCategorie.value.indexOf(productCategorie);
+        if (index > -1) { // Sicherstellen, dass das Element existiert, bevor wir es entfernen
+            activeCategorie.value.splice(index, 1); // Entfernen des Elements
+        }
+    } else {
+        activeCategorie.value.push(productCategorie)
+    }
+    console.log(activeCategorie.value)
+    if (close === "close") {
+        dropdownOpen1.value = !dropdownOpen1.value;
+    }
+
+}
 
 const goToProduct = async (index) => {
     router.push({ path: `/product/` + index });
@@ -32,6 +113,27 @@ const goToProduct = async (index) => {
 
 <style scoped lang="scss">
 @import '~/style.scss';
+
+.filterContainer {
+    display: flex;
+    /* Aktiviert Flexbox */
+    flex-direction: row;
+    /* Legt die Hauptachse horizontal */
+    align-items: center;
+    /* Diese Zeile hinzufügen, um Kinder vertikal zu zentrieren */
+    margin-bottom: 20px;
+
+}
+
+.horizontal p {
+    margin: 0px;
+}
+
+.input {
+    margin-top: 6px;
+    margin-bottom: 6px;
+
+}
 
 .container {
     padding: 20px;

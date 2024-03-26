@@ -33,6 +33,13 @@ button {
 
 }
 
+.horizontal {
+    display: flex;
+    /* Aktiviert Flexbox */
+    flex-direction: row;
+    /* Legt die Hauptachse horizontal */
+}
+
 p {
     color: black;
 }

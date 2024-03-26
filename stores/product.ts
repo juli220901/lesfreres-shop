@@ -64,7 +64,7 @@ export const useProductStore = defineStore({
                     { length: 0.1, cost: 0.1, image: "letterG.png", sizeX: 0.1, sizeY: 0.1 },
                     { cost: 0.1, image: "letterG.png", length: 0.1, sizeX: 0.1, sizeY: 0.1 }
                 ],
-                productCategories: ["Kategorie1", "Kategorie2"],
+                productCategories: ["Kategorie2"],
                 size: [10, 12, 14],
             },
             {
