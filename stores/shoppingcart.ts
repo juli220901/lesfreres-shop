@@ -5,6 +5,7 @@ type Item = {
   allDots: string[][];
   description: string;
   length: number;
+  customized: boolean;
 };
 
 type Voucher = {

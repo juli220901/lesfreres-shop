@@ -1,7 +1,7 @@
 <template>
   <div>
-    <title>Custome Ketten</title>
-    <h1 style="text-align: center;">Custome Ketten</h1>
+    <title>Les Freres</title>
+    <h1 style="text-align: center;">Les Freres</h1>
     <div v-for="(produkt, index) in produkte" :key="index">
       <div class="mainContainer" v-if="index % 2 === 0">
         <div class="chainContainer">
@@ -50,7 +50,7 @@
 import { onMounted, ref } from 'vue';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useDotsStore } from '~/stores/dots';
-import { useRouter, useRoute } from 'vue-router';
+import { useRouter } from 'vue-router';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { useNuxtApp } from '#app';
 
@@ -102,11 +102,11 @@ const produkte = ref([
     preis: 10.50,
     length: 12,
     dots: [
-      { image: "letterH.png", length: 0.1, cost: 0.1 },
-      { image: "letterG.png", cost: 0.1, length: 0.1 },
-      { length: 0.1, image: "letterG.png", cost: 0.1 },
-      { length: 0.1, cost: 0.1, image: "letterG.png" },
-      { cost: 0.1, image: "letterG.png", length: 0.1 }
+      { image: "letterH.png", length: 0.1, cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
+      { image: "letterG.png", cost: 0.1, length: 0.1, sizeX: 0.1, sizeY: 0.1 },
+      { length: 0.1, image: "letterG.png", cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
+      { length: 0.1, cost: 0.1, image: "letterG.png", sizeX: 0.1, sizeY: 0.1 },
+      { cost: 0.1, image: "letterG.png", length: 0.1, sizeX: 0.1, sizeY: 0.1 }
     ]
 
   },
@@ -131,6 +131,7 @@ const goToWarenkorb = async (produkt) => {
     costItem: parseFloat(produkt.preis.toFixed(2)),
     allDots: produkt.dots,
     description: 'Kette ' + produkt.name,
+    customized: false,
   });
 };
 

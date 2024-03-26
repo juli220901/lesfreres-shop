@@ -1,0 +1,126 @@
+import { defineStore } from 'pinia';
+
+type Dots = {
+    image: string;
+    cost: number;
+    length: number;
+    sizeX: number;
+    sizeY: number;
+}
+
+type Product = {
+    name: string;
+    image: string;
+    cost: number;
+    description: string;
+    customize: boolean;
+    dots: Dots[];
+    active: boolean;
+    id: number;
+    productCategories: string[];
+    size: number[];
+};
+
+
+
+
+// Store Definition
+export const useProductStore = defineStore({
+    id: 'productStore',
+    state: () => ({
+        activeProductCategories: ["Kategorie1", "Kategorie2"] as string[],
+        // Direktes Einbetten der Produkt-Daten in den State
+        products: [
+            {
+                name: "Beispielprodukt 1",
+                id: 1,
+                image: "product2.png",
+                cost: 100,
+                customize: true,
+                description: "Blau<h1>test</h1>",
+                active: true,
+                dots: [
+                    { image: "letterH.png", length: 0.1, cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
+                    { image: "letterG.png", cost: 0.1, length: 0.1, sizeX: 0.1, sizeY: 0.1 },
+                    { length: 0.1, image: "letterG.png", cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
+                    { length: 0.1, cost: 0.1, image: "letterG.png", sizeX: 0.1, sizeY: 0.1 },
+                    { cost: 0.1, image: "letterG.png", length: 0.1, sizeX: 0.1, sizeY: 0.1 }
+                ],
+                productCategories: ["Kategorie1", "Kategorie2"],
+                size: [10, 12, 14],
+            },
+            {
+                name: "Beispielprodukt 1",
+                id: 1,
+                image: "product2.png",
+                cost: 100,
+                customize: true,
+                description: "Blau<h1>test</h1>",
+                active: true,
+                dots: [
+                    { image: "letterH.png", length: 0.1, cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
+                    { image: "letterG.png", cost: 0.1, length: 0.1, sizeX: 0.1, sizeY: 0.1 },
+                    { length: 0.1, image: "letterG.png", cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
+                    { length: 0.1, cost: 0.1, image: "letterG.png", sizeX: 0.1, sizeY: 0.1 },
+                    { cost: 0.1, image: "letterG.png", length: 0.1, sizeX: 0.1, sizeY: 0.1 }
+                ],
+                productCategories: ["Kategorie1", "Kategorie2"],
+                size: [10, 12, 14],
+            },
+            {
+                name: "Beispielprodukt 1",
+                id: 1,
+                image: "product2.png",
+                cost: 100,
+                customize: true,
+                description: "Blau<h1>test</h1>",
+                active: true,
+                dots: [
+                    { image: "letterH.png", length: 0.1, cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
+                    { image: "letterG.png", cost: 0.1, length: 0.1, sizeX: 0.1, sizeY: 0.1 },
+                    { length: 0.1, image: "letterG.png", cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
+                    { length: 0.1, cost: 0.1, image: "letterG.png", sizeX: 0.1, sizeY: 0.1 },
+                    { cost: 0.1, image: "letterG.png", length: 0.1, sizeX: 0.1, sizeY: 0.1 }
+                ],
+                productCategories: ["Kategorie1", "Kategorie2"],
+                size: [10, 12, 14],
+            },
+            {
+                name: "Beispielprodukt 1",
+                id: 1,
+                image: "product2.png",
+                cost: 100,
+                customize: true,
+                description: "Blau<h1>test</h1>",
+                active: true,
+                dots: [
+                    { image: "letterH.png", length: 0.1, cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
+                    { image: "letterG.png", cost: 0.1, length: 0.1, sizeX: 0.1, sizeY: 0.1 },
+                    { length: 0.1, image: "letterG.png", cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
+                    { length: 0.1, cost: 0.1, image: "letterG.png", sizeX: 0.1, sizeY: 0.1 },
+                    { cost: 0.1, image: "letterG.png", length: 0.1, sizeX: 0.1, sizeY: 0.1 }
+                ],
+                productCategories: ["Kategorie1", "Kategorie2"],
+                size: [10, 12, 14],
+            },
+            {
+                name: "Beispielprodukt 2",
+                id: 2,
+                image: "url-zum-bild-von-produkt-2.jpg",
+                customize: false,
+                dots: [],
+                active: true,
+                cost: 150,
+                description: "Rot",
+                productCategories: ["Kategorie2", "Kategorie3"],
+                size: [10, 12, 14],
+
+            },
+            // Fügen Sie weitere Produkte hier ein...
+        ] as Product[],
+    }),
+    actions: {
+        // Hier können Sie Aktionen definieren, um den State zu manipulieren,
+        // z.B. zum Hinzufügen, Entfernen oder Aktualisieren von Produkten
+    },
+});

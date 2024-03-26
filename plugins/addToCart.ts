@@ -17,6 +17,7 @@ export default defineNuxtPlugin(nuxtApp => {
                 costItem: cost, // Verwenden Sie den Parameter 'cost' direkt
                 allDots: input,
                 description: 'Personalisierte Kette',
+                customized: true,
             });
 
             return "Kette zum Warenkorb hinzugefügt!";
