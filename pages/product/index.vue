@@ -1,6 +1,6 @@
 <template>
     <div>
-        <title>Produkte</title>
+        <title>Produkte Les Freres</title>
         <h1 style="text-align: center;">Produkte</h1>
         <div class="container">
             <div class="filterContainer">
