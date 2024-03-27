@@ -1,6 +1,6 @@
 <template>
     <div>
-        <title>Über Uns</title>
+        <title>Maße</title>
         <div class="container">
             <h1>Willkommen bei Perlenglanz Unikate</h1>
 

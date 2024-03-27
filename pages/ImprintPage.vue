@@ -2,8 +2,8 @@
     <div class="container">
         <h1>Imprint</h1>
         <p style="margin-top: 100px;">Angaben gemäß § 5 TMG</p>
-        <p><a href="mailto:customercare@vacid.com">customercare@asdadasd.com</a></p>
-        <p>test GmbH</p>
+        <p><a href="mailto:support@lesfreres.de">support@lesfreres.de</a></p>
+        <p>Les Freres GmbH</p>
         <p>sadsadasdsa Straße 58-33</p>
         <p>324243 Villingen-Schwenningen</p>
 
