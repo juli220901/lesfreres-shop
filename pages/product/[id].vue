@@ -52,7 +52,6 @@ import { useProductStore } from '~/stores/product';
 import { useDotsStore } from '~/stores/dots';
 import { useRouter } from 'vue-router';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
-import { extractIdentifiers } from 'vue/compiler-sfc';
 
 
 const router = useRouter();
