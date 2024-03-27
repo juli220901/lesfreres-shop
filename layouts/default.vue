@@ -1,5 +1,14 @@
 <template>
-  <div class="site-container">
+  <div class="mobileContainer" v-show="isMobile">
+    <div class="mobile">
+      <h1>Les Freres</h1>
+      <p>Bitte wechseln sie an den Computer oder ein Tablet.</p>
+      <p>Die Mobile-Version ist bereits in arbeit, wir bitten um Ihr verständnis.</p>
+    </div>
+  </div>
+
+
+  <div class="site-container" v-show="!isMobile">
     <div class="main">
 
       <div class="sticky">
@@ -69,16 +78,18 @@
             <span style="margin-left: 10px; text-decoration: none;">
               <p>
                 {{
-                shoppingcartStore.totalCost.toFixed(2)
-              }}€
+    shoppingcartStore.totalCost.toFixed(2)
+  }}€
               </p>
             </span>
           </div>
         </div>
       </div>
 
+
       <div>
         <slot />
+
       </div>
     </div>
 
@@ -161,8 +172,14 @@ const activeUser = ref(false);
 const shoppingcartStore = useShoppingcartStore();
 const { $auth } = useNuxtApp();
 const router = useRouter();
+const { isMobile } = useDevice();
 
 const isActive = (path) => router.currentRoute.value.path === path;
+
+
+watch(useDevice(), () => {
+  console.log("test")
+}, { deep: true });
 
 router.afterEach((to, from) => {
   // Achte darauf, dass gtag.js bereits geladen ist
@@ -303,5 +320,22 @@ onMounted(() => {
   /* Aktiviert Flexbox */
   align-items: center;
   /* Zentriert die Elemente vertikal */
+}
+
+.mobile {
+  text-align: center;
+  border: 1px solid #000;
+  border-radius: 4px;
+  background-color: $primary-color;
+  width: 80%;
+  margin-top: 60%;
+  padding: 6px;
+}
+
+.mobileContainer {
+  display: flex;
+  justify-content: center;
+
+
 }
 </style>
