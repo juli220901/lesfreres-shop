@@ -155,6 +155,12 @@ import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onMounted, ref } from 'vue';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 
+
+router.afterEach((to, from) => {
+  // Achte darauf, dass gtag.js bereits geladen ist
+  gtag('config', process.env['GTAG_ID'], { page_path: to.path });
+});
+
 const activeUser = ref(false);
 const shoppingcartStore = useShoppingcartStore();
 const { $auth } = useNuxtApp();
