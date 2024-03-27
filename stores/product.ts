@@ -10,7 +10,7 @@ type Dots = {
 
 type Product = {
     name: string;
-    image: string;
+    image: string[];
     cost: number;
     description: string;
     customize: boolean;
@@ -34,7 +34,7 @@ export const useProductStore = defineStore({
             {
                 name: "Beispielprodukt 1",
                 id: 1,
-                image: "product2.png",
+                image: ["product2.png", "product3.png", "product2.png"],
                 cost: 100,
                 customize: true,
                 description: "Blau<h1>test</h1>",
@@ -52,7 +52,7 @@ export const useProductStore = defineStore({
             {
                 name: "Beispielprodukt 1",
                 id: 1,
-                image: "product2.png",
+                image: ["product2.png"],
                 cost: 100,
                 customize: true,
                 description: "Blau<h1>test</h1>",
@@ -70,7 +70,7 @@ export const useProductStore = defineStore({
             {
                 name: "Beispielprodukt 1",
                 id: 1,
-                image: "product2.png",
+                image: ["product2.png"],
                 cost: 100,
                 customize: true,
                 description: "Blau<h1>test</h1>",
@@ -88,7 +88,7 @@ export const useProductStore = defineStore({
             {
                 name: "Beispielprodukt 1",
                 id: 1,
-                image: "product2.png",
+                image: ["product2.png"],
                 cost: 100,
                 customize: true,
                 description: "Blau<h1>test</h1>",
@@ -106,7 +106,7 @@ export const useProductStore = defineStore({
             {
                 name: "Beispielprodukt 2",
                 id: 2,
-                image: "url-zum-bild-von-produkt-2.jpg",
+                image: ["product2.png"],
                 customize: false,
                 dots: [],
                 active: true,

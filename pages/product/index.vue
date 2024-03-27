@@ -30,7 +30,7 @@
             <div class="containerProduct">
                 <div v-for="(item, index) in filteredProducts" :key="index" class="item-container">
                     <div @click="goToProduct(index)">
-                        <img :src="`/images/produkte/${item.image}`" :alt="item.image" />
+                        <img :src="`/images/produkte/${item.image[0]}`" :alt="item.image[0]" />
                         <h2 style="text-align: center;">{{ item.name }}</h2>
                         <h4 style="text-align: center;">{{ item.cost }}€</h4>
                     </div>
@@ -63,17 +63,14 @@ const isActiveProduct = (categoriesProduct) => {
     if (activeCategorie.value.length > 0) {
         for (const category of categoriesProduct) {
             if (activeCategorie.value.includes(category)) {
-                console.log(1)
 
                 return true;
 
             }
         }
-        console.log(2)
 
         return false;
     }
-    console.log(3)
 
     return true;
 };

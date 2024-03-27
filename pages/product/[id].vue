@@ -3,9 +3,15 @@
         <title>Produkt</title>
         <div class="container">
             <div class="containerTop">
-                <div class="left">
-                    <img :src="`/images/produkte/${productStore.products[id].image}`"
-                        :alt="productStore.products[id].image" />
+                <div class="left horizontal">
+                    <div class="arrow-container leftArrow">
+                        <button @click="nextImage('left')" class="arrow">←</button>
+                    </div>
+                    <img :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
+                        :alt="productStore.products[id].image[0]" />
+                    <div class="arrow-container rightArrow">
+                        <button @click="nextImage('right')" class="arrow">→</button>
+                    </div>
                 </div>
                 <div class="right">
                     <h1 style="margin-top: 30%;">{{ productStore.products[id].name }}</h1>
@@ -46,6 +52,7 @@ import { useProductStore } from '~/stores/product';
 import { useDotsStore } from '~/stores/dots';
 import { useRouter } from 'vue-router';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
+import { extractIdentifiers } from 'vue/compiler-sfc';
 
 
 const router = useRouter();
@@ -56,6 +63,28 @@ const dotsStore = useDotsStore();
 const selectedMaxLength = ref(10)
 const dropdownOpen1 = ref(false);
 const description = productStore.products[id].description;
+const imageCount = ref(0)
+
+const nextImage = async (direction) => {
+
+
+    if (direction == "left") {
+        if (imageCount.value > 0) {
+            imageCount.value = imageCount.value - 1;
+        }
+        else {
+            imageCount.value = productStore.products[id].image.length - 1;
+        }
+    } else {
+        if (imageCount.value == (productStore.products[id].image.length - 1)) {
+            imageCount.value = 0;
+        } else {
+            imageCount.value = imageCount.value + 1;
+        }
+    }
+
+    console.log(imageCount.value)
+}
 
 const goToWarenkorb = async () => {
     shoppingcartStore.addItemWithValidation({
@@ -112,6 +141,7 @@ const goToEditor = async () => {
     border: 2px solid black;
     margin-right: 8px;
     width: 50%;
+
 }
 
 .right {
@@ -130,14 +160,48 @@ const goToEditor = async () => {
     padding: 7px;
 }
 
-.left img {
-    width: 100%;
-    /* Setzt die Breite des Bildes auf 100% des Containers */
-    height: 100%;
-    /* Setzt die Höhe des Bildes auf 100% des Containers */
-    object-fit: cover;
-    /* Stellt sicher, dass das Bild den Container bedeckt, ohne seine Proportionen zu verzerren */
-    object-position: center;
-    /* Optional, zentriert das Bild im Container */
+
+
+.left {
+    display: flex; // Aktiviert Flexbox
+    align-items: center; // Zentriert die Inhalte vertikal
+    justify-content: space-between; // Verteilt den Raum zwischen den Elementen
+    background-color: $primary-color;
+    border-radius: 5px;
+    border: 2px solid black;
+    margin-right: 8px;
+    width: 50%;
+    position: relative; // Wird benötigt für absolute Positionierung der Pfeile
+
+    img {
+        width: 100%; // Setzt die Breite des Bildes auf 100% des Containers
+        height: 100%; // Behält das Seitenverhältnis des Bildes bei
+        object-fit: cover; // Stellt sicher, dass das Bild den Container bedeckt
+    }
+
+    .arrow-container {
+        position: absolute; // Ermöglicht die Positionierung der Pfeile
+        top: 50%; // Setzt die Pfeile in die Mitte des Containers
+        transform: translateY(-50%); // Zentriert die Pfeile vertikal
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px; // Breite des Pfeil-Containers
+        height: 40px; // Höhe des Pfeil-Containers
+
+        .arrow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+
+    .leftArrow {
+        left: 0; // Positioniert den linken Pfeil
+    }
+
+    .rightArrow {
+        right: 0; // Positioniert den rechten Pfeil
+    }
 }
 </style>
