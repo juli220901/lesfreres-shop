@@ -4,20 +4,24 @@
     <h1 style="text-align: center;   font-size: 40px;">Les Freres</h1>
 
     <div class="image-container" style="width: 100%">
-      <div class="overlay" v-show="false">
-        <div class="banner">
-          <h1>Wähle aus vielen, verschiedenen Perlen und erstelle etwas neues!</h1>
-        </div>
+      <div class="overlay" v-show="true">
+        <a class="banner" href="https://www.instagram.com/naturbilder079/" target="_blank" style="text-align: center;">
+          <h1>Tag us on Instagramm</h1>
+          <h1>@lesfreres_official</h1>
+          <h1>Tag us on Instagramm</h1>
+          <h1>@lesfreres_official</h1>
+        </a>
       </div>
-      <img class="img3" src="/images/startPage/startPage1.png" />
       <img class="img3" src="/images/startPage/startPage2.png" />
       <img class="img3" src="/images/startPage/startPage3.png" />
+      <img class="img3" src="/images/startPage/startPage1.png" />
     </div>
 
     <div class="image-container" style="width: 100%">
       <div class="overlay">
-        <div class="banner">
-          <h1>Wähle aus vielen, verschiedenen Perlen und erstelle etwas neues!</h1>
+        <div class="banner" style="text-align: center;">
+          <h1>"Als Kind ist jeder ein Künstler. Die schwierigkeit liegt darin, als Erwachsener einer zu bleiben." <br> -
+            Pablo Picasso </h1>
         </div>
       </div>
       <img class="img3" src="/images/startPage/buntePerlen1.png" />
