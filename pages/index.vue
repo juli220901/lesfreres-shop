@@ -12,6 +12,13 @@
           <h1>@lesfreres_official</h1>
         </a>
       </div>
+      <div class="overlay2" v-show="true">
+        <a class="banner" @click="goToEditor()" target="_blank" style="text-align: center;">
+          <h1>Create your own!</h1>
+          <h1 style="background-color: red; color: white;">! Hit me !</h1>
+        </a>
+        <a style="width: 100px;"></a>
+      </div>
       <img class="img3" src="/images/startPage/startPage2.png" />
       <img class="img3" src="/images/startPage/startPage3.png" />
       <img class="img3" src="/images/startPage/startPage1.png" />
@@ -33,6 +40,14 @@
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router';
+const router = useRouter();
+
+const goToEditor = async () => {
+  router.push({ path: `/EditorPage` });
+
+}
+
 
 </script>
 
@@ -57,6 +72,22 @@
   margin: 0%
 }
 
+.overlay2 {
+  margin-top: 350px;
+  margin-right: 100px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: right;
+  height: auto;
+  /* Hintergrundfarbe für die Überlagerung */
+  z-index: 1;
+  /* Stellen Sie sicher, dass es über den Bildern liegt */
+}
+
 .overlay {
   position: absolute;
   top: 0;
@@ -72,6 +103,11 @@
 }
 
 .overlay h1 {
+  font-size: 20px;
+  margin: 10px;
+}
+
+.overlay2 h1 {
   font-size: 20px;
   margin: 10px;
 }
