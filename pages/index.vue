@@ -12,6 +12,12 @@
           <h1>@lesfreres_official</h1>
         </a>
       </div>
+      <div class="overlay3" v-show="true">
+        <a class="banner2" @click="popUp()" target="_blank" style="text-align: center;">
+          <h1 style="color: white;"> Don't click me</h1>
+        </a>
+        <a style="width: 100px;"></a>
+      </div>
       <div class="overlay2" v-show="true">
         <a class="banner" @click="goToEditor()" target="_blank" style="text-align: center;">
           <h1>Create your own!</h1>
@@ -48,6 +54,10 @@ const goToEditor = async () => {
 
 }
 
+const popUp = async () => {
+  alert("Rabattcode: 420")
+}
+
 
 </script>
 
@@ -58,6 +68,11 @@ const goToEditor = async () => {
   background-color: $primary-color;
   border-radius: 5px;
   border: 2px solid black;
+}
+
+.banner2 {
+  border-radius: 5px;
+  border: 2px solid white;
 }
 
 .img3 {
@@ -88,6 +103,22 @@ const goToEditor = async () => {
   /* Stellen Sie sicher, dass es über den Bildern liegt */
 }
 
+.overlay3 {
+  margin-top: 450px;
+  margin-left: 60px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: left;
+  height: auto;
+  /* Hintergrundfarbe für die Überlagerung */
+  z-index: 1;
+  /* Stellen Sie sicher, dass es über den Bildern liegt */
+}
+
 .overlay {
   position: absolute;
   top: 0;
@@ -108,6 +139,11 @@ const goToEditor = async () => {
 }
 
 .overlay2 h1 {
+  font-size: 20px;
+  margin: 10px;
+}
+
+.overlay3 h1 {
   font-size: 20px;
   margin: 10px;
 }
