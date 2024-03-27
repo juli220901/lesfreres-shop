@@ -12,9 +12,10 @@
           <h1>@lesfreres_official</h1>
         </a>
       </div>
-      <NuxtImg class="img3" src="/images/startPage/startPage2.png" />
+      <img class="img3" src="/images/startPage/startPage2.png" />
       <img class="img3" src="/images/startPage/startPage3.png" />
       <img class="img3" src="/images/startPage/startPage1.png" />
+
     </div>
 
     <div class="image-container" style="width: 100%">
@@ -71,7 +72,7 @@
 }
 
 .overlay h1 {
-  font-size: 24px;
+  font-size: 20px;
   margin: 10px;
 }
 
