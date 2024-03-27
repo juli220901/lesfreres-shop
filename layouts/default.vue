@@ -3,7 +3,7 @@
     <div class="mobile">
       <h1>Les Freres</h1>
       <p>Bitte wechseln sie an den Computer oder ein Tablet.</p>
-      <p>Die Mobile-Version ist bereits in arbeit, wir bitten um Ihr verständnis.</p>
+      <p>Die Mobile-Version ist bereits in Arbeit, wir bitten um Ihr Verständnis.</p>
     </div>
   </div>
 

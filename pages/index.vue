@@ -21,7 +21,7 @@
     <div class="image-container" style="width: 100%">
       <div class="overlay">
         <div class="banner" style="text-align: center;">
-          <h1>"Als Kind ist jeder ein Künstler. Die schwierigkeit liegt darin, als Erwachsener einer zu bleiben." <br> -
+          <h1>"Als Kind ist jeder ein Künstler. Die Schwierigkeit liegt darin, als Erwachsener einer zu bleiben." <br> -
             Pablo Picasso </h1>
         </div>
       </div>
