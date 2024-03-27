@@ -2,9 +2,9 @@
     <div>
         <title>Über Uns</title>
         <div class="container">
-            <h1>Willkommen bei Perlenglanz Unikate</h1>
+            <h1>Willkommen bei Les Freres</h1>
 
-            <p>Im Herzen von Perlenglanz Unikate pulsiert die Begeisterung für einzigartigen Schmuck, der Geschichten
+            <p>Im Herzen von Les Freres pulsiert die Begeisterung für einzigartigen Schmuck, der Geschichten
                 erzählt und Persönlichkeit unterstreicht. Uns treibt die Idee an, dass jeder die Freiheit haben sollte,
                 seine eigene Ästhetik zu erkunden und zu definieren. Aus diesem Grund haben wir eine Plattform
                 geschaffen, die es Ihnen ermöglicht, Schmuckstücke zu gestalten, die so lebendig und vielseitig sind wie
@@ -34,7 +34,7 @@
                 gestalten Sie mit uns Schmuck, der so einzigartig ist wie Ihr Fingerabdruck.</p>
 
             <div class="footer">
-                <p>&copy; 2024 Perlenglanz Unikate. Entdecken Sie mit uns die Kunst des Möglichen.</p>
+                <p>&copy; 2024 Les Freres. Entdecken Sie mit uns die Kunst des Möglichen.</p>
             </div>
         </div>
     </div>

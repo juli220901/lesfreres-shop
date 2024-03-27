@@ -2,10 +2,10 @@
     <div>
         <title>AGB</title>
         <div class="container">
-            <h1>Allgemeine Geschäftsbedingungen [Ihr Firmenname]</h1>
+            <h1>Allgemeine Geschäftsbedingungen Les Freres</h1>
 
             <h2>1. Geltungsbereich</h2>
-            <p>Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Geschäftsbeziehungen zwischen [Ihr Firmenname]
+            <p>Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Geschäftsbeziehungen zwischen Les Freres
                 und unseren Kunden in der zum Zeitpunkt des Vertragsschlusses aktuellen Fassung.</p>
 
             <h2>2. Vertragsabschluss</h2>
@@ -34,7 +34,7 @@
             <p>[Ort des Gerichtsstandes, anwendbares Recht, Salvatorische Klausel, Änderung der AGB].</p>
 
             <div class="footer">
-                <p>&copy; [Jahr] [Ihr Firmenname]. Alle Rechte vorbehalten.</p>
+                <p>&copy; 2024 Les Freres. Alle Rechte vorbehalten.</p>
             </div>
         </div>
     </div>
