@@ -47,7 +47,7 @@ export default defineNuxtConfig({
     '@pinia/nuxt', "@nuxt/image", 'nuxt-simple-sitemap', 'nuxt-gtag'],
 
   gtag: {
-    id: 'G-6P9VMCDZV0'
+    id: process.env['GTAG_ID']
   },
   // Andere Konfigurationen
 })
