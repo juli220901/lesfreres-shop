@@ -18,6 +18,7 @@ export default defineNuxtConfig({
     '~/plugins/addToCart.ts',
   ],
 
+
   app: {
     head: {
       htmlAttrs: {
@@ -43,7 +44,10 @@ export default defineNuxtConfig({
   },
 
   modules: [// Andere Module
-    '@pinia/nuxt', "@nuxt/image", 'nuxt-simple-sitemap'],
+    '@pinia/nuxt', "@nuxt/image", 'nuxt-simple-sitemap', 'nuxt-gtag'],
 
+  gtag: {
+    id: 'G-6P9VMCDZV0'
+  },
   // Andere Konfigurationen
 })
