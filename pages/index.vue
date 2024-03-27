@@ -12,7 +12,7 @@
           <h1>@lesfreres_official</h1>
         </a>
       </div>
-      <img class="img3" src="/images/startPage/startPage2.png" />
+      <NuxtImg class="img3" src="/images/startPage/startPage2.png" />
       <img class="img3" src="/images/startPage/startPage3.png" />
       <img class="img3" src="/images/startPage/startPage1.png" />
     </div>
