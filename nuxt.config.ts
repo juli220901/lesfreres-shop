@@ -49,5 +49,6 @@ export default defineNuxtConfig({
   gtag: {
     id: process.env['GTAG_ID']
   },
+
   // Andere Konfigurationen
 })
