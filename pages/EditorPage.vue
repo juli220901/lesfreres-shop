@@ -117,10 +117,11 @@
 
       <div :style="{ border: 'none' }" class="perlen-button-container-info" v-if="!category">
 
-        <h2>Anleitung</h2>
-        <p>1.hier kommt eine Anleitung hin</p>
-        <p>2. Wie das erstellen einer Kette geht</p>
-        <p>3. Speicher, usw.</p>
+        <h2>Einführung:</h2>
+        <p style="font-weight: bold;">1. Klicke auf eine Kategorie (links) um die dazugehörigen Perlen zu sehen.</p>
+        <p style="font-weight: bold;">2. Wähle Perlen aus und nutze die Hilfen wie z.B. das setzen mehrere Perlen auf
+          einmal.</p>
+        <p style="font-weight: bold;">3. Nutze Gruppen um zufällig, ähnliche Perlen einer Gruppe zu setzen.</p>
 
       </div>
 
