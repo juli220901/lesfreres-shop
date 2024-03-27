@@ -16,7 +16,9 @@
                 <div class="right">
                     <h1 style="margin-top: 30%;">{{ productStore.products[id].name }}</h1>
                     <h2>Preis: {{ productStore.products[id].cost }} €</h2>
-                    <div>
+                    <button @click="goToWarenkorb()" style="margin-top: 20px; font-size: 30px;">Warenkorb</button>
+
+                    <div style="margin-top: 20px;">
                         <button style="margin-right: 10px;" @click="productStore.products[id].customize && goToEditor()"
                             :disabled="!productStore.products[id].customize"
                             :style="productStore.products[id].customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
@@ -34,12 +36,14 @@
                             </div>
                         </div>
                     </div>
-                    <button @click="goToWarenkorb()" style="margin-top: 10px;">Warenkorb</button>
+                    <div style="margin-top: 40px;">
+                        <h2>Beschreibung</h2>
+                        <p v-html="description"></p>
+                    </div>
                 </div>
             </div>
-            <div class="containerBotton">
-                <h2>Beschreibung</h2>
-                <p v-html="description"></p>
+            <div class="containerBotton" v-show="false">
+
             </div>
 
         </div>
