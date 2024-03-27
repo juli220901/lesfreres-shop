@@ -202,11 +202,11 @@ const deletePressed = ref(false)
 const zoom = ref(1)
 
 const zoomIn = () => {
-  zoom.value = zoom.value + 0.1;
+  zoom.value = zoom.value + 0.2;
 }
 
 const zoomOut = () => {
-  zoom.value = zoom.value - 0.1;
+  zoom.value = zoom.value - 0.2;
 }
 
 const zoomBack = () => {

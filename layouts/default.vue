@@ -17,6 +17,16 @@
             </div>
 
             <div class="directionContainer">
+              <router-link :to="{ path: '/product' }" :class="{ 'active-direction': isActive('/product') }">
+                <p>Produkte</p>
+              </router-link>
+            </div>
+
+            <div>
+              <p>|</p>
+            </div>
+
+            <div class="directionContainer">
               <router-link :to="{ path: '/EditorPage' }" :class="{ 'active-direction': isActive('/EditorPage') }">
                 <p>Kette gestalten</p>
               </router-link>
