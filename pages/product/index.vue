@@ -16,7 +16,8 @@
                         </div>
                     </div>
                 </div>
-                <button @click="setBack()" style="max-height: 27px;">zurücksetzen</button>
+                <button v-show="activeCategorie.length != 0" @click="setBack()"
+                    style="max-height: 27px;">zurücksetzen</button>
                 <div class="horizontal" v-show="activeCategorie.length != 0">
                     <p style="margin-left: 10px; text-align: center">gefiltert nach: </p>
                     <div v-for=" (item, index) in activeCategorie" :key="index">
