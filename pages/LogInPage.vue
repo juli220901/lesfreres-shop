@@ -6,6 +6,8 @@
         <h1>Sie sind eingeloggt!</h1>
         <p style="margin-bottom: 30px;">Willkommen zurück!</p>
         <button @click="handleSignOut">log out</button>
+        <button @click="resetIt">test</button>
+
       </div>
     </div>
 
@@ -25,7 +27,7 @@
     </div>
   </div>
 </template>
-  
+
 <script setup>
 import { ref, onMounted } from 'vue';
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
@@ -34,15 +36,27 @@ import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, Googl
 
 import { useRouter } from 'vue-router'; // Importiere useRouter
 
-
 const router = useRouter(); // Erhalte die router-Instanz
-
+const newPassword = ref('');
+const repeatPassword = ref('');
 const email = ref('');
 const password = ref('');
 const errMsg = ref(null);
 const isLoggedIn = ref(false);
 
 const auth = getAuth(); // Verwende die `getAuth()` Funktion
+
+const resetIt = async () => {
+  let user = auth.currentUser.uid;
+  let getNewPassword = "test420"
+
+  // console.log(user, getNewPassword)
+  await auth.currentUser.updatePassword(getNewPassword).then(() => {
+    console.log('It works!')
+  }).catch(() => {
+    console.log(error)
+  });
+}
 
 const login = () => {
   signInWithEmailAndPassword(auth, email.value, password.value)
@@ -99,7 +113,7 @@ const handleSignOut = () => {
 };
 
 </script>
-  
+
 <style scoped lang="scss">
 .containerLogIn {
   display: grid;

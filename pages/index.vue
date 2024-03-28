@@ -26,10 +26,9 @@
         </a>
         <a style="width: 100px;"></a>
       </div>
-      <img class="img3" src="/images/startPage/startPage2.png" />
-      <img class="img3" src="/images/startPage/startPage3.png" />
-      <img class="img3" src="/images/startPage/startPage1.png" />
-
+      <NuxtImg class="img3" src="/images/startPage/startPage2.png" />
+      <NuxtImg class="img3" src="/images/startPage/startPage3.png" />
+      <NuxtImg class="img3" src="/images/startPage/startPage1.png" />
     </div>
 
     <div class="image-container" style="width: 100%">
@@ -39,9 +38,9 @@
             Pablo Picasso </h1>
         </div>
       </div>
-      <img class="img3" src="/images/startPage/buntePerlen1.png" />
-      <img class="img3" src="/images/startPage/buntePerlen3.png" />
-      <img class="img3" src="/images/startPage/buntePerlen2.png" />
+      <NuxtImg class="img3" src="/images/startPage/buntePerlen1.png" />
+      <NuxtImg class="img3" src="/images/startPage/buntePerlen3.png" />
+      <NuxtImg class="img3" src="/images/startPage/buntePerlen2.png" />
     </div>
   </div>
 </template>

@@ -7,7 +7,7 @@
                     <div class="arrow-container leftArrow">
                         <button @click="nextImage('left')" class="arrow">←</button>
                     </div>
-                    <img :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
+                    <NuxtImg :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
                         :alt="productStore.products[id].image[imageCount]" />
                     <div class="arrow-container rightArrow">
                         <button @click="nextImage('right')" class="arrow">→</button>
