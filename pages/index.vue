@@ -13,10 +13,11 @@
         </a>
       </div>
       <div class="overlay3" v-show="true">
+        <a style="width: 60px;"></a>
+
         <a class="banner2" @click="popUp()" target="_blank" style="text-align: center;">
           <h1 style="color: white;"> Don't click me</h1>
         </a>
-        <a style="width: 100px;"></a>
       </div>
       <div class="overlay2" v-show="true">
         <a class="banner" @click="goToEditor()" target="_blank" style="text-align: center;">
@@ -105,7 +106,7 @@ const popUp = async () => {
 
 .overlay3 {
   margin-top: 450px;
-  margin-left: 60px;
+  margin-left: 0px;
   position: absolute;
   top: 0;
   left: 0;
