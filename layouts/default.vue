@@ -99,7 +99,10 @@
       <div class="footerContainer2">
         <div class="footerContent">
           <h3>Legal</h3>
-
+          <div class="linkContainer"> <router-link :to="{ path: '/DSGVOPage' }"
+              :class="{ 'active-direction': isActive('/DSGVOPage') }">Datenschutzerklärung
+            </router-link>
+          </div>
           <div class="linkContainer"> <router-link :to="{ path: '/AGBsPage' }"
               :class="{ 'active-direction': isActive('/AGBsPage') }">AGBs
             </router-link>
