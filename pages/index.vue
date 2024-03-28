@@ -3,9 +3,9 @@
     <title>Les Freres</title>
     <h1 style="text-align: center;   font-size: 40px;">Les Freres</h1>
 
-    <div class="image-container" style="width: 100%">
-      <div class="overlay" v-show="true">
-        <a class="banner" href="https://www.instagram.com/naturbilder079/" target="_blank" style="text-align: center;">
+    <div class="image-container" style="width: 100%;align-items: center;">
+      <div class="overlay" v-show="true" style="align-items: center;"> <a class="banner"
+          href="https://www.instagram.com/naturbilder079/" target="_blank" style="text-align: center;">
           <h1>Tag us on Instagramm</h1>
           <h1>@lesfreres_official</h1>
           <h1>Tag us on Instagramm</h1>
@@ -77,7 +77,7 @@ const popUp = async () => {
 }
 
 .img3 {
-  width: 32%;
+  width: 32.2%;
   border-radius: 5px;
   border: 2px solid black;
   margin: 5px;
@@ -90,7 +90,7 @@ const popUp = async () => {
 
 .overlay2 {
   margin-top: 350px;
-  margin-right: 100px;
+  //margin-right: 100px;
   position: absolute;
   top: 0;
   left: 0;
