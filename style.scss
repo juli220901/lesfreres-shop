@@ -141,10 +141,12 @@ a {
 }
 
 .inputOnly {
-    font-size: medium;
     border: 2px solid black;
     background-color: $button-select-input-color;
     border-radius: 5px;
+    font-family: Times New Roman, serif;
+    font-size: 16px;
+    color: black;
     /* Abgerundete Ecken */
 }
 
