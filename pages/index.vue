@@ -26,8 +26,8 @@
         </a>
         <a style="width: 100px;"></a>
       </div>
-      <NuxtImg class="img3" src="/images/startPage/startPage2.png" />
-      <NuxtImg class="img3" src="/images/startPage/startPage3.png" />
+      <NuxtImg class="img3" preload src="/images/startPage/startPage2.png" />
+      <NuxtImg class="img3" preload src="/images/startPage/startPage3.png" />
       <NuxtImg class="img3" src="/images/startPage/startPage1.png" />
     </div>
 
