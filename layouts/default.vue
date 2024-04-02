@@ -145,20 +145,23 @@
           </div>
         </div>
       </div>
-      <div class="footerContainer2Icon">
-        <a href="https://www.instagram.com/naturbilder079/" target="_blank" class="contentImage">
-          <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
-            src="/images/icons/instaLogo.png" />
-        </a>
-        <div style="height: 20px;"></div>
-        <a href="https://www.tiktok.com/" target="_blank" class="contentImage">
-
-          <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
-            src="/images/icons/tiktokLogo.jpg" />
-        </a>
+      <div class="footerContainer2 vertikal">
         <div class="footerContent">
+          <a href="https://www.instagram.com/naturbilder079/" target="_blank" class="contentImage">
+            <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
+              src="/images/icons/instaLogo.png" />
+          </a>
+
+          <div style="height: 20px;"></div>
+          <a href="https://www.tiktok.com/" target="_blank" class="contentImage">
+
+            <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
+              src="/images/icons/tiktokLogo.jpg" />
+          </a>
+
         </div>
       </div>
+
     </div>
   </div>
 </template>
@@ -212,17 +215,6 @@ onMounted(() => {
 }
 
 
-.footerContainer2Icon {
-  width: 40%;
-  margin-left: 10%;
-  margin-right: 10%;
-  display: flex;
-  /* Flex-Container aktivieren */
-  flex-direction: column;
-  /* Setzt die Hauptachse auf vertikal */
-  justify-content: center;
-}
-
 .contentImage {
   display: flex;
   /* Aktiviert Flexbox */
@@ -237,20 +229,36 @@ onMounted(() => {
 .footerContainer2 {
   width: 20%;
   margin-left: 10%;
-  margin-right: 10%;
 }
+
+
 
 .footerContent {
   display: flex;
   /* Aktiviert Flexbox */
   flex-direction: column;
   /* Legt die Hauptachse vertikal */
+
+
+  &.logos {
+    justify-content: center;
+  }
+
+
+}
+
+.vertikal {
+  display: flex;
+  align-items: center;
+  /* Vertikales Zentrieren */
+  justify-content: center;
 }
 
 
 .footerContainer1 {
   margin-top: 50px;
   display: flex;
+  width: 100%;
   /* Aktiviert Flexbox */
   flex-direction: row;
   /* Legt die Hauptachse horizontal */

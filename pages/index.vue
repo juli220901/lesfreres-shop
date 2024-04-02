@@ -2,7 +2,7 @@
   <div class="container">
     <title>Les Freres</title>
     <h1 style="text-align: center;   font-size: 40px;">Les Freres</h1>
-    <div class="image-container">
+    <div class="image-container-first">
       <div class="img-wrapper">
         <NuxtImg class="img" src="/images/startPage/startPage2.jpeg" placeholder />
 
@@ -31,7 +31,7 @@
 
       </div>
     </div>
-    <div class="image-container">
+    <div class="image-container-first">
       <div class="img-wrapper">
         <NuxtImg class="img" src="/images/startPage/buntePerlen1.png" placeholder />
       </div>
@@ -80,7 +80,7 @@ const popUp = async () => {
 }
 
 
-.image-container {
+.image-container-first {
   display: flex;
   justify-content: center;
   align-items: center;
