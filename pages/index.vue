@@ -4,7 +4,7 @@
     <h1 style="text-align: center;   font-size: 40px;">Les Freres</h1>
     <div class="image-container">
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/startPage2.jpeg" />
+        <NuxtImg class="img" src="/images/startPage/startPage2.jpeg" placeholder />
 
         <a class="img-button top-left" @click="popUp()" target="_blank" style="text-align: center;">
           <h1 style="color: white;"> Don't click me</h1>
@@ -13,7 +13,7 @@
 
       </div>
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/startPage3.1.png" />
+        <NuxtImg class="img" src="/images/startPage/startPage3.1.png" placeholder />
         <a href="https://www.instagram.com/naturbilder079/" class="img-button center box">
           <h1>Tag us on Instagramm</h1>
           <h1>@lesfreres_official</h1>
@@ -22,7 +22,7 @@
         </a>
       </div>
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/startPage1.png" />
+        <NuxtImg class="img" src="/images/startPage/startPage1.png" placeholder />
 
         <a class="img-button bottom-right box" @click="goToEditor()" target="_blank" style="text-align: center;">
           <h1>Create your own!</h1>
@@ -33,17 +33,17 @@
     </div>
     <div class="image-container">
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/buntePerlen1.png" />
+        <NuxtImg class="img" src="/images/startPage/buntePerlen1.png" placeholder />
       </div>
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/buntePerlen3.png" />
+        <NuxtImg class="img" src="/images/startPage/buntePerlen3.png" placeholder />
         <div class="img-button button box center big">
           <h1>"Als Kind ist jeder ein Künstler. Die Schwierigkeit liegt darin, als Erwachsener einer zu bleiben." <br> -
             Pablo Picasso </h1>
         </div>
       </div>
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/buntePerlen2.png" />
+        <NuxtImg class="img" src="/images/startPage/buntePerlen2.png" placeholder />
       </div>
     </div>
   </div>
