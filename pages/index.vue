@@ -1,49 +1,53 @@
 <template>
   <div class="container">
     <title>Les Freres</title>
-    <h1 style="text-align: center;   font-size: 40px;">Les Freres</h1>
+    <h1>Les Freres</h1>
     <div class="image-container-first">
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/startPage2.jpeg" placeholder />
+        <NuxtImg class="img" src="/images/startPage/startPage2.jpeg" placeholder="[450,600]" width="450" height="600" />
 
         <a class="img-button top-left" @click="popUp()" target="_blank" style="text-align: center;">
-          <h1 style="color: white;"> Don't click me</h1>
+          <h2 class="white"> Don't click me</h2>
         </a>
 
 
       </div>
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/startPage3.1.png" placeholder />
+        <NuxtImg class="img" src="/images/startPage/startPage3.1.png" placeholder="[450,600]" width="450"
+          height="600" />
         <a href="https://www.instagram.com/naturbilder079/" class="img-button center box">
-          <h1>Tag us on Instagramm</h1>
-          <h1>@lesfreres_official</h1>
-          <h1>Tag us on Instagramm</h1>
-          <h1>@lesfreres_official</h1>
+          <h2>Tag us on Instagramm</h2>
+          <h2>@lesfreres_official</h2>
+          <h2>Tag us on Instagramm</h2>
+          <h2>@lesfreres_official</h2>
         </a>
       </div>
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/startPage1.png" placeholder />
+        <NuxtImg class="img" src="/images/startPage/startPage1.png" placeholder="[450,600]" width="450" height="600" />
 
         <a class="img-button bottom-right box" @click="goToEditor()" target="_blank" style="text-align: center;">
-          <h1>Create your own!</h1>
-          <h1 style="background-color: red; color: white;">! Hit me !</h1>
+          <h2>Create your own!</h2>
+          <h2 class="red white">! Hit me !</h2>
         </a>
 
       </div>
     </div>
     <div class="image-container-first">
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/buntePerlen1.png" placeholder />
+        <NuxtImg class="img" src="/images/startPage/buntePerlen1.png" placeholder="[450,600]" width="450"
+          height="600" />
       </div>
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/buntePerlen3.png" placeholder />
+        <NuxtImg class="img" src="/images/startPage/buntePerlen3.png" placeholder="[450,600]" width="450"
+          height="600" />
         <div class="img-button button box center big">
-          <h1>"Als Kind ist jeder ein Künstler. Die Schwierigkeit liegt darin, als Erwachsener einer zu bleiben." <br> -
-            Pablo Picasso </h1>
+          <h2>"Als Kind ist jeder ein Künstler. Die Schwierigkeit liegt darin, als Erwachsener einer zu bleiben." <br> -
+            Pablo Picasso </h2>
         </div>
       </div>
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/buntePerlen2.png" placeholder />
+        <NuxtImg class="img" src="/images/startPage/buntePerlen2.png" placeholder="[450,600]" width="450"
+          height="600" />
       </div>
     </div>
   </div>
@@ -79,6 +83,13 @@ const popUp = async () => {
   /* Zentriert den Container */
 }
 
+.red {
+  background-color: red;
+}
+
+.white {
+  color: white;
+}
 
 .image-container-first {
   display: flex;
@@ -109,10 +120,17 @@ const popUp = async () => {
 }
 
 h1 {
+  font-size: 40px;
+  margin: 10px;
+  font-family: Times New Roman, serif;
+  text-align: center;
+}
+
+h2 {
   font-size: 18px;
   margin: 10px;
   font-family: Times New Roman, serif;
-
+  text-align: center;
 }
 
 .box {
