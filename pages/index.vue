@@ -1,46 +1,56 @@
 <template>
-  <div>
+  <div class="container">
     <title>Les Freres</title>
-    <h1 style="text-align: center;   font-size: 40px;">Les Freres</h1>
+    <h1>Les Freres</h1>
+    <div class="image-container-first">
+      <div class="img-wrapper">
+        <NuxtImg class="img" src="/images/startPage/startPage2.jpeg" :placeholder="[450, 600]" width="450" height="600"
+          alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
 
-    <div class="image-container" style="width: 100%;align-items: center;">
-      <div class="overlay" v-show="true" style="align-items: center;"> <a class="banner"
-          href="https://www.instagram.com/naturbilder079/" target="_blank" style="text-align: center;">
-          <h1>Tag us on Instagramm</h1>
-          <h1>@lesfreres_official</h1>
-          <h1>Tag us on Instagramm</h1>
-          <h1>@lesfreres_official</h1>
+        <a class="img-button top-left centerText" @click="popUp()" target="_blank">
+          <h2 class="white"> Don't click me</h2>
         </a>
-      </div>
-      <div class="overlay3" v-show="true">
-        <a style="width: 60px;"></a>
 
-        <a class="banner2" @click="popUp()" target="_blank" style="text-align: center;">
-          <h1 style="color: white;"> Don't click me</h1>
+
+      </div>
+      <div class="img-wrapper">
+        <NuxtImg class="img" src="/images/startPage/startPage3.1.png" :placeholder="[450, 600]" width="450" height="600"
+          alt="BeispielBild2" />
+        <a href="https://www.instagram.com/naturbilder079/" class="img-button center box">
+          <h2>Tag us on Instagramm</h2>
+          <h2>@lesfreres_official</h2>
+          <h2>Tag us on Instagramm</h2>
+          <h2>@lesfreres_official</h2>
         </a>
       </div>
-      <div class="overlay2" v-show="true">
-        <a class="banner" @click="goToEditor()" target="_blank" style="text-align: center;">
-          <h1>Create your own!</h1>
-          <h1 style="background-color: red; color: white;">! Hit me !</h1>
+      <div class="img-wrapper">
+        <NuxtImg class="img" src="/images/startPage/startPage1.png" :placeholder="[450, 600]" width="450" height="600"
+          alt="BeispielBild3" />
+
+        <a class="centerText img-button bottom-right box" @click="goToEditor()" target="_blank">
+          <h2>Create your own!</h2>
+          <h2 class="red white">! Hit me !</h2>
         </a>
-        <a style="width: 100px;"></a>
+
       </div>
-      <NuxtImg class="img3" src="/images/startPage/startPage2.png" />
-      <NuxtImg class="img3" src="/images/startPage/startPage3.png" />
-      <NuxtImg class="img3" src="/images/startPage/startPage1.png" />
     </div>
-
-    <div class="image-container" style="width: 100%">
-      <div class="overlay">
-        <div class="banner" style="text-align: center;">
-          <h1>"Als Kind ist jeder ein Künstler. Die Schwierigkeit liegt darin, als Erwachsener einer zu bleiben." <br> -
-            Pablo Picasso </h1>
+    <div class="image-container-first">
+      <div class="img-wrapper">
+        <NuxtImg class="img" src="/images/startPage/buntePerlen1.png" :placeholder="[450, 600]" width="450" height="600"
+          alt="BuntePerlen1" />
+      </div>
+      <div class="img-wrapper">
+        <NuxtImg class="img" src="/images/startPage/buntePerlen3.png" :placeholder="[450, 600]" width="450" height="600"
+          alt="BuntePerlen2" />
+        <div class="img-button button box center big">
+          <h2>"Als Kind ist jeder ein Künstler. Die Schwierigkeit liegt darin, als Erwachsener einer zu bleiben." <br> -
+            Pablo Picasso </h2>
         </div>
       </div>
-      <NuxtImg class="img3" src="/images/startPage/buntePerlen1.png" />
-      <NuxtImg class="img3" src="/images/startPage/buntePerlen3.png" />
-      <NuxtImg class="img3" src="/images/startPage/buntePerlen2.png" />
+      <div class="img-wrapper">
+        <NuxtImg class="img" src="/images/startPage/buntePerlen2.png" :placeholder="[450, 600]" width="450" height="600"
+          alt="BuntePerlen3" />
+      </div>
     </div>
   </div>
 </template>
@@ -64,91 +74,102 @@ const popUp = async () => {
 <style scoped lang="scss">
 @import '~/style.scss';
 
-.banner {
-  background-color: $primary-color;
-  border-radius: 5px;
-  border: 2px solid black;
-}
-
-.banner2 {
-  border-radius: 5px;
-  border: 2px solid white;
-}
-
-.img3 {
-  width: 32.2%;
-  border-radius: 5px;
-  border: 2px solid black;
-  margin: 5px;
-}
-
-.image-container {
-  position: relative;
-  margin: 0%
-}
-
-.overlay2 {
-  margin-top: 350px;
-  //margin-right: 100px;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+.container {
   display: flex;
-  justify-content: right;
-  height: auto;
-  /* Hintergrundfarbe für die Überlagerung */
-  z-index: 1;
-  /* Stellen Sie sicher, dass es über den Bildern liegt */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  /* Nutzt die volle Breite */
+  margin: auto;
+  /* Zentriert den Container */
 }
 
-.overlay3 {
-  margin-top: 450px;
-  margin-left: 0px;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: left;
-  height: auto;
-  /* Hintergrundfarbe für die Überlagerung */
-  z-index: 1;
-  /* Stellen Sie sicher, dass es über den Bildern liegt */
+.red {
+  background-color: red;
 }
 
-.overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+.white {
+  color: white;
+}
+
+.image-container-first {
   display: flex;
   justify-content: center;
   align-items: center;
-  /* Hintergrundfarbe für die Überlagerung */
-  z-index: 1;
-  /* Stellen Sie sicher, dass es über den Bildern liegt */
+  flex-wrap: wrap;
+  /* Erlaubt den Elementen, in die nächste Zeile zu fließen */
+  width: 100%;
 }
 
-.overlay h1 {
-  font-size: 20px;
+
+.img-wrapper {
+  position: relative;
+  flex: 1;
+  /* Ermöglicht den Elementen, den verfügbaren Platz zu füllen */
+  margin: 5px;
+  max-width: 32%;
+  /* Maximale Breite jedes Bild-Containers */
+}
+
+.img {
+  width: 100%;
+  /* Stellt sicher, dass das Bild responsiv ist */
+  height: auto;
+  /* Behält das Seitenverhältnis bei */
+  border-radius: 5px;
+  border: 2px solid black;
+}
+
+h1 {
+  font-size: 40px;
   margin: 10px;
-}
-
-.overlay2 h1 {
-  font-size: 20px;
-  margin: 10px;
-}
-
-.overlay3 h1 {
-  font-size: 20px;
-  margin: 10px;
-}
-
-.row {
+  font-family: Times New Roman, serif;
   text-align: center;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 10px;
+  font-family: Times New Roman, serif;
+  text-align: center;
+}
+
+.box {
+  background-color: $button-select-input-color;
+  border: 2px solid black;
+  border-radius: 5px;
+
+  &.big {
+    width: 90%
+  }
+}
+
+
+
+.img-button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  border: 2px solid black;
+  border-radius: 5px;
+
+  &.center {
+    top: 50%;
+    left: 50%;
+
+  }
+
+  &.bottom-right {
+    bottom: 60px;
+    right: 100px;
+    transform: translate(0, 0);
+  }
+
+  &.top-left {
+    top: 70px;
+    left: 30px;
+    transform: translate(0, 0);
+  }
 }
 </style>
