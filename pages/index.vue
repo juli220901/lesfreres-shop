@@ -5,7 +5,7 @@
     <div class="image-container-first">
       <div class="img-wrapper">
         <NuxtImg class="img" src="/images/startPage/startPage2.jpeg" :placeholder="[450, 600]" width="450" height="600"
-          alt="BeispielBild1" />
+          alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
 
         <a class="img-button top-left centerText" @click="popUp()" target="_blank">
           <h2 class="white"> Don't click me</h2>
@@ -14,7 +14,7 @@
 
       </div>
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/startPage3.1.png" :placeholder width="450" height="600"
+        <NuxtImg class="img" src="/images/startPage/startPage3.1.png" :placeholder="[450, 600]" width="450" height="600"
           alt="BeispielBild2" />
         <a href="https://www.instagram.com/naturbilder079/" class="img-button center box">
           <h2>Tag us on Instagramm</h2>
