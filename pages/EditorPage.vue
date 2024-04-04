@@ -73,7 +73,6 @@
       </div>
     </div>
     <div>
-
     </div>
     <div class="categories-container">
 
@@ -177,12 +176,16 @@ import { useDotsStore } from '~/stores/dots';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useData } from '~/stores/data';
 
+// Store und Firestore initialisieren
+const dataStore = useData();
+const dotsStore = useDotsStore();
+
 const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
 const saveName = ref("");
 const clickTimeout = ref(null);
 const clickCount = ref(0);
-const AllCats = ref([]);
-const AllPerlen = ref([]);
+const AllCats = dataStore.categoriesUnique;
+const AllPerlen = dataStore.perlen;
 const saveSpace = ref(false);
 const saveSpaceIndex = ref(false);
 const category = ref(false);
@@ -204,6 +207,11 @@ const dotContainerRef = ref(null);
 const deletePressed = ref(false)
 const zoom = ref(1)
 
+//AllPerlen.value.sort((a, b) => a.order - b.order);
+console.log(AllCats.value)
+
+
+
 const zoomIn = () => {
   zoom.value = zoom.value + 0.2;
 }
@@ -217,13 +225,7 @@ const zoomBack = () => {
 }
 
 
-// Store und Firestore initialisieren
-const dataStore = useData();
 
-if (!dataStore.categoriesUnique.includes("Gruppen")) {
-  dataStore.categoriesUnique.push("Gruppen")
-}
-const dotsStore = useDotsStore();
 
 
 onMounted(() => {
@@ -233,11 +235,6 @@ onMounted(() => {
     activeUser.value = user;
   });
 
-  AllCats.value = dataStore.categoriesUnique;
-  AllPerlen.value = dataStore.perlen;
-  AllPerlen.value.sort((a, b) => a.order - b.order);
-
-
 
 
 
@@ -246,7 +243,7 @@ onMounted(() => {
   addGroupes(["c"]);
 
 
-  fetchDataFromFirestore();
+  fetchDataFromPiniaStore();
 
 });
 
@@ -307,6 +304,7 @@ const addGroupes = async (groupes) => {
         if (gruppenObjekt.value[gruppenSchlüssel]) { // Überprüfe, ob die Gruppe existiert
           // Hier könnten Sie entscheiden, ob die Perle zu `details` oder `dotGroup` hinzugefügt werden soll
           gruppenObjekt.value[gruppenSchlüssel].dotGroup.push(perle); // Beispiel für das Hinzufügen zu `dotGroup`
+          console.log("In")
         }
       });
     }
@@ -607,7 +605,7 @@ const updateChainLength = async () => {
 };
 
 //hollt benötigte Daten von firestore
-const fetchDataFromFirestore = async () => {
+const fetchDataFromPiniaStore = async () => {
   dataLoaded.value = true;
   dots.value = dotsStore.dots;
   saveName.value = dotsStore.saveName;
