@@ -4,7 +4,7 @@
     <h1>Les Freres</h1>
     <div class="image-container-first">
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/startPage2.jpeg" :placeholder="[450, 600]" width="450" height="600"
+        <NuxtImg class="img" src="/images/startPage/startPage2.webp" :placeholder="[450, 600]" width="450" height="600"
           alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
 
         <a class="img-button top-left centerText" @click="popUp()" target="_blank">
