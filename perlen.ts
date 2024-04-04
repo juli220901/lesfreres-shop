@@ -742,3 +742,366 @@ export const categoriesData = [
   "new",
   "Gruppen"
 ];
+export const gruppenData = {
+  "blau": {
+    "details": [
+      {
+        "name": "blau",
+        "image": "blau.png"
+      }
+    ],
+    "dotGroup": [
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue1",
+        "image": "blue1.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue1",
+        "gruppe": "blau",
+        "order": 39,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue2",
+        "image": "blue2.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue2",
+        "gruppe": "blau",
+        "order": 40,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue3",
+        "image": "blue3.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue3",
+        "gruppe": "blau",
+        "order": 41,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue4",
+        "image": "blue4.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue4",
+        "gruppe": "blau",
+        "order": 42,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue5",
+        "image": "blue5.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue5",
+        "gruppe": "blau",
+        "order": 43,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue6",
+        "image": "blue6.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue6",
+        "gruppe": "blau",
+        "order": 44,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue7",
+        "image": "blue7.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue7",
+        "gruppe": "blau",
+        "order": 45,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue8",
+        "image": "blue8.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue8",
+        "gruppe": "blau",
+        "order": 46,
+        "categories": [
+          "Farbig"
+        ]
+      }
+    ]
+  },
+  "c": {
+    "details": [
+      {
+        "name": "c",
+        "image": "c.png"
+      }
+    ],
+    "dotGroup": [
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "letterC",
+        "image": "letterC.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "white",
+        "gruppe": "c",
+        "order": 3,
+        "categories": [
+          "Buchstabe"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "letterD",
+        "image": "letterD.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "white",
+        "gruppe": "c",
+        "order": 4,
+        "categories": [
+          "Buchstabe"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "letterE",
+        "image": "letterE.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "white",
+        "gruppe": "c",
+        "order": 5,
+        "categories": [
+          "Buchstabe"
+        ]
+      }
+    ]
+  },
+  "ocean": {
+    "details": [
+      {
+        "name": "ocean",
+        "image": "ocean.png"
+      }
+    ],
+    "dotGroup": [
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "white",
+        "image": "white.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "white",
+        "gruppe": "ocean",
+        "order": 31,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "turquoise",
+        "image": "turquoise.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "turquoise",
+        "gruppe": "ocean",
+        "order": 32,
+        "categories": [
+          "Farbig",
+          "new"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "green3",
+        "image": "green3.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "green3",
+        "gruppe": "ocean",
+        "order": 36,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue1",
+        "image": "blue1.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue1",
+        "gruppe": "ocean",
+        "order": 39,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue2",
+        "image": "blue2.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue2",
+        "gruppe": "ocean",
+        "order": 40,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue3",
+        "image": "blue3.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue3",
+        "gruppe": "ocean",
+        "order": 41,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue4",
+        "image": "blue4.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue4",
+        "gruppe": "ocean",
+        "order": 42,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue5",
+        "image": "blue5.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue5",
+        "gruppe": "ocean",
+        "order": 43,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue6",
+        "image": "blue6.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue6",
+        "gruppe": "ocean",
+        "order": 44,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue7",
+        "image": "blue7.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue7",
+        "gruppe": "ocean",
+        "order": 45,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.1,
+        "special": "",
+        "name": "blue8",
+        "image": "blue8.png",
+        "cost": 0.0,
+        "sizeX": 0.1,
+        "sizeY": 0.1,
+        "color": "blue8",
+        "gruppe": "ocean",
+        "order": 46,
+        "categories": [
+          "Farbig"
+        ]
+      }
+    ]
+  }
+};

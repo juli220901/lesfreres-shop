@@ -202,7 +202,7 @@ const dataLoaded = ref(false)
 const activeUser = ref(false)
 const selectedMaxLength = ref(10)
 const activeCategorie = ref(null)
-const gruppenObjekt = ref({});
+const gruppenObjekt = dataStore.gruppen;
 const dotContainerRef = ref(null);
 const deletePressed = ref(false)
 const zoom = ref(1)
@@ -235,12 +235,6 @@ onMounted(() => {
     activeUser.value = user;
   });
 
-
-
-
-  //aktiviert gruppen
-  addGroupes(["blau"]);
-  addGroupes(["c"]);
 
 
   fetchDataFromPiniaStore();
@@ -288,28 +282,7 @@ watch(completMsg, () => {
 
 //butons
 
-const addGroupes = async (groupes) => {
-  let gruppenSchlüssel = groupes; // Definieren Sie hier alle Ihre Gruppenschlüssel
 
-  // Initialisiere `gruppenObjekt.value` mit den Gruppenschlüsseln
-  gruppenSchlüssel.forEach(schlüssel => {
-    gruppenObjekt.value[schlüssel] = { details: [], dotGroup: [] };
-
-    gruppenObjekt.value[schlüssel].details.push({ name: schlüssel, image: schlüssel + ".png" });
-  });
-
-  AllPerlen.value.forEach(perle => {
-    if (perle.gruppe && Array.isArray(perle.gruppe)) {
-      perle.gruppe.forEach(gruppenSchlüssel => {
-        if (gruppenObjekt.value[gruppenSchlüssel]) { // Überprüfe, ob die Gruppe existiert
-          // Hier könnten Sie entscheiden, ob die Perle zu `details` oder `dotGroup` hinzugefügt werden soll
-          gruppenObjekt.value[gruppenSchlüssel].dotGroup.push(perle); // Beispiel für das Hinzufügen zu `dotGroup`
-          console.log("In")
-        }
-      });
-    }
-  });
-}
 
 //prüft den eingegebenen Speichername und aktiviert den button nur bei korrekter Eingabe
 const isValidSaveName = async () => {
