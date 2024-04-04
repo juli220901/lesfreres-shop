@@ -73,7 +73,6 @@
       </div>
     </div>
     <div>
-
     </div>
     <div class="categories-container">
 
@@ -96,6 +95,8 @@
             <div v-if="dot.categories.includes(activeCategorie)" class="perlenContainer">
               <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                 :style="{ width: `${30 + (dot.sizeX * 100)}px`, height: `${30 + (dot.sizeY * 100)}px` }" />
+              <p v-if="dot.cost != 0" style="margin-top: 0px;">{{ dot.cost }}0 €</p>
+              <p v-if="dot.cost === 0" style="margin-top: 0px;">0 €</p>
             </div>
           </div>
 
@@ -175,12 +176,16 @@ import { useDotsStore } from '~/stores/dots';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useData } from '~/stores/data';
 
+// Store und Firestore initialisieren
+const dataStore = useData();
+const dotsStore = useDotsStore();
+
 const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
 const saveName = ref("");
 const clickTimeout = ref(null);
 const clickCount = ref(0);
-const AllCats = ref([]);
-const AllPerlen = ref([]);
+const AllCats = dataStore.categoriesUnique;
+const AllPerlen = dataStore.perlen;
 const saveSpace = ref(false);
 const saveSpaceIndex = ref(false);
 const category = ref(false);
@@ -197,10 +202,15 @@ const dataLoaded = ref(false)
 const activeUser = ref(false)
 const selectedMaxLength = ref(10)
 const activeCategorie = ref(null)
-const gruppenObjekt = ref({});
+const gruppenObjekt = dataStore.gruppen;
 const dotContainerRef = ref(null);
 const deletePressed = ref(false)
 const zoom = ref(1)
+
+//AllPerlen.value.sort((a, b) => a.order - b.order);
+console.log(AllCats.value)
+
+
 
 const zoomIn = () => {
   zoom.value = zoom.value + 0.2;
@@ -215,13 +225,7 @@ const zoomBack = () => {
 }
 
 
-// Store und Firestore initialisieren
-const dataStore = useData();
 
-if (!dataStore.categoriesUnique.includes("Gruppen")) {
-  dataStore.categoriesUnique.push("Gruppen")
-}
-const dotsStore = useDotsStore();
 
 
 onMounted(() => {
@@ -231,20 +235,9 @@ onMounted(() => {
     activeUser.value = user;
   });
 
-  AllCats.value = dataStore.categoriesUnique;
-  AllPerlen.value = dataStore.perlen;
-  AllPerlen.value.sort((a, b) => a.order - b.order);
 
 
-
-
-
-  //aktiviert gruppen
-  addGroupes(["blau"]);
-  addGroupes(["c"]);
-
-
-  fetchDataFromFirestore();
+  fetchDataFromPiniaStore();
 
 });
 
@@ -289,27 +282,7 @@ watch(completMsg, () => {
 
 //butons
 
-const addGroupes = async (groupes) => {
-  let gruppenSchlüssel = groupes; // Definieren Sie hier alle Ihre Gruppenschlüssel
 
-  // Initialisiere `gruppenObjekt.value` mit den Gruppenschlüsseln
-  gruppenSchlüssel.forEach(schlüssel => {
-    gruppenObjekt.value[schlüssel] = { details: [], dotGroup: [] };
-
-    gruppenObjekt.value[schlüssel].details.push({ name: schlüssel, image: schlüssel + ".png" });
-  });
-
-  AllPerlen.value.forEach(perle => {
-    if (perle.gruppe && Array.isArray(perle.gruppe)) {
-      perle.gruppe.forEach(gruppenSchlüssel => {
-        if (gruppenObjekt.value[gruppenSchlüssel]) { // Überprüfe, ob die Gruppe existiert
-          // Hier könnten Sie entscheiden, ob die Perle zu `details` oder `dotGroup` hinzugefügt werden soll
-          gruppenObjekt.value[gruppenSchlüssel].dotGroup.push(perle); // Beispiel für das Hinzufügen zu `dotGroup`
-        }
-      });
-    }
-  });
-}
 
 //prüft den eingegebenen Speichername und aktiviert den button nur bei korrekter Eingabe
 const isValidSaveName = async () => {
@@ -605,7 +578,7 @@ const updateChainLength = async () => {
 };
 
 //hollt benötigte Daten von firestore
-const fetchDataFromFirestore = async () => {
+const fetchDataFromPiniaStore = async () => {
   dataLoaded.value = true;
   dots.value = dotsStore.dots;
   saveName.value = dotsStore.saveName;

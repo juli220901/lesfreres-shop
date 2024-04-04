@@ -31,7 +31,8 @@
             <div class="containerProduct">
                 <div v-for="(item, index) in filteredProducts" :key="index" class="item-container">
                     <div @click="goToProduct(index)">
-                        <NuxtImg :src="`/images/produkte/${item.image[0]}`" :alt="item.image[0]" placeholder />
+                        <NuxtImg :src="`/images/produkte/${item.image[0]}`" :alt="item.image[0]"
+                            :placeholder="[390, 520]" width="390" height="520" />
                         <h2 style="text-align: center;">{{ item.name }}</h2>
                         <h4 style="text-align: center;">{{ item.cost }}€</h4>
                     </div>

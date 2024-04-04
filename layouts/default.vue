@@ -145,6 +145,20 @@
           </div>
         </div>
       </div>
+
+
+      <div class="footerContainer2 vertikal">
+        <div class="footerContent">
+          <p>Neswletter für Rabatte und neue Perlen</p>
+          <form @submit.prevent="submitNewsletter()" class="horizontal">
+
+            <input class="inputOnly inputBtn" type="email" placeholder="Email" v-model="email" />
+            <button class="buttonInput" type="submit">anmelden</button>
+          </form>
+        </div>
+      </div>
+
+
       <div class="footerContainer2 vertikal">
         <div class="footerContent">
           <a href="https://www.instagram.com/naturbilder079/" target="_blank" class="contentImage">
@@ -171,20 +185,55 @@ import '~/style.scss';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onMounted, ref } from 'vue';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { collection, query, where, getDocs, addDoc, updateDoc } from 'firebase/firestore';
 
 
-
+const email = ref('');
 const activeUser = ref(false);
 const shoppingcartStore = useShoppingcartStore();
-const { $auth } = useNuxtApp();
+const { $auth, $firebaseFirestore } = useNuxtApp();
 const router = useRouter();
 const { isMobile } = useDevice();
 
+
 const isActive = (path) => router.currentRoute.value.path === path;
+
+const submitNewsletter = async () => {
+  const emailValue = email.value; // Stelle sicher, dass `email` korrekt aus deinem Formular bezogen wird
+  if (!emailValue) {
+    console.log('Keine E-Mail angegeben.');
+    return; // Beende die Funktion, falls keine E-Mail angegeben wurde
+  }
+
+  const newsletterRef = collection($firebaseFirestore, 'newsletter');
+  const q = query(newsletterRef, where('email', '==', emailValue));
+  const querySnapshot = await getDocs(q);
+
+  if (!querySnapshot.empty) {
+    // E-Mail existiert bereits in der Collection
+    const docRef = querySnapshot.docs[0]; // Nehme das erste Dokument (sollte nur eines sein)
+    const docData = docRef.data();
+    if (docData.allowed === "yes") {
+    }
+    else {
+    }
+    console.log(`E-Mail existiert bereits. Allowed: ${docData.allowed}`);
+  } else {
+    // E-Mail existiert nicht, füge sie hinzu und setze `allowed` auf "yes"
+    const docRef = await addDoc(newsletterRef, {
+      email: emailValue,
+      allowed: "yes"
+    });
+    await updateDoc(docRef, { id: docRef.id });
+
+    console.log(`E-Mail ${emailValue} erfolgreich zum Newsletter hinzugefügt und als erlaubt markiert.`);
+  }
+  email.value = "";
+};
+
 
 
 watch(useDevice(), () => {
-  console.log("test")
 }, { deep: true });
 
 router.afterEach((to, from) => {
@@ -227,8 +276,10 @@ onMounted(() => {
 }
 
 .footerContainer2 {
-  width: 20%;
-  margin-left: 10%;
+  width: 10%;
+  margin-left: 6%;
+  margin-right: 6%;
+
 }
 
 
@@ -252,6 +303,24 @@ onMounted(() => {
   align-items: center;
   /* Vertikales Zentrieren */
   justify-content: center;
+}
+
+.buttonInput {
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.inputBtn {
+  border-top: 2px solid #000;
+  border-left: 2px solid #000;
+  border-bottom: 2px solid #000;
+  border-right: none;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 
