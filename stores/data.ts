@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { perlenData, categoriesData, gruppenData } from '~/perlen'; // Pfad zur perlen.ts Datei
+import { perlenData, categoriesData, gruppenData } from '~/data/perlen'; // Pfad zur perlen.ts Datei
 
 
 export const useData = defineStore({
