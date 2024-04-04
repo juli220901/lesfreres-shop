@@ -96,6 +96,8 @@
             <div v-if="dot.categories.includes(activeCategorie)" class="perlenContainer">
               <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                 :style="{ width: `${30 + (dot.sizeX * 100)}px`, height: `${30 + (dot.sizeY * 100)}px` }" />
+              <p v-if="dot.cost != 0" style="margin-top: 0px;">{{ dot.cost }}0 €</p>
+              <p v-if="dot.cost === 0" style="margin-top: 0px;">0 €</p>
             </div>
           </div>
 
