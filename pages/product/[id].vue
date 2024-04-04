@@ -8,7 +8,8 @@
                         <button @click="nextImage('left')" class="arrow">←</button>
                     </div>
                     <NuxtImg :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
-                        :alt="productStore.products[id].image[imageCount]" placeholder />
+                        :alt="productStore.products[id].image[imageCount]" :placeholder="[800, 700]" width="800"
+                        height="700" />
                     <div class="arrow-container rightArrow">
                         <button @click="nextImage('right')" class="arrow">→</button>
                     </div>

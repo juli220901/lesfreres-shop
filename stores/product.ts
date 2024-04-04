@@ -34,7 +34,7 @@ export const useProductStore = defineStore({
             {
                 name: "Beispielprodukt 1",
                 id: 1,
-                image: ["product2.png", "product3.png", "product2.png"],
+                image: ["product2.webp", "product3.webp", "product2.webp"],
                 cost: 100,
                 customize: true,
                 description: "Blau<h1>test</h1>",
@@ -52,7 +52,7 @@ export const useProductStore = defineStore({
             {
                 name: "Beispielprodukt 1",
                 id: 1,
-                image: ["product2.png"],
+                image: ["product2.webp"],
                 cost: 100,
                 customize: true,
                 description: "Blau<h1>test</h1>",
@@ -70,7 +70,7 @@ export const useProductStore = defineStore({
             {
                 name: "Beispielprodukt 1",
                 id: 1,
-                image: ["product2.png"],
+                image: ["product2.webp"],
                 cost: 100,
                 customize: true,
                 description: "Blau<h1>test</h1>",
@@ -88,7 +88,7 @@ export const useProductStore = defineStore({
             {
                 name: "Beispielprodukt 1",
                 id: 1,
-                image: ["product2.png"],
+                image: ["product2.webp"],
                 cost: 100,
                 customize: true,
                 description: "Blau<h1>test</h1>",
@@ -106,7 +106,7 @@ export const useProductStore = defineStore({
             {
                 name: "Beispielprodukt 2",
                 id: 2,
-                image: ["product2.png"],
+                image: ["product2.webp"],
                 customize: false,
                 dots: [],
                 active: true,
