@@ -207,11 +207,6 @@ const dotContainerRef = ref(null);
 const deletePressed = ref(false)
 const zoom = ref(1)
 
-//AllPerlen.value.sort((a, b) => a.order - b.order);
-console.log(AllCats.value)
-
-
-
 const zoomIn = () => {
   zoom.value = zoom.value + 0.2;
 }
