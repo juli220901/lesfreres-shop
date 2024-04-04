@@ -14,7 +14,7 @@
 
       </div>
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/startPage3.1.png" :placeholder="[450, 600]" width="450" height="600"
+        <NuxtImg class="img" src="/images/startPage/startPage3.webp" :placeholder="[450, 600]" width="450" height="600"
           alt="BeispielBild2" />
         <a href="https://www.instagram.com/naturbilder079/" class="img-button center box">
           <h2>Tag us on Instagramm</h2>
@@ -24,7 +24,7 @@
         </a>
       </div>
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/startPage1.png" :placeholder="[450, 600]" width="450" height="600"
+        <NuxtImg class="img" src="/images/startPage/startPage1.webp" :placeholder="[450, 600]" width="450" height="600"
           alt="BeispielBild3" />
 
         <a class="centerText img-button bottom-right box" @click="goToEditor()" target="_blank">
@@ -36,20 +36,20 @@
     </div>
     <div class="image-container-first">
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/buntePerlen1.png" :placeholder="[450, 600]" width="450" height="600"
-          alt="BuntePerlen1" />
+        <NuxtImg class="img" src="/images/startPage/buntePerlen1.webp" :placeholder="[450, 600]" width="450"
+          height="600" alt="BuntePerlen1" />
       </div>
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/buntePerlen3.png" :placeholder="[450, 600]" width="450" height="600"
-          alt="BuntePerlen2" />
+        <NuxtImg class="img" src="/images/startPage/buntePerlen3.webp" :placeholder="[450, 600]" width="450"
+          height="600" alt="BuntePerlen2" />
         <div class="img-button button box center big">
           <h2>"Als Kind ist jeder ein Künstler. Die Schwierigkeit liegt darin, als Erwachsener einer zu bleiben." <br> -
             Pablo Picasso </h2>
         </div>
       </div>
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/buntePerlen2.png" :placeholder="[450, 600]" width="450" height="600"
-          alt="BuntePerlen3" />
+        <NuxtImg class="img" src="/images/startPage/buntePerlen2.webp" :placeholder="[450, 600]" width="450"
+          height="600" alt="BuntePerlen3" />
       </div>
     </div>
   </div>
