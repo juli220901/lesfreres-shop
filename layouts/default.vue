@@ -167,7 +167,7 @@
           </a>
 
           <div style="height: 20px;"></div>
-          <a href="https://www.tiktok.com/" target="_blank" class="contentImage">
+          <a href="https://www.tiktok.com/@lesfreres_official" target="_blank" class="contentImage">
 
             <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
               src="/images/icons/tiktokLogo.jpg" />
