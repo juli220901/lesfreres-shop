@@ -5,6 +5,8 @@
         <div class="container">
             <p>Wenn Sie ein anliegen oder Fragen zu Ihrere Bestellung haben verwenden Sie gerne diese Formular. Wir
                 werden uns schnellstmöglich um die Bearbeitung Ihrer Anfrage kümmern. </p>
+            <p>Oder schreiben sie direkt eine E-Mail an <a href="mailto:support@lesfreres.de">support@lesfreres.de</a>
+            </p>
             <form @submit.prevent="submitForm">
                 <div>
                     <input class="mailInput" type="email" v-model="email" placeholder="Deine E-Mail-Adresse" />
@@ -108,5 +110,9 @@ const submitForm = async () => {
 
 .mailInput {
     margin-top: 50px;
+}
+
+a {
+    font-weight: bold;
 }
 </style>

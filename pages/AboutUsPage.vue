@@ -11,12 +11,14 @@
                 Ihr Leben selbst. Unsere Kollektionen sind mehr als nur Accessoires; sie sind Begleiter für jeden Tag
                 und jede Gelegenheit, handgefertigt mit Liebe und Sorgfalt in Deutschland.</p>
 
-            <h2>Wie alles begann</h2>
-            <p>Von den bescheidenen Anfängen in einem kleinen Atelier bis hin zum pulsierenden Online-Shop von heute,
-                unsere Reise ist eine Geschichte von Leidenschaft, Kreativität und dem unermüdlichen Streben, die
-                Grenzen des traditionellen Schmuckdesigns zu überschreiten. Die Faszination für das Handwerk und der
-                Wunsch, individuellen Ausdruck zu fördern, sind das Herzstück von Perlenglanz Unikate und treiben uns
-                täglich an, die Welt ein bisschen bunter und persönlicher zu gestalten.</p>
+            <h2>Unsere Vision</h2>
+            <p>In einer schnelllebigen Welt fällt es vielen immer schwieriger Individualität zu zeigen und sich
+                visual auszudrücken. Dabei sollte jeder die Möglichkeit haben auch leicht von Zuhause aus kreativ zu
+                werden. Dies ist jedoch normalerweise mit allerlei Aufwand verbunden und nerviger Vorbereitung. Wir
+                wollen dies brechen und unseren Kunden möglichst viel Individuelle entscheidungsfreiheit bieten.
+                Somit soll kreativität und mode besser zum Ausdruck gebracht werden. Im Laufe der Zeit ist das Ziel ein
+                immer größeres Sortiment aufzubauen. Dabei soll auch das Feedback der Kunden berücksichtigt werden und
+                die Aufnahme neuer Perlen kann gerne über das Kontaktformular angeregt werden.</p>
 
             <!--<h2>Die Menschen hinter den Kulissen</h2>
             <div class="team-member">
@@ -28,8 +30,10 @@
              Weitere Teammitglieder hinzufügen -->
 
             <h2>Unser Versprechen</h2>
-            <p>Bei Perlenglanz Unikate steht die Freude am Selbstausdruck im Mittelpunkt. Wir setzen auf Nachhaltigkeit,
-                Transparenz und eine enge Gemeinschaft von Schmuckbegeisterten. Unser Versprechen ist es, Ihnen nicht
+            <p>Bei Les Freres steht die Freude am Selbstausdruck im Mittelpunkt. Wir setzen auf
+                Nachhaltigkeit,
+                Transparenz und eine enge Gemeinschaft von Schmuckbegeisterten. Unser Versprechen ist es, Ihnen
+                nicht
                 nur Schmuck, sondern ein Stück Lebensfreude zu liefern. Tauchen Sie ein in die Welt der Perlen und
                 gestalten Sie mit uns Schmuck, der so einzigartig ist wie Ihr Fingerabdruck.</p>
 
