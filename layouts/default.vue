@@ -238,6 +238,7 @@ watch(useDevice(), () => {
 
 router.afterEach((to, from) => {
   // Achte darauf, dass gtag.js bereits geladen ist
+  console.log("hier   " + to.path)
   gtag('config', process.env['GTAG_ID'], { page_path: to.path });
 });
 
