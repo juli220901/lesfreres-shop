@@ -3,14 +3,13 @@
         <h1>Imprint</h1>
         <p style="margin-top: 100px;">Angaben gemäß § 5 TMG</p>
         <p><a href="mailto:support@lesfreres.de">support@lesfreres.de</a></p>
-        <p>Les Freres GmbH</p>
-        <p>sadsadasdsa Straße 58-33</p>
-        <p>324243 Villingen-Schwenningen</p>
+        <p>Les Freres</p>
+        <p>[Straße und Hausnummer]</p>
+        <p class="spaceBottom2">[PLZ] [Ort]</p>
 
 
-        <p style="margin-top: 50px;">Geschäftsführer asdad asdadasd</p>
-        <p>UST-ID gemäß §27 a Umsatzsteuergesetz asdasdasd</p>
-        <p>Amtsgericht Freiburg HRB 727641</p>
+        <p class="spaceBottom">Geschäftsführer Julius Großmann</p>
+
         <p>
             Plattform der EU-Kommission zur Online-Streitbeilegung:
             <a href="http://ec.europa.eu/consumers/odr" target="_blank"
@@ -49,5 +48,13 @@ p {
     text-align: center;
     margin-top: 40px;
     font-size: 0.8em;
+}
+
+.spaceBottom {
+    margin-bottom: 35px;
+}
+
+.spaceBottom2 {
+    margin-bottom: 50px;
 }
 </style>
