@@ -103,7 +103,7 @@
 
 
           <div v-if="'Gruppen' === activeCategorie" class="perlen-button">
-            <div v-for="(gruppe, gruppenName) in  gruppenObjekt " :key="gruppenName">
+            <div v-for="(gruppe, gruppenName) in gruppenObjekt " :key="gruppenName">
               <div v-for="(detail, index) in gruppe.details" :key="index" class="perlenContainer"
                 @click="addDotRandom(gruppe.dotGroup)">
                 <img :alt="`perlenCat${detail.name}`" :src="`/images/perlen/${detail.image}`" alt="Mein Bild"
@@ -143,11 +143,12 @@
       </table>
     </div>
 
-    <div style="text-align: center;">
-      <button @click="saveKetteFirestore(dots)" :disabled="!isValidSaveName"> Speichern
-        <input style="text-align: center;" class="select" v-model="saveName" :maxlength="15"
-          placeholder="Name der Kette" @keyup.space.prevent @keyup.enter="saveKetteFirestore(dots)" />
-      </button>
+    <div class="centerObject">
+
+      <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal" :disabled="!isValidSaveName">
+        <input :maxlength="15" class="inputOnly inputBtn" placeholder="Name der Kette" v-model="saveName" />
+        <button class="buttonInput" type="submit">speichern</button>
+      </form>
     </div>
 
     <div style="text-align: center; margin-top: 15px;">
@@ -640,6 +641,14 @@ button {
   /* Aktiviert Flexbox */
 }
 
+
+.centerObject {
+  display: flex;
+  justify-content: center;
+  /* Horizontal zentrieren */
+  align-items: center;
+}
+
 .categories-container {
   display: flex;
   margin-top: 10px;
@@ -675,6 +684,24 @@ button {
   /* Stelle genug Padding ein, um den Innenabstand zu berücksichtigen */
   box-sizing: border-box;
   /* Damit Padding und Border nicht zur Gesamtbreite hinzugefügt werden */
+}
+
+.buttonInput {
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.inputBtn {
+  border-top: 2px solid #000;
+  border-left: 2px solid #000;
+  border-bottom: 2px solid #000;
+  border-right: none;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 
