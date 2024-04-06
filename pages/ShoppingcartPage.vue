@@ -47,43 +47,62 @@
 
                 </div>
             </div>
-            <div style="width: 30%; min-height: 100%;     margin-top: 38px;">
-                <div style="min-height: 100%; margin-top: 0%;" class="itemContainer">
-                    <p>Test</p>
+            <div style="width: 30%; min-height: 100%;     margin-top: 38px;" v-if="shoppingcartStore.items[0]">
+                <div style="min-height: 100%; margin-top: 0%; padding-left: 30px;" class="itemContainer">
+                    <h2 class="center">Übersicht</h2>
+                    <div class="horizontal linieBottom">
+                        <p style="width: 50%;">Beschreibung</p>
+                        <p style="width: 20%;">Anzahl</p>
+                        <p style="width: 20%;">Preis</p>
+                    </div>
+
+                    <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="horizontal">
+                        <p style="width: 50%;">{{ item.description }}</p>
+                        <p style="width: 20%;">{{ shoppingcartStore.itemCount[index] }}</p>
+                        <p style="width: 20%;">{{ item.costItem }} €</p>
+
+                    </div>
+
+
+                    <div v-if="shoppingcartStore.voucher.sale != 0 && shoppingcartStore.totalCost != 0">
+                        <div class="horizontal linieTop">
+                            <p style="width: 50%;">Rabatt</p>
+                            <p style="width: 20%;">{{ shoppingcartStore.voucher.salePercent }}%</p>
+                            <p style="width: 20%;">-{{ shoppingcartStore.totalCostNormal.toFixed(2) -
+                                shoppingcartStore.totalCost.toFixed(2) }} €</p>
+                        </div>
+                        <div class="horizontal linieTopGrey">
+                            <p style="width: 50%;">Gesamt</p>
+                            <p style="width: 20%;"></p>
+                            <p style="width: 20%;">{{ shoppingcartStore.totalCost.toFixed(2) }}€</p>
+                        </div>
+                    </div>
+
+                    <div v-else class="linieTop horizontal">
+                        <p style="width: 50%;">Gesamt</p>
+                        <p style="width: 20%;"></p>
+                        <p style="width: 20%;">{{ shoppingcartStore.totalCostNormal.toFixed(2) }}€</p>
+                    </div>
+                    <div style="margin-top: 5%;" class="paymantBox" v-if="shoppingcartStore.totalCost != 0">
+                        <div class="paymantBoxData">
+                            <div id="paypal-button-container"></div>
+                        </div>
+                    </div>
                 </div>
+
             </div>
         </div>
 
 
 
-
-        <div v-if="shoppingcartStore.voucher.sale != 0 && shoppingcartStore.totalCost != 0">
-            <h2 class="center">Gesamtkosten:
-                <span style="text-decoration: line-through; margin-right: 10px;">
-                    {{ shoppingcartStore.totalCostNormal.toFixed(2) }}€</span>
-                <span style="color: green;">{{ shoppingcartStore.totalCost.toFixed(2) }}€</span>
-            </h2>
-        </div>
-        <div v-else>
-            <h2 class="center">Gesamtkosten:
-                <span>
-                    {{ shoppingcartStore.totalCost.toFixed(2) }}€</span>
-            </h2>
-        </div>
-
-
         <div style="text-align: center; margin-top: 20px; margin-bottom: 20px;">
-            <input style="text-align: center;" class="inputVoucher" v-model="voucherCode" :maxlength="15"
+            <input style="text-align: center;" class="inputVoucher" v-model="voucherCode" :maxlength="16"
                 placeholder="Gutschein-Code eingeben" type="text" @keyup.space.prevent @keyup.enter="applyVoucher" />
         </div>
 
 
 
-        <div style="margin-top: 5%;" class="paymantBox" v-if="shoppingcartStore.totalCost != 0">
-            <div class="paymantBoxData">
-                <div id="paypal-button-container"></div>
-            </div>
-        </div>
+
 
     </div>
 </template>
@@ -322,6 +341,19 @@ onMounted(() => {
     justify-content: center;
     /* Zentriert den Inhalt horizontal */
     width: 100%;
+}
+
+.linieBottom {
+    border-bottom: 2px solid #000;
+}
+
+.linieTop {
+    border-top: 2px solid #000;
+}
+
+.linieTopGrey {
+    border-top: 2px solid #71817f;
+
 }
 
 .paymantBoxData {

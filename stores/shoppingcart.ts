@@ -12,6 +12,7 @@ type Voucher = {
   code: string;
   sale: number;
   active: boolean;
+  salePercent: number;
 }
 
 type Details = any;
@@ -24,7 +25,7 @@ export const useShoppingcartStore = defineStore({
     totalCostNormal: 0,
     purchaseDetails: [] as Details[],
     purchaseSale: 0,
-    voucher: { code: '', sale: 0, active: false } as Voucher,
+    voucher: { code: '', sale: 0, active: false, salePercent: 0, } as Voucher,
     itemCount: [] as number[], // Definiere itemCount als Array von Zahlen
   }),
 
@@ -62,7 +63,7 @@ export const useShoppingcartStore = defineStore({
       this.items = [];
       this.itemCount = [];
       this.calculateTotalCost();
-      this.voucher = { code: '', sale: 0, active: false };
+      this.voucher = { code: '', sale: 0, active: false, salePercent: 0 };
     },
     calculateTotalCost() {
       this.totalCost = 0;
