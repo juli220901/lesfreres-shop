@@ -30,11 +30,13 @@
                                 Länge: {{ selectedMaxLength }}cm
                             </button>
                             <div class="dropdown-content" v-if="dropdownOpen1">
-                                <p v-for="size in productStore.products[id].size" :key="size"
-                                    @click="updateLength(size)">
-                                    {{ size }}cm
-                                </p>
+                                <div v-for="size in productStore.products[id].size" :key="size.value">
+                                    <p v-if="size.active" @click="updateLength(size.value)">
+                                        {{ size.value }}cm
+                                    </p>
+                                </div>
                             </div>
+
                         </div>
                     </div>
                     <div style="margin-top: 40px;">

@@ -8,6 +8,12 @@ type Dots = {
     sizeY: number;
 }
 
+type SizeInfo = {
+    value: number; // Die tatsächliche Größe
+    active: boolean; // Der Aktivitätsstatus der Größe
+}
+
+
 type Product = {
     name: string;
     image: string[];
@@ -18,8 +24,10 @@ type Product = {
     active: boolean;
     id: number;
     productCategories: string[];
-    size: number[];
+    size: SizeInfo[]; // Verwende jetzt SizeInfo[] statt number[]
 };
+
+
 
 
 
@@ -47,7 +55,12 @@ export const useProductStore = defineStore({
                     { cost: 0.1, image: "letterG.png", length: 0.1, sizeX: 0.1, sizeY: 0.1 }
                 ],
                 productCategories: ["Kategorie1", "Kategorie2"],
-                size: [10, 12, 14],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 22, active: true },
+                    { value: 14, active: false }
+                ],
             },
             {
                 name: "Beispielprodukt 1",
@@ -65,7 +78,11 @@ export const useProductStore = defineStore({
                     { cost: 0.1, image: "letterG.png", length: 0.1, sizeX: 0.1, sizeY: 0.1 }
                 ],
                 productCategories: ["Kategorie2"],
-                size: [10, 12, 14],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 14, active: false }
+                ],
             },
             {
                 name: "Beispielprodukt 1",
@@ -83,7 +100,11 @@ export const useProductStore = defineStore({
                     { cost: 0.1, image: "letterG.png", length: 0.1, sizeX: 0.1, sizeY: 0.1 }
                 ],
                 productCategories: ["Kategorie1", "Kategorie2"],
-                size: [10, 12, 14],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 14, active: false }
+                ],
             },
             {
                 name: "Beispielprodukt 1",
@@ -101,7 +122,11 @@ export const useProductStore = defineStore({
                     { cost: 0.1, image: "letterG.png", length: 0.1, sizeX: 0.1, sizeY: 0.1 }
                 ],
                 productCategories: ["Kategorie1", "Kategorie2"],
-                size: [10, 12, 14],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 14, active: false }
+                ],
             },
             {
                 name: "Beispielprodukt 2",
@@ -113,7 +138,11 @@ export const useProductStore = defineStore({
                 cost: 150,
                 description: "Rot",
                 productCategories: ["Kategorie2", "Kategorie3"],
-                size: [10, 12, 14],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 14, active: false }
+                ],
 
             },
             // Fügen Sie weitere Produkte hier ein...

@@ -38,11 +38,12 @@
                     </div>
 
 
-                    <div class="image-container" style="height: 100px;">
+                    <div v-if="item.customized" class="image-container" style="height: 100px;">
                         <img v-for=" (dot, dotIndex) in item.allDots" :key="dotIndex"
                             :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                             :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
                     </div>
+                    <div v-else></div>
 
 
                 </div>
