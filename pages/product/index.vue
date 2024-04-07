@@ -39,7 +39,8 @@
                     <div class="horizontal center">
                         <p>Size</p>
                         <div v-for="size in productStore.products[index].size" :key="size.value">
-                            <p class="block center" v-if="size.active" @click="updateLength(size.value)">
+                            <p :disabled="!size.active" :style="size.active ? '' : 'opacity: 0.5; cursor: not-allowed;'"
+                                class="block center" @click="updateLength(size.value)">
                                 {{ size.value }}
                             </p>
                         </div>
