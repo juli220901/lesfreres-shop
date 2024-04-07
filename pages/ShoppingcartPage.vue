@@ -413,4 +413,11 @@ onMounted(() => {
     text-align: center;
 
 }
+
+button {
+    max-height: 28px;
+    white-space: nowrap;
+    /* Verhindert den Textumbruch im Button */
+
+}
 </style>
