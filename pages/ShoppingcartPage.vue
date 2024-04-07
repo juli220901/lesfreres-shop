@@ -13,14 +13,23 @@
                 <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="itemContainer"
                     style="display: flex;">
 
-                    <div class="cartItem" style="width: auto;">
-                        <div style="margin-bottom: 5px; margin-top: -5px;">
-                            Preis: {{ item.costItem.toFixed(2) }}€
+                    <div class="cartItem" style="width: auto; margin-top: 0%;">
+                        <div>
+                            <h3>{{ item.description }}</h3>
+                        </div>
+                        <div class="horizontal"
+                            style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between;">
+                            <p style="margin-left: 20px;">Preis: {{ item.costItem.toFixed(2) }}€</p>
+                            <p style="margin-right: 20px;"> Länge: {{ item.length }}</p>
+
                         </div>
                         <div style=" display: flex;">
                             <button style="margin-left: 5px;" @click="removeCostItemAtIndex(index)">Löschen</button>
                             <div style="width: 5px;"></div>
-                            <button @click="openEditor(index)">Bearbeiten</button>
+                            <button @click="openEditor(index)" :disabled="!item.customized"
+                                :style="item.customized ? '' : 'opacity: 0.5; cursor: not-allowed;'">
+                                Bearbeiten
+                            </button>
                             <div style="width: 5px;"></div>
 
                             <div class="dropdown">
