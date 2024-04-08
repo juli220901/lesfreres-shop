@@ -72,7 +72,7 @@
 
                     <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="horizontal">
                         <p style="width: 50%;">{{ item.description }}</p>
-                        <p style="width: 20%;">{{ shoppingcartStore.itemCount[index] }}</p>
+                        <p style="width: 20%; text-align: center;">{{ shoppingcartStore.itemCount[index] }}</p>
                         <p style="width: 20%;">{{ item.costItem }} €</p>
 
                     </div>
