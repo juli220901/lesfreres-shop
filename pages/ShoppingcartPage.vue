@@ -6,69 +6,117 @@
         <div style="margin-top: 100px; margin-bottom: 150px;" v-if="shoppingcartStore.totalCost === 0">
             <p style="text-align: center;">Ihr warenkorb ist leer.</p>
         </div>
-        <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="itemContainer" style="display: flex;">
 
-            <div class="cartItem" style="width: auto;">
-                <div style="margin-bottom: 5px; margin-top: -5px;">
-                    Preis: {{ item.costItem.toFixed(2) }}€
+
+        <div class="horizontal">
+            <div style="width: 70%;">
+                <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="itemContainer"
+                    style="display: flex;">
+
+                    <div class="cartItem" style="width: auto; margin-top: 0%;">
+                        <div>
+                            <h3>{{ item.description }}</h3>
+                        </div>
+                        <div class="horizontal"
+                            style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between;">
+                            <p style="margin-left: 20px;">Preis: {{ item.costItem.toFixed(2) }}€</p>
+                            <p style="margin-right: 20px;"> Länge: {{ item.length }}</p>
+
+                        </div>
+                        <div style=" display: flex;">
+                            <button style="margin-left: 5px;" @click="removeCostItemAtIndex(index)">Löschen</button>
+                            <div style="width: 5px;"></div>
+                            <button @click="openEditor(index)" :disabled="!item.customized"
+                                :style="item.customized ? '' : 'opacity: 0.5; cursor: not-allowed;'">
+                                Bearbeiten
+                            </button>
+                            <div style="width: 5px;"></div>
+
+                            <div class="dropdown">
+                                <button class="dropdown-button" @click="toggleDropdown(index)">
+                                    Menge: {{ selectedCounts[index] }}
+                                </button>
+                                <div class="dropdown-content" v-if="dropdownStates[index]">
+                                    <p @click="updateCount(1, index)">1</p>
+                                    <p @click="updateCount(2, index)">2</p>
+                                    <p @click="updateCount(3, index)">3</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="height: 10px;"></div>
+                    </div>
+
+
+                    <div v-if="item.customized" class="image-container" style="height: 100px;">
+                        <img v-for=" (dot, dotIndex) in item.allDots" :key="dotIndex"
+                            :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
+                            :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+                    </div>
+                    <div v-else class="imageContainer">
+                        <NuxtImg @click="goToProduct(item.id)" class="borderBlack"
+                            :src="`/images/produkte/${item.image[0]}`" :alt="produkt" :placeholder="[140, 140]"
+                            width="140" height="140" />
+                    </div>
+
+
                 </div>
-                <div style=" display: flex;">
-                    <button style="margin-left: 5px;" @click="removeCostItemAtIndex(index)">Löschen</button>
-                    <div style="width: 5px;"></div>
-                    <button @click="openEditor(index)">Bearbeiten</button>
-                    <div style="width: 5px;"></div>
+            </div>
+            <div style="width: 30%; min-height: 100%;     margin-top: 38px;" v-if="shoppingcartStore.items[0]">
+                <div style="min-height: 100%; margin-top: 0%; padding-left: 30px;" class="itemContainer">
+                    <h2 class="center">Übersicht</h2>
+                    <div class="horizontal linieBottom">
+                        <p style="width: 50%;">Beschreibung</p>
+                        <p style="width: 20%;">Anzahl</p>
+                        <p style="width: 20%;">Preis</p>
+                    </div>
 
-                    <div class="dropdown">
-                        <button class="dropdown-button" @click="toggleDropdown(index)">
-                            Menge: {{ selectedCounts[index] }}
-                        </button>
-                        <div class="dropdown-content" v-if="dropdownStates[index]">
-                            <p @click="updateCount(1, index)">1</p>
-                            <p @click="updateCount(2, index)">2</p>
-                            <p @click="updateCount(3, index)">3</p>
+                    <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="horizontal">
+                        <p style="width: 50%;">{{ item.description }}</p>
+                        <p style="width: 20%; text-align: center;">{{ shoppingcartStore.itemCount[index] }}</p>
+                        <p style="width: 20%;">{{ item.costItem }} €</p>
+
+                    </div>
+
+
+                    <div v-if="shoppingcartStore.voucher.sale != 0 && shoppingcartStore.totalCost != 0">
+                        <div class="horizontal linieTop">
+                            <p style="width: 50%;">Rabatt</p>
+                            <p style="width: 20%;">{{ shoppingcartStore.voucher.salePercent }}%</p>
+                            <p style="width: 20%;">-{{ shoppingcartStore.totalCostNormal.toFixed(2) -
+                                shoppingcartStore.totalCost.toFixed(2) }} €</p>
+                        </div>
+                        <div class="horizontal linieTopGrey">
+                            <p style="width: 50%;">Gesamt</p>
+                            <p style="width: 20%;"></p>
+                            <p style="width: 20%;">{{ shoppingcartStore.totalCost.toFixed(2) }}€</p>
+                        </div>
+                    </div>
+
+                    <div v-else class="linieTop horizontal">
+                        <p style="width: 50%;">Gesamt</p>
+                        <p style="width: 20%;"></p>
+                        <p style="width: 20%;">{{ shoppingcartStore.totalCostNormal.toFixed(2) }}€</p>
+                    </div>
+                    <div style="margin-top: 5%;" class="paymantBox" v-if="shoppingcartStore.totalCost != 0">
+                        <div class="paymantBoxData">
+                            <div id="paypal-button-container"></div>
                         </div>
                     </div>
                 </div>
-                <div style="height: 10px;"></div>
+
             </div>
-
-
-            <div class="image-container" style="height: 100px;">
-                <img v-for=" (dot, dotIndex) in item.allDots" :key="dotIndex" :src="`/images/perlen/${dot.image}`"
-                    alt="Mein Bild"
-                    :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
-            </div>
-
-
         </div>
 
-        <div v-if="shoppingcartStore.voucher.sale != 0 && shoppingcartStore.totalCost != 0">
-            <h2 class="center">Gesamtkosten:
-                <span style="text-decoration: line-through; margin-right: 10px;">
-                    {{ shoppingcartStore.totalCostNormal.toFixed(2) }}€</span>
-                <span style="color: green;">{{ shoppingcartStore.totalCost.toFixed(2) }}€</span>
-            </h2>
-        </div>
-        <div v-else>
-            <h2 class="center">Gesamtkosten:
-                <span>
-                    {{ shoppingcartStore.totalCost.toFixed(2) }}€</span>
-            </h2>
-        </div>
 
 
         <div style="text-align: center; margin-top: 20px; margin-bottom: 20px;">
-            <input style="text-align: center;" class="inputVoucher" v-model="voucherCode" :maxlength="15"
+            <input style="text-align: center;" class="inputVoucher" v-model="voucherCode" :maxlength="16"
                 placeholder="Gutschein-Code eingeben" type="text" @keyup.space.prevent @keyup.enter="applyVoucher" />
         </div>
 
 
 
-        <div style="margin-top: 5%;" class="paymantBox" v-if="shoppingcartStore.totalCost != 0">
-            <div class="paymantBoxData">
-                <div id="paypal-button-container"></div>
-            </div>
-        </div>
+
 
     </div>
 </template>
@@ -81,8 +129,9 @@ import { ref, onMounted } from 'vue';
 import { onAuthStateChanged } from 'firebase/auth';
 import { collection, addDoc, updateDoc, query, where, getDocs } from 'firebase/firestore';
 import { useNuxtApp } from '#imports';
+import { useProductStore } from '~/stores/product';
 
-
+const productStore = useProductStore();
 const router = useRouter();
 const dotsStore = useDotsStore();
 const shoppingcartStore = useShoppingcartStore();
@@ -93,6 +142,7 @@ const dropdownOpen1 = ref(false);
 const dropdownStates = ref({});
 const selectedCounts = ref([])
 const voucherCode = ref('');
+const productInformation = ref([]);
 
 
 
@@ -224,6 +274,10 @@ const deactivateVoucher = async (code) => {
     }
 };
 
+const goToProduct = async (index) => {
+    router.push({ path: `/product/` + index });
+}
+
 
 
 onMounted(() => {
@@ -292,6 +346,22 @@ onMounted(() => {
 <style scoped lang="scss">
 @import '~/style.scss';
 
+
+.imageContainer {
+    width: 100%;
+    display: flex;
+    /* Aktiviert Flexbox */
+    justify-content: center;
+    /* Zentriert Inhalte horizontal */
+    align-items: center;
+
+    .borderBlack {
+        border: 2px solid black;
+        border-radius: 5px;
+    }
+}
+
+
 .cartItemContent {
     display: flex;
     justify-content: space-between;
@@ -307,6 +377,19 @@ onMounted(() => {
     justify-content: center;
     /* Zentriert den Inhalt horizontal */
     width: 100%;
+}
+
+.linieBottom {
+    border-bottom: 2px solid #000;
+}
+
+.linieTop {
+    border-top: 2px solid #000;
+}
+
+.linieTopGrey {
+    border-top: 2px solid #71817f;
+
 }
 
 .paymantBoxData {
@@ -354,6 +437,13 @@ onMounted(() => {
     font-family: inherit;
     font-size: inherit;
     text-align: center;
+
+}
+
+button {
+    max-height: 28px;
+    white-space: nowrap;
+    /* Verhindert den Textumbruch im Button */
 
 }
 </style>

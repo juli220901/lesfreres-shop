@@ -22,7 +22,7 @@
                     <p style="margin-left: 10px; text-align: center">gefiltert nach: </p>
                     <div v-for=" (item, index) in activeCategorie" :key="index">
                         <p @click="updateCategorie(item, 'noclose')" style="margin-left: 10px; text-align: center;">{{
-                        item }}</p>
+                            item }}</p>
                     </div>
                 </div>
 
@@ -34,8 +34,28 @@
                         <NuxtImg :src="`/images/produkte/${item.image[0]}`" :alt="item.image[0]"
                             :placeholder="[390, 520]" width="390" height="520" />
                         <h2 style="text-align: center;">{{ item.name }}</h2>
-                        <h4 style="text-align: center;">{{ item.cost }}€</h4>
                     </div>
+
+                    <div class="horizontal center">
+                        <p>Size</p>
+                        <div v-for="size in productStore.products[index].size" :key="size.value">
+                            <p :disabled="!size.active" :style="size.active ? '' : 'opacity: 0.5; cursor: not-allowed;'"
+                                class="block center" @click="updateLength(size.value)">
+                                {{ size.value }}
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="center">
+                        <h4 style="text-align: center; margin-top: 15px; margin-bottom: 15px; margin-right: 20px;">{{
+                            item.cost }}€</h4>
+                        <button style="height: min-content; margin-top: 10px;" @click="goToWarenkorb(index)">
+                            Warenkorb
+                        </button>
+
+                    </div>
+
                 </div>
 
             </div>
@@ -44,9 +64,12 @@
 </template>
 
 <script setup>
+import { useShoppingcartStore } from '~/stores/shoppingcart';
+
 import { useProductStore } from '~/stores/product';
 import { useRouter } from 'vue-router';
 
+const shoppingcartStore = useShoppingcartStore();
 const dropdownOpen1 = ref(false);
 const router = useRouter();
 const productStore = useProductStore();
@@ -78,6 +101,17 @@ const isActiveProduct = (categoriesProduct) => {
 };
 
 
+const goToWarenkorb = async (index) => {
+    shoppingcartStore.addItemWithValidation({
+        length: 10,
+        costItem: parseFloat(productStore.products[index].cost),
+        allDots: productStore.products[index].dots,
+        description: productStore.products[index].name,
+        customized: false,
+        id: index,
+        image: productStore.products[index].image
+    });
+};
 
 const setBack = async () => {
     activeCategorie.value = [];
@@ -113,6 +147,14 @@ const goToProduct = async (index) => {
 <style scoped lang="scss">
 @import '~/style.scss';
 
+
+.center {
+    width: 100%;
+    /* Stellt sicher, dass die .center-Div die volle Breite ihres Elternelements einnimmt */
+    display: flex;
+    justify-content: center;
+}
+
 .filterContainer {
     display: flex;
     /* Aktiviert Flexbox */
@@ -123,6 +165,16 @@ const goToProduct = async (index) => {
     margin-bottom: 20px;
 
 }
+
+.horizontal {
+    display: flex;
+    flex-direction: row;
+    /* Richtet die Kinder horizontal aus */
+    gap: 10px;
+    /* Fügt einen kleinen Abstand zwischen den Elementen hinzu */
+}
+
+
 
 .horizontal p {
     margin: 0px;
@@ -164,5 +216,12 @@ const goToProduct = async (index) => {
     /* Stellt sicher, dass das Bild den Container bedeckt, ohne seine Proportionen zu verzerren */
     object-position: center;
     /* Optional, zentriert das Bild im Container */
+}
+
+.block {
+    border-radius: 5px;
+    border: 2px solid black;
+    height: 20px;
+    width: 20px;
 }
 </style>

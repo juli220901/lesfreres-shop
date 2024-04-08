@@ -40,12 +40,12 @@
           height="600" alt="BuntePerlen1" />
       </div>
       <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/buntePerlen3.webp" :placeholder="[450, 600]" width="450"
+        <<NuxtImg class="img" src="/images/startPage/buntePerlen3.webp" :placeholder="[450, 600]" width="450"
           height="600" alt="BuntePerlen2" />
         <div class="img-button button box center big">
           <h2>"Als Kind ist jeder ein Künstler. Die Schwierigkeit liegt darin, als Erwachsener einer zu bleiben." <br> -
             Pablo Picasso </h2>
-        </div>
+        </div>>
       </div>
       <div class="img-wrapper">
         <NuxtImg class="img" src="/images/startPage/buntePerlen2.webp" :placeholder="[450, 600]" width="450"

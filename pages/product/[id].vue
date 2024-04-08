@@ -30,11 +30,13 @@
                                 Länge: {{ selectedMaxLength }}cm
                             </button>
                             <div class="dropdown-content" v-if="dropdownOpen1">
-                                <p v-for="size in productStore.products[id].size" :key="size"
-                                    @click="updateLength(size)">
-                                    {{ size }}cm
-                                </p>
+                                <div v-for="size in productStore.products[id].size" :key="size.value">
+                                    <p v-if="size.active" @click="updateLength(size.value)">
+                                        {{ size.value }}cm
+                                    </p>
+                                </div>
                             </div>
+
                         </div>
                     </div>
                     <div style="margin-top: 40px;">
@@ -87,7 +89,6 @@ const nextImage = async (direction) => {
         }
     }
 
-    console.log(imageCount.value)
 }
 
 const goToWarenkorb = async () => {
@@ -97,6 +98,8 @@ const goToWarenkorb = async () => {
         allDots: productStore.products[id].dots,
         description: productStore.products[id].name,
         customized: false,
+        id: id,
+        image: productStore.products[id].image
     });
 };
 
