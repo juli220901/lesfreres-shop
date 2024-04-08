@@ -30,6 +30,8 @@ export const useShoppingcartStore = defineStore({
     purchaseSale: 0,
     voucher: { code: '', sale: 0, active: false, salePercent: 0, } as Voucher,
     itemCount: [] as number[], // Definiere itemCount als Array von Zahlen
+    shippingCost: 4.99,
+    fullCost: 0,
   }),
 
   actions: {
@@ -51,7 +53,27 @@ export const useShoppingcartStore = defineStore({
       this.calculateTotalCost(); // Berechne die Gesamtkosten nach dem Hinzufügen eines Elements
 
 
+
+
+
     },
+
+    calculareShippingCost() {
+      if (this.totalCost < 30) {
+        this.shippingCost = 4.99;
+        console.log("billig")
+
+      }
+      else {
+        this.shippingCost = 0;
+        console.log("teuer")
+
+      }
+
+      this.fullCost = this.shippingCost + this.totalCostNormal;
+    },
+
+
 
     removeItemAtIndex(index: number) {
       if (this.itemCount[index] > 1) {
@@ -81,6 +103,8 @@ export const useShoppingcartStore = defineStore({
         this.totalCostNormal += item.costItem * this.itemCount[index];
 
       });
+
+      this.calculareShippingCost();
     },
   },
 });

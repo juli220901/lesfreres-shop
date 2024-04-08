@@ -77,6 +77,12 @@
 
                     </div>
 
+                    <div class="horizontal">
+                        <p style="width: 50%;">Versand</p>
+                        <p style="width: 20%; text-align: center;"></p>
+                        <p style="width: 20%;">{{ shoppingcartStore.shippingCost }} €</p>
+                    </div>
+
 
                     <div v-if="shoppingcartStore.voucher.sale != 0 && shoppingcartStore.totalCost != 0">
                         <div class="horizontal linieTop">
@@ -95,7 +101,7 @@
                     <div v-else class="linieTop horizontal">
                         <p style="width: 50%;">Gesamt</p>
                         <p style="width: 20%;"></p>
-                        <p style="width: 20%;">{{ shoppingcartStore.totalCostNormal.toFixed(2) }}€</p>
+                        <p style="width: 20%;">{{ shoppingcartStore.fullCost.toFixed(2) }}€</p>
                     </div>
                     <div style="margin-top: 5%;" class="paymantBox" v-if="shoppingcartStore.totalCost != 0">
                         <div class="paymantBoxData">
@@ -142,8 +148,6 @@ const dropdownOpen1 = ref(false);
 const dropdownStates = ref({});
 const selectedCounts = ref([])
 const voucherCode = ref('');
-const productInformation = ref([]);
-
 
 
 const checkVoucherCode = async (code) => {
@@ -292,31 +296,35 @@ onMounted(() => {
     if (window.paypal && shoppingcartStore.totalCost != 0) {
         window.paypal.Buttons({
             createOrder: (data, actions) => {
-
                 return actions.order.create({
                     purchase_units: [{
                         amount: {
                             currency_code: "EUR",
-                            value: shoppingcartStore.totalCost.toFixed(2), // der Gesamtwert aller Artikel
+                            value: (shoppingcartStore.fullCost.toFixed(2)), // Gesamtwert einschließlich Versandkosten
                             breakdown: {
-                                item_total: { // Gesamtbetrag für alle Artikel
+                                item_total: { // Gesamtbetrag für alle Artikel ohne Versandkosten
                                     currency_code: "EUR",
                                     value: shoppingcartStore.totalCost.toFixed(2)
+                                },
+                                shipping: { // Versandkosten hier hinzufügen
+                                    currency_code: "EUR",
+                                    value: shoppingcartStore.shippingCost.toFixed(2)
                                 }
+                                // Du kannst hier auch weitere Kosten wie Steuern oder Rabatte hinzufügen, wenn nötig
                             }
                         },
                         items: shoppingcartStore.items.map((item, index) => ({
                             name: item.description, // Name des Artikels
                             unit_amount: {
                                 currency_code: "EUR",
-
-                                value: (item.costItem.toFixed(2) - item.costItem.toFixed(2) * shoppingcartStore.voucher.sale).toFixed(2) // Preis des einzelnen Artikels
+                                value: item.costItem.toFixed(2) // Preis des einzelnen Artikels ohne Versand
                             },
                             quantity: shoppingcartStore.itemCount[index] // Menge des Artikels
                         }))
                     }]
                 });
             },
+
 
             onApprove: async (data, actions) => {
                 const details = await actions.order.capture();
