@@ -89,7 +89,6 @@ const nextImage = async (direction) => {
         }
     }
 
-    console.log(imageCount.value)
 }
 
 const goToWarenkorb = async () => {
@@ -99,7 +98,7 @@ const goToWarenkorb = async () => {
         allDots: productStore.products[id].dots,
         description: productStore.products[id].name,
         customized: false,
-        id: productStore.products[id].id,
+        id: id,
         image: productStore.products[id].image
     });
 };

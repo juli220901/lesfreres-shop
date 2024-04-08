@@ -53,8 +53,9 @@
                             :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
                     </div>
                     <div v-else class="imageContainer">
-                        <NuxtImg class="borderBlack" :src="`/images/produkte/${item.image[0]}`" :alt="produkt"
-                            :placeholder="[140, 140]" width="140" height="140" />
+                        <NuxtImg @click="goToProduct(item.id)" class="borderBlack"
+                            :src="`/images/produkte/${item.image[0]}`" :alt="produkt" :placeholder="[140, 140]"
+                            width="140" height="140" />
                     </div>
 
 
@@ -272,6 +273,10 @@ const deactivateVoucher = async (code) => {
         console.error("Fehler beim Deaktivieren des Gutscheins:", error);
     }
 };
+
+const goToProduct = async (index) => {
+    router.push({ path: `/product/` + index });
+}
 
 
 
