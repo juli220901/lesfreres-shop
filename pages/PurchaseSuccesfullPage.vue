@@ -1,5 +1,7 @@
 <template>
     <div>
+        <title>Erfolgreich bestellt :)</title>
+
         <h1 style="text-align: center; margin-bottom: 90px;">Ihr Kauf war erfolgreich!</h1>
 
         <div class="mainContainerOutside">
@@ -9,18 +11,26 @@
                     <p class="container" style="margin-right: 10px; text-align: center;">{{ item.description }}</p>
                     <div>
                         <p class="container" style="text-align: center;">{{ item.costItem.toFixed(2) -
-                    item.costItem.toFixed(2) *
-                    shoppingcartStore.purchaseSale }} €</p>
+                            item.costItem.toFixed(2) *
+                            shoppingcartStore.purchaseSale }} €</p>
                         <p class="container" style="text-align: center;">Menge: {{
-                    shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].items[index].quantity }}
+                            shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].items[index].quantity }}
                         </p>
                     </div>
                 </div>
+
+                <div class="containerOutside" style="display: flex;">
+                    <p class="container" style=" text-align: center;">Versand: </p>
+                    <p style=" text-align: center;" class="container">{{
+                        shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.breakdown.shipping.value
+                    }} €</p>
+                </div>
+
                 <div class="containerOutsideGesamt" style="display: flex;">
                     <p class="container" style=" text-align: center;">Gesamtpreis: </p>
                     <p class="container">{{
-                    shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.value
-                        }} €</p>
+                        shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.value
+                    }} €</p>
                 </div>
             </div>
         </div>
