@@ -6,6 +6,8 @@ type Item = {
   description: string;
   length: number;
   customized: boolean;
+  id: number;
+  image: string;
 };
 
 type Voucher = {
@@ -14,6 +16,7 @@ type Voucher = {
   active: boolean;
   salePercent: number;
 }
+
 
 type Details = any;
 
@@ -46,6 +49,8 @@ export const useShoppingcartStore = defineStore({
       this.items.push(item);
       this.itemCount.push(1); // Standardmäßig die Menge für das neue Item setzen
       this.calculateTotalCost(); // Berechne die Gesamtkosten nach dem Hinzufügen eines Elements
+
+
     },
 
     removeItemAtIndex(index: number) {
@@ -65,6 +70,7 @@ export const useShoppingcartStore = defineStore({
       this.calculateTotalCost();
       this.voucher = { code: '', sale: 0, active: false, salePercent: 0 };
     },
+
     calculateTotalCost() {
       this.totalCost = 0;
       this.totalCostNormal = 0;

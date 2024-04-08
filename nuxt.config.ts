@@ -39,6 +39,9 @@ export default defineNuxtConfig({
           content: 'eAccgXAtMZdUMp36yYYiyI8xGaNRgC74CUk7RyyOg6I'
         }
       ],
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favico2.ico' }
+      ],
       // Andere head-Konfigurationen
     },
   },

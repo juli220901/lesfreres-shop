@@ -52,7 +52,10 @@
                             :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                             :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
                     </div>
-                    <div v-else></div>
+                    <div v-else class="imageContainer">
+                        <NuxtImg class="borderBlack" :src="`/images/produkte/${item.image[0]}`" :alt="produkt"
+                            :placeholder="[140, 140]" width="140" height="140" />
+                    </div>
 
 
                 </div>
@@ -125,8 +128,9 @@ import { ref, onMounted } from 'vue';
 import { onAuthStateChanged } from 'firebase/auth';
 import { collection, addDoc, updateDoc, query, where, getDocs } from 'firebase/firestore';
 import { useNuxtApp } from '#imports';
+import { useProductStore } from '~/stores/product';
 
-
+const productStore = useProductStore();
 const router = useRouter();
 const dotsStore = useDotsStore();
 const shoppingcartStore = useShoppingcartStore();
@@ -137,6 +141,7 @@ const dropdownOpen1 = ref(false);
 const dropdownStates = ref({});
 const selectedCounts = ref([])
 const voucherCode = ref('');
+const productInformation = ref([]);
 
 
 
@@ -335,6 +340,22 @@ onMounted(() => {
 
 <style scoped lang="scss">
 @import '~/style.scss';
+
+
+.imageContainer {
+    width: 100%;
+    display: flex;
+    /* Aktiviert Flexbox */
+    justify-content: center;
+    /* Zentriert Inhalte horizontal */
+    align-items: center;
+
+    .borderBlack {
+        border: 2px solid black;
+        border-radius: 5px;
+    }
+}
+
 
 .cartItemContent {
     display: flex;
