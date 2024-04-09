@@ -6,11 +6,11 @@
         style="width: 100%; height: auto; object-fit: contain;" />
     </div>
 
+    <!--<h1 class="yeseva-one-regular center">Les Freres</h1>-->
 
-    <h1 class="yeseva-one-regular center">Les Freres</h1>
     <div class="horizontal">
-      <div>
-        <NuxtImg class="img" src="/images/startPage/maze.jpg" :placeholder="[600, 550]" width="600" height="550"
+      <div style="padding: 50px;">
+        <NuxtImg class="img" src="/images/startPage/maze.jpg" :placeholder="[520, 500]" width="520" height="500"
           alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 550px">
@@ -30,13 +30,13 @@
           <h2 class="yeseva-one-regular center">wir nehmen dir die arbeit ab, sodass du dich ganz auf den Design-Prozess
             konzentrieren kannst</h2>
           <h1 class="yeseva-one-regular center">Erstelle jetzt deine eingene Schmuckvariation</h1>
-          <h3 class="yeseva-one-regular center">um deinen Style die passenden Akzente zu geben</h3>
+          <h3 class="yeseva-one-regular center">um deinem Style die passenden Akzente zu geben</h3>
 
         </div>
       </div>
-      <div>
-        <NuxtImg class="img" src="/images/startPage/thunder.jpg" :placeholder="[700, 1000]" width="700"
-          max-height="1000px" alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
+      <div style="padding: 50px;">
+        <NuxtImg class="img" src="/images/startPage/thunder.jpg" :placeholder="[600, 900]" width="600"
+          max-height="900px" alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
 
@@ -61,6 +61,9 @@ const popUp = async () => {
 
 <style scoped lang="scss">
 @import '~/style.scss';
+
+
+
 
 p {
   font-size: 20px;

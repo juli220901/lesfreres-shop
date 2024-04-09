@@ -15,6 +15,9 @@ button:hover {
 @import url('https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap');
 
 
+.background-color {
+    background-color: $main-background-color;
+}
 
 .yeseva-one-regular {
     font-family: "Yeseva One", serif;
@@ -22,13 +25,14 @@ button:hover {
     font-style: normal;
 }
 
+
 body {
     font-family: Times New Roman, serif;
     /* Standard-Schriftart */
     font-size: 16px;
     /* Standard-Schriftgröße */
     background-color: $main-background-color;
-
+    background-image: url("/images/startPage/background2.jpg");
     margin-bottom: 0px;
 }
 

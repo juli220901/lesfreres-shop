@@ -1,8 +1,8 @@
 <template>
     <div>
         <title>AGB</title>
-        <div class="container">
-
+        <div style="height: 20px;"></div>
+        <div class="container background-color">
             <div class="agb-section">
                 <h1>Allgemeine Geschäftsbedingungen</h1>
             </div>
