@@ -14,11 +14,14 @@
           alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 550px">
-        <p class="yeseva-one-regular center">Erstelle deine eigenen Ketten und lasse deiner Fantasie freien Raum. Les
+        <p class="yeseva-one-regular center">
+          <a href="/EditorPage" style="font-size: 30px">Erstelle deine eigenen Ketten</a> und lasse deiner Fantasie
+          freien Raum. Les
           Freres steht für den drang nach
           individualismus in einer schnelllebigen Zeit, welche meißt durch Fast Fashion dominiert wird. Wir bieten
           unseren Kunden eine einfache Art und Weiße um sich individuel auszudrücken. In einer gradlinigen Welt steht
-          Les Freres für Kreativität, künstlerisches Ausleben und Persönlichkeit.</p>
+          Les Freres für Kreativität, künstlerisches Ausleben und Persönlichkeit.
+        </p>
       </div>
     </div>
 

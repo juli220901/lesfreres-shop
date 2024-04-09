@@ -52,7 +52,7 @@
                             :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                             :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
                     </div>
-                    <div v-else class="imageContainer">
+                    <div v-else class="imageContainer" style="padding: 5px;">
                         <NuxtImg @click="goToProduct(item.id)" class="borderBlack"
                             :src="`/images/produkte/${item.image[0]}`" :alt="produkt" :placeholder="[140, 140]"
                             width="140" height="140" />
