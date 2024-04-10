@@ -4,7 +4,8 @@
         <div class="container">
             <h1>Willkommen bei Les Freres</h1>
 
-            <p>Im Herzen von Les Freres pulsiert die Begeisterung für einzigartigen Schmuck, der Geschichten
+            <p class="background-color">Im Herzen von Les Freres pulsiert die Begeisterung für einzigartigen Schmuck,
+                der Geschichten
                 erzählt und Persönlichkeit unterstreicht. Uns treibt die Idee an, dass jeder die Freiheit haben sollte,
                 seine eigene Ästhetik zu erkunden und zu definieren. Aus diesem Grund haben wir eine Plattform
                 geschaffen, die es Ihnen ermöglicht, Schmuckstücke zu gestalten, die so lebendig und vielseitig sind wie
@@ -12,7 +13,8 @@
                 und jede Gelegenheit, handgefertigt mit Liebe und Sorgfalt in Deutschland.</p>
 
             <h2>Unsere Vision</h2>
-            <p>In einer schnelllebigen Welt fällt es vielen immer schwieriger Individualität zu zeigen und sich
+            <p class="background-color">In einer schnelllebigen Welt fällt es vielen immer schwieriger Individualität zu
+                zeigen und sich
                 visual auszudrücken. Dabei sollte jeder die Möglichkeit haben auch leicht von Zuhause aus kreativ zu
                 werden. Dies ist jedoch normalerweise mit allerlei Aufwand verbunden und nerviger Vorbereitung. Wir
                 wollen dies brechen und unseren Kunden möglichst viel Individuelle entscheidungsfreiheit bieten.
@@ -30,7 +32,7 @@
              Weitere Teammitglieder hinzufügen -->
 
             <h2>Unser Versprechen</h2>
-            <p>Bei Les Freres steht die Freude am Selbstausdruck im Mittelpunkt. Wir setzen auf
+            <p class="background-color">Bei Les Freres steht die Freude am Selbstausdruck im Mittelpunkt. Wir setzen auf
                 Nachhaltigkeit,
                 Transparenz und eine enge Gemeinschaft von Schmuckbegeisterten. Unser Versprechen ist es, Ihnen
                 nicht

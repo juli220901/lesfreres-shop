@@ -1,7 +1,7 @@
 <template>
     <div>
         <title>Produkte Les Freres</title>
-        <h1 style="text-align: center;">Produkte</h1>
+        <h1 class="yeseva-one-regular center" style="text-align: center;">Produkte</h1>
         <div class="container">
             <div class="filterContainer">
                 <div class="dropdown" style="margin-right: 10px; min-width: 150px;">

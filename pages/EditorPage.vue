@@ -666,13 +666,15 @@ button {
 
 .perlen-button-container {
   flex: 1;
+  background-image: url("/images/startPage/background2.jpg");
+
   display: flex;
   flex-direction: column;
   border: 1px solid black;
   border-radius: 4px;
   margin: 8px;
   min-height: 215px;
-  background-color: $primary-color-2;
+  //background-color: $primary-color-2;
   overflow: hidden;
   /* oder overflow: auto; je nach Bedarf */
   padding: 16px;
