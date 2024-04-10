@@ -10,7 +10,7 @@
 
     <div class="horizontal">
       <div style="padding: 50px;">
-        <NuxtImg class="img" src="/images/startPage/maze.jpg" :placeholder="[520, 500]" width="520" height="500"
+        <NuxtImg class="img" src="/images/startPage/maze.jpg" :placeholder="[500, 500]" width="500" height="500"
           alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 550px">
