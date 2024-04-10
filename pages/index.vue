@@ -9,7 +9,7 @@
     <!--<h1 class="yeseva-one-regular center">Les Freres</h1>-->
 
     <div class="horizontal">
-      <div style="">
+      <div style="padding: 25px;">
         <NuxtImg class="img" src="/images/startPage/maze.webp" :placeholder="[500, 500]" width="500" height="500"
           alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
