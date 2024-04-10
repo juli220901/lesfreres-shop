@@ -121,7 +121,7 @@
 
 
         <div style="text-align: center; margin-top: 20px; margin-bottom: 20px;">
-            <input style="text-align: center;" class="inputVoucher" v-model="voucherCode" :maxlength="16"
+            <input style="text-align: center;" class="inputVoucher" v-model="voucherCode" :maxlength="20"
                 placeholder="Gutschein-Code eingeben" type="text" @keyup.space.prevent @keyup.enter="applyVoucher" />
         </div>
 
@@ -437,9 +437,10 @@ onMounted(() => {
     border: 2px solid black;
     border-radius: 5px;
     font-size: 18px;
-    padding-left: 10px;
-    padding-right: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
     height: 25px;
+    width: 300px;
     color: black;
 }
 
