@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <title>Les Freres</title>
-    <h1>Les Freres</h1>
+    <h1 class="yeseva-one-regular">Les Freres</h1>
     <div class="image-container-first">
       <div class="img-wrapper">
         <NuxtImg class="img" src="/images/startPage/startPage2.webp" :placeholder="[450, 600]" width="450" height="600"
