@@ -8,11 +8,11 @@
 
     <!--<h1 class="yeseva-one-regular center">Les Freres</h1>-->
     <div class="horizontal">
-      <div style="padding: 25px;">
+      <div style="padding: 50px;">
         <NuxtImg class="img" src="/images/startPage/maze.jpg" :placeholder="[460, 432]" width="460" height="432"
           alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
-      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 550px">
+      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
         <p class="yeseva-one-regular center">
           <a href="/EditorPage" style="font-size: 30px">Erstelle deine eigenen Ketten</a> und lasse deiner Fantasie
           freien Raum. Les
