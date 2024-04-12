@@ -15,7 +15,7 @@
     <div class="horizontal">
       <div style="padding: 50px;">
 
-        <NuxtImg class="img" src="/images/startPage/maze.jpg" :placeholder="[460, 432]" width="460" height="432"
+        <NuxtImg class="img" src="/images/startPage/maze.jpg" :placeholder="[350, 380]" width="460" height="432"
           alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
@@ -29,12 +29,15 @@
         </p>
       </div>
     </div>
-
+    <h1 class="center">Bestseller</h1>
     <div class="horizontal midBased">
       <a :href="`/product/${product1}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg class="img" :src="`/images/produkte/${productStore.products[product1].image[0]}`"
-          :placeholder="[350, 380]" width="350" height="380" alt="BeispielBild1"
-          sizes="(max-width: 1000px) 100vw, 600px" />
+        <div style="justify-content: center;height: 380px; margin: 0px;">
+          <NuxtImg style="object-fit: contain; min-height: 380px;" class="img"
+            :src="`/images/produkte/${productStore.products[product1].image[0]}`" :placeholder="[350, 380]"
+            alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
+        </div>
+
         <h1>{{ productStore.products[product1].name }}</h1>
         <h3>{{ productStore.products[product1].cost }} €</h3>
       </a>

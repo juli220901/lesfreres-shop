@@ -42,7 +42,7 @@ export const useProductStore = defineStore({
             {
                 name: "Beispielprodukt 1",
                 id: 6,
-                image: ["product2.webp", "product3.webp", "product2.webp"],
+                image: ["shirt.png", "product3.webp", "product2.webp"],
                 cost: 100,
                 customize: true,
                 description: "Blau<h1>test</h1>",
