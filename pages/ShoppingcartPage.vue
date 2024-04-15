@@ -162,9 +162,16 @@ const voucherCode = ref('');
 
 
 const test = async () => {
-    console.log(shoppingcartStore.totalCost.toFixed(2))
-    console.log(shoppingcartStore.discountAmount)
+
+
+
+    shoppingcartStore.items
+        .filter(item => item.id !== 9999999999) // Filtern Sie die Items heraus, deren id 9999999999 ist
+        .forEach((item, index) => { // Verwenden Sie forEach, um jedes Item zu loggen
+            console.log("price: " + item.costItem.toFixed(2));
+        });
 }
+
 
 
 const addVoucherAmount = async (amount, id) => {
@@ -210,12 +217,14 @@ const checkVoucherCode = async (code) => {
                 const doc = querySnapshot.docs[0]; // Nehme das erste Dokument aus der Abfrage
 
 
+                console.log("jesss2")
 
                 console.log('Gefundenes Dokument: ', doc.data()); // Gibt das Objekt des Dokuments in der Konsole aus
 
                 console.log(doc.data().value)
 
                 if (doc.data().value === 'percent') {
+                    console.log("jesss")
                     shoppingcartStore.setVoucher(doc.data())
 
                 } else if (shoppingcartStore.voucher.salePercent === 0) {
@@ -373,12 +382,11 @@ onMounted(() => {
                     purchase_units: [{
                         amount: {
                             currency_code: "EUR",
-                            value: shoppingcartStore.totalCost.toFixed(2), // Gesamtwert einschließlich Versandkosten nach Abzug von Gutscheinen
+                            value: shoppingcartStore.fullCost.toFixed(2), // Gesamtwert einschließlich Versandkosten nach Abzug von Gutscheinen
                             breakdown: {
                                 item_total: { // Gesamtbetrag für alle Artikel ohne Versandkosten
                                     currency_code: "EUR",
                                     value: (shoppingcartStore.totalCost + shoppingcartStore.discountAmount).toFixed(2)
-                                    //hier fehlt eine var die in cartstore berechnet wird (alle gutscheine)
                                 },
                                 shipping: { // Versandkosten hier hinzufügen
                                     currency_code: "EUR",
@@ -397,9 +405,9 @@ onMounted(() => {
                                 name: item.description,
                                 unit_amount: {
                                     currency_code: "EUR",
-                                    value: item.costItem.toFixed(2)
+                                    value: item.costItem.toFixed(2) // Preis des einzelnen Artikels ohne Versand
                                 },
-                                quantity: shoppingcartStore.itemCount[index]
+                                quantity: shoppingcartStore.itemCount[index] // Menge des Artikels
                             }))
                     }]
                 });
