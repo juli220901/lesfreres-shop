@@ -76,19 +76,23 @@
     </div>
     <div class="categories-container">
 
+
+
       <div class="categories-buttons-container">
-        <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
-          <div :class="{ 'cat-container-bold': cat === activeCategorie, 'cat-container': true }">
-            <div @click="toggleBoom(cat)">
-              <button :class="{ 'bold': cat === activeCategorie, 'cat': true }">{{ cat }}</button>
-            </div>
-          </div>
-        </div>
+
 
         <div style="justify-content: center;">
           <div :class="{ 'cat-container-bold': closure === activeCategorie, 'cat-container': true }">
             <div @click="toggleBoom(closure)">
               <button :class="{ 'bold': closure === activeCategorie, 'closure': true }">{{ closure }}</button>
+            </div>
+          </div>
+        </div>
+
+        <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
+          <div :class="{ 'cat-container-bold': cat === activeCategorie, 'cat-container': true }">
+            <div @click="toggleBoom(cat)">
+              <button :class="{ 'bold': cat === activeCategorie, 'cat': true }">{{ cat }}</button>
             </div>
           </div>
         </div>
@@ -103,8 +107,15 @@
             <div v-if="dot.categories.includes(activeCategorie)" class="perlenContainer">
               <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                 :style="{ width: `${30 + (dot.sizeX * 100)}px`, height: `${30 + (dot.sizeY * 100)}px` }" />
-              <p v-if="dot.cost != 0" style="margin-top: 0px;">{{ dot.cost }}0 €</p>
-              <p v-if="dot.cost === 0" style="margin-top: 0px;">0 €</p>
+
+              <div style="display: flex; justify-content: space-between;">
+                <p v-if="dot.cost != 0" style="margin-top: 0px; flex: 1; text-align: left;">{{
+                  dot.cost }} €</p>
+                <p v-if="dot.cost === 0" style="margin-top: 0px; flex: 1; text-align: left;"></p>
+                <p v-if="dot.cost != 0" style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
+                <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{ dot.length }}cm</p>
+              </div>
+
             </div>
           </div>
 
