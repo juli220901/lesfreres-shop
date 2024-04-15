@@ -134,9 +134,6 @@
         </div>
 
 
-
-        <button @click="goToWarenkorb">Test</button>
-
     </div>
 </template>
 
@@ -164,16 +161,7 @@ const voucherCode = ref('');
 
 
 
-const goToWarenkorb = async () => {
-    shoppingcartStore.addItemWithValidation({
 
-        costItem: -12,
-        description: 'Gutschein',
-        image: ['product2.png'],
-        id: 9999999999
-
-    });
-};
 
 const addVoucherAmount = async (amount, id) => {
     // Stellen Sie sicher, dass die Menge für Gutscheine immer auf 1 gesetzt wird
@@ -193,60 +181,69 @@ const addVoucherAmount = async (amount, id) => {
 
 
 const checkVoucherCode = async (code) => {
-    // Referenz zur 'vouchers'-Sammlung
-    const vouchersRef = collection($firebaseFirestore, 'vouchers');
 
-    // Erstelle eine Abfrage, um nach dem Gutscheincode zu suchen, der aktiv ist
-    const q = query(vouchersRef, where("code", "==", code), where("active", "==", true));
-
-    try {
-        // Führe die Abfrage aus
-        const querySnapshot = await getDocs(q);
-        if (querySnapshot.empty) {
-            // Kein Dokument gefunden oder Gutscheincode nicht aktiv
-            console.log('Ungültiger oder inaktiver Gutscheincode');
-        } else {
-            const doc = querySnapshot.docs[0]; // Nehme das erste Dokument aus der Abfrage
+    // Prüfen, ob ein Item mit der ID 999999999 im Array vorhanden ist
+    if (shoppingcartStore.items.some(item => item.id === 9999999999)) {
+        console.log("Ein Item mit der ID 999999999 wurde gefunden.");
+        // Führen Sie hier den Code aus, der ausgeführt werden soll, wenn das Item gefunden wird
+    } else {
+        console.log("Kein Item mit der ID 999999999 gefunden.");
 
 
+        // Referenz zur 'vouchers'-Sammlung
+        const vouchersRef = collection($firebaseFirestore, 'vouchers');
 
-            console.log('Gefundenes Dokument: ', doc.data()); // Gibt das Objekt des Dokuments in der Konsole aus
+        // Erstelle eine Abfrage, um nach dem Gutscheincode zu suchen, der aktiv ist
+        const q = query(vouchersRef, where("code", "==", code), where("active", "==", true));
 
-            console.log(doc.data().value)
-
-            if (doc.data().value === 'percent') {
-                shoppingcartStore.setVoucher(doc.data())
-
+        try {
+            // Führe die Abfrage aus
+            const querySnapshot = await getDocs(q);
+            if (querySnapshot.empty) {
+                // Kein Dokument gefunden oder Gutscheincode nicht aktiv
+                console.log('Ungültiger oder inaktiver Gutscheincode');
             } else {
-                console.log("in")
-                // Angenommen, doc.data() gibt ein Objekt zurück mit den Eigenschaften sale und code
-                const codeFromDoc = doc.data().code;
-                const saleFromDoc = -doc.data().sale;
+                const doc = querySnapshot.docs[0]; // Nehme das erste Dokument aus der Abfrage
 
-                // Überprüfe, ob das Array mindestens ein Item mit diesem code als closureType enthält
-                const codeExists = shoppingcartStore.items.some(item => item.closureType === codeFromDoc);
 
-                if (!codeExists) {
-                    // Wenn der code noch nicht existiert, führe addVoucherAmount aus
-                    console.log("Code nicht gefunden, Voucher wird hinzugefügt.");
-                    addVoucherAmount(saleFromDoc, codeFromDoc);
+
+                console.log('Gefundenes Dokument: ', doc.data()); // Gibt das Objekt des Dokuments in der Konsole aus
+
+                console.log(doc.data().value)
+
+                if (doc.data().value === 'percent') {
+                    shoppingcartStore.setVoucher(doc.data())
+
                 } else {
-                    // Wenn der code bereits existiert, tue nichts
-                    console.log("Code bereits vorhanden, keine Aktion notwendig.");
+                    // Angenommen, doc.data() gibt ein Objekt zurück mit den Eigenschaften sale und code
+                    const codeFromDoc = doc.data().code;
+                    const saleFromDoc = -doc.data().sale;
+
+                    // Überprüfe, ob das Array mindestens ein Item mit diesem code als closureType enthält
+                    const codeExists = shoppingcartStore.items.some(item => item.closureType === codeFromDoc);
+
+                    if (!codeExists) {
+                        // Wenn der code noch nicht existiert, führe addVoucherAmount aus
+                        console.log("Code nicht gefunden, Voucher wird hinzugefügt.");
+                        addVoucherAmount(saleFromDoc, codeFromDoc);
+                    } else {
+                        // Wenn der code bereits existiert, tue nichts
+                        console.log("Code bereits vorhanden, keine Aktion notwendig.");
+                    }
+
+
+
                 }
 
 
 
+                console.log('Der Gutscheincode wurde erfolgreich angewendet!');
+                // Hier können Sie Logik zum Anwenden des Gutscheincodes hinzufügen,
+                // z.B. Rabatt auf den Gesamtbetrag anwenden
             }
-
-
-
-            console.log('Der Gutscheincode wurde erfolgreich angewendet!');
-            // Hier können Sie Logik zum Anwenden des Gutscheincodes hinzufügen,
-            // z.B. Rabatt auf den Gesamtbetrag anwenden
+        } catch (error) {
+            console.error("Fehler bei der Gutscheincodesuche:", error);
         }
-    } catch (error) {
-        console.error("Fehler bei der Gutscheincodesuche:", error);
     }
 };
 
@@ -324,6 +321,7 @@ const removeCostItemAtIndex = (index) => {
 
 };
 
+
 const deactivateVoucher = async (code) => {
     const vouchersRef = collection($firebaseFirestore, 'vouchers');
     const q = query(vouchersRef, where("code", "==", code), where("reuse", "==", false));
@@ -373,7 +371,8 @@ onMounted(() => {
                             breakdown: {
                                 item_total: { // Gesamtbetrag für alle Artikel ohne Versandkosten
                                     currency_code: "EUR",
-                                    value: (shoppingcartStore.totalCostNormal + 20)
+                                    value: (shoppingcartStore.totalCostNormal + shoppingcartStore.discountAmount).toFixed(2)
+                                    //hier fehlt eine var die in cartstore berechnet wird (alle gutscheine)
                                 },
                                 shipping: { // Versandkosten hier hinzufügen
                                     currency_code: "EUR",
@@ -382,7 +381,7 @@ onMounted(() => {
                                 // Hier könnten Sie auch Rabatte hinzufügen
                                 discount: {
                                     currency_code: "EUR",
-                                    value: 20
+                                    value: shoppingcartStore.discountAmount
                                 }
                             }
                         },
@@ -408,6 +407,12 @@ onMounted(() => {
 
                 //deaktiviere den Gutschein
                 deactivateVoucher(shoppingcartStore.voucher.code)
+
+                shoppingcartStore.items.forEach((item, index) => {
+                    if (item.id === 9999999999) {
+                        deactivateVoucher(item.closureType)
+                    }
+                });
 
 
                 shoppingcartStore.removeAllItems();

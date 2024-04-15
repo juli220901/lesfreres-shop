@@ -33,6 +33,7 @@ export const useShoppingcartStore = defineStore({
     itemCount: [] as number[], // Definiere itemCount als Array von Zahlen
     shippingCost: 4.99,
     fullCost: 0,
+    discountAmount: 0,
   }),
 
   actions: {
@@ -59,15 +60,13 @@ export const useShoppingcartStore = defineStore({
 
     },
 
-    calculareShippingCost() {
+    calculateShippingCost() {
       if (this.totalCost < 30) {
         this.shippingCost = 4.99;
-        console.log("billig")
 
       }
       else {
         this.shippingCost = 0;
-        console.log("teuer")
 
       }
 
@@ -103,9 +102,17 @@ export const useShoppingcartStore = defineStore({
         this.totalCost += (item.costItem - item.costItem * sale) * this.itemCount[index];
         this.totalCostNormal += item.costItem * this.itemCount[index];
 
+        if (item.id === 9999999999) {
+          // Verwenden von Math.abs() um sicherzustellen, dass der Betrag positiv ist
+          this.discountAmount += Math.abs(item.costItem);
+          console.log(this.discountAmount);
+        }
+
+
       });
 
-      this.calculareShippingCost();
+
+      this.calculateShippingCost();
     },
   },
 });
