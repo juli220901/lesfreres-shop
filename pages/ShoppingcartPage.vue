@@ -133,6 +133,7 @@
                 placeholder="Gutschein-Code eingeben" type="text" @keyup.space.prevent @keyup.enter="applyVoucher" />
         </div>
 
+        <button @click="test">sdsdasdasd</button>
 
     </div>
 </template>
@@ -160,7 +161,10 @@ const selectedCounts = ref([])
 const voucherCode = ref('');
 
 
-
+const test = async () => {
+    console.log(shoppingcartStore.totalCost.toFixed(2))
+    console.log(shoppingcartStore.discountAmount)
+}
 
 
 const addVoucherAmount = async (amount, id) => {
@@ -214,7 +218,8 @@ const checkVoucherCode = async (code) => {
                 if (doc.data().value === 'percent') {
                     shoppingcartStore.setVoucher(doc.data())
 
-                } else {
+                } else if (shoppingcartStore.voucher.salePercent === 0) {
+
                     // Angenommen, doc.data() gibt ein Objekt zurück mit den Eigenschaften sale und code
                     const codeFromDoc = doc.data().code;
                     const saleFromDoc = -doc.data().sale;
@@ -360,6 +365,7 @@ onMounted(() => {
         //selectedCounts.value[index] = 1; // Initialisiere alle Counts mit 1
     });
 
+
     if (window.paypal && shoppingcartStore.totalCost != 0) {
         window.paypal.Buttons({
             createOrder(data, actions) {
@@ -371,7 +377,7 @@ onMounted(() => {
                             breakdown: {
                                 item_total: { // Gesamtbetrag für alle Artikel ohne Versandkosten
                                     currency_code: "EUR",
-                                    value: (shoppingcartStore.totalCostNormal + shoppingcartStore.discountAmount).toFixed(2)
+                                    value: (shoppingcartStore.totalCost + shoppingcartStore.discountAmount).toFixed(2)
                                     //hier fehlt eine var die in cartstore berechnet wird (alle gutscheine)
                                 },
                                 shipping: { // Versandkosten hier hinzufügen
