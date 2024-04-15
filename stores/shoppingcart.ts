@@ -5,6 +5,7 @@ type Item = {
   allDots: string[][];
   description: string;
   length: number;
+  closureType: string;
   customized: boolean;
   id: number;
   image: string;

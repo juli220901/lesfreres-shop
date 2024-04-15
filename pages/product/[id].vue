@@ -97,6 +97,7 @@ const goToWarenkorb = async () => {
         costItem: parseFloat(productStore.products[id].cost),
         allDots: productStore.products[id].dots,
         description: productStore.products[id].name,
+        closureType: productStore.products[id].closure,
         customized: false,
         id: id,
         image: productStore.products[id].image
@@ -117,7 +118,8 @@ const updateLength = async (length_) => {
 
 const goToEditor = async () => {
     console.log("out");
-    dotsStore.setDots(productStore.products[id].dots, selectedMaxLength.value);
+    dotsStore.setDots(productStore.products[id].dots, selectedMaxLength.value, productStore.products[id].closure,
+    );
     router.push({ path: `/EditorPage` });
 };
 

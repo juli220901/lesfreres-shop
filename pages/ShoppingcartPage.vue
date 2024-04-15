@@ -251,7 +251,7 @@ const saveOrder = async (paypalDetails, items, sale) => {
 };
 
 const openEditor = async (index) => {
-    dotsStore.setDots(shoppingcartStore.items[index].allDots, shoppingcartStore.items[index].length);
+    dotsStore.setDots(shoppingcartStore.items[index].allDots, shoppingcartStore.items[index].length, shoppingcartStore.items[index].closureType);
     router.push({ path: `/EditorPage` });
 };
 

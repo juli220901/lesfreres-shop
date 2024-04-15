@@ -85,6 +85,14 @@
           </div>
         </div>
 
+        <div style="justify-content: center;">
+          <div :class="{ 'cat-container-bold': closure === activeCategorie, 'cat-container': true }">
+            <div @click="toggleBoom(closure)">
+              <button :class="{ 'bold': closure === activeCategorie, 'closure': true }">{{ closure }}</button>
+            </div>
+          </div>
+        </div>
+
       </div>
 
 
@@ -110,6 +118,23 @@
                   style="width: 35px; height: 35px;" />
                 <p style="margin-top: 0px;">{{ gruppenName }}</p>
               </div>
+            </div>
+          </div>
+
+          <div v-if="closure === activeCategorie" class="perlen-button">
+            <div :class="{
+              'activeClosure': dotsStore.closureType === 'gold',
+              'closureContainer': true
+            }" @click="changeClosure('gold')">
+              <img :alt="goldClosure" src="/images/perlen/b.png" alt="Mein Bild" style="width: 35px; height: 35px;" />
+              <p style="margin-top: 0px;">Gold</p>
+            </div>
+            <div :class="{
+              'activeClosure': dotsStore.closureType === 'silver',
+              'closureContainer': true
+            }" @click="changeClosure('silver')"> <img :alt="silberClosure" src="/images/perlen/b.png" alt="Mein Bild"
+                style="width: 35px; height: 35px;" />
+              <p style="margin-top: 0px;">Silber</p>
             </div>
           </div>
 
@@ -181,6 +206,7 @@ import { useData } from '~/stores/data';
 const dataStore = useData();
 const dotsStore = useDotsStore();
 
+const closure = ref("Zumacher");
 const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
 const saveName = ref("");
 const clickTimeout = ref(null);
@@ -315,6 +341,12 @@ const toggleDropdown1 = async () => {
 const toggleDropdown2 = async () => {
   dropdownOpen2.value = !dropdownOpen2.value;
 };
+
+const changeClosure = async (closureTyp) => {
+  console.log(closureTyp)
+  dotsStore.updateClosure(String(closureTyp));
+
+}
 
 const toggleButton = async () => {
   isToggled.value = !isToggled.value;
@@ -518,7 +550,9 @@ const saveKetteFirestore = async (input) => {
     await updateDoc(doc.ref, {
       length: selectedMaxLength.value,
       dots: input,
-      cost: cost.value
+      cost: cost.value,
+      closure: dotsStore.closureType
+
     });
     console.log('Dokument erfolgreich aktualisiert.');
   } else {
@@ -528,7 +562,8 @@ const saveKetteFirestore = async (input) => {
       name: saveName.value,
       userId: activeUser.value.uid,
       dots: input,
-      cost: cost.value
+      cost: cost.value,
+      closure: dotsStore.closureType
 
     };
 
@@ -559,7 +594,7 @@ const saveKetteFirestore = async (input) => {
 //speichert dots im warenkorb
 const addAllDotsToCart = async (input) => {
   const resultMessage = ref('');
-  resultMessage.value = await $addAllDotsToCart(input, cost.value, selectedMaxLength.value, length.value);
+  resultMessage.value = await $addAllDotsToCart(input, cost.value, selectedMaxLength.value, length.value, dotsStore.closureType);
   if (resultMessage.value === "Kette zum Warenkorb hinzugefügt!") {
     completMsg.value = resultMessage.value;
   } else {
@@ -726,6 +761,48 @@ button {
   margin-bottom: 0px;
 }
 
+.closureContainer p {
+  margin-bottom: 0px;
+}
+
+.closureContainer {
+  padding: 5px;
+  padding-left: 10px;
+  padding-right: 10px;
+  margin-right: 5px;
+  margin-left: 5px;
+  background-color: $primary-color;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid black;
+  border-radius: 4px;
+  flex-direction: column;
+  margin-top: 10px;
+  box-sizing: border-box;
+  /* Damit Padding und Border nicht zur Gesamtbreite hinzugefügt werden */
+}
+
+.perlenContainer {
+  padding: 5px;
+  padding-left: 10px;
+  padding-right: 10px;
+  margin-right: 5px;
+  margin-left: 5px;
+  background-color: $primary-color;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid black;
+  border-radius: 4px;
+  flex-direction: column;
+  margin-top: 10px;
+  box-sizing: border-box;
+  /* Damit Padding und Border nicht zur Gesamtbreite hinzugefügt werden */
+}
+
 .perlenContainer {
   padding: 5px;
   padding-left: 10px;
@@ -757,6 +834,18 @@ button {
 }
 
 .cat {
+  background-color: $primary-color-2;
+  border: none;
+  margin: 5px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  font-size: large;
+  color: black;
+
+}
+
+.closure {
   background-color: $primary-color-2;
   border: none;
   margin: 5px;
@@ -825,6 +914,10 @@ input:focus {
   box-shadow: none;
   border: none;
 
+}
+
+.activeClosure {
+  border: 3px solid green;
 }
 
 #max-length-select {

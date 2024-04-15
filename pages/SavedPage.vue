@@ -37,7 +37,8 @@
         </div>
 
 
-        <div class="image-container" @click="openEditor(chainInfo.dots, chainInfo.length, chainInfo.name)">
+        <div class="image-container"
+          @click="openEditor(chainInfo.dots, chainInfo.length, chainInfo.name, chainInfo.closure)">
           <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/perlen/${dot.image}`"
             alt="Mein Bild"
             :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
@@ -73,14 +74,14 @@ const opendLogin = () => {
   router.push({ path: `/LogInPage` });
 };
 
-const openEditor = (dots, length, saveName) => {
-  dotsStore.setDots(dots, length);
+const openEditor = (dots, length, saveName, closure) => {
+  dotsStore.setDots(dots, length, closure);
   dotsStore.setSaveName(saveName);
   router.push({ path: `/EditorPage` });
 };
 
 const addAllDotsToCart = async (input) => {
-  const resultMessage = await $addAllDotsToCart(input.dots, input.cost, input.length, input.dots.reduce((total, dot) => total + dot.length, 0));
+  const resultMessage = await $addAllDotsToCart(input.dots, input.cost, input.length, input.dots.reduce((total, dot) => total + dot.length, 0), input.closure);
   if (resultMessage === "Kette zum Warenkorb hinzugefügt!") {
     completMsg.value = resultMessage;
   } else {

@@ -18,6 +18,7 @@ type Product = {
     name: string;
     image: string[];
     cost: number;
+    closure: string,
     description: string;
     customize: boolean;
     dots: Dots[];
@@ -44,6 +45,7 @@ export const useProductStore = defineStore({
                 id: 6,
                 image: ["shirt.png", "product3.webp", "product2.webp"],
                 cost: 100,
+                closure: 'silver',
                 customize: true,
                 description: "Blau<h1>test</h1>",
                 active: true,
@@ -63,10 +65,11 @@ export const useProductStore = defineStore({
                 ],
             },
             {
-                name: "Beispielprodukt 2",
+                name: "Beispielprodukt 212",
                 id: 1,
                 image: ["product2.webp"],
                 cost: 100,
+                closure: 'gold',
                 customize: true,
                 description: "Blau<h1>test</h1>",
                 active: true,
@@ -92,6 +95,7 @@ export const useProductStore = defineStore({
                 customize: true,
                 description: "Blau<h1>test</h1>",
                 active: true,
+                closure: 'silver',
                 dots: [
                     { image: "letterH.png", length: 0.1, cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
                     { image: "letterG.png", cost: 0.1, length: 0.1, sizeX: 0.1, sizeY: 0.1 },
@@ -114,6 +118,7 @@ export const useProductStore = defineStore({
                 customize: true,
                 description: "Blau<h1>test</h1>",
                 active: true,
+                closure: 'silver',
                 dots: [
                     { image: "letterH.png", length: 0.1, cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
                     { image: "letterG.png", cost: 0.1, length: 0.1, sizeX: 0.1, sizeY: 0.1 },
@@ -133,9 +138,10 @@ export const useProductStore = defineStore({
                 id: 4,
                 image: ["product2.webp"],
                 customize: false,
+                closure: 'silver',
                 dots: [],
                 active: true,
-                cost: 150,
+                cost: 170,
                 description: "Rot",
                 productCategories: ["Kategorie2", "Kategorie3"],
                 size: [

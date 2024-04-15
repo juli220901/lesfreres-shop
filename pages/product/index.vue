@@ -108,6 +108,7 @@ const goToWarenkorb = async (index) => {
         allDots: productStore.products[index].dots,
         description: productStore.products[index].name,
         customized: false,
+        closureType: productStore.products[index].closure,
         id: index,
         image: productStore.products[index].image
     });
