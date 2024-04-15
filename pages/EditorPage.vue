@@ -737,6 +737,7 @@ button {
 }
 
 .inputBtn {
+  text-align: center;
   border-top: 2px solid #000;
   border-left: 2px solid #000;
   border-bottom: 2px solid #000;
