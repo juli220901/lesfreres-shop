@@ -373,7 +373,7 @@ onMounted(() => {
                             breakdown: {
                                 item_total: { // Gesamtbetrag für alle Artikel ohne Versandkosten
                                     currency_code: "EUR",
-                                    value: (shoppingcartStore.totalCostNormal - shoppingcartStore.voucher.discount).toFixed(2)
+                                    value: (shoppingcartStore.totalCostNormal + 20)
                                 },
                                 shipping: { // Versandkosten hier hinzufügen
                                     currency_code: "EUR",
@@ -386,14 +386,16 @@ onMounted(() => {
                                 }
                             }
                         },
-                        items: shoppingcartStore.items.map((item, index) => ({
-                            name: item.description,
-                            unit_amount: {
-                                currency_code: "EUR",
-                                value: item.costItem.toFixed(2)
-                            },
-                            quantity: shoppingcartStore.itemCount[index]
-                        }))
+                        items: shoppingcartStore.items
+                            .filter(item => item.id !== 9999999999) // Filtern Sie die Items heraus, deren id 9999999999 ist
+                            .map((item, index) => ({ // Dann mappen Sie die verbleibenden Items zu der Struktur, die PayPal erwartet
+                                name: item.description,
+                                unit_amount: {
+                                    currency_code: "EUR",
+                                    value: item.costItem.toFixed(2)
+                                },
+                                quantity: shoppingcartStore.itemCount[index]
+                            }))
                     }]
                 });
             },
