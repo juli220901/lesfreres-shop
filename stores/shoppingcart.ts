@@ -90,12 +90,14 @@ export const useShoppingcartStore = defineStore({
       this.items = [];
       this.itemCount = [];
       this.calculateTotalCost();
+      this.discountAmount = 0;
       this.voucher = { code: '', sale: 0, active: false, salePercent: 0 };
     },
 
     calculateTotalCost() {
       this.totalCost = 0;
       this.totalCostNormal = 0;
+      this.discountAmount = 0;
       const sale = this.voucher?.sale ?? 0; // Standardwert 0, falls `sale` null oder undefined ist
 
       this.items.forEach((item, index) => {
@@ -105,7 +107,6 @@ export const useShoppingcartStore = defineStore({
         if (item.id === 9999999999) {
           // Verwenden von Math.abs() um sicherzustellen, dass der Betrag positiv ist
           this.discountAmount += Math.abs(item.costItem);
-          console.log(this.discountAmount);
         }
 
 
