@@ -15,6 +15,10 @@
                             shoppingcartStore.purchaseSale }} €</p>
 
                     </div>
+                    <p class="container" style="text-align: center;">Menge: {{
+                        shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].items[index].quantity
+                        }}</p>
+
                 </div>
 
                 <div class="containerOutside" style="display: flex;">
@@ -24,7 +28,7 @@
                     }} €</p>
                 </div>
 
-                <div class="containerOutsideGesamt" style="display: flex;">
+                <div class="containerOutsideGesamt" style="display: flex; text-align: center;">
                     <p class="container" style=" text-align: center;">Gesamtpreis: </p>
                     <p class="container">{{
                         shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.value
@@ -60,8 +64,8 @@ const goToStart = async () => {
 @import '~/style.scss';
 
 .container {
-    width: 140px;
-    padding-left: 10px;
+    width: 110px;
+    padding-left: 5px;
 }
 
 .containerOutside {
@@ -82,7 +86,7 @@ const goToStart = async () => {
     height: auto;
     justify-content: center;
     /* Horizontale Zentrierung */
-    width: 300px;
+    width: 340px;
     border: 2px solid black;
     padding: 10px;
     background-color: $primary-color;

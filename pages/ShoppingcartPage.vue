@@ -133,7 +133,6 @@
                 placeholder="Gutschein-Code eingeben" type="text" @keyup.space.prevent @keyup.enter="applyVoucher" />
         </div>
 
-        <button @click="test">sdsdasdasd</button>
 
     </div>
 </template>
@@ -160,17 +159,6 @@ const dropdownStates = ref({});
 const selectedCounts = ref([])
 const voucherCode = ref('');
 
-
-const test = async () => {
-
-
-
-    shoppingcartStore.items
-        .filter(item => item.id !== 9999999999) // Filtern Sie die Items heraus, deren id 9999999999 ist
-        .forEach((item, index) => { // Verwenden Sie forEach, um jedes Item zu loggen
-            console.log("price: " + item.costItem.toFixed(2));
-        });
-}
 
 
 
@@ -378,57 +366,65 @@ onMounted(() => {
     if (window.paypal && shoppingcartStore.totalCost != 0) {
         window.paypal.Buttons({
             createOrder(data, actions) {
+                let itemTotalCalculation = 0; // Variable zur Überprüfung der Gesamtsumme der Artikel
+
+                let itemsPayload = shoppingcartStore.items
+                    .filter(item => item.id !== 9999999999) // Filtern der nicht relevanten Items
+                    .map((item, index) => {
+                        const discountedPrice = item.costItem - (item.costItem * shoppingcartStore.voucher.sale);
+                        const totalForItem = discountedPrice * shoppingcartStore.itemCount[index];
+                        itemTotalCalculation += totalForItem; // Summiere die Einzelkosten
+
+                        // Loggen der Details jedes Artikels
+                        console.log(`Item ${index}: ${item.description}, Original Price: ${item.costItem.toFixed(2)}, Discounted Price: ${discountedPrice.toFixed(2)}, Quantity: ${shoppingcartStore.itemCount[index]}, Total for item: ${totalForItem.toFixed(2)}`);
+
+                        return {
+                            name: item.description,
+                            unit_amount: {
+                                currency_code: "EUR",
+                                value: discountedPrice.toFixed(2)
+                            },
+                            quantity: shoppingcartStore.itemCount[index]
+                        };
+                    });
+
+                let allCost = (shoppingcartStore.totalCost + shoppingcartStore.shippingCost).toFixed(2);
+                console.log(allCost)
+
                 return actions.order.create({
                     purchase_units: [{
                         amount: {
                             currency_code: "EUR",
-                            value: shoppingcartStore.fullCost.toFixed(2), // Gesamtwert einschließlich Versandkosten nach Abzug von Gutscheinen
+                            value: allCost, //gesamtkosten
                             breakdown: {
-                                item_total: { // Gesamtbetrag für alle Artikel ohne Versandkosten
+                                item_total: {
                                     currency_code: "EUR",
                                     value: (shoppingcartStore.totalCost + shoppingcartStore.discountAmount).toFixed(2)
                                 },
-                                shipping: { // Versandkosten hier hinzufügen
+                                shipping: {
                                     currency_code: "EUR",
                                     value: shoppingcartStore.shippingCost.toFixed(2)
                                 },
-                                // Hier könnten Sie auch Rabatte hinzufügen
                                 discount: {
                                     currency_code: "EUR",
-                                    value: shoppingcartStore.discountAmount
+                                    value: shoppingcartStore.discountAmount.toFixed(2)
                                 }
                             }
                         },
-                        items: shoppingcartStore.items
-                            .filter(item => item.id !== 9999999999) // Filtern Sie die Items heraus, deren id 9999999999 ist
-                            .map((item, index) => ({ // Dann mappen Sie die verbleibenden Items zu der Struktur, die PayPal erwartet
-                                name: item.description,
-                                unit_amount: {
-                                    currency_code: "EUR",
-                                    value: item.costItem.toFixed(2) // Preis des einzelnen Artikels ohne Versand
-                                },
-                                quantity: shoppingcartStore.itemCount[index] // Menge des Artikels
-                            }))
+                        items: itemsPayload
                     }]
                 });
             },
 
-
-
             onApprove: async (data, actions) => {
                 const details = await actions.order.capture();
                 saveOrder(details, shoppingcartStore.items, shoppingcartStore.voucher.sale);
-
-                //deaktiviere den Gutschein
-                deactivateVoucher(shoppingcartStore.voucher.code)
-
-                shoppingcartStore.items.forEach((item, index) => {
+                deactivateVoucher(shoppingcartStore.voucher.code);
+                shoppingcartStore.items.forEach((item) => {
                     if (item.id === 9999999999) {
-                        deactivateVoucher(item.closureType)
+                        deactivateVoucher(item.closureType);
                     }
                 });
-
-
                 shoppingcartStore.removeAllItems();
                 router.push('/PurchaseSuccesfullPage');
             },
@@ -438,11 +434,12 @@ onMounted(() => {
             },
             shipping: {
                 address: {
-                    country_code: 'DE' // Hier kannst du das Land für den Versand angeben, in diesem Fall Deutschland (DE)
+                    country_code: 'DE'
                 }
             },
         }).render('#paypal-button-container');
     }
+
 });
 </script>
 
