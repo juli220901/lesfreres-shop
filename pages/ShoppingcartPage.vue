@@ -6,7 +6,7 @@
         <div style="margin-top: 100px; margin-bottom: 150px;" v-if="shoppingcartStore.totalCost === 0">
             <p style="text-align: center;">Ihr warenkorb ist leer.</p>
         </div>
-
+        
 
         <div class="horizontal">
             <div style="width: 70%;">
@@ -378,11 +378,13 @@ onMounted(() => {
                         // Loggen der Details jedes Artikels
                         console.log(`Item ${index}: ${item.description}, Original Price: ${item.costItem.toFixed(2)}, Discounted Price: ${discountedPrice.toFixed(2)}, Quantity: ${shoppingcartStore.itemCount[index]}, Total for item: ${totalForItem.toFixed(2)}`);
 
+
                         return {
                             name: item.description,
                             unit_amount: {
                                 currency_code: "EUR",
                                 value: discountedPrice.toFixed(2)
+
                             },
                             quantity: shoppingcartStore.itemCount[index]
                         };
@@ -390,6 +392,7 @@ onMounted(() => {
 
                 let allCost = (shoppingcartStore.totalCost + shoppingcartStore.shippingCost).toFixed(2);
                 console.log(allCost)
+
 
                 return actions.order.create({
                     purchase_units: [{
@@ -400,7 +403,7 @@ onMounted(() => {
                                 item_total: {
                                     currency_code: "EUR",
                                     value: (shoppingcartStore.totalCost + shoppingcartStore.discountAmount).toFixed(2)
-                                },
+                   },
                                 shipping: {
                                     currency_code: "EUR",
                                     value: shoppingcartStore.shippingCost.toFixed(2)
@@ -425,6 +428,7 @@ onMounted(() => {
                         deactivateVoucher(item.closureType);
                     }
                 });
+
                 shoppingcartStore.removeAllItems();
                 router.push('/PurchaseSuccesfullPage');
             },
