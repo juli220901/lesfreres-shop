@@ -8,7 +8,8 @@
     </div>-->
 
     <div class="center">
-      <NuxtImg class="img" src="/images/startPage/logoBlue.jpg" alt="BeispielBild1" style="object-fit: contain;" />
+      <NuxtImg class="img" src="/images/startPage/logoBlueTransparent.png" alt="BeispielBild1"
+        style="object-fit: contain;" />
     </div>
 
     <!--<h1 class="yeseva-one-regular center">Les Freres</h1>-->

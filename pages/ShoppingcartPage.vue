@@ -3,10 +3,10 @@
         <title>Warenkorb</title>
         <h1 class="center">Warenkorb</h1>
         <!-- Iteration über die einzelnen Kosten der Items und somit über alle Items im Warenkorb -->
-        <div style="margin-top: 100px; margin-bottom: 150px;" v-if="shoppingcartStore.totalCost === 0">
+        <div style="margin-top: 100px; margin-bottom: 150px;" v-if="shoppingcartStore.items.length === 0">
             <p style="text-align: center;">Ihr warenkorb ist leer.</p>
         </div>
-        
+
 
         <div class="horizontal">
             <div style="width: 70%;">
@@ -92,31 +92,31 @@
                     </div>
 
 
-                    <div v-if="shoppingcartStore.voucher.sale != 0 && shoppingcartStore.totalCost != 0">
+                    <div v-if="shoppingcartStore.voucher.sale != 0">
                         <div class="horizontal linieTop">
                             <p style="width: 50%;">Rabatt</p>
                             <p style="width: 20%;">{{ shoppingcartStore.voucher.salePercent }}%</p>
-                            <p style="width: 20%;">-{{ shoppingcartStore.totalCostNormal.toFixed(2) -
-                                shoppingcartStore.totalCost.toFixed(2) }} €</p>
+                            <p style="width: 20%;">{{ (shoppingcartStore.allCostWithoutShipping -
+                                shoppingcartStore.allCostWithoutShippingSale).toFixed(2) }} €</p>
                         </div>
                         <div class="horizontal linieTopGrey">
                             <p style="width: 50%;">Gesamt</p>
                             <p style="width: 20%;"></p>
-                            <p style="width: 20%;">{{ shoppingcartStore.totalCost.toFixed(2) }}€</p>
+                            <p style="width: 20%;">{{ shoppingcartStore.allCost.toFixed(2) }}€</p>
                         </div>
                     </div>
 
                     <div v-else class="linieTop horizontal">
                         <p style="width: 50%;">Gesamt</p>
                         <p style="width: 20%;"></p>
-                        <p style="width: 20%;">{{ shoppingcartStore.fullCost.toFixed(2) }}€</p>
+                        <p style="width: 20%;">{{ shoppingcartStore.allCost.toFixed(2) }}€</p>
                     </div>
 
                     <div v-if="shoppingcartStore.shippingCost > 0">
                         <h3>Gratis versand ab 30€</h3>
                     </div>
 
-                    <div style="margin-top: 5%;" class="paymantBox" v-if="shoppingcartStore.totalCost != 0">
+                    <div style="margin-top: 5%;" class="paymantBox" v-if="shoppingcartStore.items.length != 0">
                         <div class="paymantBoxData">
                             <div id="paypal-button-container"></div>
                         </div>
@@ -133,7 +133,7 @@
                 placeholder="Gutschein-Code eingeben" type="text" @keyup.space.prevent @keyup.enter="applyVoucher" />
         </div>
 
-
+        <button @click="test">safsdadsas</button>
     </div>
 </template>
 
@@ -160,7 +160,9 @@ const selectedCounts = ref([])
 const voucherCode = ref('');
 
 
-
+const test = async () => {
+    console.log(shoppingcartStore.itemCount)
+}
 
 const addVoucherAmount = async (amount, id) => {
     // Stellen Sie sicher, dass die Menge für Gutscheine immer auf 1 gesetzt wird
@@ -289,7 +291,6 @@ const updateCount = async (count, index) => {
 
     shoppingcartStore.calculateTotalCost()
 
-    console.log(shoppingcartStore.totalCost)
 };
 
 const saveOrder = async (paypalDetails, items, sale) => {
@@ -363,47 +364,43 @@ onMounted(() => {
     });
 
 
-    if (window.paypal && shoppingcartStore.totalCost != 0) {
+    if (window.paypal && shoppingcartStore.items.length != 0) {
         window.paypal.Buttons({
             createOrder(data, actions) {
-                let itemTotalCalculation = 0; // Variable zur Überprüfung der Gesamtsumme der Artikel
-
                 let itemsPayload = shoppingcartStore.items
-                    .filter(item => item.id !== 9999999999) // Filtern der nicht relevanten Items
+                    .filter(item => item.id !== 9999999999) // Filter out non-relevant items
                     .map((item, index) => {
                         const discountedPrice = item.costItem - (item.costItem * shoppingcartStore.voucher.sale);
-                        const totalForItem = discountedPrice * shoppingcartStore.itemCount[index];
-                        itemTotalCalculation += totalForItem; // Summiere die Einzelkosten
-
-                        // Loggen der Details jedes Artikels
-                        console.log(`Item ${index}: ${item.description}, Original Price: ${item.costItem.toFixed(2)}, Discounted Price: ${discountedPrice.toFixed(2)}, Quantity: ${shoppingcartStore.itemCount[index]}, Total for item: ${totalForItem.toFixed(2)}`);
-
+                        console.log(`Item ${index}: ${item.description}, Price after discount: ${discountedPrice.toFixed(2)}, Quantity: ${shoppingcartStore.itemCount[index]}`);
 
                         return {
                             name: item.description,
                             unit_amount: {
                                 currency_code: "EUR",
                                 value: discountedPrice.toFixed(2)
-
                             },
                             quantity: shoppingcartStore.itemCount[index]
                         };
                     });
 
-                let allCost = (shoppingcartStore.totalCost + shoppingcartStore.shippingCost).toFixed(2);
-                console.log(allCost)
+                // Calculate the sum of all item totals
+                const calculatedItemTotal = itemsPayload.reduce((total, item) => {
+                    return total + (item.unit_amount.value * item.quantity);
+                }, 0);
 
+                console.log(`Calculated Item Total: ${calculatedItemTotal.toFixed(2)}`);
+                console.log(`Recorded Item Total from Store: ${(shoppingcartStore.allCost + shoppingcartStore.discountAmount).toFixed(2)}`);
 
                 return actions.order.create({
                     purchase_units: [{
                         amount: {
                             currency_code: "EUR",
-                            value: allCost, //gesamtkosten
+                            value: shoppingcartStore.allCost.toFixed(2), // Total cost including discounts and shipping
                             breakdown: {
                                 item_total: {
                                     currency_code: "EUR",
-                                    value: (shoppingcartStore.totalCost + shoppingcartStore.discountAmount).toFixed(2)
-                   },
+                                    value: calculatedItemTotal.toFixed(2) // Use the calculated total instead of the potentially incorrect stored value
+                                },
                                 shipping: {
                                     currency_code: "EUR",
                                     value: shoppingcartStore.shippingCost.toFixed(2)
@@ -443,6 +440,7 @@ onMounted(() => {
             },
         }).render('#paypal-button-container');
     }
+
 
 });
 </script>
