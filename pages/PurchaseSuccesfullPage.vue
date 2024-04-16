@@ -15,8 +15,9 @@
                             shoppingcartStore.purchaseSale }} €</p>
 
                     </div>
-                    <p class="container" style="text-align: center;">Menge: {{
-                        shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].items[index].quantity
+                    <p v-if="shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].items[index]"
+                        class="container" style="text-align: center;">Menge: {{
+                            shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].items[index].quantity
                         }}</p>
 
                 </div>

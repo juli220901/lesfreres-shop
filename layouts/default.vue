@@ -78,7 +78,7 @@
             <span style="margin-left: 10px; text-decoration: none;">
               <p>
                 {{
-                  shoppingcartStore.totalCost.toFixed(2)
+                  shoppingcartStore.allCostWithoutShipping.toFixed(2)
                 }}€
               </p>
             </span>
