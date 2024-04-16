@@ -192,6 +192,7 @@ const goToProduct = async (index) => {
 }
 
 .containerProduct {
+    width: 100%;
     margin: 0px;
     display: flex;
     flex-wrap: wrap;
