@@ -297,48 +297,55 @@ onMounted(() => {
         dropdownStates.value[index] = false; // Initialisiere alle Dropdowns als geschlossen
         //selectedCounts.value[index] = 1; // Initialisiere alle Counts mit 1
     });
-
     if (window.paypal && shoppingcartStore.totalCost != 0) {
         window.paypal.Buttons({
             createOrder: (data, actions) => {
+                let itemTotal = 0;
+                let itemsPayload = shoppingcartStore.items
+                    .filter(item => item.id !== 9999999999) // Gutscheine oder spezielle Artikel ausfiltern
+                    .map((item, index) => {
+                        const totalForItem = (item.costItem - (item.costItem * shoppingcartStore.voucher.sale)) * shoppingcartStore.itemCount[index];
+                        itemTotal += totalForItem; // Summiere die Einzelkosten
+                        console.log(`Item ${index}: ${item.description}, Unit Amount: ${item.costItem.toFixed(2)}, Quantity: ${shoppingcartStore.itemCount[index]}, Total: ${totalForItem.toFixed(2)}`);
+                        return {
+                            name: item.description,
+                            unit_amount: {
+                                currency_code: "EUR",
+                                value: (item.costItem - (item.costItem * shoppingcartStore.voucher.sale)).toFixed(2)
+                            },
+                            quantity: shoppingcartStore.itemCount[index]
+                        };
+                    });
+
+                console.log("Calculated Item Total from items: ", itemTotal.toFixed(2));
+                console.log("Item Total from store (should match): ", shoppingcartStore.totalCost.toFixed(2));
+                console.log("Shipping Cost: ", shoppingcartStore.shippingCost.toFixed(2));
+
                 return actions.order.create({
                     purchase_units: [{
                         amount: {
                             currency_code: "EUR",
-                            value: (shoppingcartStore.fullCost.toFixed(2)), // Gesamtwert einschließlich Versandkosten
+                            value: (itemTotal + shoppingcartStore.shippingCost).toFixed(2), // Gesamtkosten inklusive Versand
                             breakdown: {
-                                item_total: { // Gesamtbetrag für alle Artikel ohne Versandkosten
+                                item_total: {
                                     currency_code: "EUR",
-                                    value: shoppingcartStore.totalCost.toFixed(2)
+                                    value: itemTotal.toFixed(2)
                                 },
-                                shipping: { // Versandkosten hier hinzufügen
+                                shipping: {
                                     currency_code: "EUR",
                                     value: shoppingcartStore.shippingCost.toFixed(2)
                                 }
-                                // Du kannst hier auch weitere Kosten wie Steuern oder Rabatte hinzufügen, wenn nötig
                             }
                         },
-                        items: shoppingcartStore.items.map((item, index) => ({
-                            name: item.description, // Name des Artikels
-                            unit_amount: {
-                                currency_code: "EUR",
-                                value: item.costItem.toFixed(2) // Preis des einzelnen Artikels ohne Versand
-                            },
-                            quantity: shoppingcartStore.itemCount[index] // Menge des Artikels
-                        }))
+                        items: itemsPayload
                     }]
                 });
             },
-
-
             onApprove: async (data, actions) => {
                 const details = await actions.order.capture();
                 saveOrder(details, shoppingcartStore.items, shoppingcartStore.voucher.sale);
 
-                //deaktiviere den Gutschein
-                deactivateVoucher(shoppingcartStore.voucher.code)
-
-
+                deactivateVoucher(shoppingcartStore.voucher.code);
                 shoppingcartStore.removeAllItems();
                 router.push('/PurchaseSuccesfullPage');
             },
@@ -348,11 +355,12 @@ onMounted(() => {
             },
             shipping: {
                 address: {
-                    country_code: 'DE' // Hier kannst du das Land für den Versand angeben, in diesem Fall Deutschland (DE)
+                    country_code: 'DE'
                 }
             },
         }).render('#paypal-button-container');
     }
+
 });
 </script>
 
