@@ -10,7 +10,7 @@
             <button class="dropdown-button" @click="toggleDropdown2">
               Perlen pro Klick: {{ dotAmount }}
             </button>
-            <div class="dropdown-content" v-if="dropdownOpen2">
+            <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen2">
               <p @click="updateDotAmount(1)">1</p>
               <p @click="updateDotAmount(2)">2</p>
               <p @click="updateDotAmount(3)">3</p>
@@ -42,7 +42,7 @@
             <button class="dropdown-button" @click="toggleDropdown1">
               Länge: {{ selectedMaxLength }}cm
             </button>
-            <div class="dropdown-content" v-if="dropdownOpen1">
+            <div style="z-index: 10" class="dropdown-content" v-if="dropdownOpen1">
               <p @click="updateLength(10)">10cm</p>
               <p @click="updateLength(12)">12cm</p>
               <p @click="updateLength(14)">14cm</p>
@@ -57,7 +57,7 @@
 
     </div>
 
-    <div style="min-height: 120px; width: 100%; margin-bottom: 15px;" class="frame" id="scrollBox">
+    <div style="min-height: 120px; width: 100%; margin-bottom: 15px;" class="frame sticky" id="scrollBox">
 
 
       <div class="dot-container">
@@ -1077,5 +1077,12 @@ select {
   align-items: center;
   width: 100%;
   margin-top: 25px;
+}
+
+.sticky {
+  position: sticky;
+  z-index: 1;
+  /* Stellt sicher, dass der Header über anderen Elementen liegt */
+  top: 40px;
 }
 </style>
