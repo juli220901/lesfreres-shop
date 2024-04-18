@@ -57,7 +57,7 @@
 
     </div>
 
-    <div style="min-height: 80px; width: 100%; margin-bottom: 15px;" class="frame" id="scrollBox">
+    <div style="min-height: 120px; width: 100%; margin-bottom: 15px;" class="frame" id="scrollBox">
 
 
       <div class="dot-container">
@@ -66,7 +66,7 @@
           <div style="display: flex; justify-content: space-around;">
             <div v-show="index === saveSpaceIndex" style="width: 10px;"></div>
             <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-              :style="{ width: `${zoom * (20 + (dot.sizeX * 100))}px`, height: `${zoom * (20 + (dot.sizeY * 100))}px` }" />
+              :style="{ width: `${zoom * (15 + (dot.sizeX * 100))}px`, height: `${zoom * (15 + (dot.sizeY * 100))}px` }" />
             <!-- pixel * faktor-->
           </div>
         </div>
@@ -683,6 +683,8 @@ button {
 }
 
 
+
+
 .centerObject {
   display: flex;
   justify-content: center;
@@ -776,6 +778,8 @@ button {
 .closureContainer p {
   margin-bottom: 0px;
 }
+
+
 
 .closureContainer {
   padding: 5px;
