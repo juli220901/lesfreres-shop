@@ -66,7 +66,7 @@
           <div style="display: flex; justify-content: space-around;">
             <div v-show="index === saveSpaceIndex" style="width: 10px;"></div>
             <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-              :style="{ width: `${20 + (zoom * dot.sizeX * 100)}px`, height: `${20 + (zoom * dot.sizeY * 100)}px` }" />
+              :style="{ width: `${zoom * (20 + (dot.sizeX * 100))}px`, height: `${zoom * (20 + (dot.sizeY * 100))}px` }" />
             <!-- pixel * faktor-->
           </div>
         </div>
@@ -106,10 +106,10 @@
           <div v-for="(dot, index) in AllPerlen" :key="dot.id" @click="addDot(dot)">
             <div v-if="dot.categories.includes(activeCategorie)" class="perlenContainer">
               <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                :style="{ width: `${60 + (dot.sizeX * 100)}px`, height: `${60 + (dot.sizeY * 100)}px` }" />
+                style="width:80px; height: 80px" />
 
               <div style="display: flex; justify-content: space-between;">
-                <p v-if="dot.cost != 0" style="margin-top: 0px; flex: 1; text-align: left;">{{
+                <p v-if="dot.cost != 0" style="margin-top: 0px; flex: 1; text-align: left; white-space: nowrap;">{{
                   dot.cost }} €</p>
                 <p v-if="dot.cost === 0" style="margin-top: 0px; flex: 1; text-align: left;"></p>
                 <p v-if="dot.cost != 0" style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
@@ -121,30 +121,30 @@
 
 
 
-          <div v-if="'Gruppen' === activeCategorie" class="perlen-button">
+          <div v-if="'Gruppen' === activeCategorie" class="perlen-button" style="padding-top: 40px;">
             <div v-for="(gruppe, gruppenName) in gruppenObjekt " :key="gruppenName">
               <div v-for="(detail, index) in gruppe.details" :key="index" class="perlenContainer"
                 @click="addDotRandom(gruppe.dotGroup)">
                 <img :alt="`perlenCat${detail.name}`" :src="`/images/perlen/${detail.image}`" alt="Mein Bild"
-                  style="width: 70px; height: 70px;" />
+                  style="width: 100px; height: 100px;" />
                 <p style="margin-top: 0px;">{{ gruppenName }}</p>
               </div>
             </div>
           </div>
 
-          <div v-if="closure === activeCategorie" class="perlen-button">
+          <div v-if="closure === activeCategorie" class="perlen-button" style="padding-top: 40px;">
             <div :class="{
               'activeClosure': dotsStore.closureType === 'gold',
               'closureContainer': true
             }" @click="changeClosure('gold')">
-              <img :alt="goldClosure" src="/images/perlen/b.png" alt="Mein Bild" style="width: 35px; height: 35px;" />
+              <img :alt="goldClosure" src="/images/perlen/b.png" alt="Mein Bild" style="width: 100px; height: 100px;" />
               <p style="margin-top: 0px;">Gold</p>
             </div>
             <div :class="{
               'activeClosure': dotsStore.closureType === 'silver',
               'closureContainer': true
             }" @click="changeClosure('silver')"> <img :alt="silberClosure" src="/images/perlen/b.png" alt="Mein Bild"
-                style="width: 35px; height: 35px;" />
+                style="width: 100px; height: 100px;" />
               <p style="margin-top: 0px;">Silber</p>
             </div>
           </div>
