@@ -111,6 +111,14 @@
           </div>
         </div>
 
+        <div style="justify-content: center;">
+          <div :class="{ 'cat-container-bold': all === activeCategorie, 'cat-container': true }">
+            <div @click="toggleBoom(all)">
+              <button :class="{ 'bold': all === activeCategorie, 'all': true }">{{ all }}</button>
+            </div>
+          </div>
+        </div>
+
         <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
           <div :class="{ 'cat-container-bold': cat === activeCategorie, 'cat-container': true }">
             <div @click="toggleBoom(cat)">
@@ -120,6 +128,8 @@
         </div>
 
       </div>
+
+
 
 
       <div class="perlen-button-container" v-if="category">
@@ -140,8 +150,6 @@
 
             </div>
           </div>
-
-
 
           <div v-if="'Gruppen' === activeCategorie" class="perlen-button" style="padding-top: 40px;">
             <div v-for="(gruppe, gruppenName) in gruppenObjekt " :key="gruppenName">
@@ -168,6 +176,23 @@
             }" @click="changeClosure('silver')"> <img :alt="silberClosure" src="/images/perlen/b.png" alt="Mein Bild"
                 style="width: 100px; height: 100px;" />
               <p style="margin-top: 0px;">Silber</p>
+            </div>
+          </div>
+
+
+          <div v-if="all === activeCategorie" v-for="(dot, index) in AllPerlen" :key="dot.id" @click="addDot(dot)">
+            <div class="perlenContainer">
+              <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
+                style="width:80px; height: 80px" />
+
+              <div style="display: flex; justify-content: space-between;">
+                <p v-if="dot.cost != 0" style="margin-top: 0px; flex: 1; text-align: left; white-space: nowrap;">{{
+                  dot.cost }} €</p>
+                <p v-if="dot.cost === 0" style="margin-top: 0px; flex: 1; text-align: left;"></p>
+                <p v-if="dot.cost != 0" style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
+                <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{ dot.length }}cm</p>
+              </div>
+
             </div>
           </div>
 
@@ -215,6 +240,7 @@ const dataStore = useData();
 const dotsStore = useDotsStore();
 
 const closure = ref("Zumacher");
+const all = ref("Alle");
 const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
 const saveName = ref("");
 const clickTimeout = ref(null);
@@ -847,6 +873,18 @@ button {
 }
 
 .cat {
+  background-color: $primary-color-2;
+  border: none;
+  margin: 5px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  font-size: large;
+  color: black;
+
+}
+
+.all {
   background-color: $primary-color-2;
   border: none;
   margin: 5px;
