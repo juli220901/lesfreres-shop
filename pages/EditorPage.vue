@@ -74,9 +74,31 @@
     </div>
     <div>
     </div>
+
+    <div style="width: 100%; display: flex; justify-content: center;">
+      <table style="width: 90%; border-collapse: collapse; text-align: center;">
+        <tr>
+          <td style="padding: 10px;">
+            <h3 v-if="dataLoaded">Preis: {{ cost.toFixed(2) }}€</h3>
+            <h3 v-else>Preis: 0.00€</h3>
+          </td>
+          <td style="padding: 10px;">
+            <h3 v-if="dataLoaded">Länge: {{ length.toFixed(2) }}cm</h3>
+            <h3 v-else>Länge: 0cm</h3>
+          </td>
+          <td>
+            <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal" :disabled="!isValidSaveName">
+              <input :maxlength="15" class="inputOnly inputBtn" placeholder="Name der Kette" v-model="saveName" />
+              <button class="buttonInput" type="submit">speichern</button>
+            </form>
+          </td>
+          <td> <button @click="addAllDotsToCart(dots)">In den Warenkorb</button>
+          </td>
+        </tr>
+      </table>
+    </div>
+
     <div class="categories-container">
-
-
 
       <div class="categories-buttons-container">
 
@@ -164,32 +186,7 @@
 
     </div>
 
-    <div style="width: 100%; display: flex; justify-content: center;">
-      <table style="width: 40%; border-collapse: collapse; text-align: center;">
-        <tr>
-          <td style="padding: 10px;">
-            <h3 v-if="dataLoaded">Preis: {{ cost.toFixed(2) }}€</h3>
-            <h3 v-else>Preis: 0.00€</h3>
-          </td>
-          <td style="padding: 10px;">
-            <h3 v-if="dataLoaded">Länge: {{ length.toFixed(2) }}cm</h3>
-            <h3 v-else>Länge: 0cm</h3>
-          </td>
-        </tr>
-      </table>
-    </div>
 
-    <div class="centerObject">
-
-      <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal" :disabled="!isValidSaveName">
-        <input :maxlength="15" class="inputOnly inputBtn" placeholder="Name der Kette" v-model="saveName" />
-        <button class="buttonInput" type="submit">speichern</button>
-      </form>
-    </div>
-
-    <div style="text-align: center; margin-top: 15px;">
-      <button @click="addAllDotsToCart(dots)">In den Warenkorb</button>
-    </div>
 
 
     <div style="height: 48px; width:100%;">
