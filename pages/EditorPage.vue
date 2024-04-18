@@ -106,7 +106,7 @@
           <div v-for="(dot, index) in AllPerlen" :key="dot.id" @click="addDot(dot)">
             <div v-if="dot.categories.includes(activeCategorie)" class="perlenContainer">
               <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                :style="{ width: `${30 + (dot.sizeX * 100)}px`, height: `${30 + (dot.sizeY * 100)}px` }" />
+                :style="{ width: `${60 + (dot.sizeX * 100)}px`, height: `${60 + (dot.sizeY * 100)}px` }" />
 
               <div style="display: flex; justify-content: space-between;">
                 <p v-if="dot.cost != 0" style="margin-top: 0px; flex: 1; text-align: left;">{{
@@ -126,7 +126,7 @@
               <div v-for="(detail, index) in gruppe.details" :key="index" class="perlenContainer"
                 @click="addDotRandom(gruppe.dotGroup)">
                 <img :alt="`perlenCat${detail.name}`" :src="`/images/perlen/${detail.image}`" alt="Mein Bild"
-                  style="width: 35px; height: 35px;" />
+                  style="width: 70px; height: 70px;" />
                 <p style="margin-top: 0px;">{{ gruppenName }}</p>
               </div>
             </div>
@@ -706,7 +706,7 @@ button {
   width: 20%;
   margin: 8px;
   min-height: 215px;
-  justify-content: center;
+  //justify-content: center;
 
 }
 
