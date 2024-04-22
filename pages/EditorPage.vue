@@ -64,7 +64,7 @@
         <div v-for="(dot, index) in dots" :key="index" @dblclick="handleDoubleClick(index, dot)"
           @click="handleClick(index)">
           <div style="display: flex; justify-content: space-around;">
-            <div v-show="index === saveSpaceIndex" style="width: 10px;"></div>
+            <div v-show="index === saveSpaceIndex" style="width: 20px;"></div>
             <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
               :style="{ width: `${zoom * (15 + (dot.sizeX * 100))}px`, height: `${zoom * (15 + (dot.sizeY * 100))}px` }" />
             <!-- pixel * faktor-->
@@ -130,13 +130,13 @@
       </div>
 
 
-
-
       <div class="perlen-button-container" v-if="category">
         <div class="perlen-button-row">
 
           <div v-for="(dot, index) in AllPerlen" :key="dot.id" @click="addDot(dot)">
-            <div v-if="dot.categories.includes(activeCategorie)" class="perlenContainer">
+            <div
+              v-if="dot.categories.includes(activeCategorie) && activeCategorie != 'Farbig' && activeCategorie != 'Farbig Shiny'"
+              class="perlenContainer padding5px">
               <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                 style="width:80px; height: 80px" />
 
@@ -146,6 +146,31 @@
                 <p v-if="dot.cost === 0" style="margin-top: 0px; flex: 1; text-align: left;"></p>
                 <p v-if="dot.cost != 0" style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                 <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{ dot.length }}cm</p>
+              </div>
+
+            </div>
+          </div>
+
+
+
+          <div v-for="(dot, index) in AllPerlen" :key="dot.id" @click="addDot(dot)">
+            <div
+              v-if="dot.categories.includes(activeCategorie) && (activeCategorie === 'Farbig' || activeCategorie === 'Farbig Shiny')"
+              class="perlenContainer">
+              <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`" alt="Mein Bild"
+                style="width:80px; height: 80px" />
+
+              <p style="font-size: 18px; margin-top: 3px; display: flex; justify-content: space-between;">{{ dot.image
+                }}</p>
+
+
+              <div style="display: flex; justify-content: space-between;">
+                <p v-if="dot.cost != 0" style="margin-top: 0px; flex: 1; text-align: left; white-space: nowrap;">{{
+                  dot.cost }} €</p>
+                <p v-if="dot.cost === 0" style="margin-top: 0px; flex: 1; text-align: left;"></p>
+                <p v-if="dot.cost != 0" style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
+                <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{ dot.length }}cm</p>
+
               </div>
 
             </div>
@@ -206,6 +231,9 @@
         <p style="font-weight: bold;">2. Wähle Perlen aus und nutze die Hilfen wie z.B. das setzen mehrere Perlen auf
           einmal.</p>
         <p style="font-weight: bold;">3. Nutze Gruppen um zufällig, ähnliche Perlen einer Gruppe zu setzen.</p>
+        <p style="font-weight: bold;">4. Klicke auf eine gesetzte Perle um links daneben eine weitere Perle einzufügen.
+        </p>
+
 
       </div>
 
@@ -823,29 +851,13 @@ button {
   /* Damit Padding und Border nicht zur Gesamtbreite hinzugefügt werden */
 }
 
-.perlenContainer {
+.padding5px {
   padding: 5px;
-  padding-left: 10px;
-  padding-right: 10px;
-  margin-right: 5px;
-  margin-left: 5px;
-  background-color: $primary-color;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  border: 1px solid black;
-  border-radius: 4px;
-  flex-direction: column;
-  margin-top: 10px;
-  box-sizing: border-box;
-  /* Damit Padding und Border nicht zur Gesamtbreite hinzugefügt werden */
 }
 
+
 .perlenContainer {
-  padding: 5px;
-  padding-left: 10px;
-  padding-right: 10px;
+
   margin-right: 5px;
   margin-left: 5px;
   background-color: $primary-color;

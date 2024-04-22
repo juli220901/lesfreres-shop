@@ -1509,21 +1509,6 @@ export const perlenData = [
   {
     "length": 0.1,
     "special": "",
-    "name": "l6",
-    "image": "l6.png",
-    "cost": 0.0,
-    "sizeX": 0.1,
-    "sizeY": 0.1,
-    "color": "shiny",
-    "gruppe": [],
-    "order": 124,
-    "categories": [
-      "Farbig Shiny"
-    ]
-  },
-  {
-    "length": 0.1,
-    "special": "",
     "name": "l7",
     "image": "l7.png",
     "cost": 0.0,
