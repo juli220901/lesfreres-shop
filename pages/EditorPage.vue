@@ -158,9 +158,9 @@
               v-if="dot.categories.includes(activeCategorie) && (activeCategorie === 'Farbig' || activeCategorie === 'Farbig Shiny')"
               class="perlenContainer">
               <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`" alt="Mein Bild"
-                style="width:80px; height: 80px" />
+                style="width:110px; height: 110px" />
 
-              <p style="font-size: 18px; margin-top: 3px; display: flex; justify-content: space-between;">{{ dot.image
+              <p style="font-size: 18px; margin-top: 3px; display: flex; justify-content: space-between;">{{ dot.special
                 }}</p>
 
 
@@ -206,7 +206,7 @@
 
 
           <div v-if="all === activeCategorie" v-for="(dot, index) in AllPerlen" :key="dot.id" @click="addDot(dot)">
-            <div class="perlenContainer">
+            <div class="perlenContainer padding5px">
               <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                 style="width:80px; height: 80px" />
 
@@ -294,14 +294,14 @@ const activeCategorie = ref(null)
 const gruppenObjekt = dataStore.gruppen;
 const dotContainerRef = ref(null);
 const deletePressed = ref(false)
-const zoom = ref(1)
+const zoom = ref(0.4)
 
 const zoomIn = () => {
-  zoom.value = zoom.value + 0.2;
+  zoom.value = zoom.value + 0.1;
 }
 
 const zoomOut = () => {
-  zoom.value = zoom.value - 0.2;
+  zoom.value = zoom.value - 0.1;
 }
 
 const zoomBack = () => {
