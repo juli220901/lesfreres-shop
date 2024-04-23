@@ -41,9 +41,9 @@ export const useProductStore = defineStore({
         // Direktes Einbetten der Produkt-Daten in den State
         products: [
             {
-                name: "Beispielprodukt 1",
+                name: "1",
                 id: 6,
-                image: ["shirt.png", "product3.webp", "product2.webp"],
+                image: ["1.png", "product3.webp", "product2.webp"],
                 cost: 100,
                 closure: 'silver',
                 customize: true,
@@ -65,9 +65,9 @@ export const useProductStore = defineStore({
                 ],
             },
             {
-                name: "Beispielprodukt 212",
+                name: "2 212",
                 id: 1,
-                image: ["product2.webp"],
+                image: ["2.png"],
                 cost: 100,
                 closure: 'gold',
                 customize: true,
