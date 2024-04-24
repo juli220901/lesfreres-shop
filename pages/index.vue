@@ -92,7 +92,7 @@ import { useProductStore } from '~/stores/product';
 const productStore = useProductStore();
 
 const router = useRouter();
-const product1 = ref(0);
+const product1 = ref(7);
 const product2 = ref(1);
 const product3 = ref(2);
 
