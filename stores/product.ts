@@ -37,11 +37,11 @@ type Product = {
 export const useProductStore = defineStore({
     id: 'productStore',
     state: () => ({
-        activeProductCategories: ["StarChain"] as string[],
+        activeProductCategories: ["StarChain", "SmileyChain"] as string[],
         // Direktes Einbetten der Produkt-Daten in den State
         products: [
             {
-                name: "StarChain Blau",
+                name: "Star Kette Blau",
                 id: 1,
                 image: ["BlueStarChain.png"],
                 cost: 24.99,
@@ -61,7 +61,7 @@ export const useProductStore = defineStore({
                 ],
             },
             {
-                name: "StarChain Grün",
+                name: "Star Kette Grün",
                 id: 2,
                 image: ["GreenStarChain.png"],
                 cost: 24.99,
@@ -81,7 +81,7 @@ export const useProductStore = defineStore({
                 ],
             },
             {
-                name: "StarChain Pink",
+                name: "Star Kette Pink",
                 id: 3,
                 image: ["PinkStarChain.png"],
                 cost: 24.99,
@@ -101,7 +101,7 @@ export const useProductStore = defineStore({
                 ],
             },
             {
-                name: "StarChain Rot",
+                name: "Star Kette Rot",
                 id: 4,
                 image: ["RedStarChain.png"],
                 cost: 24.99,
@@ -121,7 +121,7 @@ export const useProductStore = defineStore({
                 ],
             },
             {
-                name: "StarChain Gelb",
+                name: "Star Kette Gelb",
                 id: 5,
                 image: ["YellowStarChain.png"],
                 cost: 24.99,
@@ -133,6 +133,106 @@ export const useProductStore = defineStore({
 
                 ],
                 productCategories: ["StarChain"],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 22, active: true },
+                    { value: 14, active: false }
+                ],
+            },
+            {
+                name: "Smiley Kette Gelb",
+                id: 6,
+                image: ["YellowSmileChain.png"],
+                cost: 24.99,
+                closure: 'silver',
+                customize: false,
+                description: "Gelbes Armband aus der <h1>Smiley Edition</h1>",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["SmileyChain"],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 22, active: true },
+                    { value: 14, active: false }
+                ],
+            },
+            {
+                name: "Smiley Kette Grüm",
+                id: 7,
+                image: ["GreenSmileChain.png"],
+                cost: 24.99,
+                closure: 'silver',
+                customize: false,
+                description: "Grünes Armband aus der <h1>Smiley Edition</h1>",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["SmileyChain"],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 22, active: true },
+                    { value: 14, active: false }
+                ],
+            },
+            {
+                name: "Smiley Kette Pink",
+                id: 8,
+                image: ["PinkSmileChain.png"],
+                cost: 24.99,
+                closure: 'silver',
+                customize: false,
+                description: "Pinke Armband aus der <h1>Smiley Edition</h1>",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["SmileyChain"],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 22, active: true },
+                    { value: 14, active: false }
+                ],
+            },
+            {
+                name: "Smiley Kette Schwarz",
+                id: 9,
+                image: ["BlackSmileChain.png"],
+                cost: 24.99,
+                closure: 'silver',
+                customize: false,
+                description: "Schwarze Armband aus der <h1>Smiley Edition</h1>",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["SmileyChain"],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 22, active: true },
+                    { value: 14, active: false }
+                ],
+            },
+            {
+                name: "Smiley Kette Blau",
+                id: 10,
+                image: ["BlueSmileChain.png"],
+                cost: 24.99,
+                closure: 'silver',
+                customize: false,
+                description: "Blaues Armband aus der <h1>Smiley Edition</h1>",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["SmileyChain"],
                 size: [
                     { value: 10, active: true },
                     { value: 12, active: true },
