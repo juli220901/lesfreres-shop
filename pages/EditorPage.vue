@@ -307,7 +307,7 @@ const zoomOut = () => {
 }
 
 const zoomBack = () => {
-  zoom.value = 1;
+  zoom.value = 0.4;
 }
 
 

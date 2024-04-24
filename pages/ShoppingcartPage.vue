@@ -58,7 +58,7 @@
                     <div v-if="item.customized" class="image-container" style="height: 100px;">
                         <img v-for=" (dot, dotIndex) in item.allDots" :key="dotIndex"
                             :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                            :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+                            :style="{ width: `${(dot.sizeX * 80)}px`, height: `${(dot.sizeY * 80)}px` }" />
                     </div>
                     <div v-else class="imageContainer" style="padding: 5px;">
                         <NuxtImg @click="goToProduct(item.id)" class="borderBlack"
