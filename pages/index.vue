@@ -35,7 +35,7 @@
         <div style="justify-content: center;height: 380px; margin: 0px;">
           <NuxtImg style="object-fit: contain; min-height: 380px;" class="img"
             :src="`/images/produkte/${productStore.products[product1].image[0]}`" :placeholder="[350, 380]"
-            alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
+            alt="BeispielBild1" width="350" height="380" sizes="(max-width: 1000px) 100vw, 600px" />
         </div>
 
         <h1>{{ productStore.products[product1].name }}</h1>

@@ -37,26 +37,22 @@ type Product = {
 export const useProductStore = defineStore({
     id: 'productStore',
     state: () => ({
-        activeProductCategories: ["Kategorie1", "Kategorie2"] as string[],
+        activeProductCategories: ["StarChain"] as string[],
         // Direktes Einbetten der Produkt-Daten in den State
         products: [
             {
-                name: "1",
-                id: 6,
-                image: ["1.png", "product3.webp", "product2.webp"],
-                cost: 100,
+                name: "StarChain Blau",
+                id: 1,
+                image: ["BlueStarChain.png"],
+                cost: 24.99,
                 closure: 'silver',
-                customize: true,
-                description: "Blau<h1>test</h1>",
+                customize: false,
+                description: "Blaues Armband aus der <h1>Star Edition</h1>",
                 active: true,
                 dots: [
-                    { image: "letterH.png", length: 0.1, cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
-                    { image: "letterG.png", cost: 0.1, length: 0.1, sizeX: 0.1, sizeY: 0.1 },
-                    { length: 0.1, image: "letterG.png", cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
-                    { length: 0.1, cost: 0.1, image: "letterG.png", sizeX: 0.1, sizeY: 0.1 },
-                    { cost: 0.1, image: "letterG.png", length: 0.1, sizeX: 0.1, sizeY: 0.1 }
+
                 ],
-                productCategories: ["Kategorie1", "Kategorie2"],
+                productCategories: ["StarChain"],
                 size: [
                     { value: 10, active: true },
                     { value: 12, active: true },
@@ -65,92 +61,86 @@ export const useProductStore = defineStore({
                 ],
             },
             {
-                name: "2 212",
-                id: 1,
-                image: ["2.png"],
-                cost: 100,
-                closure: 'gold',
-                customize: true,
-                description: "Blau<h1>test</h1>",
-                active: true,
-                dots: [
-                    { image: "letterH.png", length: 0.1, cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
-                    { image: "letterG.png", cost: 0.1, length: 0.1, sizeX: 0.1, sizeY: 0.1 },
-                    { length: 0.1, image: "letterG.png", cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
-                    { length: 0.1, cost: 0.1, image: "letterG.png", sizeX: 0.1, sizeY: 0.1 },
-                    { cost: 0.1, image: "letterG.png", length: 0.1, sizeX: 0.1, sizeY: 0.1 }
-                ],
-                productCategories: ["Kategorie2"],
-                size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 14, active: false }
-                ],
-            },
-            {
-                name: "Beispielprodukt 2",
+                name: "StarChain Grün",
                 id: 2,
-                image: ["product2.webp"],
-                cost: 100,
-                customize: true,
-                description: "Blau<h1>test</h1>",
-                active: true,
+                image: ["GreenStarChain.png"],
+                cost: 24.99,
                 closure: 'silver',
-                dots: [
-                    { image: "letterH.png", length: 0.1, cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
-                    { image: "letterG.png", cost: 0.1, length: 0.1, sizeX: 0.1, sizeY: 0.1 },
-                    { length: 0.1, image: "letterG.png", cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
-                    { length: 0.1, cost: 0.1, image: "letterG.png", sizeX: 0.1, sizeY: 0.1 },
-                    { cost: 0.1, image: "letterG.png", length: 0.1, sizeX: 0.1, sizeY: 0.1 }
-                ],
-                productCategories: ["Kategorie1", "Kategorie2"],
-                size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 14, active: false }
-                ],
-            },
-            {
-                name: "Beispielprodukt 3",
-                id: 3,
-                image: ["product2.webp"],
-                cost: 100,
-                customize: true,
-                description: "Blau<h1>test</h1>",
-                active: true,
-                closure: 'silver',
-                dots: [
-                    { image: "letterH.png", length: 0.1, cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
-                    { image: "letterG.png", cost: 0.1, length: 0.1, sizeX: 0.1, sizeY: 0.1 },
-                    { length: 0.1, image: "letterG.png", cost: 0.1, sizeX: 0.1, sizeY: 0.1 },
-                    { length: 0.1, cost: 0.1, image: "letterG.png", sizeX: 0.1, sizeY: 0.1 },
-                    { cost: 0.1, image: "letterG.png", length: 0.1, sizeX: 0.1, sizeY: 0.1 }
-                ],
-                productCategories: ["Kategorie1", "Kategorie2"],
-                size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 14, active: false }
-                ],
-            },
-            {
-                name: "Beispielprodukt 4",
-                id: 4,
-                image: ["product2.webp"],
                 customize: false,
-                closure: 'silver',
-                dots: [],
+                description: "Grünes  Armband aus der <h1>Star Edition</h1>",
                 active: true,
-                cost: 170,
-                description: "Rot",
-                productCategories: ["Kategorie2", "Kategorie3"],
+                dots: [
+
+                ],
+                productCategories: ["StarChain"],
                 size: [
                     { value: 10, active: true },
                     { value: 12, active: true },
+                    { value: 22, active: true },
                     { value: 14, active: false }
                 ],
-
             },
+            {
+                name: "StarChain Pink",
+                id: 3,
+                image: ["PinkStarChain.png"],
+                cost: 24.99,
+                closure: 'silver',
+                customize: false,
+                description: "Pinkes Armband aus der <h1>Star Edition</h1>",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["StarChain"],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 22, active: true },
+                    { value: 14, active: false }
+                ],
+            },
+            {
+                name: "StarChain Rot",
+                id: 4,
+                image: ["RedStarChain.png"],
+                cost: 24.99,
+                closure: 'silver',
+                customize: false,
+                description: "Rotes  Armband aus der <h1>Star Edition</h1>",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["StarChain"],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 22, active: true },
+                    { value: 14, active: false }
+                ],
+            },
+            {
+                name: "StarChain Gelb",
+                id: 5,
+                image: ["YellowStarChain.png"],
+                cost: 24.99,
+                closure: 'silver',
+                customize: false,
+                description: "Gelbes Armband aus der <h1>Star Edition</h1>",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["StarChain"],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 22, active: true },
+                    { value: 14, active: false }
+                ],
+            },
+
             // Fügen Sie weitere Produkte hier ein...
         ] as Product[],
     }),
