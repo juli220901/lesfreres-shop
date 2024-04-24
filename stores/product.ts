@@ -25,6 +25,7 @@ type Product = {
     active: boolean;
     id: number;
     productCategories: string[];
+
     size: SizeInfo[]; // Verwende jetzt SizeInfo[] statt number[]
 };
 
@@ -38,6 +39,9 @@ export const useProductStore = defineStore({
     id: 'productStore',
     state: () => ({
         activeProductCategories: ["StarChain", "SmileyChain"] as string[],
+
+        activeProductColors: ["blau", "grün", "gelb", "schwarz", "rot", "pink"] as string[],
+
         // Direktes Einbetten der Produkt-Daten in den State
         products: [
             {
@@ -52,7 +56,8 @@ export const useProductStore = defineStore({
                 dots: [
 
                 ],
-                productCategories: ["StarChain"],
+                productCategories: ["StarChain", "blau"],
+
                 size: [
                     { value: 10, active: true },
                     { value: 12, active: true },
@@ -72,7 +77,7 @@ export const useProductStore = defineStore({
                 dots: [
 
                 ],
-                productCategories: ["StarChain"],
+                productCategories: ["StarChain", "grün"],
                 size: [
                     { value: 10, active: true },
                     { value: 12, active: true },
@@ -92,7 +97,7 @@ export const useProductStore = defineStore({
                 dots: [
 
                 ],
-                productCategories: ["StarChain"],
+                productCategories: ["StarChain", "pink"],
                 size: [
                     { value: 10, active: true },
                     { value: 12, active: true },
@@ -112,7 +117,7 @@ export const useProductStore = defineStore({
                 dots: [
 
                 ],
-                productCategories: ["StarChain"],
+                productCategories: ["StarChain", "rot"],
                 size: [
                     { value: 10, active: true },
                     { value: 12, active: true },
@@ -132,7 +137,7 @@ export const useProductStore = defineStore({
                 dots: [
 
                 ],
-                productCategories: ["StarChain"],
+                productCategories: ["StarChain", "gelb"],
                 size: [
                     { value: 10, active: true },
                     { value: 12, active: true },
@@ -152,7 +157,7 @@ export const useProductStore = defineStore({
                 dots: [
 
                 ],
-                productCategories: ["SmileyChain"],
+                productCategories: ["SmileyChain", "gelb"],
                 size: [
                     { value: 10, active: true },
                     { value: 12, active: true },
@@ -172,7 +177,7 @@ export const useProductStore = defineStore({
                 dots: [
 
                 ],
-                productCategories: ["SmileyChain"],
+                productCategories: ["SmileyChain", "grün"],
                 size: [
                     { value: 10, active: true },
                     { value: 12, active: true },
@@ -192,7 +197,7 @@ export const useProductStore = defineStore({
                 dots: [
 
                 ],
-                productCategories: ["SmileyChain"],
+                productCategories: ["SmileyChain", "pink"],
                 size: [
                     { value: 10, active: true },
                     { value: 12, active: true },
@@ -212,7 +217,7 @@ export const useProductStore = defineStore({
                 dots: [
 
                 ],
-                productCategories: ["SmileyChain"],
+                productCategories: ["SmileyChain", "schwarz"],
                 size: [
                     { value: 10, active: true },
                     { value: 12, active: true },
@@ -232,7 +237,7 @@ export const useProductStore = defineStore({
                 dots: [
 
                 ],
-                productCategories: ["SmileyChain"],
+                productCategories: ["SmileyChain", "blau"],
                 size: [
                     { value: 10, active: true },
                     { value: 12, active: true },

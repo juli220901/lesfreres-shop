@@ -12,7 +12,19 @@
                         <div class="input" v-for="(item, index) in productStore.activeProductCategories" :key="index">
                             <label :for="'checkbox-' + index">{{ item }}</label>
                             <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
-                                :checked="activeCategorie.includes(item)" @change="updateCategorie(item, 'close')">
+                                :checked="activeCategorie.includes(item)" @change="updateCategorie(item, 'close1')">
+                        </div>
+                    </div>
+                </div>
+                <div class="dropdown" style="margin-right: 10px;margin-left: 10px; min-width: 150px;">
+                    <button class="dropdown-button" @click="toggleDropdown2" style="min-width: 150px;">
+                        Farbe
+                    </button>
+                    <div style="min-width: 150px;" class="dropdown-content" v-if="dropdownOpen2">
+                        <div class="input" v-for="(item, index) in productStore.activeProductColors" :key="index">
+                            <label :for="'checkbox-' + index">{{ item }}</label>
+                            <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
+                                :checked="activeCategorie.includes(item)" @change="updateCategorie(item, 'close2')">
                         </div>
                     </div>
                 </div>
@@ -71,6 +83,8 @@ import { useRouter } from 'vue-router';
 
 const shoppingcartStore = useShoppingcartStore();
 const dropdownOpen1 = ref(false);
+const dropdownOpen2 = ref(false);
+
 const router = useRouter();
 const productStore = useProductStore();
 const activeCategorie = ref([])
@@ -122,6 +136,10 @@ const toggleDropdown1 = async () => {
     dropdownOpen1.value = !dropdownOpen1.value;
 };
 
+const toggleDropdown2 = async () => {
+    dropdownOpen2.value = !dropdownOpen2.value;
+};
+
 const updateCategorie = async (productCategorie, close) => {
 
     if (activeCategorie.value.includes(productCategorie)) {
@@ -133,8 +151,11 @@ const updateCategorie = async (productCategorie, close) => {
         activeCategorie.value.push(productCategorie)
     }
     console.log(activeCategorie.value)
-    if (close === "close") {
+    if (close === "close1") {
         dropdownOpen1.value = !dropdownOpen1.value;
+    }
+    if (close === "close2") {
+        dropdownOpen2.value = !dropdownOpen2.value;
     }
 
 }

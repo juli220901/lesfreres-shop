@@ -133,7 +133,6 @@
                 placeholder="Gutschein-Code eingeben" type="text" @keyup.space.prevent @keyup.enter="applyVoucher" />
         </div>
 
-        <button @click="test">safsdadsas</button>
     </div>
 </template>
 
@@ -159,10 +158,6 @@ const dropdownStates = ref({});
 const selectedCounts = ref([])
 const voucherCode = ref('');
 
-
-const test = async () => {
-    console.log(shoppingcartStore.itemCount)
-}
 
 const addVoucherAmount = async (amount, id) => {
     // Stellen Sie sicher, dass die Menge für Gutscheine immer auf 1 gesetzt wird
