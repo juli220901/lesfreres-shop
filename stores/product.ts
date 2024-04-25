@@ -211,7 +211,7 @@ export const useProductStore = defineStore({
                 image: ["BlackSmileChain.png"],
                 cost: 24.99,
                 closure: 'silver',
-                customize: false,
+                customize: true,
                 description: "Schwarze Armband aus der <h1>Smiley Edition</h1>",
                 active: true,
                 dots: [
