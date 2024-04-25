@@ -119,7 +119,7 @@ const goToEditor = async () => {
     console.log("out");
     dotsStore.setDots(productStore.products[id].dots, selectedMaxLength.value, productStore.products[id].closure,
     );
-    router.push({ path: `/EditorPage` });
+    router.push({ path: `/editor/${selectedMaxLength.value}` });
 };
 
 

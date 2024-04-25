@@ -20,7 +20,7 @@
       </div>
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
         <p class="yeseva-one-regular center">
-          <a href="/EditorPage" style="font-size: 30px">Erstelle deine eigenen Ketten</a> und lasse deiner Fantasie
+          <a href="/editor/10" style="font-size: 30px">Erstelle deine eigenen Ketten</a> und lasse deiner Fantasie
           freien Raum. Les
           Freres steht für den drang nach
           individualismus in einer schnelllebigen Zeit, welche meißt durch Fast Fashion dominiert wird. Wir bieten
@@ -96,10 +96,7 @@ const product1 = ref(7);
 const product2 = ref(1);
 const product3 = ref(2);
 
-const goToEditor = async () => {
-  router.push({ path: `/EditorPage` });
 
-}
 
 const popUp = async () => {
   alert("Rabattcode: 420")
