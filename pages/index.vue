@@ -6,7 +6,6 @@
       <NuxtImg class="img" src="/images/startPage/logoBanner.jpg" alt="BeispielBild1"
         style="width: 100%; height: auto; object-fit: contain;" />
     </div>-->
-
     <div class="center">
       <NuxtImg class="img" src="/images/startPage/Logo.png" alt="BeispielBild1" style="object-fit: contain;" />
     </div>
@@ -20,7 +19,7 @@
       </div>
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
         <p class="yeseva-one-regular center">
-          <a href="/EditorPage" style="font-size: 30px">Erstelle deine eigenen Ketten</a> und lasse deiner Fantasie
+          <a href="/editor/10" style="font-size: 30px">Erstelle deine eigenen Ketten</a> und lasse deiner Fantasie
           freien Raum. Les
           Freres steht für den drang nach
           individualismus in einer schnelllebigen Zeit, welche meißt durch Fast Fashion dominiert wird. Wir bieten
@@ -29,6 +28,28 @@
         </p>
       </div>
     </div>
+
+    <div class="horizontal">
+      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
+        <div style="display: flex; flex-direction: column; align-items: center;">
+
+          <h1 class="yeseva-one-regular center">Kombiniere mehrer Ketten zur Halsketten!</h1>
+          <h2 class="yeseva-one-regular center">verbinde zwei Handketten mit einer Verbindung zu deiner individuelen
+            Halskette</h2>
+          <h1 class="yeseva-one-regular center">wechsel Kreativ einzelne Stück aus</h1>
+          <h3 class="yeseva-one-regular center">für noch mehr Freiheit und neue Kombination</h3>
+
+        </div>
+      </div>
+      <div style="padding: 50px; background-color: white;">
+        <NuxtImg class="img" :src="`/images/startPage/carousel/${cycleCounter}.png`" :placeholder="[600, 500]"
+          width="500" height="600" alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
+      </div>
+    </div>
+
+
+
+
     <h1 class="center">Bestseller</h1>
     <div class="horizontal midBased">
       <a :href="`/product/${product1}`" class="productContainerStart center" style="padding-top: 20px;">
@@ -88,6 +109,9 @@
 <script setup>
 import { useRouter } from 'vue-router';
 import { useProductStore } from '~/stores/product';
+import { onMounted, onUnmounted, ref } from 'vue';
+
+const cycleCounter = ref(1); // Initialisiert die Zählvariable mit 0
 
 const productStore = useProductStore();
 
@@ -96,14 +120,22 @@ const product1 = ref(7);
 const product2 = ref(1);
 const product3 = ref(2);
 
-const goToEditor = async () => {
-  router.push({ path: `/EditorPage` });
 
-}
+// Funktion, um den Counter zu aktualisieren
+const updateCounter = () => {
+  cycleCounter.value = (cycleCounter.value + 1) % 15;
+};
 
-const popUp = async () => {
-  alert("Rabattcode: 420")
-}
+let intervalId; // Variable zur Speicherung der Interval-ID
+
+onMounted(() => {
+  intervalId = setInterval(updateCounter, 2000); // Setzt das Interval, um den Counter alle 3 Sekunden zu aktualisieren
+});
+
+onUnmounted(() => {
+  clearInterval(intervalId); // Bereinigt das Interval, wenn die Komponente demontiert wird
+});
+
 
 
 </script>

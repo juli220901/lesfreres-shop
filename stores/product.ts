@@ -38,7 +38,7 @@ type Product = {
 export const useProductStore = defineStore({
     id: 'productStore',
     state: () => ({
-        activeProductCategories: ["StarChain", "SmileyChain"] as string[],
+        activeProductCategories: ["StarChain", "SmileyChain", "Verbindung"] as string[],
 
         activeProductColors: ["blau", "grün", "gelb", "schwarz", "rot", "pink"] as string[],
 
@@ -243,6 +243,63 @@ export const useProductStore = defineStore({
                     { value: 12, active: true },
                     { value: 22, active: true },
                     { value: 14, active: false }
+                ],
+            },
+            {
+                name: "Verbindung Blau",
+                id: 11,
+                image: ["BlueConnect.png"],
+                cost: 4.99,
+                closure: 'silver',
+                customize: true,
+                description: "Blaues Verbindungsstück <h3>erstelle deine persönnliche Halskette</h3>kombiniere einfach zwei Armketten mit einem Verbindungsstück und setzte deine eigen Halskette zusammen!",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["blau", "Verbindung"],
+                size: [
+                    { value: 3, active: true },
+                    { value: 4, active: true },
+
+                ],
+            },
+            {
+                name: "Verbindung Pink",
+                id: 12,
+                image: ["PinkConnect.png"],
+                cost: 4.99,
+                closure: 'silver',
+                customize: false,
+                description: "Pinkes Verbindungsstück <h3>erstelle deine persönnliche Halskette</h3>kombiniere einfach zwei Armketten mit einem Verbindungsstück und setzte deine eigen Halskette zusammen!",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["pink", "Verbindung"],
+                size: [
+                    { value: 3, active: true },
+                    { value: 4, active: true },
+
+                ],
+            },
+            {
+                name: "Verbindung Türkis",
+                id: 13,
+                image: ["TurquoiseConnect.png"],
+                cost: 4.99,
+                closure: 'silver',
+                customize: false,
+                description: "Türkisenes Verbindungsstück <h3>erstelle deine persönnliche Halskette</h3>kombiniere einfach zwei Armketten mit einem Verbindungsstück und setzte deine eigen Halskette zusammen!",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["türkis", "Verbindung"],
+                size: [
+                    { value: 3, active: true },
+                    { value: 4, active: true },
+
                 ],
             },
 

@@ -76,7 +76,7 @@ const opendLogin = () => {
 const openEditor = (dots, length, saveName, closure) => {
   dotsStore.setDots(dots, length, closure);
   dotsStore.setSaveName(saveName);
-  router.push({ path: `/EditorPage` });
+  router.push({ path: `/editor/${length}` });
 };
 
 const addAllDotsToCart = async (input) => {

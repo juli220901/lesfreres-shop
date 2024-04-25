@@ -12,6 +12,19 @@ export default defineNuxtPlugin(nuxtApp => {
         length: number,
         closure: string
     ) => {
+
+        let Name = "";
+        if (maxLength < 8) {
+            Name = "Verbindung";
+        } else if (maxLength > 16) {
+            Name = "Halskette";
+        } else {
+            Name = "Kette";
+
+        }
+
+
+
         if (length >= (maxLength - 1)) {
             shoppingcartStore.addItemWithValidation({
 
@@ -19,7 +32,7 @@ export default defineNuxtPlugin(nuxtApp => {
                 length: maxLength,
                 costItem: cost,
                 allDots: input,
-                description: 'Personalisierte Kette',
+                description: "Personalisierte " + Name,
                 closureType: closure,
                 customized: true,
                 id: 0,

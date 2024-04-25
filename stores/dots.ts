@@ -25,6 +25,9 @@ export const useDotsStore = defineStore('dots', {
     setSaveName(saveName: string) {
       this.saveName = saveName;
     },
+    resetDots() {
+      this.dots = []
+    },
     async updateLength(length_: number) {
       this.length = length_;
     },

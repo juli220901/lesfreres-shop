@@ -65,13 +65,12 @@ const productStore = useProductStore();
 const shoppingcartStore = useShoppingcartStore();
 const { id } = useRoute().params
 const dotsStore = useDotsStore();
-const selectedMaxLength = ref(10)
+const selectedMaxLength = parseInt(productStore.products[id].size[0].value, 10);
 const dropdownOpen1 = ref(false);
 const description = productStore.products[id].description;
 const imageCount = ref(0)
 
 const nextImage = async (direction) => {
-
 
     if (direction == "left") {
         if (imageCount.value > 0) {
@@ -116,10 +115,9 @@ const updateLength = async (length_) => {
 };
 
 const goToEditor = async () => {
-    console.log("out");
-    dotsStore.setDots(productStore.products[id].dots, selectedMaxLength.value, productStore.products[id].closure,
+    dotsStore.setDots(productStore.products[id].dots, selectedMaxLength, productStore.products[id].closure,
     );
-    router.push({ path: `/EditorPage` });
+    router.push({ path: `/editor/${selectedMaxLength}` });
 };
 
 
