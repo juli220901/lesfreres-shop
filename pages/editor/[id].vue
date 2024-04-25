@@ -218,15 +218,16 @@
                             'activeClosure': dotsStore.closureType === 'gold',
                             'closureContainer': true
                         }" @click="changeClosure('gold')">
-                            <img :alt="goldClosure" src="/images/perlen/b.png" alt="Mein Bild"
+                            <img :alt="goldClosure" src="/images/perlen/closer/GoldClose.png" alt="Mein Bild"
                                 style="width: 100px; height: 100px;" />
                             <p style="margin-top: 0px;">Gold</p>
                         </div>
                         <div :class="{
                             'activeClosure': dotsStore.closureType === 'silver',
                             'closureContainer': true
-                        }" @click="changeClosure('silver')"> <img :alt="silberClosure" src="/images/perlen/b.png"
-                                alt="Mein Bild" style="width: 100px; height: 100px;" />
+                        }" @click="changeClosure('silver')"> <img :alt="silberClosure"
+                                src="/images/perlen/closer/SilverClose.png" alt="Mein Bild"
+                                style="width: 100px; height: 100px;" />
                             <p style="margin-top: 0px;">Silber</p>
                         </div>
                     </div>
