@@ -7,7 +7,8 @@
         style="width: 100%; height: auto; object-fit: contain;" />
     </div>-->
     <div class="center">
-      <NuxtImg class="img" src="/images/startPage/Logo.png" alt="BeispielBild1" style="object-fit: contain;" />
+      <NuxtImg class="img" src="/images/startPage/Logo.png" alt="BeispielBild1"
+        style="object-fit: contain; max-width: 500px;" />
     </div>
 
     <!--<h1 class="yeseva-one-regular center">Les Freres</h1>-->
