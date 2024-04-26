@@ -199,18 +199,26 @@
                         </div>
                     </div>
 
-                    <div v-if="'Gruppen' === activeCategorie" class="perlen-button" style="padding-top: 40px;">
-                        <p>Nutze Gruppen um Perlen einer Gruppe zufällig zu platzieren. Benutze das Setzen mehrerer
-                            Perlen aufeinmal
-                            um ein Muster leichter zu kreiren!</p>
-                        <div v-for="(gruppe, gruppenName) in gruppenObjekt " :key="gruppenName">
-                            <div v-for="(detail, index) in gruppe.details" :key="index" class="perlenContainer"
-                                @click="addDotRandom(gruppe.dotGroup)">
-                                <img :alt="`perlenCat${detail.name}`" :src="`/images/perlen/gruppen/${detail.image}`"
-                                    alt="Mein Bild" style="width: 100px; height: 100px;" />
-                                <p style="margin-top: 0px;">{{ gruppenName }}</p>
+                    <div v-if="'Gruppen' === activeCategorie" class="perlen-button "
+                        style=" width: 100%;padding-top: 80px; display: flex; flex-direction: column;">
+                        <div>
+                            <p>Nutze Gruppen um Perlen einer Gruppe zufällig zu platzieren. Benutze
+                                das Setzen mehrerer
+                                Perlen aufeinmal
+                                um ein Muster leichter zu kreiren!</p>
+                        </div>
+                        <div class="horizontal">
+                            <div v-for="(gruppe, gruppenName) in gruppenObjekt " :key="gruppenName">
+                                <div v-for="(detail, index) in gruppe.details" :key="index" class="perlenContainer"
+                                    @click="addDotRandom(gruppe.dotGroup)">
+                                    <img :alt="`perlenCat${detail.name}`"
+                                        :src="`/images/perlen/gruppen/${detail.image}`" alt="Mein Bild"
+                                        style="width: 100px; height: 100px;" />
+                                    <p style="margin-top: 0px;">{{ gruppenName }}</p>
+                                </div>
                             </div>
                         </div>
+
                     </div>
 
                     <div v-if="closure === activeCategorie" class="perlen-button" style="padding-top: 40px;">
