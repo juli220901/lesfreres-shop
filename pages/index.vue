@@ -98,7 +98,7 @@
         </div>
       </div>
       <div style="padding: 50px;">
-        <NuxtImg class="img" src="/images/startPage/thunder.jpg" :placeholder="[600, 900]" width="600"
+        <NuxtImg class="img" src="/images/startPage/thunder.webp" :placeholder="[600, 900]" width="600"
           max-height="900px" alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
