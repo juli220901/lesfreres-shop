@@ -42,7 +42,7 @@
         </div>
       </div>
       <div style="padding: 50px; background-color: white;">
-        <NuxtImg class="img" :src="`/images/startPage/carousel/${cycleCounter}.png`" :placeholder="[600, 500]"
+        <NuxtImg class="img" :src="`/images/startPage/carousel/${cycleCounter}.webp`" :placeholder="[600, 500]"
           width="500" height="600" alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
