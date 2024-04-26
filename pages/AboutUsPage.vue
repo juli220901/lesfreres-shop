@@ -22,14 +22,6 @@
                 immer größeres Sortiment aufzubauen. Dabei soll auch das Feedback der Kunden berücksichtigt werden und
                 die Aufnahme neuer Perlen kann gerne über das Kontaktformular angeregt werden.</p>
 
-            <!--<h2>Die Menschen hinter den Kulissen</h2>
-            <div class="team-member">
-                <img src="/images/perlen/blau.png" alt="Mitarbeiter 1">
-                <h3>Lena Kraft</h3>
-                <p>Gründergeist und Designvirtuosin, Lena ist die treibende Kraft hinter unseren innovativen Kreationen.
-                    Ihre Vision: Schmuck, der Freude bereitet und Persönlichkeiten zum Strahlen bringt.</p>
-            </div>
-             Weitere Teammitglieder hinzufügen -->
 
             <h2>Unser Versprechen</h2>
             <p class="background-color">Bei Les Freres steht die Freude am Selbstausdruck im Mittelpunkt. Wir setzen auf
@@ -66,18 +58,6 @@ p {
     line-height: 1.6;
 }
 
-.team-member {
-    display: flex;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.team-member img {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    margin-right: 20px;
-}
 
 .footer {
     text-align: center;
