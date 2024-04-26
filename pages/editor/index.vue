@@ -4,13 +4,13 @@
         <div class="container">
             <h1 style="text-align: center; margin-bottom: 100px;">Was möchtes du gestalten</h1>
             <div class="containerBox horizontal">
-                <router-link class="box" :to="{ path: '/editor/10' }">
+                <router-link class="box" :to="{ path: '/editor/14' }">
                     <p>Armband</p>
                 </router-link>
-                <router-link class="box mid" :to="{ path: '/editor/20' }">
+                <router-link class="box mid" :to="{ path: '/editor/31' }">
                     <p>Halskette</p>
                 </router-link>
-                <router-link class="box" :to="{ path: '/editor/1' }">
+                <router-link class="box" :to="{ path: '/editor/4' }">
                     <p>Verbindungen</p>
                 </router-link>
 

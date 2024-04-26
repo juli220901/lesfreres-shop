@@ -393,12 +393,12 @@ const zoomBack = () => {
 
 const setselectedMaxLengthValues = async () => {
     if (id < 8) {
-        selectedMaxLengthValues.value = [2, 3, 4, 5]
+        selectedMaxLengthValues.value = [4, 5, 6, 7]
     } else if (id > 16) {
-        selectedMaxLengthValues.value = [18, 20, 22]
+        selectedMaxLengthValues.value = [31, 35, 39]
 
     } else {
-        selectedMaxLengthValues.value = [8, 9, 10, 11, 12]
+        selectedMaxLengthValues.value = [14, 15, 16, 17, 18]
     }
 }
 
@@ -474,15 +474,31 @@ const buttonText = computed(() => {
 });
 
 const totalCost = async () => {
-    if (selectedMaxLength.value == 10) {
-        return 20 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    if (selectedMaxLength.value == 4) {
+        return 5 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
-    else if (selectedMaxLength.value == 12) {
-        return 22 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    else if (selectedMaxLength.value == 5) {
+        return 5 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (selectedMaxLength.value == 6) {
+        return 6 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (selectedMaxLength.value == 7) {
+        return 6 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (selectedMaxLength.value == 14) {
-        return 24 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (selectedMaxLength.value == 15) {
+        return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (selectedMaxLength.value == 16) {
+        return 26 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (selectedMaxLength.value == 17) {
+        return 27 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (selectedMaxLength.value == 18) {
+        return 27 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (selectedMaxLength.value == 31) {
+        return 45 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (selectedMaxLength.value == 35) {
+        return 47 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else {
-        return 30 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 48 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
 };
 
