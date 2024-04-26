@@ -41,8 +41,8 @@
 
         </div>
       </div>
-      <div style="padding: 50px; background-color: white;">
-        <NuxtImg class="img" :src="`/images/startPage/carousel/${cycleCounter}.png`" :placeholder="[600, 500]"
+      <div style="padding: 50px;">
+        <NuxtImg class="img" :src="`/images/startPage/carousel/${cycleCounter}.webp`" :placeholder="[600, 500]"
           width="500" height="600" alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
@@ -98,7 +98,7 @@
         </div>
       </div>
       <div style="padding: 50px;">
-        <NuxtImg class="img" src="/images/startPage/thunder.jpg" :placeholder="[600, 900]" width="600"
+        <NuxtImg class="img" src="/images/startPage/thunder.webp" :placeholder="[600, 900]" width="600"
           max-height="900px" alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
@@ -111,7 +111,7 @@ import { useRouter } from 'vue-router';
 import { useProductStore } from '~/stores/product';
 import { onMounted, onUnmounted, ref } from 'vue';
 
-const cycleCounter = ref(1); // Initialisiert die Zählvariable mit 0
+const cycleCounter = ref(0); // Initialisiert die Zählvariable mit 0
 
 const productStore = useProductStore();
 
@@ -123,7 +123,7 @@ const product3 = ref(2);
 
 // Funktion, um den Counter zu aktualisieren
 const updateCounter = () => {
-  cycleCounter.value = (cycleCounter.value + 1) % 15;
+  cycleCounter.value = (cycleCounter.value + 1) % 5;
 };
 
 let intervalId; // Variable zur Speicherung der Interval-ID
@@ -147,7 +147,6 @@ onUnmounted(() => {
 .productContainerStart {
   background-color: $main-background-color;
   width: 400px;
-  // background-color: black;
   height: 500px;
   margin-left: 5%;
   margin-right: 5%;

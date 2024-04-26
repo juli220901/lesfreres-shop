@@ -824,7 +824,7 @@ button {
 
 .perlen-button-container {
     flex: 1;
-    background-image: url("/images/startPage/background2.jpg");
+    background-image: url("/images/startPage/background.jpg");
 
     display: flex;
     flex-direction: column;

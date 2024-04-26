@@ -47,7 +47,7 @@ export const useProductStore = defineStore({
             {
                 name: "Star Kette Blau",
                 id: 1,
-                image: ["BlueStarChain.png"],
+                image: ["BlueStarChain.webp"],
                 cost: 24.99,
                 closure: 'silver',
                 customize: false,
@@ -68,7 +68,7 @@ export const useProductStore = defineStore({
             {
                 name: "Star Kette Grün",
                 id: 2,
-                image: ["GreenStarChain.png"],
+                image: ["GreenStarChain.webp"],
                 cost: 24.99,
                 closure: 'silver',
                 customize: false,
@@ -88,7 +88,7 @@ export const useProductStore = defineStore({
             {
                 name: "Star Kette Pink",
                 id: 3,
-                image: ["PinkStarChain.png"],
+                image: ["PinkStarChain.webp"],
                 cost: 24.99,
                 closure: 'silver',
                 customize: false,
@@ -108,7 +108,7 @@ export const useProductStore = defineStore({
             {
                 name: "Star Kette Rot",
                 id: 4,
-                image: ["RedStarChain.png"],
+                image: ["RedStarChain.webp"],
                 cost: 24.99,
                 closure: 'silver',
                 customize: false,
@@ -128,7 +128,7 @@ export const useProductStore = defineStore({
             {
                 name: "Star Kette Gelb",
                 id: 5,
-                image: ["YellowStarChain.png"],
+                image: ["YellowStarChain.webp"],
                 cost: 24.99,
                 closure: 'silver',
                 customize: false,
@@ -148,7 +148,7 @@ export const useProductStore = defineStore({
             {
                 name: "Smiley Kette Gelb",
                 id: 6,
-                image: ["YellowSmileChain.png"],
+                image: ["YellowSmileChain.webp"],
                 cost: 24.99,
                 closure: 'silver',
                 customize: false,
@@ -168,7 +168,7 @@ export const useProductStore = defineStore({
             {
                 name: "Smiley Kette Grüm",
                 id: 7,
-                image: ["GreenSmileChain.png"],
+                image: ["GreenSmileChain.webp"],
                 cost: 24.99,
                 closure: 'silver',
                 customize: false,
@@ -188,7 +188,7 @@ export const useProductStore = defineStore({
             {
                 name: "Smiley Kette Pink",
                 id: 8,
-                image: ["PinkSmileChain.png"],
+                image: ["PinkSmileChain.webp"],
                 cost: 24.99,
                 closure: 'silver',
                 customize: false,
@@ -208,7 +208,7 @@ export const useProductStore = defineStore({
             {
                 name: "Smiley Kette Schwarz",
                 id: 9,
-                image: ["BlackSmileChain.png"],
+                image: ["BlackSmileChain.webp"],
                 cost: 24.99,
                 closure: 'silver',
                 customize: true,
@@ -228,7 +228,7 @@ export const useProductStore = defineStore({
             {
                 name: "Smiley Kette Blau",
                 id: 10,
-                image: ["BlueSmileChain.png"],
+                image: ["BlueSmileChain.webp"],
                 cost: 24.99,
                 closure: 'silver',
                 customize: false,
@@ -248,7 +248,7 @@ export const useProductStore = defineStore({
             {
                 name: "Verbindung Blau",
                 id: 11,
-                image: ["BlueConnect.png"],
+                image: ["BlueConnect.webp"],
                 cost: 4.99,
                 closure: 'silver',
                 customize: true,
@@ -267,7 +267,7 @@ export const useProductStore = defineStore({
             {
                 name: "Verbindung Pink",
                 id: 12,
-                image: ["PinkConnect.png"],
+                image: ["PinkConnect.webp"],
                 cost: 4.99,
                 closure: 'silver',
                 customize: false,
@@ -286,7 +286,7 @@ export const useProductStore = defineStore({
             {
                 name: "Verbindung Türkis",
                 id: 13,
-                image: ["TurquoiseConnect.png"],
+                image: ["TurquoiseConnect.webp"],
                 cost: 4.99,
                 closure: 'silver',
                 customize: false,
