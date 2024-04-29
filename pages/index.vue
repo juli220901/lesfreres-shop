@@ -15,8 +15,8 @@
     <div class="horizontal">
       <div style="padding: 50px;">
 
-        <NuxtImg class="img" src="/images/startPage/maze.webp" :placeholder="[432, 460]" width="460" height="432"
-          alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
+        <NuxtImg class="img" src="/images/startPage/BlockLogo.webp" :placeholder="[432, 460]" width="460" height="432"
+          alt="BlockLogo" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
         <p class="yeseva-one-regular center">
@@ -55,9 +55,9 @@
     <div class="horizontal midBased">
       <a :href="`/product/${product1}`" class="productContainerStart center" style="padding-top: 20px;">
         <div style="justify-content: center;height: 380px; margin: 0px;">
-          <NuxtImg style="object-fit: contain; min-height: 380px;" class="img"
-            :src="`/images/produkte/${productStore.products[product1].image[0]}`" :placeholder="[350, 380]"
-            alt="BeispielBild1" width="350" height="380" sizes="(max-width: 1000px) 100vw, 600px" />
+          <NuxtImg style="object-fit: contain;" class="img"
+            :src="`/images/produkte/${productStore.products[product1].image[0]}`" :placeholder="[350, 350]"
+            alt="BeispielBild1" width="350" height="350" sizes="(max-width: 1000px) 100vw, 600px" />
         </div>
 
         <h1>{{ productStore.products[product1].name }}</h1>
@@ -66,7 +66,7 @@
 
       <a :href="`/product/${product2}`" class="productContainerStart center" style="padding-top: 20px;">
         <NuxtImg class="img" :src="`/images/produkte/${productStore.products[product2].image[0]}`"
-          :placeholder="[350, 380]" width="350" height="380" alt="BeispielBild1"
+          :placeholder="[350, 350]" width="350" height="350" alt="BeispielBild1"
           sizes="(max-width: 1000px) 100vw, 600px" />
         <h1>{{ productStore.products[product2].name }}</h1>
         <h3>{{ productStore.products[product2].cost }} €</h3>
@@ -74,7 +74,7 @@
 
       <a :href="`/product/${product3}`" class="productContainerStart center" style="padding-top: 20px;">
         <NuxtImg class="img" :src="`/images/produkte/${productStore.products[product3].image[0]}`"
-          :placeholder="[350, 380]" width="350" height="380" alt="BeispielBild1"
+          :placeholder="[350, 350]" width="350" height="350" alt="BeispielBild1"
           sizes="(max-width: 1000px) 100vw, 600px" />
         <h1>{{ productStore.products[product3].name }}</h1>
         <h3>{{ productStore.products[product3].cost }} €</h3>
@@ -99,8 +99,8 @@
         </div>
       </div>
       <div style="padding: 50px;">
-        <NuxtImg class="img" src="/images/startPage/thunder.webp" :placeholder="[600, 900]" width="600"
-          max-height="900px" alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
+        <NuxtImg class="img" src="/images/startPage/ThunderTransparent.webp" :placeholder="[600, 900]" width="600"
+          max-height="900px" alt="Thunder" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
 
@@ -146,7 +146,7 @@ onUnmounted(() => {
 
 
 .productContainerStart {
-  background-color: $main-background-color;
+  // background-color: $main-background-color;
   width: 400px;
   height: 500px;
   margin-left: 5%;

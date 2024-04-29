@@ -3,13 +3,16 @@
         <title>Produkt</title>
         <div class="container">
             <div class="containerTop">
-                <div class="left horizontal">
+                <div class="left horizontal" style="display: flex; justify-content: center; align-items: center;">
                     <div class="arrow-container leftArrow">
                         <button @click="nextImage('left')" class="arrow">←</button>
                     </div>
-                    <NuxtImg :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
-                        :alt="productStore.products[id].image[imageCount]" :placeholder="[700, 600]" width="700"
-                        height="600" />
+                    <div style="width: 80%; height: 80%;">
+                        <NuxtImg :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
+                            :alt="productStore.products[id].image[imageCount]" :placeholder="[500, 500]" width="500px"
+                            height="500px" />
+                    </div>
+
                     <div class="arrow-container rightArrow">
                         <button @click="nextImage('right')" class="arrow">→</button>
                     </div>
