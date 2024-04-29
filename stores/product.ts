@@ -59,10 +59,10 @@ export const useProductStore = defineStore({
                 productCategories: ["StarChain", "blau"],
 
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
             {
@@ -79,10 +79,10 @@ export const useProductStore = defineStore({
                 ],
                 productCategories: ["StarChain", "grün"],
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
             {
@@ -99,10 +99,10 @@ export const useProductStore = defineStore({
                 ],
                 productCategories: ["StarChain", "pink"],
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
             {
@@ -119,10 +119,10 @@ export const useProductStore = defineStore({
                 ],
                 productCategories: ["StarChain", "rot"],
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
             {
@@ -139,10 +139,10 @@ export const useProductStore = defineStore({
                 ],
                 productCategories: ["StarChain", "gelb"],
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
             {
@@ -159,10 +159,10 @@ export const useProductStore = defineStore({
                 ],
                 productCategories: ["SmileyChain", "gelb"],
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
             {
@@ -179,10 +179,10 @@ export const useProductStore = defineStore({
                 ],
                 productCategories: ["SmileyChain", "grün"],
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
             {
@@ -199,10 +199,10 @@ export const useProductStore = defineStore({
                 ],
                 productCategories: ["SmileyChain", "pink"],
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
             {
@@ -219,10 +219,10 @@ export const useProductStore = defineStore({
                 ],
                 productCategories: ["SmileyChain", "schwarz"],
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
             {
@@ -239,10 +239,10 @@ export const useProductStore = defineStore({
                 ],
                 productCategories: ["SmileyChain", "blau"],
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
             {
@@ -316,10 +316,10 @@ export const useProductStore = defineStore({
                 ],
                 productCategories: ["lila", "Classic", "weiß"],
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
             {
@@ -336,10 +336,10 @@ export const useProductStore = defineStore({
                 ],
                 productCategories: ["schwarz", "Classic", "weiß"],
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
             {
@@ -356,10 +356,10 @@ export const useProductStore = defineStore({
                 ],
                 productCategories: ["gelb", "Classic", "weiß"],
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
             {
@@ -376,10 +376,10 @@ export const useProductStore = defineStore({
                 ],
                 productCategories: ["rot", "Classic", "weiß"],
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
             {
@@ -396,10 +396,10 @@ export const useProductStore = defineStore({
                 ],
                 productCategories: ["bunt", "Classic", "weiß"],
                 size: [
-                    { value: 10, active: true },
-                    { value: 12, active: true },
-                    { value: 22, active: true },
-                    { value: 14, active: true }
+                    { value: 14, active: true },
+                    { value: 15, active: true },
+                    { value: 16, active: true },
+                    { value: 17, active: true },
                 ],
             },
 
