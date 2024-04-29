@@ -43,7 +43,7 @@
         </div>
       </div>
       <div style="padding: 50px;">
-        <NuxtImg class="img" :src="`/images/startPage/carousel/${cycleCounter}.webp`" :placeholder="[600, 500]"
+        <NuxtImg class="img border" :src="`/images/startPage/carousel/${cycleCounter}.webp`" :placeholder="[600, 500]"
           width="500" height="600" alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
@@ -54,11 +54,9 @@
     <h1 class="center">Bestseller</h1>
     <div class="horizontal midBased">
       <a :href="`/product/${product1}`" class="productContainerStart center" style="padding-top: 20px;">
-        <div style="justify-content: center;height: 380px; margin: 0px;">
-          <NuxtImg style="object-fit: contain;" class="img"
-            :src="`/images/produkte/${productStore.products[product1].image[0]}`" :placeholder="[350, 350]"
-            alt="BeispielBild1" width="350" height="350" sizes="(max-width: 1000px) 100vw, 600px" />
-        </div>
+        <NuxtImg style="object-fit: contain;" class="img"
+          :src="`/images/produkte/${productStore.products[product1].image[0]}`" :placeholder="[350, 350]"
+          alt="BeispielBild1" width="350" height="350" sizes="(max-width: 1000px) 100vw, 600px" />
 
         <h1>{{ productStore.products[product1].name }}</h1>
         <h3>{{ productStore.products[product1].cost }} €</h3>
@@ -84,6 +82,24 @@
 
 
 
+    <div class="horizontal">
+      <div style="display: flex; padding: 50px; justify-content: center; align-items: center;">
+        <div>
+          <NuxtImg class="img border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]" width="400"
+            height="400" alt="Blumen" sizes="(max-width: 1000px) 100vw, 600px" />
+        </div>
+
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
+        <p class="yeseva-one-regular center">
+          <a href="/editor/10" style="font-size: 30px">Sie Designen, Wir Spenden</a> für jede personalisierte Kette
+          welche eine Blumenperle beinhaltet wird je 1€ an eine Naturschutz-Organisation gespendet. Genauere Infos und
+          Nachweise werden auf Instagram monatlich bekannt gegeben.
+        </p>
+      </div>
+    </div>
+
+
 
 
     <div class="horizontal">
@@ -99,8 +115,8 @@
         </div>
       </div>
       <div style="padding: 50px;">
-        <NuxtImg class="img" src="/images/startPage/ThunderTransparent.webp" :placeholder="[600, 900]" width="600"
-          max-height="900px" alt="Thunder" sizes="(max-width: 1000px) 100vw, 600px" />
+        <NuxtImg class="img border" src="/images/startPage/ThunderTransparent.webp" :placeholder="[600, 900]"
+          width="600" max-height="900px" alt="Thunder" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
 
@@ -117,7 +133,7 @@ const cycleCounter = ref(0); // Initialisiert die Zählvariable mit 0
 const productStore = useProductStore();
 
 const router = useRouter();
-const product1 = ref(7);
+const product1 = ref(16);
 const product2 = ref(1);
 const product3 = ref(2);
 
@@ -156,6 +172,11 @@ onUnmounted(() => {
 
 .midBased {
   justify-content: center;
+}
+
+.border {
+  border: 2px solid black;
+  border-radius: 5px;
 }
 
 p {

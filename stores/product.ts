@@ -38,9 +38,9 @@ type Product = {
 export const useProductStore = defineStore({
     id: 'productStore',
     state: () => ({
-        activeProductCategories: ["StarChain", "SmileyChain", "Verbindung"] as string[],
+        activeProductCategories: ["StarChain", "SmileyChain", "Verbindung", "Classic"] as string[],
 
-        activeProductColors: ["blau", "grün", "gelb", "schwarz", "rot", "pink"] as string[],
+        activeProductColors: ["blau", "grün", "gelb", "schwarz", "rot", "pink", "lila", "bunt", "weiß"] as string[],
 
         // Direktes Einbetten der Produkt-Daten in den State
         products: [
@@ -302,6 +302,107 @@ export const useProductStore = defineStore({
 
                 ],
             },
+            {
+                name: "Classic Kette Lila",
+                id: 14,
+                image: ["PurpleClassicChain.webp"],
+                cost: 20,
+                closure: 'silver',
+                customize: false,
+                description: "Lilanes Armband aus der <h1>Classic Edition</h1>",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["lila", "Classic", "weiß"],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 22, active: true },
+                    { value: 14, active: false }
+                ],
+            },
+            {
+                name: "Classic Kette Schwarz",
+                id: 15,
+                image: ["BlackClassicChain.webp"],
+                cost: 20,
+                closure: 'silver',
+                customize: false,
+                description: "Schwarze Armband aus der <h1>Classic Edition</h1>",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["schwarz", "Classic", "weiß"],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 22, active: true },
+                    { value: 14, active: false }
+                ],
+            },
+            {
+                name: "Classic Kette Gelb",
+                id: 16,
+                image: ["YellowClassicChain.webp"],
+                cost: 20,
+                closure: 'silver',
+                customize: false,
+                description: "Gelbes Armband aus der <h1>Classic Edition</h1>",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["gelb", "Classic", "weiß"],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 22, active: true },
+                    { value: 14, active: false }
+                ],
+            },
+            {
+                name: "Classic Kette Rot",
+                id: 17,
+                image: ["RedClassicChain.webp"],
+                cost: 20,
+                closure: 'silver',
+                customize: false,
+                description: "Rotes Armband aus der <h1>Classic Edition</h1>",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["rot", "Classic", "weiß"],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 22, active: true },
+                    { value: 14, active: false }
+                ],
+            },
+            {
+                name: "Classic Kette Regenbogen",
+                id: 18,
+                image: ["RainbowClassicChain.webp"],
+                cost: 20,
+                closure: 'silver',
+                customize: false,
+                description: "Buntes Armband aus der <h1>Classic Edition</h1>",
+                active: true,
+                dots: [
+
+                ],
+                productCategories: ["bunt", "Classic", "weiß"],
+                size: [
+                    { value: 10, active: true },
+                    { value: 12, active: true },
+                    { value: 22, active: true },
+                    { value: 14, active: false }
+                ],
+            },
+
 
             // Fügen Sie weitere Produkte hier ein...
         ] as Product[],
