@@ -48,7 +48,7 @@ export const useProductStore = defineStore({
                 name: "Star Kette Blau",
                 id: 1,
                 image: ["BlueStarChain.webp"],
-                cost: 24.99,
+                cost: 20,
                 closure: 'silver',
                 customize: false,
                 description: "Blaues Armband aus der <h1>Star Edition</h1>",
@@ -62,14 +62,14 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
             {
                 name: "Star Kette Grün",
                 id: 2,
                 image: ["GreenStarChain.webp"],
-                cost: 24.99,
+                cost: 20,
                 closure: 'silver',
                 customize: false,
                 description: "Grünes  Armband aus der <h1>Star Edition</h1>",
@@ -82,14 +82,14 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
             {
                 name: "Star Kette Pink",
                 id: 3,
                 image: ["PinkStarChain.webp"],
-                cost: 24.99,
+                cost: 20,
                 closure: 'silver',
                 customize: false,
                 description: "Pinkes Armband aus der <h1>Star Edition</h1>",
@@ -102,14 +102,14 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
             {
                 name: "Star Kette Rot",
                 id: 4,
                 image: ["RedStarChain.webp"],
-                cost: 24.99,
+                cost: 20,
                 closure: 'silver',
                 customize: false,
                 description: "Rotes  Armband aus der <h1>Star Edition</h1>",
@@ -122,14 +122,14 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
             {
                 name: "Star Kette Gelb",
                 id: 5,
                 image: ["YellowStarChain.webp"],
-                cost: 24.99,
+                cost: 20,
                 closure: 'silver',
                 customize: false,
                 description: "Gelbes Armband aus der <h1>Star Edition</h1>",
@@ -142,14 +142,14 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
             {
                 name: "Smiley Kette Gelb",
                 id: 6,
                 image: ["YellowSmileChain.webp"],
-                cost: 24.99,
+                cost: 20,
                 closure: 'silver',
                 customize: false,
                 description: "Gelbes Armband aus der <h1>Smiley Edition</h1>",
@@ -162,14 +162,14 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
             {
                 name: "Smiley Kette Grüm",
                 id: 7,
                 image: ["GreenSmileChain.webp"],
-                cost: 24.99,
+                cost: 20,
                 closure: 'silver',
                 customize: false,
                 description: "Grünes Armband aus der <h1>Smiley Edition</h1>",
@@ -182,14 +182,14 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
             {
                 name: "Smiley Kette Pink",
                 id: 8,
                 image: ["PinkSmileChain.webp"],
-                cost: 24.99,
+                cost: 20,
                 closure: 'silver',
                 customize: false,
                 description: "Pinke Armband aus der <h1>Smiley Edition</h1>",
@@ -202,14 +202,14 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
             {
                 name: "Smiley Kette Schwarz",
                 id: 9,
                 image: ["BlackSmileChain.webp"],
-                cost: 24.99,
+                cost: 20,
                 closure: 'silver',
                 customize: true,
                 description: "Schwarze Armband aus der <h1>Smiley Edition</h1>",
@@ -222,14 +222,14 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
             {
                 name: "Smiley Kette Blau",
                 id: 10,
                 image: ["BlueSmileChain.webp"],
-                cost: 24.99,
+                cost: 20,
                 closure: 'silver',
                 customize: false,
                 description: "Blaues Armband aus der <h1>Smiley Edition</h1>",
@@ -242,7 +242,7 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
             {
@@ -319,7 +319,7 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
             {
@@ -339,7 +339,7 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
             {
@@ -359,7 +359,7 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
             {
@@ -379,7 +379,7 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
             {
@@ -399,7 +399,7 @@ export const useProductStore = defineStore({
                     { value: 10, active: true },
                     { value: 12, active: true },
                     { value: 22, active: true },
-                    { value: 14, active: false }
+                    { value: 14, active: true }
                 ],
             },
 
