@@ -483,7 +483,8 @@ const totalCost = async () => {
         return 6 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (selectedMaxLength.value == 7) {
         return 6 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value == 14) {
+    }
+    else if (selectedMaxLength.value == 14) {
         return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (selectedMaxLength.value == 15) {
         return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
@@ -493,7 +494,8 @@ const totalCost = async () => {
         return 27 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (selectedMaxLength.value == 18) {
         return 27 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value == 31) {
+    }
+    else if (selectedMaxLength.value == 31) {
         return 45 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (selectedMaxLength.value == 35) {
         return 47 + dots.value.reduce((total, dot) => total + dot.cost, 0);

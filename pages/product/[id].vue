@@ -68,7 +68,7 @@ const productStore = useProductStore();
 const shoppingcartStore = useShoppingcartStore();
 const { id } = useRoute().params
 const dotsStore = useDotsStore();
-const selectedMaxLength = parseInt(productStore.products[id].size[0].value, 10);
+const selectedMaxLength = ref(parseInt(productStore.products[id].size[0].value, 10));
 const dropdownOpen1 = ref(false);
 const description = productStore.products[id].description;
 const imageCount = ref(0)
@@ -110,10 +110,8 @@ const toggleDropdown1 = async () => {
 };
 
 const updateLength = async (length_) => {
-    selectedMaxLength.value = length_;
-
     dropdownOpen1.value = false; // Schließt das Dropdown nach der Auswahl
-
+    selectedMaxLength.value = length_;
 
 };
 
