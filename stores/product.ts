@@ -53,10 +53,949 @@ export const useProductStore = defineStore({
                 ],
                 "cost": 20.0,
                 "closure": "silver",
-                "customize": false,
+                "customize": true,
                 "description": "Blaues Armband aus der <h1>Star Edition</h1>",
                 "active": true,
-                "dots": [],
+                "dots": [
+                    {
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "image": "b1.png",
+                        "length": 0.1,
+                        "cost": 0
+                    },
+                    {
+                        "image": "b1.png",
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "image": "b4.png",
+                        "cost": 0,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "image": "t2.png"
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "image": "b2.png",
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "cost": 0
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "cost": 0,
+                        "length": 0.1,
+                        "image": "b3.png"
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "image": "b2.png",
+                        "length": 0.1,
+                        "cost": 0
+                    },
+                    {
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "image": "b3.png",
+                        "sizeY": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "cost": 0,
+                        "image": "b2.png"
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "cost": 0,
+                        "length": 0.1,
+                        "image": "t1.png",
+                        "sizeX": 0.3
+                    },
+                    {
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "cost": 0,
+                        "image": "l4.png"
+                    },
+                    {
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "cost": 0,
+                        "image": "t1.png"
+                    },
+                    {
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "image": "l4.png",
+                        "sizeX": 0.3,
+                        "cost": 0
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "cost": 0,
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "image": "t1.png"
+                    },
+                    {
+                        "length": 0.1,
+                        "cost": 0,
+                        "image": "b3.png",
+                        "sizeY": 0.3,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "length": 0.1,
+                        "image": "t2.png",
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "cost": 0
+                    },
+                    {
+                        "length": 0.1,
+                        "cost": 0,
+                        "image": "l4.png",
+                        "sizeY": 0.3,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "image": "b2.png",
+                        "cost": 0,
+                        "length": 0.1,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "image": "b4.png"
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "image": "b3.png"
+                    },
+                    {
+                        "image": "t1.png",
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "image": "b2.png",
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "image": "b5.png",
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "image": "b3.png",
+                        "cost": 0
+                    },
+                    {
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "image": "b4.png",
+                        "cost": 0,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "image": "l4.png",
+                        "cost": 0,
+                        "length": 0.1,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "image": "b3.png",
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "cost": 0
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "image": "b3.png",
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "image": "b3.png"
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "image": "b3.png",
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "image": "t3.png"
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "image": "b2.png",
+                        "length": 0.1,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "image": "t3.png",
+                        "sizeY": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "image": "b5.png",
+                        "cost": 0
+                    },
+                    {
+                        "image": "t1.png",
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "image": "b1.png",
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "image": "l4.png",
+                        "cost": 0
+                    },
+                    {
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "image": "t3.png"
+                    },
+                    {
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "image": "t1.png"
+                    },
+                    {
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "image": "b5.png",
+                        "sizeX": 0.3,
+                        "cost": 0
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "image": "w3.png",
+                        "cost": 0,
+                        "length": 0.1
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "image": "b2.png",
+                        "cost": 0
+                    },
+                    {
+                        "image": "w3.png",
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "image": "l4.png"
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "image": "t1.png"
+                    },
+                    {
+                        "image": "t3.png",
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "cost": 0
+                    },
+                    {
+                        "image": "b3.png",
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "cost": 0,
+                        "length": 0.1
+                    },
+                    {
+                        "image": "b5.png",
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "length": 0.1,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "image": "b1.png",
+                        "sizeX": 0.3
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "image": "t1.png",
+                        "length": 0.1,
+                        "cost": 0
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "image": "l4.png",
+                        "cost": 0
+                    },
+                    {
+                        "image": "b4.png",
+                        "sizeY": 0.3,
+                        "cost": 0,
+                        "length": 0.1,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "image": "t2.png",
+                        "cost": 0,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "length": 0.1,
+                        "cost": 0,
+                        "image": "t2.png",
+                        "sizeX": 0.3,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "image": "b5.png",
+                        "cost": 0
+                    },
+                    {
+                        "length": 0.1,
+                        "cost": 0,
+                        "image": "b4.png",
+                        "sizeY": 0.3,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "image": "b5.png",
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "cost": 0
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "image": "t1.png",
+                        "length": 0.1
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "image": "b4.png",
+                        "cost": 0,
+                        "length": 0.1,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "image": "b1.png",
+                        "sizeX": 0.3
+                    },
+                    {
+                        "image": "t2.png",
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "image": "b2.png",
+                        "length": 0.1,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "image": "b3.png",
+                        "length": 0.1,
+                        "cost": 0
+                    },
+                    {
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "image": "b1.png"
+                    },
+                    {
+                        "image": "w3.png",
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "length": 0.1
+                    },
+                    {
+                        "cost": 0,
+                        "image": "w3.png",
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "image": "b2.png",
+                        "sizeX": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "cost": 0,
+                        "length": 0.1,
+                        "image": "b5.png"
+                    },
+                    {
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "image": "b4.png"
+                    },
+                    {
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "image": "t2.png"
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "image": "b3.png",
+                        "length": 0.1
+                    },
+                    {
+                        "image": "t1.png",
+                        "sizeY": 0.3,
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "image": "b1.png",
+                        "sizeX": 0.3
+                    },
+                    {
+                        "cost": 0,
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "image": "b3.png"
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "cost": 0,
+                        "image": "t2.png",
+                        "length": 0.1
+                    },
+                    {
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "image": "b3.png",
+                        "sizeY": 0.3
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "image": "b4.png"
+                    },
+                    {
+                        "length": 0.1,
+                        "image": "b1.png",
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "cost": 0,
+                        "image": "b2.png",
+                        "sizeY": 0.3
+                    },
+                    {
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "image": "b4.png",
+                        "length": 0.1
+                    },
+                    {
+                        "cost": 0,
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "image": "l4.png"
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "cost": 0,
+                        "image": "w3.png"
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "cost": 0,
+                        "image": "t1.png"
+                    },
+                    {
+                        "image": "b2.png",
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "image": "t3.png"
+                    },
+                    {
+                        "image": "b1.png",
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "length": 0.7,
+                        "sizeX": 0.7,
+                        "sizeY": 0.7,
+                        "cost": 0,
+                        "image": "starWhite.png"
+                    },
+                    {
+                        "cost": 0,
+                        "image": "b3.png",
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "image": "b4.png",
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "image": "b2.png"
+                    },
+                    {
+                        "image": "b4.png",
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "cost": 0
+                    },
+                    {
+                        "length": 0.1,
+                        "image": "t2.png",
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "cost": 0
+                    },
+                    {
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "image": "w3.png"
+                    },
+                    {
+                        "cost": 0,
+                        "image": "b1.png",
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "image": "b1.png",
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "image": "w3.png",
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "cost": 0
+                    },
+                    {
+                        "cost": 0,
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "image": "t2.png"
+                    },
+                    {
+                        "image": "b4.png",
+                        "cost": 0,
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "image": "t2.png",
+                        "length": 0.1
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "image": "t2.png",
+                        "cost": 0
+                    },
+                    {
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "image": "b2.png",
+                        "length": 0.1
+                    },
+                    {
+                        "image": "t3.png",
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "image": "t3.png",
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "cost": 0,
+                        "image": "t3.png",
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "image": "b4.png",
+                        "sizeY": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "image": "t3.png",
+                        "length": 0.1
+                    },
+                    {
+                        "image": "w3.png",
+                        "cost": 0,
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "length": 0.1,
+                        "image": "b2.png",
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "image": "l4.png",
+                        "cost": 0
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "cost": 0,
+                        "image": "b2.png"
+                    },
+                    {
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "cost": 0,
+                        "image": "l4.png",
+                        "sizeX": 0.3
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "image": "l4.png",
+                        "length": 0.1
+                    },
+                    {
+                        "image": "t3.png",
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "cost": 0,
+                        "image": "b5.png",
+                        "sizeX": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "image": "w3.png",
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "image": "b4.png",
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "cost": 0
+                    },
+                    {
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "image": "b4.png",
+                        "length": 0.1,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "image": "b2.png"
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "image": "w3.png",
+                        "length": 0.1,
+                        "cost": 0
+                    },
+                    {
+                        "cost": 0,
+                        "image": "t1.png",
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "length": 0.1,
+                        "image": "t2.png",
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "sizeY": 0.3
+                    },
+                    {
+                        "length": 0.1,
+                        "image": "b3.png",
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "cost": 0
+                    },
+                    {
+                        "cost": 0,
+                        "length": 0.1,
+                        "image": "t1.png",
+                        "sizeY": 0.3,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "image": "b2.png"
+                    },
+                    {
+                        "image": "b1.png",
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "image": "b3.png",
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "image": "b4.png",
+                        "length": 0.1,
+                        "sizeX": 0.3
+                    },
+                    {
+                        "length": 0.1,
+                        "sizeY": 0.3,
+                        "cost": 0,
+                        "sizeX": 0.3,
+                        "image": "b4.png"
+                    },
+                    {
+                        "cost": 0,
+                        "image": "b1.png",
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "length": 0.1
+                    },
+                    {
+                        "length": 0.1,
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "image": "w3.png",
+                        "sizeX": 0.3
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "image": "b3.png",
+                        "cost": 0
+                    },
+                    {
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "length": 0.1,
+                        "image": "w3.png"
+                    },
+                    {
+                        "length": 0.1,
+                        "sizeX": 0.3,
+                        "cost": 0,
+                        "sizeY": 0.3,
+                        "image": "t2.png"
+                    },
+                    {
+                        "sizeY": 0.3,
+                        "sizeX": 0.3,
+                        "length": 0.1,
+                        "cost": 0,
+                        "image": "t2.png"
+                    }
+                ],
                 "productCategories": [
                     "StarChain",
                     "blau"
