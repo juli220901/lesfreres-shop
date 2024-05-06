@@ -181,7 +181,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -228,7 +228,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
 
                                 </div>
                             </div>
@@ -658,6 +658,7 @@ const addDot = async (dot) => {
 
     for (let i = 0; i < dotAmount.value; i++) {
 
+        //wählt spezifischen oder random perle als dot
         let dot_ = []
         if (dot.length >= 1) {
             const randomIndex = Math.floor(Math.random() * dot.length);
@@ -667,9 +668,17 @@ const addDot = async (dot) => {
             dot_ = dot
         }
 
-        const lengthValue = Number(selectedMaxLength.value);
+        const lengthValue = Number
+            (selectedMaxLength.value);
 
-        if ((length.value + dot_.length).toFixed(2) <= lengthValue.toFixed(2)) {
+        const currentLength = (parseFloat(length.value) + parseFloat(dot_.length)).toFixed(2);
+        const maxLength = parseFloat(lengthValue);
+
+        console.log(maxLength)
+        console.log(currentLength)
+
+        if (currentLength <= maxLength) {
+            console.log("in")
             const noneIndex = dots.value.findIndex(dot_ => dot_.image === 'none');
             if (saveSpace.value) {
                 dots.value.splice(saveSpaceIndex.value, 0, { image: dot_.image, length: dot_.length, cost: dot_.cost, sizeX: dot_.sizeX, sizeY: dot_.sizeY });
