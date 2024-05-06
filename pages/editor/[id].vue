@@ -4,76 +4,89 @@
         <title>Gestalte deine persönliche Kette</title>
         <h1 style="text-align: center;">Gestalte deine persönliche Kette</h1>
 
-        <div class="button-row-top" style="margin-bottom: 15px;">
-            <div class="button-row-top">
-                <div class="button-left">
-                    <div class="dropdown" style="margin-right: 10px;">
-                        <button class="dropdown-button" @click="toggleDropdown2">
-                            Perlen pro Klick: {{ dotAmount }}
-                        </button>
-                        <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen2">
-                            <p @click="updateDotAmount(1)">1</p>
-                            <p @click="updateDotAmount(2)">2</p>
-                            <p @click="updateDotAmount(3)">3</p>
-                            <p @click="updateDotAmount(4)">4</p>
-                            <p @click="updateDotAmount(5)">5</p>
-                            <p @click="updateDotAmount(6)">6</p>
-                            <p @click="updateDotAmount(7)">7</p>
-                            <p @click="updateDotAmount(8)">8</p>
-                            <p @click="updateDotAmount(9)">9</p>
-                            <p @click="updateDotAmount(10)">10</p>
+        <div class="sticky">
+            <div class="button-row-top" style="margin-bottom: 15px;">
+                <div class="button-row-top">
+                    <div class="button-left">
+                        <div class="dropdown" style="margin-right: 10px;">
+                            <button class="dropdown-button" @click="toggleDropdown2">
+                                Perlen pro Klick: {{ dotAmount }}
+                            </button>
+                            <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen2">
+                                <p @click="updateDotAmount(1)">1</p>
+                                <p @click="updateDotAmount(2)">2</p>
+                                <p @click="updateDotAmount(3)">3</p>
+                                <p @click="updateDotAmount(4)">4</p>
+                                <p @click="updateDotAmount(5)">5</p>
+                                <p @click="updateDotAmount(6)">6</p>
+                                <p @click="updateDotAmount(7)">7</p>
+                                <p @click="updateDotAmount(8)">8</p>
+                                <p @click="updateDotAmount(9)">9</p>
+                                <p @click="updateDotAmount(10)">10</p>
+                            </div>
+                        </div>
+
+                        <button @click="toggleButton">{{ buttonText }}</button>
+                    </div>
+
+                    <div class="zoomBtn">
+                        <div class="button-mid">
+                            <button class="noBtn" style="margin-right: 5px; width: 40px;" @click="zoomOut">-</button>
+                            <p @click="zoomBack" style="text-align: center; margin: 0px;">Zoom</p>
+                            <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="zoomIn">+</button>
                         </div>
                     </div>
 
-                    <button @click="toggleButton">{{ buttonText }}</button>
-                </div>
 
-                <div class="zoomBtn">
-                    <div class="button-mid">
-                        <button class="noBtn" style="margin-right: 5px; width: 40px;" @click="zoomOut">-</button>
-                        <p @click="zoomBack" style="text-align: center; margin: 0px;">Zoom</p>
-                        <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="zoomIn">+</button>
-                    </div>
-                </div>
+                    <div class="button-rigth">
 
+                        <div class="dropdown">
+                            <button class="dropdown-button" @click="toggleDropdown1">
+                                Länge: {{ selectedMaxLength }}cm
+                            </button>
+                            <div style="z-index: 10" class="dropdown-content" v-if="dropdownOpen1">
+                                <a v-for="item in selectedMaxLengthValues">
 
-                <div class="button-rigth">
-
-                    <div class="dropdown">
-                        <button class="dropdown-button" @click="toggleDropdown1">
-                            Länge: {{ selectedMaxLength }}cm
-                        </button>
-                        <div style="z-index: 10" class="dropdown-content" v-if="dropdownOpen1">
-                            <a v-for="item in selectedMaxLengthValues">
-
-                                <p @click="updateLength(item)">{{ item }}cm</p>
-                            </a>
+                                    <p @click="updateLength(item)">{{ item }}cm</p>
+                                </a>
+                            </div>
                         </div>
+
+                        <button @click="deleteAll()" style="margin-left: 10px; margin-right: opx;">Alles
+                            löschen</button>
                     </div>
 
-                    <button @click="deleteAll()" style="margin-left: 10px; margin-right: opx;">Alles
-                        löschen</button>
                 </div>
 
             </div>
 
-        </div>
+            <div style="min-height: 120px; width: 100%; margin-bottom: 15px; display: flex; flex-direction: column;"
+                class="frame" id="scrollBox">
 
-        <div style="min-height: 120px; width: 100%; margin-bottom: 15px;" class="frame sticky" id="scrollBox">
+                <div class="dot-container">
+                    <div :style="{ width: `${mid * 2}px` }">
+                        <div class="borderTop"
+                            :style="{ width: `${mid}px`, display: 'flex', justifyContent: 'space-around' }">
 
+                            mitte </div>
+                    </div>
+                </div>
 
-            <div class="dot-container">
-                <div v-for="(dot, index) in dots" :key="index" @dblclick="handleDoubleClick(index, dot)"
-                    @click="handleClick(index)">
-                    <div style="display: flex; justify-content: space-around;">
-                        <div v-show="index === saveSpaceIndex" style="width: 20px;"></div>
-                        <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                            :style="{ width: `${zoom * (15 + (dot.sizeX * 100))}px`, height: `${zoom * (15 + (dot.sizeY * 100))}px` }" />
-                        <!-- pixel * faktor-->
+                <div class="dot-container">
+                    <div v-for="(dot, index) in dots" :key="index" @dblclick="handleDoubleClick(index, dot)"
+                        @click="handleClick(index)">
+                        <div style="display: flex; justify-content: space-around;">
+                            <div v-show="index === saveSpaceIndex" style="width: 20px;"></div>
+                            <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
+                                :style="{ width: `${zoom * (15 + (dot.sizeX * 100))}px`, height: `${zoom * (15 + (dot.sizeY * 100))}px` }" />
+                            <!-- pixel * faktor-->
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+
+
         <div>
         </div>
 
@@ -169,7 +182,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -372,7 +385,7 @@ const dataLoaded = ref(false)
 const activeUser = ref(false)
 const selectedMaxLength = ref(id)
 const selectedMaxLengthValues = ref([])
-
+const mid = ref(0)
 const activeCategorie = ref(null)
 const gruppenObjekt = dataStore.gruppen;
 const dotContainerRef = ref(null);
@@ -400,6 +413,20 @@ const setselectedMaxLengthValues = async () => {
     } else {
         selectedMaxLengthValues.value = [14, 15, 16, 17, 18]
     }
+}
+
+const calculateMid = async () => {
+
+    mid.value = 0;
+
+    for (const dot of dots.value) {
+        mid.value = mid.value + zoom.value * (15 + (dot.sizeX * 100))
+    }
+
+    mid.value = Math.round(mid.value / 2)
+
+    console.log(mid.value)
+
 }
 
 
@@ -433,8 +460,7 @@ watch(dots, () => {
 
     deletePressed.value = false;
 
-
-
+    calculateMid();
 
     saveSpace.value = false;
     updateChainLength(); // Aktualisiert die Länge oder andere Eigenschaften
@@ -444,6 +470,10 @@ watch(dots, () => {
 
 watch(selectedMaxLength, () => {
     calculateTotalCost(); // Hier sollte die Logik sein, um die Gesamtkosten zu aktualisieren
+}, { deep: true });
+
+watch(zoom, () => {
+    calculateMid(); // Hier sollte die Logik sein, um die Gesamtkosten zu aktualisieren
 }, { deep: true });
 
 // Watcher für errorMsg
@@ -1039,6 +1069,11 @@ button {
 
 }
 
+.borderTop {
+    border-top: 2px solid #000;
+
+}
+
 .all {
     background-color: $primary-color-2;
     border: none;
@@ -1238,6 +1273,7 @@ select {
     position: sticky;
     z-index: 1;
     /* Stellt sicher, dass der Header über anderen Elementen liegt */
-    top: 40px;
+    top: 60px;
+    background-image: url("/images/startPage/background.jpg");
 }
 </style>

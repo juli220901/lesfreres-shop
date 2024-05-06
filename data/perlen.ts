@@ -996,7 +996,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Blau",
     "active": true, "name": "b1",
     "image": "b1.png",
@@ -1013,7 +1013,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Babyblau",
     "active": true, "name": "b2",
     "image": "b2.png",
@@ -1030,7 +1030,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Dunkelblau",
     "active": true, "name": "b3",
     "image": "b3.png",
@@ -1047,7 +1047,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Hellblau",
     "active": true, "name": "b4",
     "image": "b4.png",
@@ -1064,7 +1064,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Hellblau",
     "active": true, "name": "b5",
     "image": "b5.png",
@@ -1081,7 +1081,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Gr\u00fcn",
     "active": true, "name": "g1",
     "image": "g1.png",
@@ -1098,7 +1098,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Dunkelgr\u00fcn",
     "active": true, "name": "g2",
     "image": "g2.png",
@@ -1115,7 +1115,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Hellgr\u00fcn",
     "active": true, "name": "g3",
     "image": "g3.png",
@@ -1132,7 +1132,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Gr\u00fcn",
     "active": true, "name": "g4",
     "image": "g4.png",
@@ -1149,7 +1149,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Olivegr\u00fcn",
     "active": true, "name": "g5",
     "image": "g5.png",
@@ -1166,7 +1166,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Gold",
     "active": true, "name": "go1",
     "image": "go1.png",
@@ -1181,7 +1181,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Orange",
     "active": true, "name": "o1",
     "image": "o1.png",
@@ -1198,7 +1198,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Pink",
     "active": true, "name": "p1",
     "image": "p1.png",
@@ -1215,7 +1215,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Dunkelpink",
     "active": true, "name": "p2",
     "image": "p2.png",
@@ -1232,7 +1232,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Lila",
     "active": true, "name": "p3",
     "image": "p3.png",
@@ -1249,7 +1249,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Magenta",
     "active": true, "name": "p4",
     "image": "p4.png",
@@ -1266,7 +1266,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Rot",
     "active": true, "name": "r1",
     "image": "r1.png",
@@ -1283,7 +1283,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Rot",
     "active": true, "name": "r2",
     "image": "r2.png",
@@ -1300,7 +1300,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Dunkelrot",
     "active": true, "name": "r3",
     "image": "r3.png",
@@ -1317,7 +1317,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Silber",
     "active": false, "name": "s1",
     "image": "s1.png",
@@ -1332,7 +1332,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "T\u00fcrkis",
     "active": true, "name": "t1",
     "image": "t1.png",
@@ -1349,7 +1349,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Hellt\u00fcrkis",
     "active": true, "name": "t2",
     "image": "t2.png",
@@ -1367,7 +1367,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Dunkelt\u00fcrkis",
     "active": true, "name": "t3",
     "image": "t3.png",
@@ -1384,7 +1384,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Weis gl\u00e4nzend",
     "active": true, "name": "w1",
     "image": "w1.png",
@@ -1399,7 +1399,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Wei\u00df",
     "active": true, "name": "w2",
     "image": "w2.png",
@@ -1416,7 +1416,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Wei\u00df",
     "active": true, "name": "w3",
     "image": "w3.png",
@@ -1433,7 +1433,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Gelb",
     "active": true, "name": "y1",
     "image": "y1.png",
@@ -1450,7 +1450,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Gelb",
     "active": true, "name": "y2",
     "image": "y2.png",
@@ -1467,7 +1467,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Hellgelb",
     "active": true, "name": "y3",
     "image": "y3.png",
@@ -1485,7 +1485,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Schwarz",
     "active": true, "name": "bl1",
     "image": "bl1.png",
@@ -1500,7 +1500,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Pink",
     "active": true, "name": "l1",
     "image": "l1.png",
@@ -1517,7 +1517,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Lila",
     "active": true, "name": "l2",
     "image": "l2.png",
@@ -1534,7 +1534,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Magenta",
     "active": true, "name": "l3",
     "image": "l3.png",
@@ -1551,7 +1551,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Blau",
     "active": true, "name": "l4",
     "image": "l4.png",
@@ -1568,7 +1568,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.1,
+    "length": 0.2,
     "special": "Orange",
     "active": true, "name": "l7",
     "image": "l7.png",
@@ -1604,7 +1604,7 @@ export const gruppenData = {
     ],
     "dotGroup": [
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Blau",
         "active": true, "name": "b1",
         "image": "b1.png",
@@ -1619,7 +1619,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Babyblau",
         "active": true, "name": "b2",
         "image": "b2.png",
@@ -1634,7 +1634,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Dunkelblau",
         "active": true, "name": "b3",
         "image": "b3.png",
@@ -1649,7 +1649,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Hellblau",
         "active": true, "name": "b4",
         "image": "b4.png",
@@ -1664,7 +1664,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Hellblau",
         "active": true, "name": "b5",
         "image": "b5.png",
@@ -1679,7 +1679,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "T\u00fcrkis",
         "active": true, "name": "t1",
         "image": "t1.png",
@@ -1694,7 +1694,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Hellt\u00fcrkis",
         "active": true, "name": "t2",
         "image": "t2.png",
@@ -1709,7 +1709,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Dunkelt\u00fcrkis",
         "active": true, "name": "t3",
         "image": "t3.png",
@@ -1724,7 +1724,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Wei\u00df",
         "active": true, "name": "w3",
         "image": "w3.png",
@@ -1739,7 +1739,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Blau",
         "active": true, "name": "l4",
         "image": "l4.png",
@@ -1764,7 +1764,7 @@ export const gruppenData = {
     ],
     "dotGroup": [
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Orange",
         "active": true, "name": "o1",
         "image": "o1.png",
@@ -1779,7 +1779,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Rot",
         "active": true, "name": "r1",
         "image": "r1.png",
@@ -1794,7 +1794,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Rot",
         "active": true, "name": "r2",
         "image": "r2.png",
@@ -1809,7 +1809,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Dunkelrot",
         "active": true, "name": "r3",
         "image": "r3.png",
@@ -1824,7 +1824,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Gelb",
         "active": true, "name": "y1",
         "image": "y1.png",
@@ -1839,7 +1839,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Gelb",
         "active": true, "name": "y2",
         "image": "y2.png",
@@ -1854,7 +1854,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Hellgelb",
         "active": true, "name": "y3",
         "image": "y3.png",
@@ -1869,7 +1869,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Orange",
         "active": true, "name": "l7",
         "image": "l7.png",
@@ -1894,7 +1894,7 @@ export const gruppenData = {
     ],
     "dotGroup": [
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Gr\u00fcn",
         "active": true, "name": "g1",
         "image": "g1.png",
@@ -1909,7 +1909,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Dunkelgr\u00fcn",
         "active": true, "name": "g2",
         "image": "g2.png",
@@ -1924,7 +1924,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Hellgr\u00fcn",
         "active": true, "name": "g3",
         "image": "g3.png",
@@ -1939,7 +1939,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Gr\u00fcn",
         "active": true, "name": "g4",
         "image": "g4.png",
@@ -1954,7 +1954,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Olivegr\u00fcn",
         "active": true, "name": "g5",
         "image": "g5.png",
@@ -1969,7 +1969,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Hellgelb",
         "active": true, "name": "y3",
         "image": "y3.png",
@@ -1994,7 +1994,7 @@ export const gruppenData = {
     ],
     "dotGroup": [
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Pink",
         "active": true, "name": "p1",
         "image": "p1.png",
@@ -2009,7 +2009,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Dunkelpink",
         "active": true, "name": "p2",
         "image": "p2.png",
@@ -2024,7 +2024,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Lila",
         "active": true, "name": "p3",
         "image": "p3.png",
@@ -2039,7 +2039,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Magenta",
         "active": true, "name": "p4",
         "image": "p4.png",
@@ -2054,7 +2054,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Hellt\u00fcrkis",
         "active": true, "name": "t2",
         "image": "t2.png",
@@ -2069,7 +2069,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Wei\u00df",
         "active": true, "name": "w2",
         "image": "w2.png",
@@ -2084,7 +2084,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Pink",
         "active": true, "name": "l1",
         "image": "l1.png",
@@ -2099,7 +2099,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Lila",
         "active": true, "name": "l2",
         "image": "l2.png",
@@ -2114,7 +2114,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.1,
+        "length": 0.2,
         "special": "Magenta",
         "active": true, "name": "l3",
         "image": "l3.png",
