@@ -181,7 +181,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -228,7 +228,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
 
                                 </div>
                             </div>
@@ -384,7 +384,7 @@ const isToggled = ref(false); // Zusätzlicher Zustand für den Toggle-Button
 const dots = ref([]);
 const dataLoaded = ref(false)
 const activeUser = ref(false)
-const selectedMaxLength = ref(id)
+const selectedMaxLength = ref(Number(id))
 const selectedMaxLengthValues = ref([])
 const mid = ref(0)
 const activeCategorie = ref(null)
@@ -426,7 +426,6 @@ const calculateMid = async () => {
 
     mid.value = Math.round(mid.value / 2)
 
-    console.log(mid.value)
 
 }
 
@@ -505,30 +504,30 @@ const buttonText = computed(() => {
 });
 
 const totalCost = async () => {
-    if (selectedMaxLength.value == 4) {
+    if (selectedMaxLength.value.toFixed(2) == 4) {
         return 5 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
-    else if (selectedMaxLength.value == 5) {
+    else if (selectedMaxLength.value.toFixed(2) == 5) {
         return 5 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value == 6) {
+    } else if (selectedMaxLength.value.toFixed(2) == 6) {
         return 6 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value == 7) {
+    } else if (selectedMaxLength.value.toFixed(2) == 7) {
         return 6 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
-    else if (selectedMaxLength.value == 14) {
+    else if (selectedMaxLength.value.toFixed(2) == 14) {
         return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value == 15) {
+    } else if (selectedMaxLength.value.toFixed(2) == 15) {
         return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value == 16) {
+    } else if (selectedMaxLength.value.toFixed(2) == 16) {
         return 26 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value == 17) {
+    } else if (selectedMaxLength.value.toFixed(2) == 17) {
         return 27 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value == 18) {
+    } else if (selectedMaxLength.value.toFixed(2) == 18) {
         return 27 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
-    else if (selectedMaxLength.value == 31) {
+    else if (selectedMaxLength.value.toFixed(2) == 31) {
         return 45 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value == 35) {
+    } else if (selectedMaxLength.value.toFixed(2) == 35) {
         return 47 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else {
         return 48 + dots.value.reduce((total, dot) => total + dot.cost, 0);
@@ -550,7 +549,6 @@ const toggleDropdown2 = async () => {
 };
 
 const changeClosure = async (closureTyp) => {
-    console.log(closureTyp)
     dotsStore.updateClosure(String(closureTyp));
 
 }
@@ -669,13 +667,7 @@ const addDot = async (dot) => {
             dot_ = dot
         }
 
-
-        console.log("hier1: " + (length.value + dot_.length).toFixed(2))
-
         const lengthValue = Number(selectedMaxLength.value);
-
-        console.log("hier2: " + lengthValue.toFixed(2));
-
 
         if ((length.value + dot_.length).toFixed(2) <= lengthValue.toFixed(2)) {
             const noneIndex = dots.value.findIndex(dot_ => dot_.image === 'none');
@@ -710,12 +702,12 @@ function scrollRight() {
 
 
 const updateLength = async (length_) => {
-    selectedMaxLength.value = length_;
-    if (length.value < selectedMaxLength.value) {
+    selectedMaxLength.value = Number(length_);
+    if (length.value.toFixed(2) < selectedMaxLength.value.toFixed(2)) {
         dotsStore.updateLength(Number(length_));
     }
     else {
-        selectedMaxLength.value = dotsStore.length;
+        selectedMaxLength.value = Number(dotsStore.length);
         errorMsg.value = "Kette zu lang. Bitte entferne zuerst ein paar Perlen";
     }
     dropdownOpen1.value = false; // Schließt das Dropdown nach der Auswahl
@@ -748,7 +740,7 @@ const saveKetteFirestore = async (input) => {
         errorMsg.value = "Kein Namen vergeben";
         return; // Beende die Funktion vorzeitig
     }
-    if (length.value > selectedMaxLength.value) {
+    if (length.value.toFixed(2) > selectedMaxLength.value.toFixed(2)) {
         console.log('Kette zu lang. Perlen entfernen/Kette verlängern');
         errorMsg.value = "Kette zu Lang";
         return; // Beende die Funktion vorzeitig
@@ -766,7 +758,7 @@ const saveKetteFirestore = async (input) => {
         // Ein passendes Dokument gefunden, das vorhandene Dokument aktualisieren
         const doc = querySnapshot.docs[0];
         await updateDoc(doc.ref, {
-            length: selectedMaxLength.value,
+            length: selectedMaxLength.value.toFixed(2),
             dots: input,
             cost: cost.value,
             closure: dotsStore.closureType
@@ -776,7 +768,7 @@ const saveKetteFirestore = async (input) => {
     } else {
         // Kein passendes Dokument gefunden, ein neues Dokument hinzufügen
         const myObject = {
-            length: selectedMaxLength.value,
+            length: selectedMaxLength.value.toFixed(2),
             name: saveName.value,
             userId: activeUser.value.uid,
             dots: input,
@@ -811,16 +803,15 @@ const saveKetteFirestore = async (input) => {
 
 //speichert dots im warenkorb
 const addAllDotsToCart = async (input) => {
-    if (length.value <= selectedMaxLength.value) {
+    if (length.value.toFixed(2) <= selectedMaxLength.value.toFixed(2)) {
         const resultMessage = ref('');
-        resultMessage.value = await $addAllDotsToCart(input, cost.value, selectedMaxLength.value, length.value, dotsStore.closureType);
+        resultMessage.value = await $addAllDotsToCart(input, cost.value, selectedMaxLength.value.toFixed(2), length.value, dotsStore.closureType);
         if (resultMessage.value === "Kette zum Warenkorb hinzugefügt!") {
             completMsg.value = resultMessage.value;
         } else {
             errorMsg.value = resultMessage.value;
         }
     } else {
-        console.log("test")
         errorMsg.value = "Zu viele Perlen ausgewählt";
 
     }
@@ -842,7 +833,7 @@ const fetchDataFromPiniaStore = async () => {
     saveName.value = dotsStore.saveName;
 
     if (dots.value.length != 0) {
-        selectedMaxLength.value = dotsStore.length;
+        selectedMaxLength.value = Number(dotsStore.length);
 
     }
     updateChainLength()
