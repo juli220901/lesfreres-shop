@@ -9,8 +9,8 @@
                     </div>
                     <div style="width: 80%; height: 80%;">
                         <NuxtImg :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
-                            :alt="productStore.products[id].image[imageCount]" :placeholder="[500, 500]" width="500px"
-                            height="500px" />
+                            :alt="productStore.products[id].image[imageCount]" :placeholder="[400, 400]"
+                            :sizes="'(max-width: 400px) 100vw, 400px'" width="400px" height="400px" />
                     </div>
 
                     <div class="arrow-container rightArrow">
@@ -142,14 +142,7 @@ const goToEditor = async () => {
 
 }
 
-.left {
-    background-color: $primary-color;
-    border-radius: 5px;
-    border: 2px solid black;
-    margin-right: 8px;
-    width: 50%;
 
-}
 
 .right {
     background-color: $primary-color;
@@ -177,6 +170,7 @@ const goToEditor = async () => {
     border-radius: 5px;
     border: 2px solid black;
     margin-right: 8px;
+    max-height: 600px;
     width: 50%;
     position: relative; // Wird benötigt für absolute Positionierung der Pfeile
 
