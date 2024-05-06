@@ -2,7 +2,7 @@ export const perlenData = [
   {
     "length": 0.7,
     "special": "",
-    "active": false, "name": "a",
+    "active": true, "name": "a",
     "image": "a.png",
     "cost": 0.0,
     "sizeX": 0.7,
@@ -458,7 +458,7 @@ export const perlenData = [
   {
     "length": 0.9,
     "special": "",
-    "active": false, "name": "heartYellow",
+    "active": true, "name": "heartYellow",
     "image": "heartYellow.png",
     "cost": 0.0,
     "sizeX": 0.9,
@@ -679,7 +679,7 @@ export const perlenData = [
   {
     "length": 0.6,
     "special": "",
-    "active": false, "name": "flowersBlue1",
+    "active": true, "name": "flowersBlue1",
     "image": "flowersBlue1.png",
     "cost": 0.1,
     "sizeX": 0.6,
@@ -1319,7 +1319,7 @@ export const perlenData = [
   {
     "length": 0.2,
     "special": "Silber",
-    "active": false, "name": "s1",
+    "active": true, "name": "s1",
     "image": "s1.png",
     "cost": 0.0,
     "sizeX": 0.3,

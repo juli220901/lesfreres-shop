@@ -60,7 +60,7 @@
 
             </div>
 
-            <div style="min-height: 120px; width: 100%; margin-bottom: 15px; display: flex; flex-direction: column;"
+            <div style="min-height: 80px; width: 100%; margin-bottom: 15px; display: flex; flex-direction: column;"
                 class="frame" id="scrollBox">
 
                 <div class="dot-container">
@@ -181,7 +181,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -228,7 +228,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
 
                                 </div>
                             </div>
@@ -669,7 +669,15 @@ const addDot = async (dot) => {
             dot_ = dot
         }
 
-        if ((length.value + dot_.length) <= selectedMaxLength.value) {
+
+        console.log("hier1: " + (length.value + dot_.length).toFixed(2))
+
+        const lengthValue = Number(selectedMaxLength.value);
+
+        console.log("hier2: " + lengthValue.toFixed(2));
+
+
+        if ((length.value + dot_.length).toFixed(2) <= lengthValue.toFixed(2)) {
             const noneIndex = dots.value.findIndex(dot_ => dot_.image === 'none');
             if (saveSpace.value) {
                 dots.value.splice(saveSpaceIndex.value, 0, { image: dot_.image, length: dot_.length, cost: dot_.cost, sizeX: dot_.sizeX, sizeY: dot_.sizeY });
