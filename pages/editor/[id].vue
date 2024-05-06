@@ -65,9 +65,8 @@
 
                 <div class="dot-container">
                     <div :style="{ width: `${mid * 2}px` }">
-                        <div class="borderTop"
+                        <div class="borderTop" v-if="mid > 100"
                             :style="{ width: `${mid}px`, display: 'flex', justifyContent: 'space-around' }">
-
                             mitte </div>
                     </div>
                 </div>
@@ -182,7 +181,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -229,7 +228,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
 
                                 </div>
                             </div>
