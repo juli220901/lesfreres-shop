@@ -333,6 +333,8 @@
                 <p style="font-weight: bold;">4. Klicke auf eine gesetzte Perle um links daneben eine weitere Perle
                     einzufügen.
                 </p>
+                <p style="font-weight: bold;">Oder wechsel zu 'Löschen per Klick' um leichter Perlen zu entfernen.
+                </p>
 
 
             </div>
