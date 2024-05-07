@@ -20,7 +20,7 @@
                     </div>
                 </div>
                 <div class="right generellContainer">
-                    <h1 style="margin-top: 30%;">{{ productStore.products[id].name }}</h1>
+                    <h1 style="margin-top: 50px;">{{ productStore.products[id].name }}</h1>
                     <h2>Preis: {{ productStore.products[id].cost }} €</h2>
                     <button @click="goToWarenkorb()" style="margin-top: 20px; font-size: 30px;">Warenkorb</button>
 

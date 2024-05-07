@@ -5,13 +5,13 @@
             <h1 style="text-align: center; margin-bottom: 100px;">Was möchtes du gestalten</h1>
             <div class="containerBox horizontal">
                 <router-link class="box" :to="{ path: '/editor/14' }">
-                    <p>Armband</p>
+                    <h2>Armband</h2>
                 </router-link>
                 <router-link class="box mid" :to="{ path: '/editor/31' }">
-                    <p>Halskette</p>
+                    <h2>Halskette</h2>
                 </router-link>
                 <router-link class="box" :to="{ path: '/editor/4' }">
-                    <p>Verbindungen</p>
+                    <h2>Verbindungen</h2>
                 </router-link>
 
             </div>
