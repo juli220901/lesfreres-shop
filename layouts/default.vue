@@ -1,11 +1,27 @@
 <template>
   <div class="mobileContainer" v-show="isMobile">
-    <div class="mobile">
-      <h1>Les Freres</h1>
-      <p>Bitte wechseln sie an den Computer oder ein Tablet.</p>
-      <p>Die Mobile-Version ist bereits in Arbeit, wir bitten um Ihr Verständnis.</p>
+    <div @click="toggleMobileMenu" class="hamburger">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-list"
+        viewBox="0 0 16 16">
+        <path fill-rule="evenodd"
+          d="M2.5 12.5A.5.5 0 0 1 2 12V11a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11zm0-5A.5.5 0 0 1 2 7V6a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11zm0-5A.5.5 0 0 1 2 2V1a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11z" />
+      </svg>
     </div>
+    <div v-show="showMobileMenu" class="mobileMenu showMenu">
+      <router-link :to="{ path: '/' }" @click.native="toggleMobileMenu">Startseite</router-link>
+      <router-link :to="{ path: '/product' }" @click.native="toggleMobileMenu">Produkte</router-link>
+      <router-link :to="{ path: '/editor' }" @click.native="toggleMobileMenu">Kette gestalten</router-link>
+      <router-link :to="{ path: '/SavedPage' }" @click.native="toggleMobileMenu">Gespeicherte Ketten</router-link>
+      <router-link :to="{ path: '/LogInPage' }" @click.native="toggleMobileMenu">test</router-link>
+      <router-link :to="{ path: '/ShoppingcartPage' }" @click.native="toggleMobileMenu">Warenkorb</router-link>
+    </div>
+    <div>
+      <slot /> <!-- Main content area where dynamic content is injected -->
+    </div>
+
+
   </div>
+
 
 
   <div class="site-container" v-show="!isMobile">
@@ -212,6 +228,22 @@ const isActive = (path) => {
   return router.currentRoute.value.path.startsWith(path);
 };
 
+const showLegalMenu = ref(false);
+const showServiceMenu = ref(false);
+const showAboutMenu = ref(false);
+
+const toggleLegalMenu = () => {
+  showLegalMenu.value = !showLegalMenu.value;
+};
+
+const toggleServiceMenu = () => {
+  showServiceMenu.value = !showServiceMenu.value;
+};
+
+const toggleAboutMenu = () => {
+  showAboutMenu.value = !showAboutMenu.value;
+};
+
 
 const submitNewsletter = async () => {
   const emailValue = email.value; // Stelle sicher, dass `email` korrekt aus deinem Formular bezogen wird
@@ -246,7 +278,26 @@ const submitNewsletter = async () => {
   email.value = "";
 };
 
+const showMobileMenu = ref(false);
 
+const toggleMobileMenu = () => {
+  showMobileMenu.value = !showMobileMenu.value;
+};
+
+// Optionally, add a close function when clicking outside the menu
+const closeMenu = (event) => {
+  if (event.target.classList.contains('mobileMenu') || !event.target.closest('.hamburger')) {
+    showMobileMenu.value = false;
+  }
+};
+
+onMounted(() => {
+  window.addEventListener('click', closeMenu);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('click', closeMenu);
+});
 
 watch(useDevice(), () => {
 }, { deep: true });
@@ -272,6 +323,69 @@ onMounted(() => {
 
 <style lang="scss">
 @import '~/style.scss';
+
+.hamburger {
+  position: fixed; // This will make it stick to the top of the screen
+  top: 0; // Align it to the top
+  left: 0; // Align it to the left
+  width: 100%; // Make sure it spans the full width of the screen
+  background-color: #fff; // Optional: Change to match your design needs
+  z-index: 1050; // Make sure it stays on top of other content
+  display: flex;
+  justify-content: center; // Center the hamburger icon
+  padding: 10px 0; // Add some padding for visual aesthetics
+  border-bottom: 1px solid #ccc; // Optional: Adds a subtle separator
+}
+
+.mobileMenu {
+  padding-top: 50px; // Add padding at the top of the mobile menu to avoid overlap with the sticky hamburger menu
+  display: none;
+  position: absolute;
+  top: 40px; // Position below the hamburger menu
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.98);
+  z-index: 1100;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease-in-out;
+  transform: translateY(-100%); // Initially hide the menu offscreen
+}
+
+.showMenu {
+  transform: translateY(0); // Show menu
+}
+
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: block; // Show only on mobile
+  }
+
+  .mobileMenu {
+    display: flex; // Flex to make it a column layout
+  }
+}
+
+.router-link-active {
+  color: #4A90E2; // Highlight the active page link
+  font-weight: bold;
+}
+
+.router-link {
+  padding: 10px 20px;
+  text-decoration: none;
+  color: #333;
+  display: block; // Full-width clickable area
+  transition: background-color 0.2s ease-in-out;
+
+  &:hover {
+    background-color: #f0f0f0;
+  }
+}
+
+
+
 
 .nospace {
   white-space: nowrap;
@@ -377,6 +491,9 @@ onMounted(() => {
   height: 12px;
 }
 
+
+
+
 .mainContainerHeader {
 
   border: 1px solid #000;
@@ -399,11 +516,6 @@ onMounted(() => {
   width: 96%;
 }
 
-.site-container {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh; // Der übergeordnete Container ist mindestens so groß wie der Viewport
-}
 
 .main {
   flex: 1; // Der main Container nimmt den verfügbaren Platz ein
@@ -429,9 +541,19 @@ onMounted(() => {
 }
 
 .mobileContainer {
+  padding-top: 60px; // Adjust this value based on the actual height of your fixed header
+
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh; // This ensures that the container takes at least the height of the viewport
+  width: 100%;
+}
 
-
+.site-container,
+.mobileContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 </style>
