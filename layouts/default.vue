@@ -79,6 +79,18 @@
 
 
   <div class="site-container" v-show="!isMobile">
+
+  <!--
+  <div class="mobileContainer" v-show="isMobile">
+    <div class="mobile">
+      <h1>Les Freres</h1>
+      <p>Bitte wechseln sie an den Computer oder ein Tablet.</p>
+      <p>Die Mobile-Version ist bereits in Arbeit, wir bitten um Ihr Verständnis.</p>
+    </div>
+  </div>-->
+
+
+  <div class="site-container" v-show="true">
     <div class="main">
 
       <div class="sticky">
