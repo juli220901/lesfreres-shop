@@ -3,9 +3,11 @@
         <title>Support</title>
         <h1 class="center">Support</h1>
         <div class="container">
-            <p>Wenn Sie ein anliegen oder Fragen zu Ihrere Bestellung haben verwenden Sie gerne diese Formular. Wir
+            <p class="background-color">Wenn Sie ein anliegen oder Fragen zu Ihrere Bestellung haben verwenden Sie
+                gerne diese Formular. Wir
                 werden uns schnellstmöglich um die Bearbeitung Ihrer Anfrage kümmern. </p>
-            <p>Oder schreiben sie direkt eine E-Mail an <a href="mailto:support@lesfreres.de">support@lesfreres.de</a>
+            <p class="background-color">Oder schreiben sie direkt eine E-Mail an <a href=" mailto:support@lesfreres.de">
+                    support@lesfreres.de</a>
             </p>
             <form @submit.prevent="submitForm">
                 <div>

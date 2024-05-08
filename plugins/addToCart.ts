@@ -9,15 +9,34 @@ export default defineNuxtPlugin(nuxtApp => {
         input: string[][],
         cost: number, // Direkte Verwendung von 'number' Typ
         maxLength: number, // Direkte Verwendung von 'number' Typ
-        length: number
+        length: number,
+        closure: string
     ) => {
+
+        let Name = "";
+        if (maxLength < 8) {
+            Name = "Verbindung";
+        } else if (maxLength > 16) {
+            Name = "Halskette";
+        } else {
+            Name = "Kette";
+
+        }
+
+
+
         if (length >= (maxLength - 1)) {
             shoppingcartStore.addItemWithValidation({
-                length: maxLength, // Hier verwenden wir 'maxLength'
-                costItem: cost, // Verwenden Sie den Parameter 'cost' direkt
+
+
+                length: maxLength,
+                costItem: cost,
                 allDots: input,
-                description: 'Personalisierte Kette',
+                description: "Personalisierte " + Name,
+                closureType: closure,
                 customized: true,
+                id: 0,
+                image: ''
             });
 
             return "Kette zum Warenkorb hinzugefügt!";

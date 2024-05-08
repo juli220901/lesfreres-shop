@@ -1,72 +1,158 @@
 <template>
   <div class="container">
     <title>Les Freres</title>
-    <h1 class="yeseva-one-regular">Les Freres</h1>
-    <div class="image-container-first">
-      <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/startPage2.webp" :placeholder="[450, 600]" width="450" height="600"
-          alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
 
-        <a class="img-button top-left centerText" @click="popUp()" target="_blank">
-          <h2 class="white"> Don't click me</h2>
-        </a>
+    <!-- <div style="width: 100%">
+      <NuxtImg class="img" src="/images/startPage/logoBanner.jpg" alt="BeispielBild1"
+        style="width: 100%; height: auto; object-fit: contain;" />
+    </div>-->
+    <div class="center">
+      <NuxtImg class="img" src="/images/startPage/Logo.png" alt="BeispielBild1"
+        style="object-fit: contain; max-width: 500px;" />
+    </div>
 
+    <!--<h1 class="yeseva-one-regular center">Les Freres</h1>-->
+    <div class="horizontal">
+      <div style="padding: 50px;">
 
+        <NuxtImg class="img" src="/images/startPage/BlockLogo.webp" :placeholder="[432, 460]" width="460" height="432"
+          alt="BlockLogo" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
-      <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/startPage3.webp" :placeholder="[450, 600]" width="450" height="600"
-          alt="BeispielBild2" />
-        <a href="https://www.instagram.com/naturbilder079/" class="img-button center box">
-          <h2>Tag us on Instagramm</h2>
-          <h2>@lesfreres_official</h2>
-          <h2>Tag us on Instagramm</h2>
-          <h2>@lesfreres_official</h2>
-        </a>
-      </div>
-      <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/startPage1.webp" :placeholder="[450, 600]" width="450" height="600"
-          alt="BeispielBild3" />
-
-        <a class="centerText img-button bottom-right box" @click="goToEditor()" target="_blank">
-          <h2>Create your own!</h2>
-          <h2 class="red white">! Hit me !</h2>
-        </a>
-
+      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
+        <p class="yeseva-one-regular center">
+          <a href="/editor/10" style="font-size: 30px">Erstelle deine eigenen Ketten</a> und lasse deiner Fantasie
+          freien Raum. Les
+          Freres steht für den drang nach
+          individualismus in einer schnelllebigen Zeit, welche meißt durch Fast Fashion dominiert wird. Wir bieten
+          unseren Kunden eine einfache Art und Weiße um sich individuel auszudrücken. In einer gradlinigen Welt steht
+          Les Freres für Kreativität, künstlerisches Ausleben und Persönlichkeit.
+        </p>
       </div>
     </div>
-    <div class="image-container-first">
-      <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/buntePerlen1.webp" :placeholder="[450, 600]" width="450"
-          height="600" alt="BuntePerlen1" />
+
+    <div class="horizontal">
+      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
+        <div style="display: flex; flex-direction: column; align-items: center;">
+
+          <h1 class="yeseva-one-regular center">Kombiniere mehrer Ketten zur Halsketten!</h1>
+          <h2 class="yeseva-one-regular center">verbinde zwei Handketten mit einer Verbindung zu deiner individuelen
+            Halskette</h2>
+          <h1 class="yeseva-one-regular center">wechsel Kreativ einzelne Stück aus</h1>
+          <h3 class="yeseva-one-regular center">für noch mehr Freiheit und neue Kombination</h3>
+
+        </div>
       </div>
-      <div class="img-wrapper">
-        <<NuxtImg class="img" src="/images/startPage/buntePerlen3.webp" :placeholder="[450, 600]" width="450"
-          height="600" alt="BuntePerlen2" />
-        <div class="img-button button box center big">
-          <h2>"Als Kind ist jeder ein Künstler. Die Schwierigkeit liegt darin, als Erwachsener einer zu bleiben." <br> -
-            Pablo Picasso </h2>
-        </div>>
-      </div>
-      <div class="img-wrapper">
-        <NuxtImg class="img" src="/images/startPage/buntePerlen2.webp" :placeholder="[450, 600]" width="450"
-          height="600" alt="BuntePerlen3" />
+      <div style="padding: 50px;">
+        <NuxtImg class="img border" :src="`/images/startPage/carousel/${cycleCounter}.webp`" :placeholder="[600, 500]"
+          width="500" height="600" alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
+
+
+
+
+    <h1 class="center">Bestseller</h1>
+    <div class="horizontal midBased">
+      <a :href="`/product/${product1}`" class="productContainerStart center" style="padding-top: 20px;">
+        <NuxtImg style="object-fit: contain;" class="img"
+          :src="`/images/produkte/${productStore.products[product1].image[0]}`" :placeholder="[350, 350]"
+          alt="BeispielBild1" width="350" height="350" sizes="(max-width: 1000px) 100vw, 600px" />
+
+        <h1>{{ productStore.products[product1].name }}</h1>
+        <h3>{{ productStore.products[product1].cost }} €</h3>
+      </a>
+
+      <a :href="`/product/${product2}`" class="productContainerStart center" style="padding-top: 20px;">
+        <NuxtImg class="img" :src="`/images/produkte/${productStore.products[product2].image[0]}`"
+          :placeholder="[350, 350]" width="350" height="350" alt="BeispielBild1"
+          sizes="(max-width: 1000px) 100vw, 600px" />
+        <h1>{{ productStore.products[product2].name }}</h1>
+        <h3>{{ productStore.products[product2].cost }} €</h3>
+      </a>
+
+      <a :href="`/product/${product3}`" class="productContainerStart center" style="padding-top: 20px;">
+        <NuxtImg class="img" :src="`/images/produkte/${productStore.products[product3].image[0]}`"
+          :placeholder="[350, 350]" width="350" height="350" alt="BeispielBild1"
+          sizes="(max-width: 1000px) 100vw, 600px" />
+        <h1>{{ productStore.products[product3].name }}</h1>
+        <h3>{{ productStore.products[product3].cost }} €</h3>
+      </a>
+
+    </div>
+
+
+
+    <div class="horizontal">
+      <div style="display: flex; padding: 50px; justify-content: center; align-items: center;">
+        <div>
+          <NuxtImg class="img border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]" width="400"
+            height="400" alt="Blumen" sizes="(max-width: 1000px) 100vw, 600px" />
+        </div>
+
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
+        <p class="yeseva-one-regular center">
+          <a href="/editor/10" style="font-size: 30px">Sie Designen, Wir Spenden</a> für jede personalisierte Kette
+          welche eine Blumenperle beinhaltet wird je 1€ an eine Naturschutz-Organisation gespendet. Genauere Infos und
+          Nachweise werden auf Instagram monatlich bekannt gegeben.
+        </p>
+      </div>
+    </div>
+
+
+
+
+    <div class="horizontal">
+      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
+        <div style="display: flex; flex-direction: column; align-items: center;">
+
+          <h1 class="yeseva-one-regular center">Kreativität beginnt damit etwas zu machen</h1>
+          <h2 class="yeseva-one-regular center">wir nehmen dir die arbeit ab, sodass du dich ganz auf den Design-Prozess
+            konzentrieren kannst</h2>
+          <h1 class="yeseva-one-regular center">Erstelle jetzt deine eingene Schmuckvariation</h1>
+          <h3 class="yeseva-one-regular center">um deinem Style die passenden Akzente zu geben</h3>
+
+        </div>
+      </div>
+      <div style="padding: 50px;">
+        <NuxtImg class="img border" src="/images/startPage/ThunderTransparent.webp" :placeholder="[600, 900]"
+          width="600" max-height="900px" alt="Thunder" sizes="(max-width: 1000px) 100vw, 600px" />
+      </div>
+    </div>
+
   </div>
 </template>
 
 <script setup>
 import { useRouter } from 'vue-router';
+import { useProductStore } from '~/stores/product';
+import { onMounted, onUnmounted, ref } from 'vue';
+
+const cycleCounter = ref(0); // Initialisiert die Zählvariable mit 0
+
+const productStore = useProductStore();
+
 const router = useRouter();
+const product1 = ref(16);
+const product2 = ref(1);
+const product3 = ref(2);
 
-const goToEditor = async () => {
-  router.push({ path: `/EditorPage` });
 
-}
+// Funktion, um den Counter zu aktualisieren
+const updateCounter = () => {
+  cycleCounter.value = (cycleCounter.value + 1) % 5;
+};
 
-const popUp = async () => {
-  alert("Rabattcode: 420")
-}
+let intervalId; // Variable zur Speicherung der Interval-ID
+
+onMounted(() => {
+  intervalId = setInterval(updateCounter, 2000); // Setzt das Interval, um den Counter alle 3 Sekunden zu aktualisieren
+});
+
+onUnmounted(() => {
+  clearInterval(intervalId); // Bereinigt das Interval, wenn die Komponente demontiert wird
+});
+
 
 
 </script>
@@ -74,102 +160,30 @@ const popUp = async () => {
 <style scoped lang="scss">
 @import '~/style.scss';
 
-.container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+
+.productContainerStart {
+  // background-color: $main-background-color;
+  width: 400px;
+  height: 500px;
+  margin-left: 5%;
+  margin-right: 5%;
+
+}
+
+.midBased {
   justify-content: center;
-  width: 100%;
-  /* Nutzt die volle Breite */
-  margin: auto;
-  /* Zentriert den Container */
 }
 
-.red {
-  background-color: red;
-}
-
-.white {
-  color: white;
-}
-
-.image-container-first {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  /* Erlaubt den Elementen, in die nächste Zeile zu fließen */
-  width: 100%;
-}
-
-
-.img-wrapper {
-  position: relative;
-  flex: 1;
-  /* Ermöglicht den Elementen, den verfügbaren Platz zu füllen */
-  margin: 5px;
-  max-width: 32%;
-  /* Maximale Breite jedes Bild-Containers */
-}
-
-.img {
-  width: 100%;
-  /* Stellt sicher, dass das Bild responsiv ist */
-  height: auto;
-  /* Behält das Seitenverhältnis bei */
-  border-radius: 5px;
-  border: 2px solid black;
-}
-
-h1 {
-  font-size: 40px;
-  margin: 10px;
-  font-family: Times New Roman, serif;
-  text-align: center;
-}
-
-h2 {
-  font-size: 18px;
-  margin: 10px;
-  font-family: Times New Roman, serif;
-  text-align: center;
-}
-
-.box {
-  background-color: $button-select-input-color;
+.border {
   border: 2px solid black;
   border-radius: 5px;
-
-  &.big {
-    width: 90%
-  }
 }
 
+p {
+  font-size: 20px;
+}
 
-
-.img-button {
-  position: absolute;
-  transform: translate(-50%, -50%);
+.center {
   text-align: center;
-  border: 2px solid black;
-  border-radius: 5px;
-
-  &.center {
-    top: 50%;
-    left: 50%;
-
-  }
-
-  &.bottom-right {
-    bottom: 60px;
-    right: 100px;
-    transform: translate(0, 0);
-  }
-
-  &.top-left {
-    top: 70px;
-    left: 30px;
-    transform: translate(0, 0);
-  }
 }
 </style>

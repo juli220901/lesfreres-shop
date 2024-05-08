@@ -37,16 +37,20 @@
         </div>
 
 
-        <div class="image-container" @click="openEditor(chainInfo.dots, chainInfo.length, chainInfo.name)">
+        <div class="image-container"
+          @click="openEditor(chainInfo.dots, chainInfo.length, chainInfo.name, chainInfo.closure)">
           <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/perlen/${dot.image}`"
             alt="Mein Bild"
-            :style="{ width: `${20 + (dot.length * 100)}px`, height: `${20 + (dot.length * 100)}px` }" />
+            :style="{ width: `${0.9 * (dot.sizeX * 100)}px`, height: `${0.9 * (dot.sizeY * 100)}px` }" />
         </div>
 
 
       </div>
 
     </div>
+    <!--
+    <button @click="exportChainsToFile">Export Chains to File</button>
+-->
   </div>
 </template>
 
@@ -69,18 +73,43 @@ const errorMsg = ref("");
 const allChainsFromUserId = ref([]);
 const activeUser = ref(false);
 
+
+//nur zum downloaden von ketten
+const exportChainsToFile = () => {
+  // Convert data to JSON
+  const data = JSON.stringify(allChainsFromUserId.value, null, 2);
+
+  // Create a Blob with the JSON data
+  const blob = new Blob([data], { type: 'application/json' });
+
+  // Create a link element
+  const link = document.createElement('a');
+
+  // Create a URL for the Blob and set it as href of the link
+  link.href = URL.createObjectURL(blob);
+
+  // Set the download attribute to specify the file name
+  link.download = 'chains.json';
+
+  // Append the link to the document, click it to download the file, then remove it
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+};
+
+
 const opendLogin = () => {
   router.push({ path: `/LogInPage` });
 };
 
-const openEditor = (dots, length, saveName) => {
-  dotsStore.setDots(dots, length);
+const openEditor = (dots, length, saveName, closure) => {
+  dotsStore.setDots(dots, length, closure);
   dotsStore.setSaveName(saveName);
-  router.push({ path: `/EditorPage` });
+  router.push({ path: `/editor/${length}` });
 };
 
 const addAllDotsToCart = async (input) => {
-  const resultMessage = await $addAllDotsToCart(input.dots, input.cost, input.length, input.dots.reduce((total, dot) => total + dot.length, 0));
+  const resultMessage = await $addAllDotsToCart(input.dots, input.cost, input.length, input.dots.reduce((total, dot) => total + dot.length, 0), input.closure);
   if (resultMessage === "Kette zum Warenkorb hinzugefügt!") {
     completMsg.value = resultMessage;
   } else {

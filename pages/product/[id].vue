@@ -3,19 +3,24 @@
         <title>Produkt</title>
         <div class="container">
             <div class="containerTop">
-                <div class="left horizontal">
+                <div class="left horizontal generellContainer"
+                    style="display: flex; justify-content: center; align-items: center;">
                     <div class="arrow-container leftArrow">
-                        <button @click="nextImage('left')" class="arrow">←</button>
+                        <button @click="nextImage('left')" class="arrow">◄</button>
                     </div>
-                    <NuxtImg :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
-                        :alt="productStore.products[id].image[imageCount]" :placeholder="[800, 700]" width="800"
-                        height="700" />
+                    <div class="image-container">
+                        <NuxtImg :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
+                            :placeholder="[500, 500]" :alt="productStore.products[id].image[imageCount]"
+                            :sizes="'(max-width: 500px) 100vw, 500px'" width="500px" height="500px" />
+                    </div>
+
+
                     <div class="arrow-container rightArrow">
-                        <button @click="nextImage('right')" class="arrow">→</button>
+                        <button @click="nextImage('right')" class="arrow">►</button>
                     </div>
                 </div>
-                <div class="right">
-                    <h1 style="margin-top: 30%;">{{ productStore.products[id].name }}</h1>
+                <div class="right generellContainer">
+                    <h1 style="margin-top: 50px;">{{ productStore.products[id].name }}</h1>
                     <h2>Preis: {{ productStore.products[id].cost }} €</h2>
                     <button @click="goToWarenkorb()" style="margin-top: 20px; font-size: 30px;">Warenkorb</button>
 
@@ -57,7 +62,6 @@
 import { useRoute } from 'vue-router';
 import { useProductStore } from '~/stores/product';
 import { useDotsStore } from '~/stores/dots';
-import { useRouter } from 'vue-router';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 
 
@@ -66,13 +70,12 @@ const productStore = useProductStore();
 const shoppingcartStore = useShoppingcartStore();
 const { id } = useRoute().params
 const dotsStore = useDotsStore();
-const selectedMaxLength = ref(10)
+const selectedMaxLength = ref(parseInt(productStore.products[id].size[0].value, 10));
 const dropdownOpen1 = ref(false);
 const description = productStore.products[id].description;
 const imageCount = ref(0)
 
 const nextImage = async (direction) => {
-
 
     if (direction == "left") {
         if (imageCount.value > 0) {
@@ -97,6 +100,7 @@ const goToWarenkorb = async () => {
         costItem: parseFloat(productStore.products[id].cost),
         allDots: productStore.products[id].dots,
         description: productStore.products[id].name,
+        closureType: productStore.products[id].closure,
         customized: false,
         id: id,
         image: productStore.products[id].image
@@ -108,17 +112,15 @@ const toggleDropdown1 = async () => {
 };
 
 const updateLength = async (length_) => {
-    selectedMaxLength.value = length_;
-
     dropdownOpen1.value = false; // Schließt das Dropdown nach der Auswahl
-
+    selectedMaxLength.value = length_;
 
 };
 
 const goToEditor = async () => {
-    console.log("out");
-    dotsStore.setDots(productStore.products[id].dots, selectedMaxLength.value);
-    router.push({ path: `/EditorPage` });
+    dotsStore.setDots(productStore.products[id].dots, selectedMaxLength, productStore.products[id].closure,
+    );
+    router.push({ path: `/editor/${selectedMaxLength}` });
 };
 
 
@@ -139,26 +141,12 @@ const goToEditor = async () => {
     flex-direction: row;
     /* Legt die Hauptachse horizontal */
     max-height: 700px;
+    justify-content: center;
 
 }
 
-.left {
-    background-color: $primary-color;
-    border-radius: 5px;
-    border: 2px solid black;
-    margin-right: 8px;
-    width: 50%;
 
-}
 
-.right {
-    background-color: $primary-color;
-    border-radius: 5px;
-    border: 2px solid black;
-    width: 50%;
-    padding: 7px;
-    text-align: center;
-}
 
 .containerBotton {
     background-color: $primary-color;
@@ -167,24 +155,32 @@ const goToEditor = async () => {
     padding: 7px;
 }
 
+.right {
 
+
+    padding: 7px;
+    text-align: center;
+}
+
+.generellContainer {
+    margin: 3%;
+}
 
 .left {
     display: flex; // Aktiviert Flexbox
     align-items: center; // Zentriert die Inhalte vertikal
     justify-content: space-between; // Verteilt den Raum zwischen den Elementen
-    background-color: $primary-color;
-    border-radius: 5px;
-    border: 2px solid black;
-    margin-right: 8px;
-    width: 50%;
+
     position: relative; // Wird benötigt für absolute Positionierung der Pfeile
 
     img {
-        width: 100%; // Setzt die Breite des Bildes auf 100% des Containers
-        height: 100%; // Behält das Seitenverhältnis des Bildes bei
-        object-fit: cover; // Stellt sicher, dass das Bild den Container bedeckt
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
     }
+
 
     .arrow-container {
         position: absolute; // Ermöglicht die Positionierung der Pfeile
@@ -195,13 +191,52 @@ const goToEditor = async () => {
         justify-content: center;
         width: 40px; // Breite des Pfeil-Containers
         height: 40px; // Höhe des Pfeil-Containers
+        background-color: transparent;
+
 
         .arrow {
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            background-color: transparent;
+            /* Set background color to transparent */
+            border: none;
+            /* Remove any border */
+            opacity: 0.5;
+            /* Optional: set transparency level */
+            color: black;
+            /* Set the color of the arrow text/icon */
+            cursor: pointer;
+            /* Ensure the pointer cursor shows */
+            font-size: 24px;
+            /* Adjust the font size to make the arrow icon/buttons visible */
+        }
+
+        .arrow:hover {
+            opacity: 1;
+            border-radius: 5px;
+            border: 2px solid black;
+            /* Optional: Make the arrows fully visible when hovered */
+        }
+
+    }
+
+    .image-container {
+        width: 100%; // Adjust to available space
+        height: auto; // Adjust height based on content
+    }
+
+    @media only screen and (max-width: 600px) {
+        .image-container {
+            max-width: 300px;
+            max-height: 300px;
         }
     }
+
+    @media only screen and (max-width: 400px) {
+        .image-container {
+            max-width: 200px;
+            max-height: 200px;
+        }
+    }
+
 
     .leftArrow {
         left: 0; // Positioniert den linken Pfeil

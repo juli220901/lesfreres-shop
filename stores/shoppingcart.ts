@@ -5,6 +5,7 @@ type Item = {
   allDots: string[][];
   description: string;
   length: number;
+  closureType: string;
   customized: boolean;
   id: number;
   image: string;
@@ -24,14 +25,18 @@ export const useShoppingcartStore = defineStore({
   id: 'shoppingcart',
   state: () => ({
     items: [] as Item[], // Array für jedes Element im Einkaufswagen
-    totalCost: 0, // Variable für die Gesamtkosten
-    totalCostNormal: 0,
     purchaseDetails: [] as Details[],
     purchaseSale: 0,
     voucher: { code: '', sale: 0, active: false, salePercent: 0, } as Voucher,
     itemCount: [] as number[], // Definiere itemCount als Array von Zahlen
     shippingCost: 4.99,
-    fullCost: 0,
+    discountAmount: 0,
+
+
+    allCost: 0,
+    allCostWithoutShipping: 0,
+    allCostWithoutShippingSale: 0,
+
   }),
 
   actions: {
@@ -58,19 +63,17 @@ export const useShoppingcartStore = defineStore({
 
     },
 
-    calculareShippingCost() {
-      if (this.totalCost < 30) {
+    calculateShippingCost() {
+      if (this.allCostWithoutShipping < 30) {
         this.shippingCost = 4.99;
-        console.log("billig")
 
       }
       else {
         this.shippingCost = 0;
-        console.log("teuer")
 
       }
 
-      this.fullCost = this.shippingCost + this.totalCostNormal;
+      this.allCost = this.shippingCost + this.allCostWithoutShipping;
     },
 
 
@@ -90,21 +93,33 @@ export const useShoppingcartStore = defineStore({
       this.items = [];
       this.itemCount = [];
       this.calculateTotalCost();
+      this.discountAmount = 0;
       this.voucher = { code: '', sale: 0, active: false, salePercent: 0 };
     },
 
     calculateTotalCost() {
-      this.totalCost = 0;
-      this.totalCostNormal = 0;
+      this.allCost = 0;
+      this.allCostWithoutShipping = 0;
+      this.allCostWithoutShippingSale = 0;
       const sale = this.voucher?.sale ?? 0; // Standardwert 0, falls `sale` null oder undefined ist
+      this.discountAmount = 0;
+
 
       this.items.forEach((item, index) => {
-        this.totalCost += (item.costItem - item.costItem * sale) * this.itemCount[index];
-        this.totalCostNormal += item.costItem * this.itemCount[index];
+        this.allCostWithoutShipping += (item.costItem - item.costItem * sale) * this.itemCount[index];
+        this.allCostWithoutShippingSale += item.costItem * this.itemCount[index];
+
+        if (item.id === 9999999999) {
+          this.discountAmount += Math.abs(item.costItem);
+        }
 
       });
 
-      this.calculareShippingCost();
+
+
+
+
+      this.calculateShippingCost();
     },
   },
 });

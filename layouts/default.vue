@@ -1,14 +1,15 @@
 <template>
+  <!--
   <div class="mobileContainer" v-show="isMobile">
     <div class="mobile">
       <h1>Les Freres</h1>
       <p>Bitte wechseln sie an den Computer oder ein Tablet.</p>
       <p>Die Mobile-Version ist bereits in Arbeit, wir bitten um Ihr Verständnis.</p>
     </div>
-  </div>
+  </div>-->
 
 
-  <div class="site-container" v-show="!isMobile">
+  <div class="site-container" v-show="true">
     <div class="main">
 
       <div class="sticky">
@@ -35,8 +36,13 @@
               <p>|</p>
             </div>
 
-            <div class="directionContainer">
-              <router-link :to="{ path: '/EditorPage' }" :class="{ 'active-direction': isActive('/EditorPage') }">
+            <div v-if="dotsStore.dots.length > 0" class="directionContainer">
+              <router-link :to="`/editor/${dotsStore.length}`" :class="{ 'active-direction': isActive('/editor') }">
+                <p>Kette gestalten</p>
+              </router-link>
+            </div>
+            <div v-else class="directionContainer">
+              <router-link :to="{ path: '/editor' }" :class="{ 'active-direction': isActive('/editor') }">
                 <p>Kette gestalten</p>
               </router-link>
             </div>
@@ -78,7 +84,7 @@
             <span style="margin-left: 10px; text-decoration: none;">
               <p>
                 {{
-                  shoppingcartStore.totalCost.toFixed(2)
+                  shoppingcartStore.allCostWithoutShipping.toFixed(2)
                 }}€
               </p>
             </span>
@@ -186,6 +192,7 @@ import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onMounted, ref } from 'vue';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { collection, query, where, getDocs, addDoc, updateDoc } from 'firebase/firestore';
+import { useDotsStore } from '~/stores/dots';
 
 
 const email = ref('');
@@ -194,9 +201,18 @@ const shoppingcartStore = useShoppingcartStore();
 const { $auth, $firebaseFirestore } = useNuxtApp();
 const router = useRouter();
 const { isMobile } = useDevice();
+const dotsStore = useDotsStore();
 
 
-const isActive = (path) => router.currentRoute.value.path === path;
+const isActive = (path) => {
+  // Spezielle Behandlung für die Startseite
+  if (path === '/') {
+    return router.currentRoute.value.path === '/';
+  }
+  // Allgemeine Behandlung für andere Pfade
+  return router.currentRoute.value.path.startsWith(path);
+};
+
 
 const submitNewsletter = async () => {
   const emailValue = email.value; // Stelle sicher, dass `email` korrekt aus deinem Formular bezogen wird

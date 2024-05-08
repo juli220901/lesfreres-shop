@@ -8,29 +8,32 @@
             <div class="mainContainer1">
                 <div v-for="(item, index) in shoppingcartStore.purchaseDetails.item" :key="index"
                     class="containerOutside" style="display: flex; align-items: center;">
-                    <p class="container" style="margin-right: 10px; text-align: center;">{{ item.description }}</p>
+                    <p class="containerText" style="margin-right: 10px; text-align: center;">{{ item.description }}</p>
                     <div>
-                        <p class="container" style="text-align: center;">{{ item.costItem.toFixed(2) -
+                        <p class="containerText" style="text-align: center;">{{ item.costItem.toFixed(2) -
                             item.costItem.toFixed(2) *
                             shoppingcartStore.purchaseSale }} €</p>
-                        <p class="container" style="text-align: center;">Menge: {{
-                            shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].items[index].quantity }}
-                        </p>
+
                     </div>
+                    <p v-if="shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].items[index]"
+                        class="containerText" style="text-align: center;">Menge: {{
+                            shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].items[index].quantity
+                        }}</p>
+
                 </div>
 
                 <div class="containerOutside" style="display: flex;">
-                    <p class="container" style=" text-align: center;">Versand: </p>
-                    <p style=" text-align: center;" class="container">{{
+                    <p class="containerText" style=" text-align: center;">Versand: </p>
+                    <p style=" text-align: center;" class="containerText">{{
                         shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.breakdown.shipping.value
-                    }} €</p>
+                        }} €</p>
                 </div>
 
-                <div class="containerOutsideGesamt" style="display: flex;">
-                    <p class="container" style=" text-align: center;">Gesamtpreis: </p>
-                    <p class="container">{{
+                <div class="containerOutsideGesamt" style="display: flex; text-align: center;">
+                    <p class="containerText" style=" text-align: center;">Gesamtpreis: </p>
+                    <p class="containerText">{{
                         shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.value
-                    }} €</p>
+                        }} €</p>
                 </div>
             </div>
         </div>
@@ -61,9 +64,9 @@ const goToStart = async () => {
 <style scope lang="scss">
 @import '~/style.scss';
 
-.container {
-    width: 140px;
-    padding-left: 10px;
+.containerText {
+    width: 110px;
+    padding-left: 5px;
 }
 
 .containerOutside {
@@ -84,7 +87,7 @@ const goToStart = async () => {
     height: auto;
     justify-content: center;
     /* Horizontale Zentrierung */
-    width: 300px;
+    width: 340px;
     border: 2px solid black;
     padding: 10px;
     background-color: $primary-color;
