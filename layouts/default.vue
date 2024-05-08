@@ -1,5 +1,5 @@
 <template>
-  <div class="mobileContainer" v-show="isMobile">
+  <div class="mobileContainer sticky" v-show="isMobile">
     <div @click="toggleMobileMenu" class="hamburger">
       <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-list"
         viewBox="0 0 16 16">
@@ -19,6 +19,60 @@
       <slot /> <!-- Main content area where dynamic content is injected -->
     </div>
 
+    <div class="footerContainerMobileMain">
+      <div class="footerContainerMobile">
+        <div class="footerContentMobile">
+          <div @click="toggleAboutMenu" class="dropdown-header">
+            <h4>About</h4>
+            <div v-show="showAboutMenu" class="dropdown-contentMobile">
+              <router-link to="/about-us">About Us</router-link>
+              <router-link to="/team">Our Team</router-link>
+              <router-link to="/mission">Our Mission</router-link>
+            </div>
+          </div>
+          <div @click="toggleServiceMenu" class="dropdown-header">
+            <h4>Service</h4>
+            <div v-show="showServiceMenu" class="dropdown-contentMobile">
+              <router-link to="/support">Support</router-link>
+              <router-link to="/returns">Returns</router-link>
+              <router-link to="/faq">FAQ</router-link>
+            </div>
+          </div>
+          <div @click="toggleLegalMenu" class="dropdown-header">
+            <h4>Legal</h4>
+            <div v-show="showLegalMenu" class="dropdown-contentMobile">
+              <router-link to="/privacy">Privacy Policy</router-link>
+              <router-link to="/terms">Terms of Service</router-link>
+              <router-link to="/legal">Legal Notice</router-link>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="footerContent footerContentMobile2">
+          <a href="https://www.instagram.com/naturbilder079/" target="_blank" class="contentImage">
+            <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
+              src="/images/icons/instaLogo.png" />
+          </a>
+          <div style="height: 20px;"></div>
+          <a href="https://www.tiktok.com/@lesfreres_official" target="_blank" class="contentImage">
+            <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
+              src="/images/icons/tiktokLogo.jpg" />
+          </a>
+        </div>
+      </div>
+      <div class="footerMobileBotton">
+        <p>Neswletter für Rabatte und neue Perlen</p>
+        <div>
+          <form @submit.prevent="submitNewsletter()" class="horizontal submitMobile">
+
+            <input class="inputOnly inputBtn" type="email" placeholder="Email" v-model="email" />
+            <button class="buttonInput" type="submit">anmelden</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
 
   </div>
 
@@ -217,7 +271,6 @@ const { $auth, $firebaseFirestore } = useNuxtApp();
 const router = useRouter();
 const { isMobile } = useDevice();
 const dotsStore = useDotsStore();
-
 
 const isActive = (path) => {
   // Spezielle Behandlung für die Startseite
@@ -453,6 +506,29 @@ onMounted(() => {
   border-bottom-right-radius: 0;
 }
 
+.footerContainerMobile {
+
+  display: flex;
+  //padding: 20px;
+  width: 100%;
+  /* Aktiviert Flexbox */
+  flex-direction: row;
+
+}
+
+.footerContainerMobileMain {
+  margin-top: 50px;
+  display: flex;
+  //padding: 20px;
+  width: 100%;
+  /* Aktiviert Flexbox */
+  flex-direction: column;
+  /* Legt die Hauptachse horizontal */
+  border: 1px solid #000;
+  border-radius: 4px;
+  margin-bottom: 5px;
+  background-color: white;
+}
 
 .footerContainer1 {
   margin-top: 50px;
@@ -555,5 +631,41 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   height: 100%;
+}
+
+.footerContentMobile {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 10px;
+}
+
+.footerContentMobile2 {
+  margin: 10px;
+  justify-content: center;
+
+}
+
+.dropdown-contentMobile {
+  display: flex;
+  flex-direction: column;
+  justify-content: left;
+}
+
+h4 {
+  margin: 10px;
+}
+
+.footerMobileBotton {
+  text-align: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.submitMobile {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 </style>
