@@ -421,7 +421,7 @@ onMounted(() => {
   top: 40px; // Position below the hamburger menu
   left: 0;
   width: 100%;
-  // background-color: rgba(255, 255, 255, 0.98);
+  background-color: rgba(255, 255, 255, 0.98);
   z-index: 1100;
   flex-direction: column;
   align-items: center;
