@@ -8,9 +8,9 @@
         </div>
 
 
-        <div class="horizontal">
-            <div style="width: 70%;">
-                <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="itemContainer"
+        <div class="vertikalSmall horizontal">
+            <div class="cartItemContainer">
+                <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="vertikalSmall itemContainer"
                     style="display: flex;">
 
                     <div class="cartItem" style="width: auto; margin-top: 0%;">
@@ -29,9 +29,8 @@
                                 item.costItem.toFixed(2) }}€</p>
 
                         </div>
-                        <div style=" display: flex;">
-                            <button style=" width: 100%; margin-left: 5px;"
-                                @click="removeCostItemAtIndex(index)">Löschen</button>
+                        <div style=" display: flex; justify-content: center;">
+                            <button style="margin-left: 5px;" @click="removeCostItemAtIndex(index)">Löschen</button>
 
                             <div style="width: 5px;"></div>
                             <button v-if="item.id != 9999999999" @click="openEditor(index)" :disabled="!item.customized"
@@ -69,7 +68,7 @@
 
                 </div>
             </div>
-            <div style="width: 30%; min-height: 100%;     margin-top: 38px;" v-if="shoppingcartStore.items[0]">
+            <div class="overviewContainer" v-if="shoppingcartStore.items[0]">
                 <div style="min-height: 100%; margin-top: 0%; padding-left: 30px;" class="itemContainer">
                     <h2 class="center">Übersicht</h2>
                     <div class="horizontal linieBottom">
@@ -546,5 +545,24 @@ button {
     white-space: nowrap;
     /* Verhindert den Textumbruch im Button */
 
+}
+
+.cartItemContainer {
+    width: 70%;
+
+    @media (max-width: 768px) {
+        // Passt für Tablets und größere Geräte
+        width: 100%;
+    }
+}
+
+.overviewContainer {
+    width: 30%;
+    margin-top: 38px;
+
+    @media (max-width: 768px) {
+        // Passt für Tablets und größere Geräte
+        width: 100%;
+    }
 }
 </style>
