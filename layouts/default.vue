@@ -397,7 +397,7 @@ onMounted(() => {
   top: 40px; // Position below the hamburger menu
   left: 0;
   width: 100%;
-  background-color: rgba(255, 255, 255, 0.98);
+  // background-color: rgba(255, 255, 255, 0.98);
   z-index: 1100;
   flex-direction: column;
   align-items: center;
@@ -606,19 +606,9 @@ onMounted(() => {
   /* Zentriert die Elemente vertikal */
 }
 
-.mobile {
-  text-align: center;
-  border: 1px solid #000;
-  border-radius: 4px;
-  background-color: $primary-color;
-  width: 80%;
-  margin-top: 60%;
-  padding: 6px;
-}
-
 .mobileContainer {
   padding-top: 60px; // Adjust this value based on the actual height of your fixed header
-
+  background-color: transparent;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
