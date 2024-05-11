@@ -25,25 +25,40 @@
           <div @click="toggleAboutMenu" class="dropdown-header">
             <h4>About</h4>
             <div v-show="showAboutMenu" class="dropdown-contentMobile">
-              <router-link to="/about-us">About Us</router-link>
-              <router-link to="/team">Our Team</router-link>
-              <router-link to="/mission">Our Mission</router-link>
+              <router-link :to="{ path: '/AboutUsPage' }" :class="{ 'active-direction': isActive('/AboutUsPage') }"
+                class="nospace">
+                Über uns
+              </router-link>
+              <router-link :to="{ path: '/SizePage' }" :class="{ 'active-direction': isActive('/SizePage') }"
+                class="nospace">
+                Maße
+              </router-link>
             </div>
           </div>
           <div @click="toggleServiceMenu" class="dropdown-header">
             <h4>Service</h4>
             <div v-show="showServiceMenu" class="dropdown-contentMobile">
-              <router-link to="/support">Support</router-link>
-              <router-link to="/returns">Returns</router-link>
-              <router-link to="/faq">FAQ</router-link>
+              <router-link :to="{ path: '/SupportPage' }"
+                :class="{ 'active-direction': isActive('/SupportPage') }">Support
+              </router-link>
+              <router-link :to="{ path: '/ReturnsPage' }"
+                :class="{ 'active-direction': isActive('/ReturnsPage') }">Returns
+              </router-link>
+              <router-link :to="{ path: '/ShippingPage' }"
+                :class="{ 'active-direction': isActive('/ShippingPage') }">Shipping
+              </router-link>
             </div>
           </div>
           <div @click="toggleLegalMenu" class="dropdown-header">
             <h4>Legal</h4>
             <div v-show="showLegalMenu" class="dropdown-contentMobile">
-              <router-link to="/privacy">Privacy Policy</router-link>
-              <router-link to="/terms">Terms of Service</router-link>
-              <router-link to="/legal">Legal Notice</router-link>
+              <router-link :to="{ path: '/AGBsPage' }" :class="{ 'active-direction': isActive('/AGBsPage') }">AGBs
+              </router-link> <router-link :to="{ path: '/ImprintPage' }"
+                :class="{ 'active-direction': isActive('/ImprintPage') }">Imprint
+              </router-link>
+              <router-link :to="{ path: '/DSGVOPage' }"
+                :class="{ 'active-direction': isActive('/DSGVOPage') }">Datenschutzerklärung
+              </router-link>
             </div>
           </div>
         </div>
@@ -287,14 +302,23 @@ const showAboutMenu = ref(false);
 
 const toggleLegalMenu = () => {
   showLegalMenu.value = !showLegalMenu.value;
+
+  showAboutMenu.value = false;
+  showServiceMenu.value = false;
 };
 
 const toggleServiceMenu = () => {
   showServiceMenu.value = !showServiceMenu.value;
+
+  showAboutMenu.value = false;
+  showLegalMenu.value = false;
 };
 
 const toggleAboutMenu = () => {
   showAboutMenu.value = !showAboutMenu.value;
+
+  showServiceMenu.value = false;
+  showLegalMenu.value = false;
 };
 
 
