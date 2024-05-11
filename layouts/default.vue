@@ -24,7 +24,7 @@
       </div>
       <div class="headerItem3"><router-link :to="{ path: '/ShoppingcartPage' }"
           :class="{ 'active-direction': isActive('/ShoppingcartPage') }" style="display: flex;">
-          <p>Warenkorb</p>
+          <p style="margin-right: 15px;">Warenkorb</p>
         </router-link></div>
 
     </div>
