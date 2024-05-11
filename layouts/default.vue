@@ -455,6 +455,7 @@ onMounted(() => {
   position: fixed; // This will make it stick to the top of the screen
   top: 40px; // Position below the hamburger menu
   left: 0;
+  margin-top: 10px;
   width: 100%;
   background-color: rgba(255, 255, 255, 0.98);
   z-index: 1100;
