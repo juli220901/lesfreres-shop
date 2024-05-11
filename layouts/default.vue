@@ -661,13 +661,6 @@ onMounted(() => {
   // Stellen Sie sicher, dass keine zusätzlichen Margins oder Paddings den Footer nach unten drücken
 }
 
-.footerItemLogo {
-  margin-right: 20px;
-  display: flex;
-  /* Aktiviert Flexbox */
-  align-items: center;
-  /* Zentriert die Elemente vertikal */
-}
 
 .mobileContainer {
   padding-top: 60px; // Adjust this value based on the actual height of your fixed header
@@ -721,6 +714,9 @@ h4 {
   display: flex;
   justify-content: center;
 }
+
+//Header Mobile ////////////////////////////////////////////
+
 
 .headerItem1,
 .headerItem2,
