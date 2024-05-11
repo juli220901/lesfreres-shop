@@ -68,10 +68,11 @@
                     </div>
 
 
-                    <div class="center">
+                    <div class="center2 vertikalSmall">
                         <h4 style="text-align: center; margin-top: 15px; margin-bottom: 15px; margin-right: 20px;">{{
                             item.cost }}€</h4>
-                        <button style="height: min-content; margin-top: 10px;" @click="goToWarenkorb(index)">
+                        <button class="shoppingCartBtn" style="width: 100px; height: min-content; margin-top: 10px;"
+                            @click="goToWarenkorb(index)">
                             Warenkorb
                         </button>
 
@@ -201,6 +202,14 @@ const goToProduct = async (index) => {
     justify-content: center;
 }
 
+.center2 {
+    width: 100%;
+    /* Stellt sicher, dass die .center-Div die volle Breite ihres Elternelements einnimmt */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .filterContainer {
     display: flex;
     /* Aktiviert Flexbox */
@@ -225,7 +234,12 @@ const goToProduct = async (index) => {
     /* Fügt einen kleinen Abstand zwischen den Elementen hinzu */
 }
 
-
+.shoppingCartBtn {
+    @media (max-width: 768px) {
+        margin-bottom: 5px;
+        /* Zeigt das Element auf kleinen Bildschirmen an */
+    }
+}
 
 .horizontal p {
     margin: 0px;
