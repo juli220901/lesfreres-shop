@@ -12,7 +12,7 @@
     </div>
 
     <!--<h1 class="yeseva-one-regular center">Les Freres</h1>-->
-    <div class="horizontal">
+    <div class="horizontal block1">
       <div style="padding: 50px;">
 
         <NuxtImg class="img" src="/images/startPage/BlockLogo.webp" :placeholder="[432, 460]" width="460" height="432"
@@ -30,7 +30,7 @@
       </div>
     </div>
 
-    <div class="horizontal">
+    <div class="vertikalSmall horizontal">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
@@ -43,8 +43,9 @@
         </div>
       </div>
       <div style="padding: 50px;">
-        <NuxtImg class="img border" :src="`/images/startPage/carousel/${cycleCounter}.webp`" :placeholder="[600, 500]"
-          width="500" height="600" alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
+        <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
+          :placeholder="[600, 500]" width="500" height="600" alt="BeispielBild1"
+          sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
 
@@ -52,7 +53,7 @@
 
 
     <h1 class="center">Bestseller</h1>
-    <div class="horizontal midBased">
+    <div class="vertikalSmall horizontal midBased">
       <a :href="`/product/${product1}`" class="productContainerStart center" style="padding-top: 20px;">
         <NuxtImg style="object-fit: contain;" class="img"
           :src="`/images/produkte/${productStore.products[product1].image[0]}`" :placeholder="[350, 350]"
@@ -82,7 +83,7 @@
 
 
 
-    <div class="horizontal">
+    <div class="vertikalSmall horizontal">
       <div style="display: flex; padding: 50px; justify-content: center; align-items: center;">
         <div>
           <NuxtImg class="img border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]" width="400"
@@ -102,7 +103,7 @@
 
 
 
-    <div class="horizontal">
+    <div class="vertikalSmall horizontal">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
@@ -115,7 +116,7 @@
         </div>
       </div>
       <div style="padding: 50px;">
-        <NuxtImg class="img border" src="/images/startPage/ThunderTransparent.webp" :placeholder="[600, 900]"
+        <NuxtImg class="img border imgSmall" src="/images/startPage/ThunderTransparent.webp" :placeholder="[600, 900]"
           width="600" max-height="900px" alt="Thunder" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
@@ -160,6 +161,33 @@ onUnmounted(() => {
 <style scoped lang="scss">
 @import '~/style.scss';
 
+
+.block1 {
+  display: none; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
+
+  @media (min-width: 768px) {
+    // Passt für Tablets und größere Geräte
+    display: flex; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
+
+  }
+}
+
+.vertikalSmall {
+
+  @media (max-width: 768px) {
+    // Passt für Tablets und größere Geräte
+    display: flex; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
+    flex-direction: column;
+  }
+}
+
+.imgSmall {
+  @media (max-width: 768px) {
+    // Passt für Tablets und größere Geräte
+    width: 100%;
+    height: auto;
+  }
+}
 
 .productContainerStart {
   // background-color: $main-background-color;
