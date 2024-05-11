@@ -8,12 +8,34 @@
       </svg>
     </div>
     <div v-show="showMobileMenu" class="mobileMenu showMenu">
-      <router-link :to="{ path: '/' }" @click.native="toggleMobileMenu">Startseite</router-link>
-      <router-link :to="{ path: '/product' }" @click.native="toggleMobileMenu">Produkte</router-link>
-      <router-link :to="{ path: '/editor' }" @click.native="toggleMobileMenu">Kette gestalten</router-link>
-      <router-link :to="{ path: '/SavedPage' }" @click.native="toggleMobileMenu">Gespeicherte Ketten</router-link>
-      <router-link :to="{ path: '/LogInPage' }" @click.native="toggleMobileMenu">test</router-link>
-      <router-link :to="{ path: '/ShoppingcartPage' }" @click.native="toggleMobileMenu">Warenkorb</router-link>
+      <router-link :to="{ path: '/' }" :class="{ 'active-direction': isActive('/') }">
+        <p>Startseite</p>
+      </router-link> <router-link :to="{ path: '/product' }" :class="{ 'active-direction': isActive('/product') }">
+        <p>Produkte</p>
+      </router-link>
+      <span v-if="dotsStore.dots.length > 0" class="directionContainer">
+        <router-link :to="`/editor/${dotsStore.length}`" :class="{ 'active-direction': isActive('/editor') }">
+          <p>Kette gestalten</p>
+        </router-link>
+      </span>
+      <span v-else class="directionContainer">
+        <router-link :to="{ path: '/editor' }" :class="{ 'active-direction': isActive('/editor') }">
+          <p>Kette gestalten</p>
+        </router-link>
+      </span>
+      <router-link :to="{ path: '/SavedPage' }" :class="{ 'active-direction': isActive('/SavedPage') }">
+        <p>Gespeicherte Ketten</p>
+      </router-link>
+      <span v-if="!!activeUser" class="breadcrumb-item" @click="handleSignOut">
+        <p :class="{ 'active-direction': isActive('/LogInPage') }">
+          Log out
+        </p>
+      </span>
+      <span v-else>
+        <router-link :to="{ path: '/LogInPage' }" :class="{ 'active-direction': isActive('/LogInPage') }">
+          <p>Log in</p>
+        </router-link>
+      </span>
     </div>
     <div>
       <slot /> <!-- Main content area where dynamic content is injected -->
@@ -415,7 +437,7 @@ onMounted(() => {
 }
 
 .mobileMenu {
-  padding-top: 50px; // Add padding at the top of the mobile menu to avoid overlap with the sticky hamburger menu
+  // padding-top: 50px; // Add padding at the top of the mobile menu to avoid overlap with the sticky hamburger menu
   display: none;
   position: absolute;
   top: 40px; // Position below the hamburger menu
