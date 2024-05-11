@@ -2,13 +2,34 @@
   <div class="mobileContainer" v-show="isMobile">
 
 
-    <div @click="toggleMobileMenu" class="hamburger">
-      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-list"
-        viewBox="0 0 16 16">
-        <path fill-rule="evenodd"
-          d="M2.5 12.5A.5.5 0 0 1 2 12V11a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11zm0-5A.5.5 0 0 1 2 7V6a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11zm0-5A.5.5 0 0 1 2 2V1a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11z" />
-      </svg>
+
+
+    <div class="horizontal hamburger">
+      <div @click="toggleMobileMenu" class="headerItem1">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-list"
+          viewBox="0 0 16 16">
+          <path fill-rule="evenodd"
+            d="M2.5 12.5A.5.5 0 0 1 2 12V11a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11zm0-5A.5.5 0 0 1 2 7V6a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11zm0-5A.5.5 0 0 1 2 2V1a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11z" />
+        </svg>
+      </div>
+
+
+
+      <div class="headerItem2">
+        <p>
+          {{
+            shoppingcartStore.allCostWithoutShipping.toFixed(2)
+          }}€
+        </p>
+      </div>
+      <div class="headerItem3"><router-link :to="{ path: '/ShoppingcartPage' }"
+          :class="{ 'active-direction': isActive('/ShoppingcartPage') }" style="display: flex;">
+          <p>Warenkorb</p>
+        </router-link></div>
+
     </div>
+
+
     <div v-show="showMobileMenu" class="mobileMenu showMenu">
       <router-link :to="{ path: '/' }" :class="{ 'active-direction': isActive('/') }">
         <p>Startseite</p>
@@ -433,22 +454,11 @@ onMounted(() => {
   z-index: 1000;
   /* Stellt sicher, dass der Header über anderen Elementen liegt */
   top: 0;
-  background-color: $primary-color;
+  //background-color: $primary-color;
 
 }
 
-.hamburger {
-  position: fixed; // This will make it stick to the top of the screen
-  top: 0; // Align it to the top
-  left: 0; // Align it to the left
-  width: 100%; // Make sure it spans the full width of the screen
-  background-color: #fff; // Optional: Change to match your design needs
-  z-index: 1101; // Make sure it stays on top of other content
-  display: flex;
-  justify-content: center; // Center the hamburger icon
-  padding: 10px 0; // Add some padding for visual aesthetics
-  border-bottom: 1px solid #ccc; // Optional: Adds a subtle separator
-}
+
 
 .mobileMenu {
   display: none;
@@ -710,5 +720,50 @@ h4 {
   width: 100%;
   display: flex;
   justify-content: center;
+}
+
+.headerItem1,
+.headerItem2,
+.headerItem3 {
+  display: flex;
+  align-items: center;
+  /* Zentriert die Kinder vertikal */
+  justify-content: center;
+  /* Zentriert die Kinder horizontal */
+  height: 30px;
+}
+
+
+.headerItem2 {
+  margin-left: 60%;
+}
+
+.headerItem3 {
+  margin-left: 20px;
+}
+
+
+.hamburger {
+  position: fixed;
+  /* This will make it stick to the top of the screen */
+  top: 0;
+  /* Align it to the top */
+  left: 0;
+  /* Align it to the left */
+  width: 100%;
+  /* Make sure it spans the full width of the screen */
+  background-color: #fff;
+  /* Optional: Change to match your design needs */
+  z-index: 1101;
+  /* Make sure it stays on top of other content */
+  display: flex;
+  //justify-content: space-between;
+  /* Verteilt die Elemente gleichmäßig im Container */
+  align-items: center;
+  /* Zentriert die Elemente vertikal */
+  padding: 10px 0;
+  /* Add some padding for visual aesthetics */
+  border-bottom: 1px solid #ccc;
+  /* Optional: Adds a subtle separator */
 }
 </style>
