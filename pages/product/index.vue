@@ -57,7 +57,7 @@
                         <h2 style="text-align: center;">{{ item.name }}</h2>
                     </div>
 
-                    <div class="horizontal center">
+                    <div class="sizeContainer">
                         <p>Size</p>
                         <div v-for="size in productStore.products[index].size" :key="size.value">
                             <p :disabled="!size.active" :style="size.active ? '' : 'opacity: 0.5; cursor: not-allowed;'"
@@ -281,5 +281,23 @@ const goToProduct = async (index) => {
     border: 2px solid black;
     height: 20px;
     width: 20px;
+    margin-left: 5px;
+}
+
+.sizeContainer {
+    /* Aktiviert Flexbox */
+    flex-direction: row;
+    width: 100%;
+    /* Stellt sicher, dass die .center-Div die volle Breite ihres Elternelements einnimmt */
+    justify-content: center;
+    /* Legt die Hauptachse horizontal */
+    display: none;
+    /* Versteckt das Element standardmäßig auf allen Bildschirmen */
+
+    @media (min-width: 769px) {
+        display: flex;
+        /* Zeigt das Element auf größeren Bildschirmen an */
+    }
+
 }
 </style>

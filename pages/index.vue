@@ -86,8 +86,8 @@
     <div class="vertikalSmall horizontal">
       <div style="display: flex; padding: 50px; justify-content: center; align-items: center;">
         <div>
-          <NuxtImg class="img border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]" width="400"
-            height="400" alt="Blumen" sizes="(max-width: 1000px) 100vw, 600px" />
+          <NuxtImg class="img imgSmall border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]"
+            width="400" height="400" alt="Blumen" sizes="(max-width: 1000px) 100vw, 600px" />
         </div>
 
       </div>

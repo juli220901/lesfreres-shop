@@ -731,7 +731,7 @@ h4 {
 
 
 .headerItem2 {
-  margin-left: 60%;
+  margin-left: 30%;
 }
 
 .headerItem3 {
