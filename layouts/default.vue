@@ -407,7 +407,7 @@ onMounted(() => {
   left: 0; // Align it to the left
   width: 100%; // Make sure it spans the full width of the screen
   background-color: #fff; // Optional: Change to match your design needs
-  z-index: 1050; // Make sure it stays on top of other content
+  z-index: 1101; // Make sure it stays on top of other content
   display: flex;
   justify-content: center; // Center the hamburger icon
   padding: 10px 0; // Add some padding for visual aesthetics
