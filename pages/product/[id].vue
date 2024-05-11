@@ -3,6 +3,8 @@
         <title>Produkt</title>
         <div class="container">
             <div class="containerTop">
+                <h1 class="showSmall" style="margin-top: 50px;">{{ productStore.products[id].name }}</h1>
+
                 <div class="left horizontal generellContainer"
                     style="display: flex; justify-content: center; align-items: center;">
                     <div class="arrow-container leftArrow">
@@ -20,7 +22,7 @@
                     </div>
                 </div>
                 <div class="right generellContainer">
-                    <h1 style="margin-top: 50px;">{{ productStore.products[id].name }}</h1>
+                    <h1 class="showBig" style="margin-top: 50px;">{{ productStore.products[id].name }}</h1>
                     <h2>Preis: {{ productStore.products[id].cost }} €</h2>
                     <button @click="goToWarenkorb()" style="margin-top: 20px; font-size: 30px;">Warenkorb</button>
 
@@ -142,6 +144,12 @@ const goToEditor = async () => {
     /* Legt die Hauptachse horizontal */
     max-height: 700px;
     justify-content: center;
+
+    @media (max-width: 768px) {
+        // Passt für Tablets und größere Geräte
+        display: flex; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
+        flex-direction: column;
+    }
 
 }
 

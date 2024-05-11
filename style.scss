@@ -116,6 +116,39 @@ a {
 
 }
 
+.vertikalSmall {
+
+    @media (max-width: 768px) {
+        // Passt für Tablets und größere Geräte
+        display: flex; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
+        flex-direction: column;
+    }
+}
+
+
+.showSmall {
+    display: none;
+    /* Versteckt das Element standardmäßig auf allen Bildschirmen */
+
+    @media (max-width: 768px) {
+        display: block;
+        /* Zeigt das Element auf kleinen Bildschirmen an */
+    }
+}
+
+
+.showBig {
+    display: none;
+    /* Versteckt das Element standardmäßig auf allen Bildschirmen */
+
+    @media (min-width: 769px) {
+        display: block;
+        /* Zeigt das Element auf größeren Bildschirmen an */
+    }
+}
+
+
+
 .centerText {
     text-align: center;
 }

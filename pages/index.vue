@@ -172,15 +172,6 @@ onUnmounted(() => {
   }
 }
 
-.vertikalSmall {
-
-  @media (max-width: 768px) {
-    // Passt für Tablets und größere Geräte
-    display: flex; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
-    flex-direction: column;
-  }
-}
-
 .imgSmall {
   @media (max-width: 768px) {
     // Passt für Tablets und größere Geräte
