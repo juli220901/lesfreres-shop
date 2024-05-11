@@ -1,5 +1,7 @@
 <template>
-  <div class="mobileContainer sticky" v-show="isMobile">
+  <div class="mobileContainer" v-show="isMobile">
+
+
     <div @click="toggleMobileMenu" class="hamburger">
       <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-list"
         viewBox="0 0 16 16">
@@ -37,6 +39,9 @@
         </router-link>
       </span>
     </div>
+
+
+
     <div>
       <slot /> <!-- Main content area where dynamic content is injected -->
     </div>
@@ -423,6 +428,15 @@ onMounted(() => {
 <style lang="scss">
 @import '~/style.scss';
 
+.sticky {
+  position: sticky;
+  z-index: 1000;
+  /* Stellt sicher, dass der Header über anderen Elementen liegt */
+  top: 0;
+  background-color: $primary-color;
+
+}
+
 .hamburger {
   position: fixed; // This will make it stick to the top of the screen
   top: 0; // Align it to the top
@@ -437,9 +451,8 @@ onMounted(() => {
 }
 
 .mobileMenu {
-  // padding-top: 50px; // Add padding at the top of the mobile menu to avoid overlap with the sticky hamburger menu
   display: none;
-  position: absolute;
+  position: fixed; // This will make it stick to the top of the screen
   top: 40px; // Position below the hamburger menu
   left: 0;
   width: 100%;
@@ -599,14 +612,7 @@ onMounted(() => {
   margin: 5px;
 }
 
-.sticky {
-  position: sticky;
-  z-index: 1000;
-  /* Stellt sicher, dass der Header über anderen Elementen liegt */
-  top: 0;
-  background-color: $primary-color;
 
-}
 
 .blockerHeader {
   background-color: $main-background-color;
