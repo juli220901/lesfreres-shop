@@ -55,7 +55,7 @@
     <h1 class="center">Bestseller</h1>
     <div class="vertikalSmall horizontal midBased">
       <a :href="`/product/${product1}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg style="object-fit: contain;" class="img"
+        <NuxtImg style="object-fit: contain;" class="img imgProductSmall"
           :src="`/images/produkte/${productStore.products[product1].image[0]}`" :placeholder="[350, 350]"
           alt="BeispielBild1" width="350" height="350" sizes="(max-width: 1000px) 100vw, 600px" />
 
@@ -64,7 +64,7 @@
       </a>
 
       <a :href="`/product/${product2}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg class="img" :src="`/images/produkte/${productStore.products[product2].image[0]}`"
+        <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[product2].image[0]}`"
           :placeholder="[350, 350]" width="350" height="350" alt="BeispielBild1"
           sizes="(max-width: 1000px) 100vw, 600px" />
         <h1>{{ productStore.products[product2].name }}</h1>
@@ -72,7 +72,7 @@
       </a>
 
       <a :href="`/product/${product3}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg class="img" :src="`/images/produkte/${productStore.products[product3].image[0]}`"
+        <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[product3].image[0]}`"
           :placeholder="[350, 350]" width="350" height="350" alt="BeispielBild1"
           sizes="(max-width: 1000px) 100vw, 600px" />
         <h1>{{ productStore.products[product3].name }}</h1>
@@ -172,6 +172,15 @@ onUnmounted(() => {
   }
 }
 
+
+.imgProductSmall {
+  @media (max-width: 768px) {
+    // Passt für Tablets und größere Geräte
+    width: 70%;
+    height: auto;
+  }
+}
+
 .imgSmall {
   @media (max-width: 768px) {
     // Passt für Tablets und größere Geräte
@@ -182,12 +191,19 @@ onUnmounted(() => {
 
 .productContainerStart {
   // background-color: $main-background-color;
-  width: 400px;
-  height: 500px;
   margin-left: 5%;
   margin-right: 5%;
 
+  @media (max-width: 768px) {
+    border: 2px solid black;
+    border-radius: 5px;
+    margin-top: 5px;
+
+  }
+
 }
+
+
 
 .midBased {
   justify-content: center;

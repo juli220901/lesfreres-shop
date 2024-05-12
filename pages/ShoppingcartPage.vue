@@ -201,8 +201,6 @@ const checkVoucherCode = async (code) => {
                 const doc = querySnapshot.docs[0]; // Nehme das erste Dokument aus der Abfrage
 
 
-                console.log("jesss2")
-
                 console.log('Gefundenes Dokument: ', doc.data()); // Gibt das Objekt des Dokuments in der Konsole aus
 
                 console.log(doc.data().value)
@@ -382,8 +380,6 @@ onMounted(() => {
                     return total + (item.unit_amount.value * item.quantity);
                 }, 0);
 
-                console.log(`Calculated Item Total: ${calculatedItemTotal.toFixed(2)}`);
-                console.log(`Recorded Item Total from Store: ${(shoppingcartStore.allCost + shoppingcartStore.discountAmount).toFixed(2)}`);
 
                 return actions.order.create({
                     purchase_units: [{
