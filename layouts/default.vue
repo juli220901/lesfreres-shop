@@ -1,8 +1,5 @@
 <template>
-  <div class="mobileContainer" v-show="isMobile">
-
-
-
+  <div class="mobileContainer" v-if="isMobile">
 
     <div class="horizontal hamburger">
       <div @click="toggleMobileMenu" class="headerItem1" style="padding: 5px;">
@@ -141,7 +138,7 @@
 
 
 
-  <div class="site-container" v-show="!isMobile">
+  <div class="site-container" v-if="!isMobile">
     <div class="main">
 
       <div class="sticky">
@@ -317,7 +314,6 @@
     </div>
   </div>
 </template>
-
 <script setup>
 import '~/style.scss';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
