@@ -3,7 +3,8 @@
         <title>Produkt</title>
         <div class="container">
             <div class="containerTop">
-                <h1 class="showSmall" style="margin-top: 50px;">{{ productStore.products[id].name }}</h1>
+                <h1 class="showSmall" style="margin-top: 50px; text-align: center;">{{ productStore.products[id].name }}
+                </h1>
 
                 <div class="left horizontal generellContainer"
                     style="display: flex; justify-content: center; align-items: center;">
