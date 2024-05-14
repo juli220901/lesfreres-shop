@@ -11,10 +11,11 @@
                     <div class="arrow-container leftArrow">
                         <button @click="nextImage('left')" class="arrow">◄</button>
                     </div>
-                    <div class="image-container">
+                    <div class="center">
                         <NuxtImg :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
                             :placeholder="[500, 500]" :alt="productStore.products[id].image[imageCount]"
-                            :sizes="'(max-width: 500px) 100vw, 500px'" width="500" height="500" />
+                            :sizes="'(max-width: 500px) 100vw, 500px'" width="500" height="500"
+                            class="image-container" />
                     </div>
                     <div class="arrow-container rightArrow">
                         <button @click="nextImage('right')" class="arrow">►</button>
@@ -144,6 +145,14 @@ const goToEditor = () => {
     padding: 7px;
 }
 
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+
 .right {
     padding: 7px;
     text-align: center;
@@ -195,23 +204,19 @@ const goToEditor = () => {
     }
 
     .image-container {
-        width: 100%;
-        height: 500px;
-    }
+        width: 500px;
 
-    @media only screen and (max-width: 600px) {
-        .image-container {
-            width: 100%;
-            height: auto;
+        @media (max-width: 1024px) {
+            width: 400px;
+            /* Größe für iPads */
+        }
+
+        @media (max-width: 768px) {
+            width: 320px;
         }
     }
 
-    @media only screen and (max-width: 400px) {
-        .image-container {
-            width: 100%;
-            height: auto;
-        }
-    }
+
 
     .leftArrow {
         left: 0;
