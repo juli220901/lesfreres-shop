@@ -56,7 +56,7 @@
     <div class="vertikalSmall horizontal midBased">
       <a :href="`/product/${product1}`" class="productContainerStart center" style="padding-top: 20px;">
         <NuxtImg style="object-fit: contain;" class="img imgProductSmall"
-          :src="`/images/produkte/${productStore.products[product1].image[0]}`" :placeholder="[350, 350]"
+          :src="`/images/produkte/${productStore.products[product1].image[1]}`" :placeholder="[350, 350]"
           alt="BeispielBild1" width="350" height="350" sizes="(max-width: 1000px) 100vw, 600px" />
 
         <h1>{{ productStore.products[product1].name }}</h1>
@@ -64,7 +64,7 @@
       </a>
 
       <a :href="`/product/${product2}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[product2].image[0]}`"
+        <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[product2].image[1]}`"
           :placeholder="[350, 350]" width="350" height="350" alt="BeispielBild1"
           sizes="(max-width: 1000px) 100vw, 600px" />
         <h1>{{ productStore.products[product2].name }}</h1>
@@ -72,7 +72,7 @@
       </a>
 
       <a :href="`/product/${product3}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[product3].image[0]}`"
+        <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[product3].image[1]}`"
           :placeholder="[350, 350]" width="350" height="350" alt="BeispielBild1"
           sizes="(max-width: 1000px) 100vw, 600px" />
         <h1>{{ productStore.products[product3].name }}</h1>
@@ -134,8 +134,8 @@ const cycleCounter = ref(0); // Initialisiert die Zählvariable mit 0
 const productStore = useProductStore();
 
 const router = useRouter();
-const product1 = ref(16);
-const product2 = ref(1);
+const product1 = ref(4);
+const product2 = ref(9);
 const product3 = ref(2);
 
 
