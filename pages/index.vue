@@ -207,12 +207,29 @@ onUnmounted(() => {
 
 
 .imgProductSmall {
-  @media (max-width: 768px) {
-    // Passt für Tablets und größere Geräte
+  // Standard-Styling für größere Geräte
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1024px) {
+
+  // Styling für iPads und ähnliche Geräte
+  .imgProductSmall {
+    width: 80%;
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+
+  // Styling für Tablets und kleinere Geräte
+  .imgProductSmall {
     width: 70%;
     height: auto;
   }
 }
+
 
 .imgSmall {
   @media (max-width: 768px) {
