@@ -195,21 +195,21 @@ const goToEditor = () => {
     }
 
     .image-container {
-        width: 500px;
+        width: 100%;
         height: 500px;
     }
 
     @media only screen and (max-width: 600px) {
         .image-container {
-            width: 300px;
-            height: 300px;
+            width: 100%;
+            height: auto;
         }
     }
 
     @media only screen and (max-width: 400px) {
         .image-container {
-            width: 200px;
-            height: 200px;
+            width: 100%;
+            height: auto;
         }
     }
 

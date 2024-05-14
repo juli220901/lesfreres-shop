@@ -42,7 +42,7 @@
           @click="openEditor(chainInfo.dots, chainInfo.length, chainInfo.name, chainInfo.closure)">
           <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/perlen/${dot.image}`"
             alt="Mein Bild"
-            :style="{ width: `${0.9 * (dot.sizeX * 100)}px`, height: `${0.9 * (dot.sizeY * 100)}px` }" />
+            :style="{ width: `${0.58 * (dot.sizeX * 100)}px`, height: `${0.58 * (dot.sizeY * 100)}px` }" />
         </div>
 
 
