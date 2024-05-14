@@ -30,26 +30,6 @@
       </div>
     </div>
 
-    <div class="vertikalSmall horizontal">
-      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
-        <div style="display: flex; flex-direction: column; align-items: center;">
-
-          <h1 class="yeseva-one-regular center">Kombiniere mehrer Ketten zur Halsketten!</h1>
-          <h2 class="yeseva-one-regular center">verbinde zwei Handketten mit einer Verbindung zu deiner individuelen
-            Halskette</h2>
-          <h1 class="yeseva-one-regular center">wechsel Kreativ einzelne Stück aus</h1>
-          <h3 class="yeseva-one-regular center">für noch mehr Freiheit und neue Kombination</h3>
-
-        </div>
-      </div>
-      <div style="padding: 50px;">
-        <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
-          :placeholder="[600, 500]" width="500" height="600" alt="BeispielBild1"
-          sizes="(max-width: 1000px) 100vw, 600px" />
-      </div>
-    </div>
-
-
 
 
     <h1 class="center">Bestseller</h1>
@@ -83,6 +63,49 @@
 
 
 
+    <div class="vertikalSmall horizontal block1">
+      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
+        <div style="display: flex; flex-direction: column; align-items: center;">
+
+          <h1 class="yeseva-one-regular center">Kombiniere mehrer Ketten zur Halsketten!</h1>
+          <h2 class="yeseva-one-regular center">verbinde zwei Handketten mit einer Verbindung zu deiner individuelen
+            Halskette</h2>
+          <h1 class="yeseva-one-regular center">wechsel Kreativ einzelne Stück aus</h1>
+          <h3 class="yeseva-one-regular center">für noch mehr Freiheit und neue Kombination</h3>
+
+        </div>
+      </div>
+      <div style="padding: 50px;">
+        <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
+          :placeholder="[600, 500]" width="500" height="600" alt="BeispielBild1"
+          sizes="(max-width: 1000px) 100vw, 600px" />
+      </div>
+    </div>
+
+
+
+    <div class="vertikalSmall horizontal block2">
+      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
+        <div style="display: flex; flex-direction: column; align-items: center;">
+
+          <h1 class="yeseva-one-regular center">Kombiniere mehrer Ketten zur Halsketten!</h1>
+          <div style="padding: 50px;">
+            <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
+              :placeholder="[600, 500]" width="500" height="600" alt="BeispielBild1"
+              sizes="(max-width: 1000px) 100vw, 600px" />
+          </div>
+          <h2 class="yeseva-one-regular center">verbinde zwei Handketten mit einer Verbindung zu deiner individuelen
+            Halskette</h2>
+          <h1 class="yeseva-one-regular center">wechsel Kreativ einzelne Stück aus</h1>
+          <h3 class="yeseva-one-regular center">für noch mehr Freiheit und neue Kombination</h3>
+
+        </div>
+      </div>
+
+    </div>
+
+
+
     <div class="vertikalSmall horizontal">
       <div style="display: flex; padding: 50px; justify-content: center; align-items: center;">
         <div>
@@ -91,7 +114,7 @@
         </div>
 
       </div>
-      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
+      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 432px">
         <p class="yeseva-one-regular center">
           <a href="/editor/10" style="font-size: 30px">Sie Designen, Wir Spenden</a> für jede personalisierte Kette
           welche eine Blumenperle beinhaltet wird je 1€ an eine Naturschutz-Organisation gespendet. Genauere Infos und
@@ -166,6 +189,16 @@ onUnmounted(() => {
   display: none; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
 
   @media (min-width: 768px) {
+    // Passt für Tablets und größere Geräte
+    display: flex; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
+
+  }
+}
+
+.block2 {
+  display: none; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
+
+  @media (max-width: 767px) {
     // Passt für Tablets und größere Geräte
     display: flex; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
 
