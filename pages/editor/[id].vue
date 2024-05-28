@@ -377,13 +377,13 @@
                                 Perlen aufeinmal
                                 um ein Muster leichter zu kreiren!</p>
                         </div>
-                        <div class="horizontal">
+                        <div class="horizontal" style="flex-wrap: wrap;justify-content: center;">
                             <div v-for="(gruppe, gruppenName) in gruppenObjekt " :key="gruppenName">
                                 <div v-for="(detail, index) in gruppe.details" :key="index" class="perlenContainer"
                                     @click="addDotRandom(gruppe.dotGroup)">
                                     <img :alt="`perlenCat${detail.name}`"
                                         :src="`/images/perlen/gruppen/${detail.image}`" alt="Mein Bild"
-                                        class="dot-size3" />
+                                        class="dot-size4" />
                                     <p style="margin-top: 0px;">{{ gruppenName }}</p>
                                 </div>
                             </div>
@@ -1484,6 +1484,17 @@ select {
     @media (max-width: 768px) {
         width: 40px;
         height: 40px;
+
+    }
+}
+
+.dot-size4 {
+    width: 100px;
+    height: 100px;
+
+    @media (max-width: 768px) {
+        width: 60px;
+        height: 60px;
 
     }
 }
