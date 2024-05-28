@@ -6,8 +6,10 @@
 
         <div class="sticky">
             <div class="button-row-top" style="margin-bottom: 15px;">
-                <div class="button-row-top">
-                    <div class="button-left">
+
+                <div class="showSmall">
+
+                    <div class="button-row-top" style="justify-content: center; width: 100%;">
                         <div class="dropdown" style="margin-right: 10px;">
                             <button class="dropdown-button" @click="toggleDropdown2">
                                 Perlen pro Klick: {{ dotAmount }}
@@ -27,18 +29,23 @@
                         </div>
 
                         <button @click="toggleButton">{{ buttonText }}</button>
+
                     </div>
 
-                    <div class="zoomBtn">
-                        <div class="button-mid">
-                            <button class="noBtn" style="margin-right: 5px; width: 40px;" @click="zoomOut">-</button>
-                            <p @click="zoomBack" style="text-align: center; margin: 0px;">Zoom</p>
-                            <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="zoomIn">+</button>
+                    <div class="button-row-top" style="justify-content: center; width: 100%;">
+
+                        <button @click="deleteAll()" style="margin-left: 10px; margin-right: opx;">Alles
+                            löschen</button>
+
+                        <div class="zoomBtn" style="margin-left: 10px;margin-right: 10px;">
+                            <div class="button-mid">
+                                <button class="noBtn" style="margin-right: 5px; width: 40px;"
+                                    @click="zoomOut">-</button>
+                                <p @click="zoomBack" style="text-align: center; margin: 0px;">Zoom</p>
+                                <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="zoomIn">+</button>
+                            </div>
                         </div>
-                    </div>
 
-
-                    <div class="button-rigth">
 
                         <div class="dropdown">
                             <button class="dropdown-button" @click="toggleDropdown1">
@@ -52,11 +59,66 @@
                             </div>
                         </div>
 
-                        <button @click="deleteAll()" style="margin-left: 10px; margin-right: opx;">Alles
-                            löschen</button>
                     </div>
 
                 </div>
+
+                <div class="showBig" style="width: 100%;">
+                    <div class="button-row-top">
+                        <div class="button-left">
+                            <div class="dropdown" style="margin-right: 10px;">
+                                <button class="dropdown-button" @click="toggleDropdown2">
+                                    Perlen pro Klick: {{ dotAmount }}
+                                </button>
+                                <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen2">
+                                    <p @click="updateDotAmount(1)">1</p>
+                                    <p @click="updateDotAmount(2)">2</p>
+                                    <p @click="updateDotAmount(3)">3</p>
+                                    <p @click="updateDotAmount(4)">4</p>
+                                    <p @click="updateDotAmount(5)">5</p>
+                                    <p @click="updateDotAmount(6)">6</p>
+                                    <p @click="updateDotAmount(7)">7</p>
+                                    <p @click="updateDotAmount(8)">8</p>
+                                    <p @click="updateDotAmount(9)">9</p>
+                                    <p @click="updateDotAmount(10)">10</p>
+                                </div>
+                            </div>
+
+                            <button @click="toggleButton">{{ buttonText }}</button>
+                        </div>
+
+                        <div class="zoomBtn">
+                            <div class="button-mid">
+                                <button class="noBtn" style="margin-right: 5px; width: 40px;"
+                                    @click="zoomOut">-</button>
+                                <p @click="zoomBack" style="text-align: center; margin: 0px;">Zoom</p>
+                                <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="zoomIn">+</button>
+                            </div>
+                        </div>
+
+
+                        <div class="button-rigth">
+
+                            <div class="dropdown">
+                                <button class="dropdown-button" @click="toggleDropdown1">
+                                    Länge: {{ selectedMaxLength }}cm
+                                </button>
+                                <div style="z-index: 10" class="dropdown-content" v-if="dropdownOpen1">
+                                    <a v-for="item in selectedMaxLengthValues">
+
+                                        <p @click="updateLength(item)">{{ item }}cm</p>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <button @click="deleteAll()" style="margin-left: 10px; margin-right: opx;">Alles
+                                löschen</button>
+                        </div>
+
+                    </div>
+                </div>
+
+
 
             </div>
 
@@ -86,32 +148,64 @@
         </div>
 
 
-        <div>
-        </div>
 
         <div style="width: 100%; display: flex; justify-content: center;">
-            <table style="width: 90%; border-collapse: collapse; text-align: center;">
-                <tr>
-                    <td style="padding: 10px;">
-                        <h3 v-if="dataLoaded">Preis: {{ cost.toFixed(2) }}€</h3>
-                        <h3 v-else>Preis: 0.00€</h3>
-                    </td>
-                    <td style="padding: 10px;">
-                        <h3 v-if="dataLoaded">Länge: {{ length.toFixed(2) }}cm</h3>
-                        <h3 v-else>Länge: 0cm</h3>
-                    </td>
-                    <td>
-                        <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal"
-                            :disabled="!isValidSaveName">
-                            <input :maxlength="15" class="inputOnly inputBtn" placeholder="Name der Kette"
-                                v-model="saveName" />
-                            <button class="buttonInput" type="submit">speichern</button>
-                        </form>
-                    </td>
-                    <td> <button @click="addAllDotsToCart(dots)">In den Warenkorb</button>
-                    </td>
-                </tr>
-            </table>
+            <div class="showSmall" style="width: 100%;">
+                <div class="horizontal" style="width: 100%;">
+                    <div style="width: 33%; text-align:center;">
+                        <h3 v-if="dataLoaded"> {{ cost.toFixed(2) }}€</h3>
+                        <h3 v-else>0.00€</h3>
+                    </div>
+                    <div style="width: 33%;display: flex; justify-content: center; align-items: center;">
+                        <button @click="addAllDotsToCart(dots)" class="cart-button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="currentColor"
+                                class="bi bi-cart" viewBox="0 0 16 16">
+                                <path
+                                    d="M0 1.5A.5.5 0 0 1 .5 1h1a.5.5 0 0 1 .485.379L2.89 5H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 14H4a.5.5 0 0 1-.491-.408L1.01 1H.5a.5.5 0 0 1-.5-.5zM3.5 6l1.354 6h8.292l1.25-6H3.5zm6.5 8a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div style="width: 33%; text-align:center;">
+                        <h3 v-if="dataLoaded">{{ length.toFixed(2) }}cm</h3>
+                        <h3 v-else> 0cm</h3>
+                    </div>
+
+                </div>
+                <div style="margin-top: 10px;display: flex; justify-content: center; align-items: center;">
+                    <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal" :disabled="!isValidSaveName">
+                        <input :maxlength="15" class="inputOnly inputBtn" placeholder="Name der Kette"
+                            v-model="saveName" />
+                        <button class="buttonInput" type="submit">speichern</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="showBig" style="width: 100%; justify-items: center;">
+                <table style="width: 100%; border-collapse: collapse; text-align: center;">
+                    <tr>
+                        <td style="padding: 10px;">
+                            <h3 v-if="dataLoaded">Preis: {{ cost.toFixed(2) }}€</h3>
+                            <h3 v-else>Preis: 0.00€</h3>
+                        </td>
+                        <td style="padding: 10px;">
+                            <h3 v-if="dataLoaded">Länge: {{ length.toFixed(2) }}cm</h3>
+                            <h3 v-else>Länge: 0cm</h3>
+                        </td>
+                        <td style="padding: 10px;padding-right: 100px;"> <button @click="addAllDotsToCart(dots)">In den
+                                Warenkorb</button>
+                        </td>
+                        <td>
+                            <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal"
+                                :disabled="!isValidSaveName">
+                                <input :maxlength="15" class="inputOnly inputBtn" placeholder="Name der Kette"
+                                    v-model="saveName" />
+                                <button class="buttonInput" type="submit">speichern</button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
         </div>
 
 
@@ -125,37 +219,63 @@
             </div>
         </div>
 
+
+        <div class="showSmall">
+            <div class="dropdown" style="margin-right: 10px;">
+                <button class="dropdown-button" @click="toggleDropdown3">
+                    Kategorie: {{ activeCategorie }}
+                </button>
+                <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen3">
+                    <p @click="toggleBoom(closure)">{{ closure
+                        }}</p>
+                    <p @click="toggleBoom(all)">{{ all }}</p>
+
+
+                    <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
+                        <p @click="toggleBoom(cat)">{{ cat }}</p>
+
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
         <div class="categories-container">
 
-            <div class="categories-buttons-container">
+            <div class="showBig" style="width: 20%;">
+                <div class="categories-buttons-container">
 
 
-                <div style="justify-content: center;">
-                    <div :class="{ 'cat-container-bold': closure === activeCategorie, 'cat-container': true }">
-                        <div @click="toggleBoom(closure)">
-                            <button :class="{ 'bold': closure === activeCategorie, 'closure': true }">{{ closure
-                                }}</button>
+                    <div style="justify-content: center;">
+                        <div :class="{ 'cat-container-bold': closure === activeCategorie, 'cat-container': true }">
+                            <div @click="toggleBoom(closure)">
+                                <button :class="{ 'bold': closure === activeCategorie, 'closure': true }">{{ closure
+                                    }}</button>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div style="justify-content: center;">
-                    <div :class="{ 'cat-container-bold': all === activeCategorie, 'cat-container': true }">
-                        <div @click="toggleBoom(all)">
-                            <button :class="{ 'bold': all === activeCategorie, 'all': true }">{{ all }}</button>
+                    <div style="justify-content: center;">
+                        <div :class="{ 'cat-container-bold': all === activeCategorie, 'cat-container': true }">
+                            <div @click="toggleBoom(all)">
+                                <button :class="{ 'bold': all === activeCategorie, 'all': true }">{{ all }}</button>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
-                    <div :class="{ 'cat-container-bold': cat === activeCategorie, 'cat-container': true }">
-                        <div @click="toggleBoom(cat)">
-                            <button :class="{ 'bold': cat === activeCategorie, 'cat': true }">{{ cat }}</button>
+                    <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
+                        <div :class="{ 'cat-container-bold': cat === activeCategorie, 'cat-container': true }">
+                            <div @click="toggleBoom(cat)">
+                                <button :class="{ 'bold': cat === activeCategorie, 'cat': true }">{{ cat }}</button>
+                            </div>
                         </div>
                     </div>
-                </div>
 
+                </div>
             </div>
+
+
 
 
 
@@ -380,6 +500,8 @@ const length = ref(0.0);
 const dotAmount = ref(1);
 const dropdownOpen1 = ref(false);
 const dropdownOpen2 = ref(false);
+const dropdownOpen3 = ref(false);
+
 const isToggled = ref(false); // Zusätzlicher Zustand für den Toggle-Button
 const dots = ref([]);
 const dataLoaded = ref(false)
@@ -548,6 +670,10 @@ const toggleDropdown2 = async () => {
     dropdownOpen2.value = !dropdownOpen2.value;
 };
 
+const toggleDropdown3 = async () => {
+    dropdownOpen3.value = !dropdownOpen3.value;
+};
+
 const changeClosure = async (closureTyp) => {
     dotsStore.updateClosure(String(closureTyp));
 
@@ -596,6 +722,7 @@ const toggleBoom = async (cat) => {
         activeCategorie.value = cat;
         category.value = true;
     }
+    toggleDropdown3();
 };
 
 
@@ -859,6 +986,7 @@ button {
     height: 30px;
 }
 
+
 .button-left {
     width: 50%;
     height: 20px;
@@ -925,7 +1053,6 @@ button {
 .categories-buttons-container {
     display: flex;
     flex-direction: column;
-    width: 20%;
     margin: 8px;
     min-height: 215px;
     //justify-content: center;
@@ -1284,5 +1411,28 @@ select {
     /* Stellt sicher, dass der Header über anderen Elementen liegt */
     top: 60px;
     background-image: url("/images/startPage/background.jpg");
+}
+
+.cart-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    /* Adjust as needed */
+    height: 50px;
+    /* Adjust as needed */
+    border: 2px solid #000;
+    /* Border color */
+    border-radius: 8px;
+    /* Optional: rounded corners */
+    background-color: transparent;
+    /* Button background color */
+    padding: 0;
+    cursor: pointer;
+}
+
+.cart-button svg {
+    width: 35px;
+    height: 35px;
 }
 </style>
