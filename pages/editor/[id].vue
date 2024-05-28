@@ -127,7 +127,8 @@
             <div style="min-height: 80px; width: 100%; margin-bottom: 15px; display: flex; flex-direction: column;"
                 class="frame" id="scrollBox">
 
-                <div class="dot-container">
+
+                <div>
                     <div :style="{ width: `${mid * 2}px` }">
                         <div class="borderTop" v-if="mid > 100"
                             :style="{ width: `${mid}px`, display: 'flex', justifyContent: 'space-around' }">
@@ -146,6 +147,8 @@
                         </div>
                     </div>
                 </div>
+
+
             </div>
         </div>
 
@@ -1440,5 +1443,16 @@ select {
 .cart-button svg {
     width: 35px;
     height: 35px;
+}
+
+.dot-container {
+    /* Horizontale Scrollleiste anzeigen, wenn der Inhalt über den Container hinausragt */
+    white-space: nowrap;
+    /* Verhindert, dass Bilder in einer neuen Zeile umbrechen */
+}
+
+.dot-container>div {
+    display: inline-block;
+    /* Bilder nebeneinander anzeigen */
 }
 </style>
