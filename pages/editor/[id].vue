@@ -42,13 +42,10 @@
                         </div>
 
 
-                        <div class="zoomBtn" style="margin-left: 10px;margin-right: 10px;">
-                            <div class="button-mid">
-                                <button class="noBtn" style="margin-right: 5px; width: 40px;"
-                                    @click="zoomOut">-</button>
-                                <p @click="zoomBack" style="text-align: center; margin: 0px;">Zoom</p>
-                                <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="zoomIn">+</button>
-                            </div>
+                        <div class="zoomBtn button-mid" style="margin-left: 10px;margin-right: 10px;height: auto;">
+                            <button class="noBtn" style="margin-right: 5px; width: 40px;" @click="zoomOut">-</button>
+                            <p @click="zoomBack" style="text-align: center; margin: 0px;">Zoom</p>
+                            <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="zoomIn">+</button>
                         </div>
 
 
@@ -305,7 +302,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -352,7 +349,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
 
                                 </div>
                             </div>
