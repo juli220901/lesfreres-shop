@@ -34,8 +34,11 @@
 
                     <div class="button-row-top" style="justify-content: center; width: 100%;">
 
-                        <button @click="deleteAll()" style="margin-left: 10px; margin-right: opx;">Alles
-                            löschen</button>
+                        <div style="margin-left: 10px;margin-right: 10px;">
+                            <button style="height: auto;" @click="deleteAll()">Alles
+                                löschen</button>
+                        </div>
+
 
                         <div class="zoomBtn" style="margin-left: 10px;margin-right: 10px;">
                             <div class="button-mid">
@@ -47,8 +50,8 @@
                         </div>
 
 
-                        <div class="dropdown">
-                            <button class="dropdown-button" @click="toggleDropdown1">
+                        <div class="dropdown" style="margin-left: 10px;margin-right: 10px;">
+                            <button style="height: auto;" class="dropdown-button" @click="toggleDropdown1">
                                 Länge: {{ selectedMaxLength }}cm
                             </button>
                             <div style="z-index: 10" class="dropdown-content" v-if="dropdownOpen1">
@@ -173,8 +176,7 @@
                 </div>
                 <div style="margin-top: 10px;display: flex; justify-content: center; align-items: center;">
                     <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal" :disabled="!isValidSaveName">
-                        <input :maxlength="15" class="inputOnly inputBtn" placeholder="Name der Kette"
-                            v-model="saveName" />
+                        <input :maxlength="15" class="inputBtn" placeholder="Name der Kette" v-model="saveName" />
                         <button class="buttonInput" type="submit">speichern</button>
                     </form>
                 </div>
@@ -1083,6 +1085,11 @@ button {
     border-bottom-left-radius: 0px;
     border-top-right-radius: 4px;
     border-bottom-right-radius: 4px;
+    text-align: center;
+    border-top: 2px solid #000;
+    border-right: 2px solid #000;
+    border-left: 2px solid #000;
+    border-bottom: 2px solid #000;
 }
 
 .inputBtn {
