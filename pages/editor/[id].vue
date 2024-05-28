@@ -370,7 +370,7 @@
                     </div>
 
                     <div v-if="'Gruppen' === activeCategorie" class="perlen-button "
-                        style=" width: 100%;padding-top: 80px; display: flex; flex-direction: column;">
+                        style=" width: 100%;display: flex; flex-direction: column; height: auto">
                         <div>
                             <p>Nutze Gruppen um Perlen einer Gruppe zufällig zu platzieren. Benutze
                                 das Setzen mehrerer
