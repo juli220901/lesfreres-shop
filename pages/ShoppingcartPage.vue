@@ -179,10 +179,8 @@ const checkVoucherCode = async (code) => {
 
     // Prüfen, ob ein Item mit der ID 999999999 im Array vorhanden ist
     if (shoppingcartStore.items.some(item => item.id === 9999999999)) {
-        console.log("Ein Item mit der ID 999999999 wurde gefunden.");
         // Führen Sie hier den Code aus, der ausgeführt werden soll, wenn das Item gefunden wird
     } else {
-        console.log("Kein Item mit der ID 999999999 gefunden.");
 
 
         // Referenz zur 'vouchers'-Sammlung
@@ -201,12 +199,9 @@ const checkVoucherCode = async (code) => {
                 const doc = querySnapshot.docs[0]; // Nehme das erste Dokument aus der Abfrage
 
 
-                console.log('Gefundenes Dokument: ', doc.data()); // Gibt das Objekt des Dokuments in der Konsole aus
 
-                console.log(doc.data().value)
 
                 if (doc.data().value === 'percent') {
-                    console.log("jesss")
                     shoppingcartStore.setVoucher(doc.data())
 
                 } else if (shoppingcartStore.voucher.salePercent === 0) {
@@ -363,7 +358,6 @@ onMounted(() => {
                     .filter(item => item.id !== 9999999999) // Filter out non-relevant items
                     .map((item, index) => {
                         const discountedPrice = item.costItem - (item.costItem * shoppingcartStore.voucher.sale);
-                        console.log(`Item ${index}: ${item.description}, Price after discount: ${discountedPrice.toFixed(2)}, Quantity: ${shoppingcartStore.itemCount[index]}`);
 
                         return {
                             name: item.description,
