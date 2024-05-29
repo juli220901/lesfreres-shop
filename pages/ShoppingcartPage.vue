@@ -8,9 +8,9 @@
         </div>
 
 
-        <div class="horizontal">
-            <div style="width: 70%;">
-                <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="itemContainer"
+        <div class="vertikalSmall horizontal">
+            <div class="cartItemContainer">
+                <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="vertikalSmall itemContainer"
                     style="display: flex;">
 
                     <div class="cartItem" style="width: auto; margin-top: 0%;">
@@ -29,9 +29,8 @@
                                 item.costItem.toFixed(2) }}€</p>
 
                         </div>
-                        <div style=" display: flex;">
-                            <button style=" width: 100%; margin-left: 5px;"
-                                @click="removeCostItemAtIndex(index)">Löschen</button>
+                        <div style=" display: flex; justify-content: center;">
+                            <button style="margin-left: 5px;" @click="removeCostItemAtIndex(index)">Löschen</button>
 
                             <div style="width: 5px;"></div>
                             <button v-if="item.id != 9999999999" @click="openEditor(index)" :disabled="!item.customized"
@@ -58,7 +57,7 @@
                     <div v-if="item.customized" class="image-container" style="height: 100px;">
                         <img v-for=" (dot, dotIndex) in item.allDots" :key="dotIndex"
                             :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                            :style="{ width: `${(dot.sizeX * 80)}px`, height: `${(dot.sizeY * 80)}px` }" />
+                            :style="{ width: `${(dot.sizeX * 40)}px`, height: `${(dot.sizeY * 40)}px` }" />
                     </div>
                     <div v-else class="imageContainer" style="padding: 5px;">
                         <NuxtImg @click="goToProduct(item.id)" class="borderBlack"
@@ -69,7 +68,7 @@
 
                 </div>
             </div>
-            <div style="width: 30%; min-height: 100%;     margin-top: 38px;" v-if="shoppingcartStore.items[0]">
+            <div class="overviewContainer" v-if="shoppingcartStore.items[0]">
                 <div style="min-height: 100%; margin-top: 0%; padding-left: 30px;" class="itemContainer">
                     <h2 class="center">Übersicht</h2>
                     <div class="horizontal linieBottom">
@@ -180,10 +179,8 @@ const checkVoucherCode = async (code) => {
 
     // Prüfen, ob ein Item mit der ID 999999999 im Array vorhanden ist
     if (shoppingcartStore.items.some(item => item.id === 9999999999)) {
-        console.log("Ein Item mit der ID 999999999 wurde gefunden.");
         // Führen Sie hier den Code aus, der ausgeführt werden soll, wenn das Item gefunden wird
     } else {
-        console.log("Kein Item mit der ID 999999999 gefunden.");
 
 
         // Referenz zur 'vouchers'-Sammlung
@@ -202,14 +199,9 @@ const checkVoucherCode = async (code) => {
                 const doc = querySnapshot.docs[0]; // Nehme das erste Dokument aus der Abfrage
 
 
-                console.log("jesss2")
 
-                console.log('Gefundenes Dokument: ', doc.data()); // Gibt das Objekt des Dokuments in der Konsole aus
-
-                console.log(doc.data().value)
 
                 if (doc.data().value === 'percent') {
-                    console.log("jesss")
                     shoppingcartStore.setVoucher(doc.data())
 
                 } else if (shoppingcartStore.voucher.salePercent === 0) {
@@ -366,7 +358,6 @@ onMounted(() => {
                     .filter(item => item.id !== 9999999999) // Filter out non-relevant items
                     .map((item, index) => {
                         const discountedPrice = item.costItem - (item.costItem * shoppingcartStore.voucher.sale);
-                        console.log(`Item ${index}: ${item.description}, Price after discount: ${discountedPrice.toFixed(2)}, Quantity: ${shoppingcartStore.itemCount[index]}`);
 
                         return {
                             name: item.description,
@@ -383,8 +374,6 @@ onMounted(() => {
                     return total + (item.unit_amount.value * item.quantity);
                 }, 0);
 
-                console.log(`Calculated Item Total: ${calculatedItemTotal.toFixed(2)}`);
-                console.log(`Recorded Item Total from Store: ${(shoppingcartStore.allCost + shoppingcartStore.discountAmount).toFixed(2)}`);
 
                 return actions.order.create({
                     purchase_units: [{
@@ -546,5 +535,24 @@ button {
     white-space: nowrap;
     /* Verhindert den Textumbruch im Button */
 
+}
+
+.cartItemContainer {
+    width: 70%;
+
+    @media (max-width: 768px) {
+        // Passt für Tablets und größere Geräte
+        width: 100%;
+    }
+}
+
+.overviewContainer {
+    width: 30%;
+    margin-top: 38px;
+
+    @media (max-width: 768px) {
+        // Passt für Tablets und größere Geräte
+        width: 100%;
+    }
 }
 </style>

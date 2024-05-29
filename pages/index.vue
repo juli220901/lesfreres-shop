@@ -12,7 +12,7 @@
     </div>
 
     <!--<h1 class="yeseva-one-regular center">Les Freres</h1>-->
-    <div class="horizontal">
+    <div class="horizontal block1">
       <div style="padding: 50px;">
 
         <NuxtImg class="img" src="/images/startPage/BlockLogo.webp" :placeholder="[432, 460]" width="460" height="432"
@@ -30,7 +30,40 @@
       </div>
     </div>
 
-    <div class="horizontal">
+
+
+    <h1 class="center">Bestseller</h1>
+    <div class="vertikalSmall horizontal midBased">
+      <a :href="`/product/${product1}`" class="productContainerStart center" style="padding-top: 20px;">
+        <NuxtImg style="object-fit: contain;" class="img imgProductSmall"
+          :src="`/images/produkte/${productStore.products[product1].image[1]}`" :placeholder="[350, 350]"
+          alt="BeispielBild1" width="350" height="350" sizes="(max-width: 1000px) 100vw, 600px" />
+
+        <h1>{{ productStore.products[product1].name }}</h1>
+        <h3>{{ productStore.products[product1].cost }} €</h3>
+      </a>
+
+      <a :href="`/product/${product2}`" class="productContainerStart center" style="padding-top: 20px;">
+        <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[product2].image[1]}`"
+          :placeholder="[350, 350]" width="350" height="350" alt="BeispielBild1"
+          sizes="(max-width: 1000px) 100vw, 600px" />
+        <h1>{{ productStore.products[product2].name }}</h1>
+        <h3>{{ productStore.products[product2].cost }} €</h3>
+      </a>
+
+      <a :href="`/product/${product3}`" class="productContainerStart center" style="padding-top: 20px;">
+        <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[product3].image[1]}`"
+          :placeholder="[350, 350]" width="350" height="350" alt="BeispielBild1"
+          sizes="(max-width: 1000px) 100vw, 600px" />
+        <h1>{{ productStore.products[product3].name }}</h1>
+        <h3>{{ productStore.products[product3].cost }} €</h3>
+      </a>
+
+    </div>
+
+
+
+    <div class="vertikalSmall horizontal block1">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
@@ -43,54 +76,45 @@
         </div>
       </div>
       <div style="padding: 50px;">
-        <NuxtImg class="img border" :src="`/images/startPage/carousel/${cycleCounter}.webp`" :placeholder="[600, 500]"
-          width="500" height="600" alt="BeispielBild1" sizes="(max-width: 1000px) 100vw, 600px" />
+        <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
+          :placeholder="[600, 500]" width="500" height="600" alt="BeispielBild1"
+          sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
 
 
 
+    <div class="vertikalSmall horizontal block2">
+      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
+        <div style="display: flex; flex-direction: column; align-items: center;">
 
-    <h1 class="center">Bestseller</h1>
-    <div class="horizontal midBased">
-      <a :href="`/product/${product1}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg style="object-fit: contain;" class="img"
-          :src="`/images/produkte/${productStore.products[product1].image[0]}`" :placeholder="[350, 350]"
-          alt="BeispielBild1" width="350" height="350" sizes="(max-width: 1000px) 100vw, 600px" />
+          <h1 class="yeseva-one-regular center">Kombiniere mehrer Ketten zur Halsketten!</h1>
+          <div style="padding: 50px;">
+            <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
+              :placeholder="[600, 500]" width="500" height="600" alt="BeispielBild1"
+              sizes="(max-width: 1000px) 100vw, 600px" />
+          </div>
+          <h2 class="yeseva-one-regular center">verbinde zwei Handketten mit einer Verbindung zu deiner individuelen
+            Halskette</h2>
+          <h1 class="yeseva-one-regular center">wechsel Kreativ einzelne Stück aus</h1>
+          <h3 class="yeseva-one-regular center">für noch mehr Freiheit und neue Kombination</h3>
 
-        <h1>{{ productStore.products[product1].name }}</h1>
-        <h3>{{ productStore.products[product1].cost }} €</h3>
-      </a>
-
-      <a :href="`/product/${product2}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg class="img" :src="`/images/produkte/${productStore.products[product2].image[0]}`"
-          :placeholder="[350, 350]" width="350" height="350" alt="BeispielBild1"
-          sizes="(max-width: 1000px) 100vw, 600px" />
-        <h1>{{ productStore.products[product2].name }}</h1>
-        <h3>{{ productStore.products[product2].cost }} €</h3>
-      </a>
-
-      <a :href="`/product/${product3}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg class="img" :src="`/images/produkte/${productStore.products[product3].image[0]}`"
-          :placeholder="[350, 350]" width="350" height="350" alt="BeispielBild1"
-          sizes="(max-width: 1000px) 100vw, 600px" />
-        <h1>{{ productStore.products[product3].name }}</h1>
-        <h3>{{ productStore.products[product3].cost }} €</h3>
-      </a>
+        </div>
+      </div>
 
     </div>
 
 
 
-    <div class="horizontal">
+    <div class="vertikalSmall horizontal">
       <div style="display: flex; padding: 50px; justify-content: center; align-items: center;">
         <div>
-          <NuxtImg class="img border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]" width="400"
-            height="400" alt="Blumen" sizes="(max-width: 1000px) 100vw, 600px" />
+          <NuxtImg class="img imgSmall border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]"
+            width="400" height="400" alt="Blumen" sizes="(max-width: 1000px) 100vw, 600px" />
         </div>
 
       </div>
-      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
+      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 432px">
         <p class="yeseva-one-regular center">
           <a href="/editor/10" style="font-size: 30px">Sie Designen, Wir Spenden</a> für jede personalisierte Kette
           welche eine Blumenperle beinhaltet wird je 1€ an eine Naturschutz-Organisation gespendet. Genauere Infos und
@@ -102,7 +126,7 @@
 
 
 
-    <div class="horizontal">
+    <div class="vertikalSmall horizontal">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
@@ -115,7 +139,7 @@
         </div>
       </div>
       <div style="padding: 50px;">
-        <NuxtImg class="img border" src="/images/startPage/ThunderTransparent.webp" :placeholder="[600, 900]"
+        <NuxtImg class="img border imgSmall" src="/images/startPage/ThunderTransparent.webp" :placeholder="[600, 900]"
           width="600" max-height="900px" alt="Thunder" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
@@ -133,8 +157,8 @@ const cycleCounter = ref(0); // Initialisiert die Zählvariable mit 0
 const productStore = useProductStore();
 
 const router = useRouter();
-const product1 = ref(16);
-const product2 = ref(1);
+const product1 = ref(4);
+const product2 = ref(9);
 const product3 = ref(2);
 
 
@@ -161,14 +185,75 @@ onUnmounted(() => {
 @import '~/style.scss';
 
 
+.block1 {
+  display: none; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
+
+  @media (min-width: 768px) {
+    // Passt für Tablets und größere Geräte
+    display: flex; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
+
+  }
+}
+
+.block2 {
+  display: none; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
+
+  @media (max-width: 767px) {
+    // Passt für Tablets und größere Geräte
+    display: flex; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
+
+  }
+}
+
+
+.imgProductSmall {
+  // Standard-Styling für größere Geräte
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1024px) {
+
+  // Styling für iPads und ähnliche Geräte
+  .imgProductSmall {
+    width: 80%;
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+
+  // Styling für Tablets und kleinere Geräte
+  .imgProductSmall {
+    width: 70%;
+    height: auto;
+  }
+}
+
+
+.imgSmall {
+  @media (max-width: 768px) {
+    // Passt für Tablets und größere Geräte
+    width: 100%;
+    height: auto;
+  }
+}
+
 .productContainerStart {
   // background-color: $main-background-color;
-  width: 400px;
-  height: 500px;
   margin-left: 5%;
   margin-right: 5%;
 
+  @media (max-width: 768px) {
+    border: 2px solid black;
+    border-radius: 5px;
+    margin-top: 5px;
+
+  }
+
 }
+
+
 
 .midBased {
   justify-content: center;

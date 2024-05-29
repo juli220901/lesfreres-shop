@@ -1,13 +1,16 @@
 <template>
     <meta name="description" content="Hier kommt deine Beschreibung, die die Seite kurz zusammenfasst.">
+
     <div class="editor">
         <title>Gestalte deine persönliche Kette</title>
         <h1 style="text-align: center;">Gestalte deine persönliche Kette</h1>
 
         <div class="sticky">
             <div class="button-row-top" style="margin-bottom: 15px;">
-                <div class="button-row-top">
-                    <div class="button-left">
+
+                <div class="showSmall">
+
+                    <div class="button-row-top" style="justify-content: center; width: 100%;">
                         <div class="dropdown" style="margin-right: 10px;">
                             <button class="dropdown-button" @click="toggleDropdown2">
                                 Perlen pro Klick: {{ dotAmount }}
@@ -27,21 +30,26 @@
                         </div>
 
                         <button @click="toggleButton">{{ buttonText }}</button>
+
                     </div>
 
-                    <div class="zoomBtn">
-                        <div class="button-mid">
+                    <div class="button-row-top" style="justify-content: center; width: 100%;">
+
+                        <div style="margin-left: 10px;margin-right: 10px;">
+                            <button style="height: auto;" @click="deleteAll()">Alles
+                                löschen</button>
+                        </div>
+
+
+                        <div class="zoomBtn button-mid" style="margin-left: 10px;margin-right: 10px;height: auto;">
                             <button class="noBtn" style="margin-right: 5px; width: 40px;" @click="zoomOut">-</button>
                             <p @click="zoomBack" style="text-align: center; margin: 0px;">Zoom</p>
                             <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="zoomIn">+</button>
                         </div>
-                    </div>
 
 
-                    <div class="button-rigth">
-
-                        <div class="dropdown">
-                            <button class="dropdown-button" @click="toggleDropdown1">
+                        <div class="dropdown" style="margin-left: 10px;margin-right: 10px;">
+                            <button style="height: auto;" class="dropdown-button" @click="toggleDropdown1">
                                 Länge: {{ selectedMaxLength }}cm
                             </button>
                             <div style="z-index: 10" class="dropdown-content" v-if="dropdownOpen1">
@@ -52,18 +60,74 @@
                             </div>
                         </div>
 
-                        <button @click="deleteAll()" style="margin-left: 10px; margin-right: opx;">Alles
-                            löschen</button>
                     </div>
 
                 </div>
+
+                <div class="showBig" style="width: 100%;">
+                    <div class="button-row-top">
+                        <div class="button-left">
+                            <div class="dropdown" style="margin-right: 10px;">
+                                <button class="dropdown-button" @click="toggleDropdown2">
+                                    Perlen pro Klick: {{ dotAmount }}
+                                </button>
+                                <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen2">
+                                    <p @click="updateDotAmount(1)">1</p>
+                                    <p @click="updateDotAmount(2)">2</p>
+                                    <p @click="updateDotAmount(3)">3</p>
+                                    <p @click="updateDotAmount(4)">4</p>
+                                    <p @click="updateDotAmount(5)">5</p>
+                                    <p @click="updateDotAmount(6)">6</p>
+                                    <p @click="updateDotAmount(7)">7</p>
+                                    <p @click="updateDotAmount(8)">8</p>
+                                    <p @click="updateDotAmount(9)">9</p>
+                                    <p @click="updateDotAmount(10)">10</p>
+                                </div>
+                            </div>
+
+                            <button @click="toggleButton">{{ buttonText }}</button>
+                        </div>
+
+                        <div class="zoomBtn">
+                            <div class="button-mid">
+                                <button class="noBtn" style="margin-right: 5px; width: 40px;"
+                                    @click="zoomOut">-</button>
+                                <p @click="zoomBack" style="text-align: center; margin: 0px;">Zoom</p>
+                                <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="zoomIn">+</button>
+                            </div>
+                        </div>
+
+
+                        <div class="button-rigth">
+
+                            <div class="dropdown">
+                                <button class="dropdown-button" @click="toggleDropdown1">
+                                    Länge: {{ selectedMaxLength }}cm
+                                </button>
+                                <div style="z-index: 10" class="dropdown-content" v-if="dropdownOpen1">
+                                    <a v-for="item in selectedMaxLengthValues">
+
+                                        <p @click="updateLength(item)">{{ item }}cm</p>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <button @click="deleteAll()" style="margin-left: 10px; margin-right: opx;">Alles
+                                löschen</button>
+                        </div>
+
+                    </div>
+                </div>
+
+
 
             </div>
 
             <div style="min-height: 80px; width: 100%; margin-bottom: 15px; display: flex; flex-direction: column;"
                 class="frame" id="scrollBox">
 
-                <div class="dot-container">
+
+                <div>
                     <div :style="{ width: `${mid * 2}px` }">
                         <div class="borderTop" v-if="mid > 100"
                             :style="{ width: `${mid}px`, display: 'flex', justifyContent: 'space-around' }">
@@ -82,36 +146,69 @@
                         </div>
                     </div>
                 </div>
+
+
             </div>
         </div>
 
 
-        <div>
-        </div>
 
         <div style="width: 100%; display: flex; justify-content: center;">
-            <table style="width: 90%; border-collapse: collapse; text-align: center;">
-                <tr>
-                    <td style="padding: 10px;">
-                        <h3 v-if="dataLoaded">Preis: {{ cost.toFixed(2) }}€</h3>
-                        <h3 v-else>Preis: 0.00€</h3>
-                    </td>
-                    <td style="padding: 10px;">
-                        <h3 v-if="dataLoaded">Länge: {{ length.toFixed(2) }}cm</h3>
-                        <h3 v-else>Länge: 0cm</h3>
-                    </td>
-                    <td>
-                        <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal"
-                            :disabled="!isValidSaveName">
-                            <input :maxlength="15" class="inputOnly inputBtn" placeholder="Name der Kette"
-                                v-model="saveName" />
-                            <button class="buttonInput" type="submit">speichern</button>
-                        </form>
-                    </td>
-                    <td> <button @click="addAllDotsToCart(dots)">In den Warenkorb</button>
-                    </td>
-                </tr>
-            </table>
+            <div class="showSmall" style="width: 100%;">
+                <div class="horizontal" style="width: 100%;">
+                    <div style="width: 33%; text-align:center;">
+                        <h3 v-if="dataLoaded"> {{ cost.toFixed(2) }}€</h3>
+                        <h3 v-else>0.00€</h3>
+                    </div>
+                    <div style="width: 33%;display: flex; justify-content: center; align-items: center;">
+                        <button @click="addAllDotsToCart(dots)" class="cart-button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="currentColor"
+                                class="bi bi-cart" viewBox="0 0 16 16">
+                                <path
+                                    d="M0 1.5A.5.5 0 0 1 .5 1h1a.5.5 0 0 1 .485.379L2.89 5H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 14H4a.5.5 0 0 1-.491-.408L1.01 1H.5a.5.5 0 0 1-.5-.5zM3.5 6l1.354 6h8.292l1.25-6H3.5zm6.5 8a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div style="width: 33%; text-align:center;">
+                        <h3 v-if="dataLoaded">{{ length.toFixed(2) }}cm</h3>
+                        <h3 v-else> 0cm</h3>
+                    </div>
+
+                </div>
+                <div style="margin-top: 10px;display: flex; justify-content: center; align-items: center;">
+                    <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal" :disabled="!isValidSaveName">
+                        <input :maxlength="15" class="inputBtn" placeholder="Name der Kette" v-model="saveName" />
+                        <button class="buttonInput" type="submit">speichern</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="showBig" style="width: 100%; justify-items: center;">
+                <table style="width: 100%; border-collapse: collapse; text-align: center;">
+                    <tr>
+                        <td style="padding: 10px;">
+                            <h3 v-if="dataLoaded">Preis: {{ cost.toFixed(2) }}€</h3>
+                            <h3 v-else>Preis: 0.00€</h3>
+                        </td>
+                        <td style="padding: 10px;">
+                            <h3 v-if="dataLoaded">Länge: {{ length.toFixed(2) }}cm</h3>
+                            <h3 v-else>Länge: 0cm</h3>
+                        </td>
+                        <td style="padding: 10px;padding-right: 100px;"> <button @click="addAllDotsToCart(dots)">In den
+                                Warenkorb</button>
+                        </td>
+                        <td>
+                            <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal"
+                                :disabled="!isValidSaveName">
+                                <input :maxlength="15" class="inputOnly inputBtn" placeholder="Name der Kette"
+                                    v-model="saveName" />
+                                <button class="buttonInput" type="submit">speichern</button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
         </div>
 
 
@@ -125,37 +222,63 @@
             </div>
         </div>
 
+
+        <div class="showSmall">
+            <div class="dropdown" style="margin-right: 10px;">
+                <button class="dropdown-button" @click="toggleDropdown3">
+                    Kategorie: {{ activeCategorie }}
+                </button>
+                <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen3">
+                    <p @click="toggleBoom(closure)">{{ closure
+                        }}</p>
+                    <p @click="toggleBoom(all)">{{ all }}</p>
+
+
+                    <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
+                        <p @click="toggleBoom(cat)">{{ cat }}</p>
+
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
         <div class="categories-container">
 
-            <div class="categories-buttons-container">
+            <div class="showBig" style="width: 20%;">
+                <div class="categories-buttons-container">
 
 
-                <div style="justify-content: center;">
-                    <div :class="{ 'cat-container-bold': closure === activeCategorie, 'cat-container': true }">
-                        <div @click="toggleBoom(closure)">
-                            <button :class="{ 'bold': closure === activeCategorie, 'closure': true }">{{ closure
-                                }}</button>
+                    <div style="justify-content: center;">
+                        <div :class="{ 'cat-container-bold': closure === activeCategorie, 'cat-container': true }">
+                            <div @click="toggleBoom(closure)">
+                                <button :class="{ 'bold': closure === activeCategorie, 'closure': true }">{{ closure
+                                    }}</button>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div style="justify-content: center;">
-                    <div :class="{ 'cat-container-bold': all === activeCategorie, 'cat-container': true }">
-                        <div @click="toggleBoom(all)">
-                            <button :class="{ 'bold': all === activeCategorie, 'all': true }">{{ all }}</button>
+                    <div style="justify-content: center;">
+                        <div :class="{ 'cat-container-bold': all === activeCategorie, 'cat-container': true }">
+                            <div @click="toggleBoom(all)">
+                                <button :class="{ 'bold': all === activeCategorie, 'all': true }">{{ all }}</button>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
-                    <div :class="{ 'cat-container-bold': cat === activeCategorie, 'cat-container': true }">
-                        <div @click="toggleBoom(cat)">
-                            <button :class="{ 'bold': cat === activeCategorie, 'cat': true }">{{ cat }}</button>
+                    <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
+                        <div :class="{ 'cat-container-bold': cat === activeCategorie, 'cat-container': true }">
+                            <div @click="toggleBoom(cat)">
+                                <button :class="{ 'bold': cat === activeCategorie, 'cat': true }">{{ cat }}</button>
+                            </div>
                         </div>
                     </div>
-                </div>
 
+                </div>
             </div>
+
+
 
 
 
@@ -170,7 +293,7 @@
                             <div class="perlenContainer padding5px" v-if="dot.active" @click="addDot(dot)">
 
                                 <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                                    style="width:80px; height: 80px" />
+                                    class="dot-size1" />
 
                                 <div style="display: flex; justify-content: space-between;">
                                     <p v-if="dot.cost != 0"
@@ -181,13 +304,13 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
 
                                 <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                                    style="width:80px; height: 80px" />
+                                    class="dot-size1" />
 
                                 <div style="display: flex; justify-content: space-between;">
 
@@ -211,10 +334,9 @@
 
 
                                 <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
-                                    alt="Mein Bild" style="width:110px; height: 110px" />
+                                    alt="Mein Bild" class="dot-size2" />
 
-                                <p
-                                    style="font-size: 18px; margin-top: 3px; display: flex; justify-content: space-between;">
+                                <p class="showBigNoFlex">
                                     {{ dot.special
                                     }}</p>
 
@@ -228,7 +350,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
 
                                 </div>
                             </div>
@@ -248,20 +370,20 @@
                     </div>
 
                     <div v-if="'Gruppen' === activeCategorie" class="perlen-button "
-                        style=" width: 100%;padding-top: 80px; display: flex; flex-direction: column;">
+                        style=" width: 100%;display: flex; flex-direction: column; height: auto">
                         <div>
                             <p>Nutze Gruppen um Perlen einer Gruppe zufällig zu platzieren. Benutze
                                 das Setzen mehrerer
                                 Perlen aufeinmal
                                 um ein Muster leichter zu kreiren!</p>
                         </div>
-                        <div class="horizontal">
+                        <div class="horizontal" style="flex-wrap: wrap;justify-content: center;">
                             <div v-for="(gruppe, gruppenName) in gruppenObjekt " :key="gruppenName">
                                 <div v-for="(detail, index) in gruppe.details" :key="index" class="perlenContainer"
                                     @click="addDotRandom(gruppe.dotGroup)">
                                     <img :alt="`perlenCat${detail.name}`"
                                         :src="`/images/perlen/gruppen/${detail.image}`" alt="Mein Bild"
-                                        style="width: 100px; height: 100px;" />
+                                        class="dot-size4" />
                                     <p style="margin-top: 0px;">{{ gruppenName }}</p>
                                 </div>
                             </div>
@@ -275,15 +397,14 @@
                             'closureContainer': true
                         }" @click="changeClosure('gold')">
                             <img :alt="goldClosure" src="/images/perlen/closer/GoldClose.png" alt="Mein Bild"
-                                style="width: 100px; height: 100px;" />
+                                dot-size3 />
                             <p style="margin-top: 0px;">Gold</p>
                         </div>
                         <div :class="{
                             'activeClosure': dotsStore.closureType === 'silver',
                             'closureContainer': true
                         }" @click="changeClosure('silver')"> <img :alt="silberClosure"
-                                src="/images/perlen/closer/SilverClose.png" alt="Mein Bild"
-                                style="width: 100px; height: 100px;" />
+                                src="/images/perlen/closer/SilverClose.png" alt="Mein Bild" dot-size3 />
                             <p style="margin-top: 0px;">Silber</p>
                         </div>
                     </div>
@@ -292,7 +413,7 @@
                     <div v-if="all === activeCategorie" v-for="(dot, index) in AllPerlen" :key="dot.id">
                         <div v-if="dot.active" class="perlenContainer padding5px" @click="addDot(dot)">
                             <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                                style="width:80px; height: 80px" />
+                                class="dot-size1" />
 
                             <div style="display: flex; justify-content: space-between;">
                                 <p v-if="dot.cost != 0"
@@ -308,7 +429,7 @@
                         </div>
                         <div v-else class="perlenContainer padding5px">
                             <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                                style="width:80px; height: 80px" />
+                                class="dot-size1" />
 
                             <div style="display: flex; justify-content: space-between;">
 
@@ -380,6 +501,8 @@ const length = ref(0.0);
 const dotAmount = ref(1);
 const dropdownOpen1 = ref(false);
 const dropdownOpen2 = ref(false);
+const dropdownOpen3 = ref(false);
+
 const isToggled = ref(false); // Zusätzlicher Zustand für den Toggle-Button
 const dots = ref([]);
 const dataLoaded = ref(false)
@@ -548,6 +671,10 @@ const toggleDropdown2 = async () => {
     dropdownOpen2.value = !dropdownOpen2.value;
 };
 
+const toggleDropdown3 = async () => {
+    dropdownOpen3.value = !dropdownOpen3.value;
+};
+
 const changeClosure = async (closureTyp) => {
     dotsStore.updateClosure(String(closureTyp));
 
@@ -596,6 +723,7 @@ const toggleBoom = async (cat) => {
         activeCategorie.value = cat;
         category.value = true;
     }
+    toggleDropdown3();
 };
 
 
@@ -859,6 +987,7 @@ button {
     height: 30px;
 }
 
+
 .button-left {
     width: 50%;
     height: 20px;
@@ -925,7 +1054,6 @@ button {
 .categories-buttons-container {
     display: flex;
     flex-direction: column;
-    width: 20%;
     margin: 8px;
     min-height: 215px;
     //justify-content: center;
@@ -956,6 +1084,11 @@ button {
     border-bottom-left-radius: 0px;
     border-top-right-radius: 4px;
     border-bottom-right-radius: 4px;
+    text-align: center;
+    border-top: 2px solid #000;
+    border-right: 2px solid #000;
+    border-left: 2px solid #000;
+    border-bottom: 2px solid #000;
 }
 
 .inputBtn {
@@ -1284,5 +1417,97 @@ select {
     /* Stellt sicher, dass der Header über anderen Elementen liegt */
     top: 60px;
     background-image: url("/images/startPage/background.jpg");
+}
+
+.cart-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    /* Adjust as needed */
+    height: 50px;
+    /* Adjust as needed */
+    border: 2px solid #000;
+    /* Border color */
+    border-radius: 8px;
+    /* Optional: rounded corners */
+    background-color: transparent;
+    /* Button background color */
+    padding: 0;
+    cursor: pointer;
+}
+
+.cart-button svg {
+    width: 35px;
+    height: 35px;
+}
+
+.dot-container {
+    /* Horizontale Scrollleiste anzeigen, wenn der Inhalt über den Container hinausragt */
+    white-space: nowrap;
+    /* Verhindert, dass Bilder in einer neuen Zeile umbrechen */
+}
+
+.dot-container>div {
+    display: inline-block;
+    /* Bilder nebeneinander anzeigen */
+}
+
+
+
+.dot-size1 {
+    width: 80px;
+    height: 80px;
+
+    @media (max-width: 768px) {
+        width: 40px;
+        height: 40px;
+
+    }
+}
+
+.dot-size2 {
+    width: 110px;
+    height: 110px;
+
+    @media (max-width: 768px) {
+        width: 50px;
+        height: 50px;
+
+    }
+}
+
+.dot-size3 {
+    width: 100px;
+    height: 100px;
+
+    @media (max-width: 768px) {
+        width: 40px;
+        height: 40px;
+
+    }
+}
+
+.dot-size4 {
+    width: 100px;
+    height: 100px;
+
+    @media (max-width: 768px) {
+        width: 60px;
+        height: 60px;
+
+    }
+}
+
+.showBigNoFlex {
+    display: flex;
+    font-size: 18px;
+    margin-top: 3px;
+    display: flex;
+    justify-content: space-between;
+
+    @media (max-width: 768px) {
+        display: none;
+    }
 }
 </style>

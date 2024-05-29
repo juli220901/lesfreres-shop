@@ -1059,7 +1059,8 @@ export const useProductStore = defineStore({
                 "name": "Star Kette Pink",
                 "id": 3.0,
                 "image": [
-                    "PinkStarChain.webp"
+                    "PinkStarChain.webp",
+                    "PinkStarChain2.webp"
                 ],
                 "cost": 20.0,
                 "closure": "silver",
@@ -2069,7 +2070,9 @@ export const useProductStore = defineStore({
                 "name": "Star Kette Gelb",
                 "id": 5.0,
                 "image": [
-                    "YellowStarChain.webp"
+                    "YellowStarChain.webp",
+                    "YellowStarChain2.webp",
+                    "YellowStarChain3.webp"
                 ],
                 "cost": 20.0,
                 "closure": "silver",
@@ -3051,7 +3054,8 @@ export const useProductStore = defineStore({
                 "name": "Smiley Kette Gelb",
                 "id": 7.0,
                 "image": [
-                    "YellowSmileChain.webp"
+                    "YellowSmileChain.webp",
+                    "YellowSmileChain2.webp"
                 ],
                 "cost": 20.0,
                 "closure": "silver",
@@ -3528,7 +3532,8 @@ export const useProductStore = defineStore({
                 "name": "Smiley Kette Pink",
                 "id": 8.0,
                 "image": [
-                    "PinkSmileChain.webp"
+                    "PinkSmileChain.webp",
+                    "PinkSmileChain2.webp"
                 ],
                 "cost": 20.0,
                 "closure": "silver",
@@ -4482,7 +4487,8 @@ export const useProductStore = defineStore({
                 "name": "Smiley Kette Blau",
                 "id": 10.0,
                 "image": [
-                    "BlueSmileChain.webp"
+                    "BlueSmileChain.webp",
+                    "BlueSmileChain2.webp"
                 ],
                 "cost": 20.0,
                 "closure": "silver",

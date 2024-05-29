@@ -22,26 +22,30 @@
         <p class="error-msg">{{ errorMsg }}</p>
       </div>
 
-      <div v-for="(chainInfo, index) in allChainsFromUserId" :key="index" class="itemContainer" style="display: flex;">
+      <div v-for="(chainInfo, index) in allChainsFromUserId" :key="index" class="itemContainer vertikalSmall"
+        style="display: flex;">
 
 
         <div class="cartItem" style="width: auto;">
           <div style="margin-bottom: 5px; margin-top: -5px;">
             Name: {{ chainInfo.name }}
           </div>
-          <div style=" display: flex;">
+          <div class="midSmall" style=" display: flex;">
             <button style="margin-left: 5px;" @click="deleteCustomKetteById(chainInfo.id)">Löschen</button>
             <div style="width: 5px;"></div>
             <button @click="addAllDotsToCart(chainInfo)">Warenkorb</button>
           </div>
         </div>
 
-
-        <div class="image-container"
+        <div class="image-container space"
           @click="openEditor(chainInfo.dots, chainInfo.length, chainInfo.name, chainInfo.closure)">
           <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/perlen/${dot.image}`"
-            alt="Mein Bild"
-            :style="{ width: `${0.9 * (dot.sizeX * 100)}px`, height: `${0.9 * (dot.sizeY * 100)}px` }" />
+            alt="Mein Bild" class="showBig"
+            :style="{ width: `${0.58 * (dot.sizeX * 100)}px`, height: `${0.58 * (dot.sizeY * 100)}px` }" />
+
+          <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/perlen/${dot.image}`"
+            alt="Mein Bild" class="showSmall"
+            :style="{ width: `${0.23 * (dot.sizeX * 100)}px`, height: `${0.23 * (dot.sizeY * 100)}px` }" />
         </div>
 
 
@@ -150,4 +154,19 @@ onMounted(() => {
 </script>
 
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.space {
+  @media (max-width: 768px) {
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+  }
+}
+
+.midSmall {
+  @media (max-width: 768px) {
+    justify-content: center;
+
+  }
+}
+</style>

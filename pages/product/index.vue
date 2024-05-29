@@ -4,51 +4,60 @@
         <h1 class="yeseva-one-regular center" style="text-align: center;">Produkte</h1>
         <div class="container">
             <div class="filterContainer">
-                <div class="dropdown" style="margin-right: 10px; min-width: 150px;">
-                    <button class="dropdown-button" @click="toggleDropdown1" style="min-width: 150px;">
-                        Filter
-                    </button>
-                    <div style="min-width: 150px;" class="dropdown-content" v-if="dropdownOpen1">
-                        <div class="input" v-for="(item, index) in productStore.activeProductCategories" :key="index">
-                            <label :for="'checkbox-' + index">{{ item }}</label>
-                            <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
-                                :checked="activeCategorie.includes(item)" @change="updateCategorie(item, 'close1')">
+                <div class="horizontal">
+                    <div class="dropdown" style="margin-right: 10px">
+                        <button class="dropdown-button" @click="toggleDropdown1" style="min-width: 100px;">
+                            Filter
+                        </button>
+                        <div style="min-width: 150px;" class="dropdown-content" v-if="dropdownOpen1">
+                            <div class="input" v-for="(item, index) in productStore.activeProductCategories"
+                                :key="index">
+                                <label :for="'checkbox-' + index">{{ item }}</label>
+                                <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
+                                    :checked="activeCategorie.includes(item)" @change="updateCategorie(item, 'close1')">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown" style="margin-right: 10px;margin-left: 10px;">
+                        <button class="dropdown-button" @click="toggleDropdown2" style="min-width: 100px;">
+                            Farbe
+                        </button>
+                        <div style="min-width: 150px;" class="dropdown-content" v-if="dropdownOpen2">
+                            <div class="input" v-for="(item, index) in productStore.activeProductColors" :key="index">
+                                <label :for="'checkbox-' + index">{{ item }}</label>
+                                <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
+                                    :checked="activeCategorie.includes(item)" @change="updateCategorie(item, 'close2')">
+                            </div>
+                        </div>
+                    </div>
+                    <button v-show="activeCategorie.length != 0" @click="setBack()"
+                        style="max-height: 27px;">zurücksetzen</button>
+                </div>
+
+                <div class="horizontal smallMarginTop">
+
+                    <div class="horizontal" v-show="activeCategorie.length != 0">
+                        <p style="margin-left: 10px; text-align: center">gefiltert nach: </p>
+                        <div v-for=" (item, index) in activeCategorie" :key="index">
+                            <p @click="updateCategorie(item, 'noclose')" style="margin-left: 10px; text-align: center;">
+                                {{
+                                    item }}</p>
                         </div>
                     </div>
                 </div>
-                <div class="dropdown" style="margin-right: 10px;margin-left: 10px; min-width: 150px;">
-                    <button class="dropdown-button" @click="toggleDropdown2" style="min-width: 150px;">
-                        Farbe
-                    </button>
-                    <div style="min-width: 150px;" class="dropdown-content" v-if="dropdownOpen2">
-                        <div class="input" v-for="(item, index) in productStore.activeProductColors" :key="index">
-                            <label :for="'checkbox-' + index">{{ item }}</label>
-                            <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
-                                :checked="activeCategorie.includes(item)" @change="updateCategorie(item, 'close2')">
-                        </div>
-                    </div>
-                </div>
-                <button v-show="activeCategorie.length != 0" @click="setBack()"
-                    style="max-height: 27px;">zurücksetzen</button>
-                <div class="horizontal" v-show="activeCategorie.length != 0">
-                    <p style="margin-left: 10px; text-align: center">gefiltert nach: </p>
-                    <div v-for=" (item, index) in activeCategorie" :key="index">
-                        <p @click="updateCategorie(item, 'noclose')" style="margin-left: 10px; text-align: center;">{{
-                            item }}</p>
-                    </div>
-                </div>
+
 
 
             </div>
             <div class="containerProduct">
                 <div v-for="(item, index) in filteredProducts" :key="index" class="item-container">
                     <div @click="goToProduct(index)">
-                        <NuxtImg :src="`/images/produkte/${item.image[0]}`" :alt="item.image[0]"
+                        <NuxtImg class="imgSmall" :src="`/images/produkte/${item.image[0]}`" :alt="item.image[0]"
                             :placeholder="[390, 390]" width="390" height="390" />
                         <h2 style="text-align: center;">{{ item.name }}</h2>
                     </div>
 
-                    <div class="horizontal center">
+                    <div class="sizeContainer">
                         <p>Size</p>
                         <div v-for="size in productStore.products[index].size" :key="size.value">
                             <p :disabled="!size.active" :style="size.active ? '' : 'opacity: 0.5; cursor: not-allowed;'"
@@ -59,10 +68,11 @@
                     </div>
 
 
-                    <div class="center">
+                    <div class="center2 vertikalSmall">
                         <h4 style="text-align: center; margin-top: 15px; margin-bottom: 15px; margin-right: 20px;">{{
                             item.cost }}€</h4>
-                        <button style="height: min-content; margin-top: 10px;" @click="goToWarenkorb(index)">
+                        <button class="shoppingCartBtn" style="width: 100px; height: min-content; margin-top: 10px;"
+                            @click="goToWarenkorb(index)">
                             Warenkorb
                         </button>
 
@@ -170,11 +180,34 @@ const goToProduct = async (index) => {
 @import '~/style.scss';
 
 
+.imgSmall {
+    @media (max-width: 768px) {
+        // Passt für Tablets und größere Geräte
+        width: 100%;
+        height: auto;
+    }
+}
+
+.smallMarginTop {
+    @media (max-width: 768px) {
+        // Passt für Tablets und größere Geräte
+        margin-top: 20px;
+    }
+}
+
 .center {
     width: 100%;
     /* Stellt sicher, dass die .center-Div die volle Breite ihres Elternelements einnimmt */
     display: flex;
     justify-content: center;
+}
+
+.center2 {
+    width: 100%;
+    /* Stellt sicher, dass die .center-Div die volle Breite ihres Elternelements einnimmt */
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .filterContainer {
@@ -186,6 +219,11 @@ const goToProduct = async (index) => {
     /* Diese Zeile hinzufügen, um Kinder vertikal zu zentrieren */
     margin-bottom: 20px;
 
+    @media (max-width: 768px) {
+        // Passt für Tablets und größere Geräte
+        flex-direction: column;
+    }
+
 }
 
 .horizontal {
@@ -196,7 +234,12 @@ const goToProduct = async (index) => {
     /* Fügt einen kleinen Abstand zwischen den Elementen hinzu */
 }
 
-
+.shoppingCartBtn {
+    @media (max-width: 768px) {
+        margin-bottom: 5px;
+        /* Zeigt das Element auf kleinen Bildschirmen an */
+    }
+}
 
 .horizontal p {
     margin: 0px;
@@ -222,6 +265,12 @@ const goToProduct = async (index) => {
 }
 
 .item-container {
+    @media (max-width: 768px) {
+        // Passt für Tablets und größere Geräte
+        width: 45%;
+        height: auto;
+    }
+
     width: 24%;
     // Weitere gewünschte Stile (z.B. Border, Padding, etc.)
     background-color: $primary-color;
@@ -246,5 +295,23 @@ const goToProduct = async (index) => {
     border: 2px solid black;
     height: 20px;
     width: 20px;
+    margin-left: 5px;
+}
+
+.sizeContainer {
+    /* Aktiviert Flexbox */
+    flex-direction: row;
+    width: 100%;
+    /* Stellt sicher, dass die .center-Div die volle Breite ihres Elternelements einnimmt */
+    justify-content: center;
+    /* Legt die Hauptachse horizontal */
+    display: none;
+    /* Versteckt das Element standardmäßig auf allen Bildschirmen */
+
+    @media (min-width: 769px) {
+        display: flex;
+        /* Zeigt das Element auf größeren Bildschirmen an */
+    }
+
 }
 </style>

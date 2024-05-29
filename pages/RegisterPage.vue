@@ -1,5 +1,5 @@
 <template>
-  <div class="containerReg">
+  <div class="containerReg" style="margin-bottom: 24%;">
     <div class="content">
       <h1>Account erstellen</h1>
       <p><input class="inputOnly" type="text" placeholder="Email" v-model="email" /></p>
@@ -9,7 +9,7 @@
     </div>
   </div>
 </template>
-  
+
 <script setup>
 import { ref } from 'vue';
 import { getAuth, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
@@ -47,7 +47,7 @@ const signInWithGoogle = () => {
     });
 };
 </script>
-  
+
 <style scoped lang="scss">
 .button {
   font-size: medium;
@@ -69,4 +69,3 @@ const signInWithGoogle = () => {
   text-align: center;
 }
 </style>
-  

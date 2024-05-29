@@ -3,27 +3,32 @@
         <title>Produkt</title>
         <div class="container">
             <div class="containerTop">
-                <div class="left horizontal generellContainer"
-                    style="display: flex; justify-content: center; align-items: center;">
+                <h1 class="showSmall" style="margin-top: 50px; text-align: center;">
+                    {{ productStore.products[id].name }}
+                </h1>
+
+                <div class="left horizontal generellContainer">
                     <div class="arrow-container leftArrow">
                         <button @click="nextImage('left')" class="arrow">◄</button>
                     </div>
-                    <div class="image-container">
+                    <div class="center">
                         <NuxtImg :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
                             :placeholder="[500, 500]" :alt="productStore.products[id].image[imageCount]"
-                            :sizes="'(max-width: 500px) 100vw, 500px'" width="500px" height="500px" />
+                            :sizes="'(max-width: 500px) 100vw, 500px'" width="500" height="500"
+                            class="image-container" />
                     </div>
-
-
                     <div class="arrow-container rightArrow">
                         <button @click="nextImage('right')" class="arrow">►</button>
                     </div>
                 </div>
                 <div class="right generellContainer">
-                    <h1 style="margin-top: 50px;">{{ productStore.products[id].name }}</h1>
+                    <h1 class="showBig" style="margin-top: 50px;">
+                        {{ productStore.products[id].name }}
+                    </h1>
                     <h2>Preis: {{ productStore.products[id].cost }} €</h2>
-                    <button @click="goToWarenkorb()" style="margin-top: 20px; font-size: 30px;">Warenkorb</button>
-
+                    <button @click="goToWarenkorb()" style="margin-top: 20px; font-size: 30px;">
+                        Warenkorb
+                    </button>
                     <div style="margin-top: 20px;">
                         <button style="margin-right: 10px;" @click="productStore.products[id].customize && goToEditor()"
                             :disabled="!productStore.products[id].customize"
@@ -41,7 +46,6 @@
                                     </p>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                     <div style="margin-top: 40px;">
@@ -50,10 +54,7 @@
                     </div>
                 </div>
             </div>
-            <div class="containerBotton" v-show="false">
-
-            </div>
-
+            <div class="containerBotton" v-show="false"></div>
         </div>
     </div>
 </template>
@@ -64,24 +65,21 @@ import { useProductStore } from '~/stores/product';
 import { useDotsStore } from '~/stores/dots';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 
-
 const router = useRouter();
 const productStore = useProductStore();
 const shoppingcartStore = useShoppingcartStore();
-const { id } = useRoute().params
+const { id } = useRoute().params;
 const dotsStore = useDotsStore();
 const selectedMaxLength = ref(parseInt(productStore.products[id].size[0].value, 10));
 const dropdownOpen1 = ref(false);
 const description = productStore.products[id].description;
-const imageCount = ref(0)
+const imageCount = ref(0);
 
-const nextImage = async (direction) => {
-
+const nextImage = (direction) => {
     if (direction == "left") {
         if (imageCount.value > 0) {
             imageCount.value = imageCount.value - 1;
-        }
-        else {
+        } else {
             imageCount.value = productStore.products[id].image.length - 1;
         }
     } else {
@@ -91,10 +89,9 @@ const nextImage = async (direction) => {
             imageCount.value = imageCount.value + 1;
         }
     }
+};
 
-}
-
-const goToWarenkorb = async () => {
+const goToWarenkorb = () => {
     shoppingcartStore.addItemWithValidation({
         length: selectedMaxLength.value,
         costItem: parseFloat(productStore.products[id].cost),
@@ -103,50 +100,43 @@ const goToWarenkorb = async () => {
         closureType: productStore.products[id].closure,
         customized: false,
         id: id,
-        image: productStore.products[id].image
+        image: productStore.products[id].image,
     });
 };
 
-const toggleDropdown1 = async () => {
+const toggleDropdown1 = () => {
     dropdownOpen1.value = !dropdownOpen1.value;
 };
 
-const updateLength = async (length_) => {
-    dropdownOpen1.value = false; // Schließt das Dropdown nach der Auswahl
+const updateLength = (length_) => {
+    dropdownOpen1.value = false;
     selectedMaxLength.value = length_;
-
 };
 
-const goToEditor = async () => {
-    dotsStore.setDots(productStore.products[id].dots, selectedMaxLength, productStore.products[id].closure,
-    );
+const goToEditor = () => {
+    dotsStore.setDots(productStore.products[id].dots, selectedMaxLength, productStore.products[id].closure);
     router.push({ path: `/editor/${selectedMaxLength}` });
 };
-
-
 </script>
 
 <style scoped lang="scss">
 @import '~/style.scss';
 
 .container {
-
     padding: 20px;
 }
 
 .containerTop {
     margin-bottom: 20px;
     display: flex;
-    /* Aktiviert Flexbox */
     flex-direction: row;
-    /* Legt die Hauptachse horizontal */
     max-height: 700px;
     justify-content: center;
 
+    @media (max-width: 768px) {
+        flex-direction: column;
+    }
 }
-
-
-
 
 .containerBotton {
     background-color: $primary-color;
@@ -155,9 +145,15 @@ const goToEditor = async () => {
     padding: 7px;
 }
 
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+
 .right {
-
-
     padding: 7px;
     text-align: center;
 }
@@ -167,11 +163,10 @@ const goToEditor = async () => {
 }
 
 .left {
-    display: flex; // Aktiviert Flexbox
-    align-items: center; // Zentriert die Inhalte vertikal
-    justify-content: space-between; // Verteilt den Raum zwischen den Elementen
-
-    position: relative; // Wird benötigt für absolute Positionierung der Pfeile
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
 
     img {
         max-width: 100%;
@@ -181,69 +176,54 @@ const goToEditor = async () => {
         object-fit: contain;
     }
 
-
     .arrow-container {
-        position: absolute; // Ermöglicht die Positionierung der Pfeile
-        top: 50%; // Setzt die Pfeile in die Mitte des Containers
-        transform: translateY(-50%); // Zentriert die Pfeile vertikal
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 40px; // Breite des Pfeil-Containers
-        height: 40px; // Höhe des Pfeil-Containers
+        width: 40px;
+        height: 40px;
         background-color: transparent;
-
 
         .arrow {
             background-color: transparent;
-            /* Set background color to transparent */
             border: none;
-            /* Remove any border */
             opacity: 0.5;
-            /* Optional: set transparency level */
             color: black;
-            /* Set the color of the arrow text/icon */
             cursor: pointer;
-            /* Ensure the pointer cursor shows */
             font-size: 24px;
-            /* Adjust the font size to make the arrow icon/buttons visible */
         }
 
         .arrow:hover {
             opacity: 1;
             border-radius: 5px;
             border: 2px solid black;
-            /* Optional: Make the arrows fully visible when hovered */
         }
-
     }
 
     .image-container {
-        width: 100%; // Adjust to available space
-        height: auto; // Adjust height based on content
-    }
+        width: 500px;
 
-    @media only screen and (max-width: 600px) {
-        .image-container {
-            max-width: 300px;
-            max-height: 300px;
+        @media (max-width: 1024px) {
+            width: 400px;
+            /* Größe für iPads */
+        }
+
+        @media (max-width: 768px) {
+            width: 320px;
         }
     }
 
-    @media only screen and (max-width: 400px) {
-        .image-container {
-            max-width: 200px;
-            max-height: 200px;
-        }
-    }
 
 
     .leftArrow {
-        left: 0; // Positioniert den linken Pfeil
+        left: 0;
     }
 
     .rightArrow {
-        right: 0; // Positioniert den rechten Pfeil
+        right: 0;
     }
 }
 </style>

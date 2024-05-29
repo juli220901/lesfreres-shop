@@ -3,7 +3,7 @@
         <title>Editor Produkt Auswahl</title>
         <div class="container">
             <h1 style="text-align: center; margin-bottom: 100px;">Was möchtes du gestalten</h1>
-            <div class="containerBox horizontal">
+            <div class="vertikalSmall containerBox horizontal">
                 <router-link class="box" :to="{ path: '/editor/14' }">
                     <h2>Armband</h2>
                 </router-link>
@@ -37,12 +37,19 @@ onMounted(() => {
 @import '~/style.scss';
 
 .containerBox {
-    width: 100%;
-    height: 800px;
+    display: flex;
+    align-items: center; // Zentriert die Boxen vertikal
+    justify-content: center; // Zentriert die Boxen horizontal
+    flex-wrap: wrap;
+    height: 400px;
     text-align: center;
-    //  align-items: center;
-    justify-content: center;
+
+    @media (max-width: 768px) {
+        flex-direction: row;
+    }
 }
+
+
 
 p {
     margin-top: 20px;
@@ -54,10 +61,18 @@ p {
     height: 20%;
     border: 1px solid #000;
     border-radius: 4px;
+
+    @media (max-width: 768px) {
+        width: 50%;
+        margin-bottom: 10px;
+    }
 }
 
 .mid {
-    margin-left: 20px;
-    margin-right: 20px;
+
+    @media (min-width: 769px) {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
 }
 </style>
