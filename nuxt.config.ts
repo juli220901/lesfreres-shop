@@ -26,7 +26,7 @@ export default defineNuxtConfig({
       },
       script: [
         {
-          src: `https://www.paypal.com/sdk/js?client-id=${process.env.PAYPAL_CLIENT_ID}&currency=EUR`,
+          src: `https://www.paypal.com/sdk/js?client-id=${process.env.PAYPAL_CLIENT_ID}&currency=EUR1`,
           async: true // oder defer: true, je nachdem, was für deine Anwendung am besten geeignet ist
 
         } // Ersetzen Sie IHR_CLIENT_ID mit Ihrem PayPal Client-ID
