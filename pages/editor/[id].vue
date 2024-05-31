@@ -179,8 +179,6 @@
                         <input :maxlength="15" class="inputBtn" placeholder="Name der Kette" v-model="saveName" />
                         <button class="buttonInput" type="submit">speichern</button>
                     </form>
-                    <button @click="resetDots()" style="margin-left: 5px;">Zurücksetzen</button>
-
                 </div>
             </div>
 
@@ -226,24 +224,32 @@
 
 
         <div class="showSmall">
-            <div class="dropdown" style="margin-right: 10px;">
-                <button class="dropdown-button" @click="toggleDropdown3">
-                    Kategorie: {{ activeCategorie }}
-                </button>
-                <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen3">
-                    <p @click="toggleBoom(closure)">{{ closure
-                        }}</p>
-                    <p @click="toggleBoom(all)">{{ all }}</p>
+            <div class="horizontal" style="width: 100%">
+                <div class="dropdown horizontal" style="margin-right: 10px;">
+                    <button class="dropdown-button" @click="toggleDropdown3" style="white-space: nowrap;">
+                        Kategorie: {{ activeCategorie }}
+                    </button>
+                    <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen3">
+                        <p @click="toggleBoom(closure)">{{ closure
+                            }}</p>
+                        <p @click="toggleBoom(all)">{{ all }}</p>
 
 
-                    <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
-                        <p @click="toggleBoom(cat)">{{ cat }}</p>
+                        <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
+                            <p @click="toggleBoom(cat)">{{ cat }}</p>
+
+                        </div>
+
 
                     </div>
-
+                </div>
+                <div style="display: flex; justify-content: right; width: 100%;">
+                    <button @click="resetDots()">Zurücksetzen</button>
 
                 </div>
             </div>
+
+
         </div>
 
         <div class="categories-container">
@@ -1114,10 +1120,8 @@ button {
     border-bottom-right-radius: 0;
 }
 
+button,
 img {
-    touch-action: manipulation;
-}
-button {
     touch-action: manipulation;
 }
 
