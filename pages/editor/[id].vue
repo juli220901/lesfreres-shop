@@ -1117,6 +1117,9 @@ button {
 img {
     touch-action: manipulation;
 }
+button {
+    touch-action: manipulation;
+}
 
 
 .perlen-button-container-info {
