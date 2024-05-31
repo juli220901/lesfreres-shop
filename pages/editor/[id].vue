@@ -312,7 +312,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -358,7 +358,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
 
                                 </div>
                             </div>
@@ -405,14 +405,14 @@
                             'closureContainer': true
                         }" @click="changeClosure('gold')">
                             <img :alt="goldClosure" src="/images/perlen/closer/GoldClose.png" alt="Mein Bild"
-                                dot-size3 />
+                                class="dot-size5" />
                             <p style="margin-top: 0px;">Gold</p>
                         </div>
                         <div :class="{
                             'activeClosure': dotsStore.closureType === 'silver',
                             'closureContainer': true
                         }" @click="changeClosure('silver')"> <img :alt="silberClosure"
-                                src="/images/perlen/closer/SilverClose.png" alt="Mein Bild" dot-size3 />
+                                src="/images/perlen/closer/SilverClose.png" alt="Mein Bild" class="dot-size5" />
                             <p style="margin-top: 0px;">Silber</p>
                         </div>
                     </div>
@@ -1506,6 +1506,17 @@ select {
     @media (max-width: 768px) {
         width: 40px;
         height: 40px;
+
+    }
+}
+
+.dot-size5 {
+    width: 100px;
+    height: 100px;
+
+    @media (max-width: 768px) {
+        width: 60px;
+        height: 60px;
 
     }
 }
