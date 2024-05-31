@@ -1114,8 +1114,7 @@ button {
     border-bottom-right-radius: 0;
 }
 
-html,
-body {
+img {
     touch-action: manipulation;
 }
 
