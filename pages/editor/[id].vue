@@ -1,5 +1,4 @@
 <template>
-    <meta name="description" content="Hier kommt deine Beschreibung, die die Seite kurz zusammenfasst.">
 
     <div class="editor">
         <title>Gestalte deine persönliche Kette</title>
@@ -85,7 +84,9 @@
                                 </div>
                             </div>
 
-                            <button @click="toggleButton">{{ buttonText }}</button>
+                            <button style="margin-right: 10px;" @click="toggleButton">{{ buttonText }}</button>
+                            <button @click="resetDots()"> Zurücksetzen</button>
+
                         </div>
 
                         <div class="zoomBtn">
@@ -151,8 +152,6 @@
             </div>
         </div>
 
-
-
         <div style="width: 100%; display: flex; justify-content: center;">
             <div class="showSmall" style="width: 100%;">
                 <div class="horizontal" style="width: 100%;">
@@ -194,6 +193,7 @@
                             <h3 v-if="dataLoaded">Länge: {{ length.toFixed(2) }}cm</h3>
                             <h3 v-else>Länge: 0cm</h3>
                         </td>
+
                         <td style="padding: 10px;padding-right: 100px;"> <button @click="addAllDotsToCart(dots)">In den
                                 Warenkorb</button>
                         </td>
@@ -224,24 +224,32 @@
 
 
         <div class="showSmall">
-            <div class="dropdown" style="margin-right: 10px;">
-                <button class="dropdown-button" @click="toggleDropdown3">
-                    Kategorie: {{ activeCategorie }}
-                </button>
-                <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen3">
-                    <p @click="toggleBoom(closure)">{{ closure
-                        }}</p>
-                    <p @click="toggleBoom(all)">{{ all }}</p>
+            <div class="horizontal" style="width: 100%">
+                <div class="dropdown horizontal" style="margin-right: 10px;">
+                    <button class="dropdown-button" @click="toggleDropdown3" style="white-space: nowrap;">
+                        Kategorie: {{ activeCategorie }}
+                    </button>
+                    <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen3">
+                        <p @click="toggleBoom(closure)">{{ closure
+                            }}</p>
+                        <p @click="toggleBoom(all)">{{ all }}</p>
 
 
-                    <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
-                        <p @click="toggleBoom(cat)">{{ cat }}</p>
+                        <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
+                            <p @click="toggleBoom(cat)">{{ cat }}</p>
+
+                        </div>
+
 
                     </div>
-
+                </div>
+                <div style="display: flex; justify-content: right; width: 100%;">
+                    <button @click="resetDots()">Zurücksetzen</button>
 
                 </div>
             </div>
+
+
         </div>
 
         <div class="categories-container">
@@ -469,7 +477,7 @@
 
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import { collection, getDocs, addDoc, updateDoc, query, where } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -505,6 +513,7 @@ const dropdownOpen3 = ref(false);
 
 const isToggled = ref(false); // Zusätzlicher Zustand für den Toggle-Button
 const dots = ref([]);
+const dotsForReset = ref([]);
 const dataLoaded = ref(false)
 const activeUser = ref(false)
 const selectedMaxLength = ref(Number(id))
@@ -552,7 +561,13 @@ const calculateMid = async () => {
 
 }
 
+const saveOldDots = async () => {
+    dotsForReset.value = [...dots.value];
+}
 
+const resetDots = async () => {
+    dots.value = [...dotsForReset.value];
+}
 
 
 
@@ -705,8 +720,10 @@ const handleClick = async (index) => {
 };
 
 
+
 //löscht alle dots der aktiven Kette und resetet den Preis & Länge
 const deleteAll = async () => {
+    saveOldDots();
     dots.value = [];
     dotsStore.resetDots();
     updateChainLength();
@@ -746,6 +763,7 @@ const handleDoubleClick = async (index, dot) => {
 };
 
 const removeDot = async (index) => {
+    saveOldDots();
     deletePressed.value = true;
     dots.value.splice(index, 1);
     updateChainLength();
@@ -762,7 +780,7 @@ const handleSingleClick = async (index) => {
         }
         else {
             saveSpaceIndex.value = index;
-            console
+
         }
     }
 };
@@ -781,6 +799,8 @@ const addDotRandom = async (dots) => {
 
 //fügt dot (perle) der Kette hinzu
 const addDot = async (dot) => {
+
+    saveOldDots();
 
     dotsStore.updateLength(selectedMaxLength.value);
 
@@ -802,11 +822,8 @@ const addDot = async (dot) => {
         const currentLength = (parseFloat(length.value) + parseFloat(dot_.length)).toFixed(2);
         const maxLength = parseFloat(lengthValue);
 
-        console.log(maxLength)
-        console.log(currentLength)
 
         if (currentLength <= maxLength) {
-            console.log("in")
             const noneIndex = dots.value.findIndex(dot_ => dot_.image === 'none');
             if (saveSpace.value) {
                 dots.value.splice(saveSpaceIndex.value, 0, { image: dot_.image, length: dot_.length, cost: dot_.cost, sizeX: dot_.sizeX, sizeY: dot_.sizeY });
@@ -1101,6 +1118,11 @@ button {
     border-bottom-left-radius: 4px;
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
+}
+
+button,
+img {
+    touch-action: manipulation;
 }
 
 

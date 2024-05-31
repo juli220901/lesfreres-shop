@@ -26,7 +26,8 @@ export default defineNuxtConfig({
       },
       script: [
         {
-          src: `https://www.paypal.com/sdk/js?client-id=${process.env.PAYPAL_CLIENT_ID_Live}&currency=EUR1`,
+          src: `https://www.paypal.com/sdk/js?client-id=${process.env.PAYPAL_CLIENT_ID}&currency=EUR`,
+
           async: true // oder defer: true, je nachdem, was für deine Anwendung am besten geeignet ist
 
         } // Ersetzen Sie IHR_CLIENT_ID mit Ihrem PayPal Client-ID
@@ -36,7 +37,7 @@ export default defineNuxtConfig({
         {
           hid: 'google-site-verification',
           name: 'google-site-verification',
-          content: 'eAccgXAtMZdUMp36yYYiyI8xGaNRgC74CUk7RyyOg6I'
+          content: 'eAccgXAtMZdUMp36yYYiyI8xGaNRgC74CUk7RyyOg6I, width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no'
         }
       ],
       link: [
