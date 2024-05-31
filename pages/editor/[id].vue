@@ -1,5 +1,5 @@
 <template>
-    <meta name="description" content="Hier kommt deine Beschreibung, die die Seite kurz zusammenfasst.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 
     <div class="editor">
         <title>Gestalte deine persönliche Kette</title>
@@ -307,7 +307,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -353,7 +353,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
 
                                 </div>
                             </div>
