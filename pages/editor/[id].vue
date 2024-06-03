@@ -226,7 +226,8 @@
         <div class="showSmall">
             <div class="horizontal" style="width: 100%">
                 <div class="dropdown horizontal" style="margin-right: 10px;">
-                    <button class="dropdown-button" @click="toggleDropdown3" style="white-space: nowrap;">
+                    <button class="dropdown-button" @click="toggleDropdown3"
+                        style="white-space: nowrap; font-size: 26px; box-sizing: border-box;overflow: hidden;height: 100%;">
                         Kategorie: {{ activeCategorie }}
                     </button>
                     <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen3">
@@ -300,8 +301,8 @@
 
                             <div class="perlenContainer padding5px" v-if="dot.active" @click="addDot(dot)">
 
-                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                                    class="dot-size1" />
+                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
+                                    alt="Mein Bild" class="dot-size1" />
 
                                 <div style="display: flex; justify-content: space-between;">
                                     <p v-if="dot.cost != 0"
@@ -317,8 +318,8 @@
                             </div>
                             <div class="perlenContainer padding5px" v-else>
 
-                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                                    class="dot-size1" />
+                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
+                                    alt="Mein Bild" class="dot-size1" />
 
                                 <div style="display: flex; justify-content: space-between;">
 
@@ -420,8 +421,8 @@
 
                     <div v-if="all === activeCategorie" v-for="(dot, index) in AllPerlen" :key="dot.id">
                         <div v-if="dot.active" class="perlenContainer padding5px" @click="addDot(dot)">
-                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                                class="dot-size1" />
+                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
+                                alt="Mein Bild" class="dot-size1" />
 
                             <div style="display: flex; justify-content: space-between;">
                                 <p v-if="dot.cost != 0"
@@ -436,8 +437,8 @@
 
                         </div>
                         <div v-else class="perlenContainer padding5px">
-                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                                class="dot-size1" />
+                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
+                                alt="Mein Bild" class="dot-size1" />
 
                             <div style="display: flex; justify-content: space-between;">
 
@@ -529,6 +530,7 @@ const zoomIn = () => {
     zoom.value = zoom.value + 0.1;
 }
 
+
 const zoomOut = () => {
     zoom.value = zoom.value - 0.1;
 }
@@ -570,6 +572,7 @@ const resetDots = async () => {
 }
 
 
+const { isMobile } = useDevice();
 
 onMounted(() => {
 
@@ -579,7 +582,6 @@ onMounted(() => {
     onAuthStateChanged($auth, (user) => {
         activeUser.value = user;
     });
-
 
 
     fetchDataFromPiniaStore();
@@ -966,7 +968,7 @@ const addAllDotsToCart = async (input) => {
             errorMsg.value = resultMessage.value;
         }
     } else {
-        errorMsg.value = "Zu viele Perlen ausgewählt";
+        errorMsg.value = "Zu wenig/viele Perlen ausgewählt";
 
     }
 
