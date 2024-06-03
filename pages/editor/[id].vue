@@ -1,6 +1,5 @@
 <template>
-
-    <div class="editor">
+    <div class="editor" @click="handleOutsideClick">
         <title>Gestalte deine persönliche Kette</title>
         <h1 style="text-align: center;">Gestalte deine persönliche Kette</h1>
 
@@ -11,7 +10,7 @@
 
                     <div class="button-row-top" style="justify-content: center; width: 100%;">
                         <div class="dropdown" style="margin-right: 10px;">
-                            <button class="dropdown-button" @click="toggleDropdown2">
+                            <button class="dropdown-button" @click.stop="toggleDropdown2">
                                 Perlen pro Klick: {{ dotAmount }}
                             </button>
                             <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen2">
@@ -48,7 +47,7 @@
 
 
                         <div class="dropdown" style="margin-left: 10px;margin-right: 10px;">
-                            <button style="height: auto;" class="dropdown-button" @click="toggleDropdown1">
+                            <button style="height: auto;" class="dropdown-button" @click.stop="toggleDropdown1">
                                 Länge: {{ selectedMaxLength }}cm
                             </button>
                             <div style="z-index: 10" class="dropdown-content" v-if="dropdownOpen1">
@@ -67,7 +66,7 @@
                     <div class="button-row-top">
                         <div class="button-left">
                             <div class="dropdown" style="margin-right: 10px;">
-                                <button class="dropdown-button" @click="toggleDropdown2">
+                                <button class="dropdown-button" @click.stop="toggleDropdown2">
                                     Perlen pro Klick: {{ dotAmount }}
                                 </button>
                                 <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen2">
@@ -102,7 +101,7 @@
                         <div class="button-rigth">
 
                             <div class="dropdown">
-                                <button class="dropdown-button" @click="toggleDropdown1">
+                                <button class="dropdown-button" @click.stop="toggleDropdown1">
                                     Länge: {{ selectedMaxLength }}cm
                                 </button>
                                 <div style="z-index: 10" class="dropdown-content" v-if="dropdownOpen1">
@@ -478,7 +477,7 @@
 
 
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { onMounted, onUnmounted, ref, computed } from 'vue';
 import { collection, getDocs, addDoc, updateDoc, query, where } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -682,14 +681,29 @@ const calculateTotalCost = async () => {
 
 const toggleDropdown1 = async () => {
     dropdownOpen1.value = !dropdownOpen1.value;
+    if (dropdownOpen1.value) {
+        document.addEventListener('click', handleOutsideClick);
+    } else {
+        document.removeEventListener('click', handleOutsideClick);
+    }
 };
 
 const toggleDropdown2 = async () => {
     dropdownOpen2.value = !dropdownOpen2.value;
+    if (dropdownOpen2.value) {
+        document.addEventListener('click', handleOutsideClick);
+    } else {
+        document.removeEventListener('click', handleOutsideClick);
+    }
 };
 
 const toggleDropdown3 = async () => {
     dropdownOpen3.value = !dropdownOpen3.value;
+    if (dropdownOpen3.value) {
+        document.addEventListener('click', handleOutsideClick);
+    } else {
+        document.removeEventListener('click', handleOutsideClick);
+    }
 };
 
 const changeClosure = async (closureTyp) => {
@@ -721,7 +735,27 @@ const handleClick = async (index) => {
 
 };
 
+const handleOutsideClick = (event) => {
+    const dropdown1 = document.querySelector('.dropdown-content');
+    const dropdown2 = document.querySelector('.dropdown-content');
+    if (dropdown1 && !dropdown1.contains(event.target) && dropdownOpen1.value) {
+        dropdownOpen1.value = false;
+    }
+    if (dropdown2 && !dropdown2.contains(event.target) && dropdownOpen2.value) {
+        dropdownOpen2.value = false;
+    }
+    if (!dropdownOpen1.value && !dropdownOpen2.value) {
+        document.removeEventListener('click', handleOutsideClick);
+    }
+};
 
+onMounted(() => {
+    document.addEventListener('click', handleOutsideClick);
+});
+
+onUnmounted(() => {
+    document.removeEventListener('click', handleOutsideClick);
+});
 
 //löscht alle dots der aktiven Kette und resetet den Preis & Länge
 const deleteAll = async () => {
