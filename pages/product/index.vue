@@ -9,7 +9,8 @@
                         <button class="dropdown-button" @click="toggleDropdown1" style="min-width: 100px;">
                             Filter
                         </button>
-                        <div style="min-width: 150px;" class="dropdown-content" v-if="dropdownOpen1">
+                        <div :class="{ 'dropdown-content': true, 'dropdown-content-left': dropdownLeftAligned }"
+                            v-if="dropdownOpen1" ref="dropdownContent" style="min-width: 130px;">
                             <div class="input" v-for="(item, index) in productStore.activeProductCategories"
                                 :key="index">
                                 <label :for="'checkbox-' + index">{{ item }}</label>
@@ -22,7 +23,7 @@
                         <button class="dropdown-button" @click="toggleDropdown2" style="min-width: 100px;">
                             Farbe
                         </button>
-                        <div style="min-width: 150px;" class="dropdown-content" v-if="dropdownOpen2">
+                        <div style="min-width: 85px;" class="dropdown-content" v-if="dropdownOpen2">
                             <div class="input" v-for="(item, index) in productStore.activeProductColors" :key="index">
                                 <label :for="'checkbox-' + index">{{ item }}</label>
                                 <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
@@ -35,7 +36,6 @@
                 </div>
 
                 <div class="horizontal smallMarginTop">
-
                     <div class="horizontal" v-show="activeCategorie.length != 0">
                         <p style="margin-left: 10px; text-align: center">gefiltert nach: </p>
                         <div v-for=" (item, index) in activeCategorie" :key="index">
@@ -144,10 +144,12 @@ const setBack = async () => {
 
 const toggleDropdown1 = async () => {
     dropdownOpen1.value = !dropdownOpen1.value;
+    dropdownOpen2.value = false;
 };
 
 const toggleDropdown2 = async () => {
     dropdownOpen2.value = !dropdownOpen2.value;
+    dropdownOpen1.value = false;
 };
 
 const updateCategorie = async (productCategorie, close) => {
@@ -212,16 +214,16 @@ const goToProduct = async (index) => {
 
 .filterContainer {
     display: flex;
-    /* Aktiviert Flexbox */
-    flex-direction: row;
-    /* Legt die Hauptachse horizontal */
+
     align-items: center;
     /* Diese Zeile hinzufügen, um Kinder vertikal zu zentrieren */
-    margin-bottom: 20px;
+    margin-bottom: 10px;
+    margin-left: 20px;
+    width: 100%;
 
     @media (max-width: 768px) {
-        // Passt für Tablets und größere Geräte
-        flex-direction: column;
+        margin-left: 0px;
+
     }
 
 }
@@ -229,6 +231,9 @@ const goToProduct = async (index) => {
 .horizontal {
     display: flex;
     flex-direction: row;
+    margin: 10px;
+    box-sizing: border-box;
+
     /* Richtet die Kinder horizontal aus */
     gap: 10px;
     /* Fügt einen kleinen Abstand zwischen den Elementen hinzu */
@@ -245,10 +250,18 @@ const goToProduct = async (index) => {
     margin: 0px;
 }
 
+
+
 .input {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-top: 6px;
     margin-bottom: 6px;
+}
 
+.input label {
+    margin-right: 10px;
 }
 
 .container {
