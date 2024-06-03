@@ -218,7 +218,7 @@ const goToProduct = async (index) => {
     align-items: center;
     /* Diese Zeile hinzufügen, um Kinder vertikal zu zentrieren */
     margin-bottom: 10px;
-    margin-left: 20px;
+    margin-left: 30px;
     width: 100%;
 
     @media (max-width: 768px) {
@@ -250,6 +250,7 @@ const goToProduct = async (index) => {
     align-items: center;
     margin-top: 6px;
     margin-bottom: 6px;
+    padding-left: 4px;
 }
 
 .input label {
