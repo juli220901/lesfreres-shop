@@ -32,7 +32,7 @@
                         </div>
                     </div>
                     <button v-show="activeCategorie.length != 0" @click="setBack()"
-                        style="max-height: 27px;">zurücksetzen</button>
+                        style="max-height: 27px; padding-left: 1px; padding-right: 1px;">zurücksetzen</button>
                 </div>
 
                 <div class="smallMarginTop">
