@@ -492,7 +492,7 @@ const router = useRouter();
 
 
 const { id } = useRoute().params
-const closure = ref("Zumacher");
+const closure = ref("Verschluss");
 const all = ref("Alle");
 const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
 const saveName = ref("");
@@ -1469,6 +1469,8 @@ select {
 .dot-container {
     /* Horizontale Scrollleiste anzeigen, wenn der Inhalt über den Container hinausragt */
     white-space: nowrap;
+    align-items: center;
+    display: flex;
     /* Verhindert, dass Bilder in einer neuen Zeile umbrechen */
 }
 
