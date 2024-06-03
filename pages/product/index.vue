@@ -4,9 +4,9 @@
         <h1 class="yeseva-one-regular center" style="text-align: center;">Produkte</h1>
         <div class="container">
             <div class="filterContainer">
-                <div>
+                <div style="">
                     <div class="dropdown" style="margin-right: 10px">
-                        <button class="dropdown-button" @click="toggleDropdown1" style="min-width: 100px;">
+                        <button class="dropdown-button" @click="toggleDropdown1" style="min-width: 80px;">
                             Filter
                         </button>
                         <div :class="{ 'dropdown-content': true, 'dropdown-content-left': dropdownLeftAligned }"
@@ -20,7 +20,7 @@
                         </div>
                     </div>
                     <div class="dropdown" style="margin-right: 10px;margin-left: 10px;">
-                        <button class="dropdown-button" @click="toggleDropdown2" style="min-width: 100px;">
+                        <button class="dropdown-button" @click="toggleDropdown2" style="min-width: 90px;">
                             Farbe
                         </button>
                         <div style="min-width: 80px;" class="dropdown-content" v-if="dropdownOpen2">
