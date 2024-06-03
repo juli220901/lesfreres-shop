@@ -200,7 +200,7 @@
                         <td>
                             <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal"
                                 :disabled="!isValidSaveName">
-                                <input :maxlength="15" class="inputOnly inputBtn" placeholder="Name der Kette"
+                                <input :maxlength="15" class="inputBtn" placeholder="Name der Kette"
                                     v-model="saveName" />
                                 <button class="buttonInput" type="submit">speichern</button>
                             </form>
@@ -313,7 +313,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -359,7 +359,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
 
                                 </div>
                             </div>
