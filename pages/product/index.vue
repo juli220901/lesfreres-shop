@@ -1,15 +1,16 @@
 <template>
-    <div>
+    <div @click="handleOutsideClick">
         <title>Produkte Les Freres</title>
         <h1 class="yeseva-one-regular center" style="text-align: center;">Produkte</h1>
         <div class="container">
             <div class="filterContainer">
-                <div class="horizontal">
+                <div>
                     <div class="dropdown" style="margin-right: 10px">
-                        <button class="dropdown-button" @click="toggleDropdown1" style="min-width: 100px;">
+                        <button class="dropdown-button" @click.stop="toggleDropdown1" style="min-width: 80px;">
                             Filter
                         </button>
-                        <div style="min-width: 150px;" class="dropdown-content" v-if="dropdownOpen1">
+                        <div :class="{ 'dropdown-content': true, 'dropdown-content-left': dropdownLeftAligned }"
+                            v-if="dropdownOpen1" ref="dropdownContent" style="min-width: 130px;">
                             <div class="input" v-for="(item, index) in productStore.activeProductCategories"
                                 :key="index">
                                 <label :for="'checkbox-' + index">{{ item }}</label>
@@ -19,10 +20,10 @@
                         </div>
                     </div>
                     <div class="dropdown" style="margin-right: 10px;margin-left: 10px;">
-                        <button class="dropdown-button" @click="toggleDropdown2" style="min-width: 100px;">
+                        <button class="dropdown-button" @click.stop="toggleDropdown2" style="min-width: 90px;">
                             Farbe
                         </button>
-                        <div style="min-width: 150px;" class="dropdown-content" v-if="dropdownOpen2">
+                        <div style="min-width: 80px;" class="dropdown-content" v-if="dropdownOpen2">
                             <div class="input" v-for="(item, index) in productStore.activeProductColors" :key="index">
                                 <label :for="'checkbox-' + index">{{ item }}</label>
                                 <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
@@ -31,27 +32,22 @@
                         </div>
                     </div>
                     <button v-show="activeCategorie.length != 0" @click="setBack()"
-                        style="max-height: 27px;">zurücksetzen</button>
+                        style="max-height: 27px; padding-left: 1px; padding-right: 1px;">zurücksetzen</button>
                 </div>
 
-                <div class="horizontal smallMarginTop">
-
+                <div class="smallMarginTop">
                     <div class="horizontal" v-show="activeCategorie.length != 0">
                         <p style="margin-left: 10px; text-align: center">gefiltert nach: </p>
-                        <div v-for=" (item, index) in activeCategorie" :key="index">
+                        <div v-for="(item, index) in activeCategorie" :key="index">
                             <p @click="updateCategorie(item, 'noclose')" style="margin-left: 10px; text-align: center;">
-                                {{
-                                    item }}</p>
+                                {{ item }}</p>
                         </div>
                     </div>
                 </div>
-
-
-
             </div>
             <div class="containerProduct">
                 <div v-for="(item, index) in filteredProducts" :key="index" class="item-container">
-                    <div @click="goToProduct(index)">
+                    <div @click="goToProduct(item.id - 1)">
                         <NuxtImg class="imgSmall" :src="`/images/produkte/${item.image[0]}`" :alt="item.image[0]"
                             :placeholder="[390, 390]" width="390" height="390" />
                         <h2 style="text-align: center;">{{ item.name }}</h2>
@@ -59,7 +55,7 @@
 
                     <div class="sizeContainer">
                         <p>Size</p>
-                        <div v-for="size in productStore.products[index].size" :key="size.value">
+                        <div v-for="size in productStore.products[item.id - 1].size" :key="size.value">
                             <p :disabled="!size.active" :style="size.active ? '' : 'opacity: 0.5; cursor: not-allowed;'"
                                 class="block center" @click="updateLength(size.value)">
                                 {{ size.value }}
@@ -67,19 +63,15 @@
                         </div>
                     </div>
 
-
                     <div class="center2 vertikalSmall">
                         <h4 style="text-align: center; margin-top: 15px; margin-bottom: 15px; margin-right: 20px;">{{
                             item.cost }}€</h4>
                         <button class="shoppingCartBtn" style="width: 100px; height: min-content; margin-top: 10px;"
-                            @click="goToWarenkorb(index)">
+                            @click="goToWarenkorb(item.id - 1, productStore.products[item.id - 1].size[0])">
                             Warenkorb
                         </button>
-
                     </div>
-
                 </div>
-
             </div>
         </div>
     </div>
@@ -87,19 +79,16 @@
 
 <script setup>
 import { useShoppingcartStore } from '~/stores/shoppingcart';
-
 import { useProductStore } from '~/stores/product';
 import { useRouter } from 'vue-router';
+import { onMounted, onUnmounted, ref, computed } from 'vue';
 
 const shoppingcartStore = useShoppingcartStore();
 const dropdownOpen1 = ref(false);
 const dropdownOpen2 = ref(false);
-
+const activeCategorie = ref([]);
 const router = useRouter();
 const productStore = useProductStore();
-const activeCategorie = ref([])
-
-import { computed } from 'vue';
 
 const filteredProducts = computed(() => {
     return productStore.products.filter(item =>
@@ -107,27 +96,21 @@ const filteredProducts = computed(() => {
     );
 });
 
-
 const isActiveProduct = (categoriesProduct) => {
     if (activeCategorie.value.length > 0) {
         for (const category of categoriesProduct) {
             if (activeCategorie.value.includes(category)) {
-
                 return true;
-
             }
         }
-
         return false;
     }
-
     return true;
 };
 
-
-const goToWarenkorb = async (index) => {
+const goToWarenkorb = async (index, size) => {
     shoppingcartStore.addItemWithValidation({
-        length: 10,
+        length: size.value,
         costItem: parseFloat(productStore.products[index].cost),
         allDots: productStore.products[index].dots,
         description: productStore.products[index].name,
@@ -144,45 +127,75 @@ const setBack = async () => {
 
 const toggleDropdown1 = async () => {
     dropdownOpen1.value = !dropdownOpen1.value;
+    if (dropdownOpen1.value) {
+        document.addEventListener('click', handleOutsideClick);
+    } else {
+        document.removeEventListener('click', handleOutsideClick);
+    }
+    dropdownOpen2.value = false;
 };
 
 const toggleDropdown2 = async () => {
     dropdownOpen2.value = !dropdownOpen2.value;
+    if (dropdownOpen2.value) {
+        document.addEventListener('click', handleOutsideClick);
+    } else {
+        document.removeEventListener('click', handleOutsideClick);
+    }
+    dropdownOpen1.value = false;
 };
 
 const updateCategorie = async (productCategorie, close) => {
-
     if (activeCategorie.value.includes(productCategorie)) {
         const index = activeCategorie.value.indexOf(productCategorie);
-        if (index > -1) { // Sicherstellen, dass das Element existiert, bevor wir es entfernen
-            activeCategorie.value.splice(index, 1); // Entfernen des Elements
+        if (index > -1) {
+            activeCategorie.value.splice(index, 1);
         }
     } else {
         activeCategorie.value.push(productCategorie)
     }
-    console.log(activeCategorie.value)
     if (close === "close1") {
-        dropdownOpen1.value = !dropdownOpen1.value;
+        dropdownOpen1.value = false;
+        document.removeEventListener('click', handleOutsideClick);
     }
     if (close === "close2") {
-        dropdownOpen2.value = !dropdownOpen2.value;
+        dropdownOpen2.value = false;
+        document.removeEventListener('click', handleOutsideClick);
     }
-
 }
 
 const goToProduct = async (index) => {
     router.push({ path: `/product/` + index });
 }
 
+const handleOutsideClick = (event) => {
+    const dropdown1 = document.querySelector('.dropdown-content');
+    const dropdown2 = document.querySelector('.dropdown-content');
+    if (dropdown1 && !dropdown1.contains(event.target) && dropdownOpen1.value) {
+        dropdownOpen1.value = false;
+    }
+    if (dropdown2 && !dropdown2.contains(event.target) && dropdownOpen2.value) {
+        dropdownOpen2.value = false;
+    }
+    if (!dropdownOpen1.value && !dropdownOpen2.value) {
+        document.removeEventListener('click', handleOutsideClick);
+    }
+};
+
+onMounted(() => {
+    document.addEventListener('click', handleOutsideClick);
+});
+
+onUnmounted(() => {
+    document.removeEventListener('click', handleOutsideClick);
+});
 </script>
 
 <style scoped lang="scss">
 @import '~/style.scss';
 
-
 .imgSmall {
     @media (max-width: 768px) {
-        // Passt für Tablets und größere Geräte
         width: 100%;
         height: auto;
     }
@@ -190,21 +203,18 @@ const goToProduct = async (index) => {
 
 .smallMarginTop {
     @media (max-width: 768px) {
-        // Passt für Tablets und größere Geräte
         margin-top: 20px;
     }
 }
 
 .center {
     width: 100%;
-    /* Stellt sicher, dass die .center-Div die volle Breite ihres Elternelements einnimmt */
     display: flex;
     justify-content: center;
 }
 
 .center2 {
     width: 100%;
-    /* Stellt sicher, dass die .center-Div die volle Breite ihres Elternelements einnimmt */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -212,32 +222,20 @@ const goToProduct = async (index) => {
 
 .filterContainer {
     display: flex;
-    /* Aktiviert Flexbox */
-    flex-direction: row;
-    /* Legt die Hauptachse horizontal */
     align-items: center;
-    /* Diese Zeile hinzufügen, um Kinder vertikal zu zentrieren */
-    margin-bottom: 20px;
+    margin-bottom: 10px;
+    margin-left: 30px;
+    width: 100%;
 
     @media (max-width: 768px) {
-        // Passt für Tablets und größere Geräte
         flex-direction: column;
+        margin-left: 0px;
     }
-
-}
-
-.horizontal {
-    display: flex;
-    flex-direction: row;
-    /* Richtet die Kinder horizontal aus */
-    gap: 10px;
-    /* Fügt einen kleinen Abstand zwischen den Elementen hinzu */
 }
 
 .shoppingCartBtn {
     @media (max-width: 768px) {
         margin-bottom: 5px;
-        /* Zeigt das Element auf kleinen Bildschirmen an */
     }
 }
 
@@ -246,9 +244,16 @@ const goToProduct = async (index) => {
 }
 
 .input {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-top: 6px;
     margin-bottom: 6px;
+    padding-left: 4px;
+}
 
+.input label {
+    margin-right: 10px;
 }
 
 .container {
@@ -261,18 +266,16 @@ const goToProduct = async (index) => {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px; // Optional, für etwas Abstand zwischen den Containern
+    gap: 10px;
 }
 
 .item-container {
     @media (max-width: 768px) {
-        // Passt für Tablets und größere Geräte
         width: 45%;
         height: auto;
     }
 
     width: 24%;
-    // Weitere gewünschte Stile (z.B. Border, Padding, etc.)
     background-color: $primary-color;
     border-radius: 5px;
     border: 2px solid black;
@@ -281,13 +284,9 @@ const goToProduct = async (index) => {
 
 .item-container img {
     width: 100%;
-    /* Setzt die Breite des Bildes auf 100% des Containers */
     height: 80%;
-    /* Setzt die Höhe des Bildes auf 100% des Containers */
     object-fit: cover;
-    /* Stellt sicher, dass das Bild den Container bedeckt, ohne seine Proportionen zu verzerren */
     object-position: center;
-    /* Optional, zentriert das Bild im Container */
 }
 
 .block {
@@ -299,19 +298,13 @@ const goToProduct = async (index) => {
 }
 
 .sizeContainer {
-    /* Aktiviert Flexbox */
     flex-direction: row;
     width: 100%;
-    /* Stellt sicher, dass die .center-Div die volle Breite ihres Elternelements einnimmt */
     justify-content: center;
-    /* Legt die Hauptachse horizontal */
     display: none;
-    /* Versteckt das Element standardmäßig auf allen Bildschirmen */
 
     @media (min-width: 769px) {
         display: flex;
-        /* Zeigt das Element auf größeren Bildschirmen an */
     }
-
 }
 </style>

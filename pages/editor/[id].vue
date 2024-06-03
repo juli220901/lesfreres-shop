@@ -1,6 +1,5 @@
 <template>
-
-    <div class="editor">
+    <div class="editor" @click="handleOutsideClick">
         <title>Gestalte deine persönliche Kette</title>
         <h1 style="text-align: center;">Gestalte deine persönliche Kette</h1>
 
@@ -11,7 +10,7 @@
 
                     <div class="button-row-top" style="justify-content: center; width: 100%;">
                         <div class="dropdown" style="margin-right: 10px;">
-                            <button class="dropdown-button" @click="toggleDropdown2">
+                            <button class="dropdown-button" @click.stop="toggleDropdown2">
                                 Perlen pro Klick: {{ dotAmount }}
                             </button>
                             <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen2">
@@ -48,7 +47,7 @@
 
 
                         <div class="dropdown" style="margin-left: 10px;margin-right: 10px;">
-                            <button style="height: auto;" class="dropdown-button" @click="toggleDropdown1">
+                            <button style="height: auto;" class="dropdown-button" @click.stop="toggleDropdown1">
                                 Länge: {{ selectedMaxLength }}cm
                             </button>
                             <div style="z-index: 10" class="dropdown-content" v-if="dropdownOpen1">
@@ -67,7 +66,7 @@
                     <div class="button-row-top">
                         <div class="button-left">
                             <div class="dropdown" style="margin-right: 10px;">
-                                <button class="dropdown-button" @click="toggleDropdown2">
+                                <button class="dropdown-button" @click.stop="toggleDropdown2">
                                     Perlen pro Klick: {{ dotAmount }}
                                 </button>
                                 <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen2">
@@ -102,7 +101,7 @@
                         <div class="button-rigth">
 
                             <div class="dropdown">
-                                <button class="dropdown-button" @click="toggleDropdown1">
+                                <button class="dropdown-button" @click.stop="toggleDropdown1">
                                     Länge: {{ selectedMaxLength }}cm
                                 </button>
                                 <div style="z-index: 10" class="dropdown-content" v-if="dropdownOpen1">
@@ -200,7 +199,7 @@
                         <td>
                             <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal"
                                 :disabled="!isValidSaveName">
-                                <input :maxlength="15" class="inputOnly inputBtn" placeholder="Name der Kette"
+                                <input :maxlength="15" class="inputBtn" placeholder="Name der Kette"
                                     v-model="saveName" />
                                 <button class="buttonInput" type="submit">speichern</button>
                             </form>
@@ -226,7 +225,8 @@
         <div class="showSmall">
             <div class="horizontal" style="width: 100%">
                 <div class="dropdown horizontal" style="margin-right: 10px;">
-                    <button class="dropdown-button" @click="toggleDropdown3" style="white-space: nowrap;">
+                    <button class="dropdown-button" @click="toggleDropdown3"
+                        style="white-space: nowrap; font-size: 26px; box-sizing: border-box;overflow: hidden;height: 100%;">
                         Kategorie: {{ activeCategorie }}
                     </button>
                     <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen3">
@@ -300,8 +300,8 @@
 
                             <div class="perlenContainer padding5px" v-if="dot.active" @click="addDot(dot)">
 
-                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                                    class="dot-size1" />
+                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
+                                    alt="Mein Bild" class="dot-size1" />
 
                                 <div style="display: flex; justify-content: space-between;">
                                     <p v-if="dot.cost != 0"
@@ -317,8 +317,8 @@
                             </div>
                             <div class="perlenContainer padding5px" v-else>
 
-                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                                    class="dot-size1" />
+                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
+                                    alt="Mein Bild" class="dot-size1" />
 
                                 <div style="display: flex; justify-content: space-between;">
 
@@ -419,9 +419,9 @@
 
 
                     <div v-if="all === activeCategorie" v-for="(dot, index) in AllPerlen" :key="dot.id">
-                        <div v-if="dot.active" class="perlenContainer padding5px" @click="addDot(dot)">
-                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                                class="dot-size1" />
+                        <div v-if="dot.active" class="perlenContainer" @click="addDot(dot)">
+                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
+                                alt="Mein Bild" class="dot-size1" />
 
                             <div style="display: flex; justify-content: space-between;">
                                 <p v-if="dot.cost != 0"
@@ -436,8 +436,8 @@
 
                         </div>
                         <div v-else class="perlenContainer padding5px">
-                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                                class="dot-size1" />
+                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
+                                alt="Mein Bild" class="dot-size1" />
 
                             <div style="display: flex; justify-content: space-between;">
 
@@ -477,7 +477,7 @@
 
 
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { onMounted, onUnmounted, ref, computed } from 'vue';
 import { collection, getDocs, addDoc, updateDoc, query, where } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -491,7 +491,7 @@ const router = useRouter();
 
 
 const { id } = useRoute().params
-const closure = ref("Zumacher");
+const closure = ref("Verschluss");
 const all = ref("Alle");
 const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
 const saveName = ref("");
@@ -528,6 +528,7 @@ const zoom = ref(0.4)
 const zoomIn = () => {
     zoom.value = zoom.value + 0.1;
 }
+
 
 const zoomOut = () => {
     zoom.value = zoom.value - 0.1;
@@ -570,6 +571,7 @@ const resetDots = async () => {
 }
 
 
+const { isMobile } = useDevice();
 
 onMounted(() => {
 
@@ -579,7 +581,6 @@ onMounted(() => {
     onAuthStateChanged($auth, (user) => {
         activeUser.value = user;
     });
-
 
 
     fetchDataFromPiniaStore();
@@ -680,14 +681,29 @@ const calculateTotalCost = async () => {
 
 const toggleDropdown1 = async () => {
     dropdownOpen1.value = !dropdownOpen1.value;
+    if (dropdownOpen1.value) {
+        document.addEventListener('click', handleOutsideClick);
+    } else {
+        document.removeEventListener('click', handleOutsideClick);
+    }
 };
 
 const toggleDropdown2 = async () => {
     dropdownOpen2.value = !dropdownOpen2.value;
+    if (dropdownOpen2.value) {
+        document.addEventListener('click', handleOutsideClick);
+    } else {
+        document.removeEventListener('click', handleOutsideClick);
+    }
 };
 
 const toggleDropdown3 = async () => {
     dropdownOpen3.value = !dropdownOpen3.value;
+    if (dropdownOpen3.value) {
+        document.addEventListener('click', handleOutsideClick);
+    } else {
+        document.removeEventListener('click', handleOutsideClick);
+    }
 };
 
 const changeClosure = async (closureTyp) => {
@@ -719,7 +735,27 @@ const handleClick = async (index) => {
 
 };
 
+const handleOutsideClick = (event) => {
+    const dropdown1 = document.querySelector('.dropdown-content');
+    const dropdown2 = document.querySelector('.dropdown-content');
+    if (dropdown1 && !dropdown1.contains(event.target) && dropdownOpen1.value) {
+        dropdownOpen1.value = false;
+    }
+    if (dropdown2 && !dropdown2.contains(event.target) && dropdownOpen2.value) {
+        dropdownOpen2.value = false;
+    }
+    if (!dropdownOpen1.value && !dropdownOpen2.value) {
+        document.removeEventListener('click', handleOutsideClick);
+    }
+};
 
+onMounted(() => {
+    document.addEventListener('click', handleOutsideClick);
+});
+
+onUnmounted(() => {
+    document.removeEventListener('click', handleOutsideClick);
+});
 
 //löscht alle dots der aktiven Kette und resetet den Preis & Länge
 const deleteAll = async () => {
@@ -966,7 +1002,7 @@ const addAllDotsToCart = async (input) => {
             errorMsg.value = resultMessage.value;
         }
     } else {
-        errorMsg.value = "Zu viele Perlen ausgewählt";
+        errorMsg.value = "Zu wenig/viele Perlen ausgewählt";
 
     }
 
@@ -1467,6 +1503,8 @@ select {
 .dot-container {
     /* Horizontale Scrollleiste anzeigen, wenn der Inhalt über den Container hinausragt */
     white-space: nowrap;
+    align-items: center;
+    display: flex;
     /* Verhindert, dass Bilder in einer neuen Zeile umbrechen */
 }
 
@@ -1482,8 +1520,8 @@ select {
     height: 80px;
 
     @media (max-width: 768px) {
-        width: 40px;
-        height: 40px;
+        width: 50px;
+        height: 50px;
 
     }
 }
