@@ -55,7 +55,7 @@
 
                     <div class="sizeContainer">
                         <p>Size</p>
-                        <div v-for="size in productStore.products[index].size" :key="size.value">
+                        <div v-for="size in productStore.products[item.id - 1].size" :key="size.value">
                             <p :disabled="!size.active" :style="size.active ? '' : 'opacity: 0.5; cursor: not-allowed;'"
                                 class="block center" @click="updateLength(size.value)">
                                 {{ size.value }}
@@ -67,7 +67,7 @@
                         <h4 style="text-align: center; margin-top: 15px; margin-bottom: 15px; margin-right: 20px;">{{
                             item.cost }}€</h4>
                         <button class="shoppingCartBtn" style="width: 100px; height: min-content; margin-top: 10px;"
-                            @click="goToWarenkorb(item.id - 1)">
+                            @click="goToWarenkorb(item.id - 1, productStore.products[item.id - 1].size[0])">
                             Warenkorb
                         </button>
                     </div>
@@ -108,9 +108,9 @@ const isActiveProduct = (categoriesProduct) => {
     return true;
 };
 
-const goToWarenkorb = async (index) => {
+const goToWarenkorb = async (index, size) => {
     shoppingcartStore.addItemWithValidation({
-        length: 10,
+        length: size.value,
         costItem: parseFloat(productStore.products[index].cost),
         allDots: productStore.products[index].dots,
         description: productStore.products[index].name,
