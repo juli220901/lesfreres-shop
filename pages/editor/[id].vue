@@ -313,7 +313,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -359,7 +359,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
 
                                 </div>
                             </div>
@@ -420,7 +420,7 @@
 
 
                     <div v-if="all === activeCategorie" v-for="(dot, index) in AllPerlen" :key="dot.id">
-                        <div v-if="dot.active" class="perlenContainer padding5px" @click="addDot(dot)">
+                        <div v-if="dot.active" class="perlenContainer" @click="addDot(dot)">
                             <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
                                 alt="Mein Bild" class="dot-size1" />
 
@@ -1486,8 +1486,8 @@ select {
     height: 80px;
 
     @media (max-width: 768px) {
-        width: 40px;
-        height: 40px;
+        width: 50px;
+        height: 50px;
 
     }
 }
