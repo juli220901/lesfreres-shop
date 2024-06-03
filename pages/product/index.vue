@@ -4,7 +4,7 @@
         <h1 class="yeseva-one-regular center" style="text-align: center;">Produkte</h1>
         <div class="container">
             <div class="filterContainer">
-                <div class="horizontal">
+                <div>
                     <div class="dropdown" style="margin-right: 10px">
                         <button class="dropdown-button" @click="toggleDropdown1" style="min-width: 100px;">
                             Filter
@@ -23,7 +23,7 @@
                         <button class="dropdown-button" @click="toggleDropdown2" style="min-width: 100px;">
                             Farbe
                         </button>
-                        <div style="min-width: 85px;" class="dropdown-content" v-if="dropdownOpen2">
+                        <div style="min-width: 80px;" class="dropdown-content" v-if="dropdownOpen2">
                             <div class="input" v-for="(item, index) in productStore.activeProductColors" :key="index">
                                 <label :for="'checkbox-' + index">{{ item }}</label>
                                 <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
@@ -35,7 +35,7 @@
                         style="max-height: 27px;">zurücksetzen</button>
                 </div>
 
-                <div class="horizontal smallMarginTop">
+                <div class="smallMarginTop">
                     <div class="horizontal" v-show="activeCategorie.length != 0">
                         <p style="margin-left: 10px; text-align: center">gefiltert nach: </p>
                         <div v-for=" (item, index) in activeCategorie" :key="index">
@@ -222,22 +222,14 @@ const goToProduct = async (index) => {
     width: 100%;
 
     @media (max-width: 768px) {
+        flex-direction: column;
         margin-left: 0px;
 
     }
 
 }
 
-.horizontal {
-    display: flex;
-    flex-direction: row;
-    margin: 10px;
-    box-sizing: border-box;
 
-    /* Richtet die Kinder horizontal aus */
-    gap: 10px;
-    /* Fügt einen kleinen Abstand zwischen den Elementen hinzu */
-}
 
 .shoppingCartBtn {
     @media (max-width: 768px) {
