@@ -10,7 +10,8 @@
             <div class="agb-section">
                 <h2>§ 1 Geltungsbereich</h2>
                 <p>(1) Diese Allgemeinen Verkaufsbedingungen (im Folgenden: AGB) gelten für alle über unseren
-                    Online-Shop geschlossenen Verträge zwischen uns, Les Freres, [Straße und Hausnummer], [PLZ], vertreten durch
+                    Online-Shop geschlossenen Verträge zwischen uns, Les Freres, [Straße und Hausnummer], [PLZ] [Ort],
+                    vertreten durch
                     Julius Großmann, und Ihnen als unseren Kunden. Die AGB gelten unabhängig davon,
                     ob Sie Verbraucher, Unternehmer oder Kaufmann sind. Die Lieferung erfolgt ausschließlich nach
                     Deutschland, Österreich und in die Schweiz.</p>
@@ -31,8 +32,8 @@
                 <h2>§ 2 Vertragsschluss</h2>
                 <p>(1) Die Präsentation und Bewerbung von Artikeln in unserem Online-Shop stellen kein bindendes Angebot
                     zum Abschluss eines Kaufvertrags dar.</p>
-                <p>(2) Mit dem Absenden einer Bestellung über den Online-Shop durch Anklicken des Buttons
-                    „zahlungspflichtig bestellen“ geben Sie eine rechtsverbindliche Bestellung ab. Sie sind an die
+                <p>(2) Mit dem Absenden einer Bestellung über den Online-Shop durch Anklicken des Paypal-Buttons
+                    geben Sie eine rechtsverbindliche Bestellung ab. Sie sind an die
                     Bestellung für die Dauer von zwei (2) Wochen nach Abgabe der Bestellung gebunden; Ihr gegebenenfalls
                     bestehendes Recht, Ihre Bestellung zu widerrufen, bleibt hiervon unberührt.</p>
                 <p>(3) Wir werden den Zugang Ihrer über unseren Online-Shop abgegebenen Bestellung unverzüglich per
@@ -42,9 +43,7 @@
                     die Lieferung der bestellten Artikel annehmen. Mit der Auftragsbestätigung oder in einer separaten
                     E-Mail, jedoch spätestens bei Lieferung der Ware, wird Ihnen der Vertragstext bestehend aus
                     Bestellung, AGB und Auftragsbestätigung von uns auf einem dauerhaften Datenträger zugesandt.</p>
-                <p>(5) Bestellungen von Lieferungen ins Ausland können wir nur ab einem Mindestbestellwert
-                    berücksichtigen. Den Mindestbestellwert können Sie den in unserem Online-Shop bereitgestellten
-                    Preisinformationen entnehmen.</p>
+                <p>(5) Bestellungen von Lieferungen ins Ausland sind nur innerhalb der DACH-Region möglich.</p>
                 <p>(6) Sollte die Lieferung der von Ihnen bestellten Ware nicht möglich sein, etwa weil die
                     entsprechende Ware nicht auf Lager ist, sehen wir von einer Annahmeerklärung ab. In diesem Fall
                     kommt ein Vertrag nicht zustande. Wir werden Sie darüber unverzüglich informieren und bereits
@@ -54,7 +53,7 @@
             <div class="agb-section">
                 <h2>§ 3 Lieferbedingungen und Vorbehalt der Vorkassezahlung</h2>
                 <p>(1) Wir sind zu Teillieferungen berechtigt, soweit dies für Sie zumutbar ist.</p>
-                <p>(2) Die Lieferfrist beträgt circa XX Werktage innerhalb Deutschlands, soweit nichts anderes
+                <p>(2) Die Lieferfrist beträgt circa 3-4 Werktage innerhalb Deutschlands, soweit nichts anderes
                     vereinbart wurde. Sie beginnt – vorbehaltlich der Regelung in Abs. 3 – mit Vertragsschluss.</p>
                 <p>(3) Bei Bestellungen von Kunden mit Wohn- oder Geschäftssitz im Ausland oder bei begründeten
                     Anhaltspunkten für ein Zahlungsausfallrisiko behalten wir uns vor, erst nach Erhalt des Kaufpreises

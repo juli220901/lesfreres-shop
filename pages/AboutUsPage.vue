@@ -15,10 +15,10 @@
             <h2>Unsere Vision</h2>
             <p class="background-color">In einer schnelllebigen Welt fällt es vielen immer schwieriger Individualität zu
                 zeigen und sich
-                visual auszudrücken. Dabei sollte jeder die Möglichkeit haben auch leicht von Zuhause aus kreativ zu
-                werden. Dies ist jedoch normalerweise mit allerlei Aufwand verbunden und nerviger Vorbereitung. Wir
-                wollen dies brechen und unseren Kunden möglichst viel Individuelle entscheidungsfreiheit bieten.
-                Somit soll kreativität und mode besser zum Ausdruck gebracht werden. Im Laufe der Zeit ist das Ziel ein
+                visuel auszudrücken. Dabei sollte Jeder die Möglichkeit haben, auch leicht von zuhause aus kreativ zu
+                werden. Dies ist jedoch normalerweise mit allerlei Aufwand und nerviger Vorbereitung verbunden. Wir
+                wollen dies brechen und unseren Kunden möglichst viel Individuelle Entscheidungsfreiheit bieten.
+                Somit soll Kreativität und Mode besser zum Ausdruck gebracht werden. Im Laufe der Zeit ist das Ziel ein
                 immer größeres Sortiment aufzubauen. Dabei soll auch das Feedback der Kunden berücksichtigt werden und
                 die Aufnahme neuer Perlen kann gerne über das Kontaktformular angeregt werden.</p>
 

@@ -22,10 +22,10 @@
         <p class="yeseva-one-regular center">
           <a href="/editor/10" style="font-size: 30px">Erstelle deine eigenen Ketten</a> und lasse deiner Fantasie
           freien Raum. Les
-          Freres steht für den drang nach
-          individualismus in einer schnelllebigen Zeit, welche meißt durch Fast Fashion dominiert wird. Wir bieten
+          Freres steht für den Drang nach
+          Individualismus in einer schnelllebigen Zeit, welche meist durch Fast Fashion dominiert wird. Wir bieten
           unseren Kunden eine einfache Art und Weiße um sich individuel auszudrücken. In einer gradlinigen Welt steht
-          Les Freres für Kreativität, künstlerisches Ausleben und Persönlichkeit.
+          Les Freres steht für den Drang nach einer einfachen Art und Weise um sich individuell auszudrücken.
         </p>
       </div>
     </div>
@@ -68,10 +68,10 @@
         <div style="display: flex; flex-direction: column; align-items: center;">
 
           <h1 class="yeseva-one-regular center">Kombiniere mehrer Ketten zur Halsketten!</h1>
-          <h2 class="yeseva-one-regular center">verbinde zwei Handketten mit einer Verbindung zu deiner individuelen
+          <h2 class="yeseva-one-regular center">Verbinde zwei Handketten, mit einer Verbindung, zu deiner individuelen
             Halskette</h2>
-          <h1 class="yeseva-one-regular center">wechsel Kreativ einzelne Stück aus</h1>
-          <h3 class="yeseva-one-regular center">für noch mehr Freiheit und neue Kombination</h3>
+          <h1 class="yeseva-one-regular center">Wechsel kreativ einzelne Stücke aus</h1>
+          <h3 class="yeseva-one-regular center">für noch mehr Freiheit und neue Kombinationen</h3>
 
         </div>
       </div>
@@ -94,10 +94,10 @@
               :placeholder="[600, 500]" width="500" height="600" alt="BeispielBild1"
               sizes="(max-width: 1000px) 100vw, 600px" />
           </div>
-          <h2 class="yeseva-one-regular center">verbinde zwei Handketten mit einer Verbindung zu deiner individuelen
+          <h2 class="yeseva-one-regular center">Verbinde zwei Handketten mit einer Verbindung zu deiner individuelen
             Halskette</h2>
-          <h1 class="yeseva-one-regular center">wechsel Kreativ einzelne Stück aus</h1>
-          <h3 class="yeseva-one-regular center">für noch mehr Freiheit und neue Kombination</h3>
+          <h1 class="yeseva-one-regular center">Wechsel kreativ einzelne Stücke aus</h1>
+          <h3 class="yeseva-one-regular center">für noch mehr Freiheit und neue Kombinationen</h3>
 
         </div>
       </div>
@@ -116,9 +116,9 @@
       </div>
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 432px">
         <p class="yeseva-one-regular center">
-          <a href="/editor/10" style="font-size: 30px">Sie Designen, Wir Spenden</a> für jede personalisierte Kette
+          <a href="/editor/10" style="font-size: 30px">Du designst, wir Spenden</a> für jede personalisierte Kette
           welche eine Blumenperle beinhaltet wird je 1€ an eine Naturschutz-Organisation gespendet. Genauere Infos und
-          Nachweise werden auf Instagram monatlich bekannt gegeben.
+          Nachweise werden auf Instagram bekannt gegeben.
         </p>
       </div>
     </div>
@@ -130,11 +130,11 @@
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
-          <h1 class="yeseva-one-regular center">Kreativität beginnt damit etwas zu machen</h1>
-          <h2 class="yeseva-one-regular center">wir nehmen dir die arbeit ab, sodass du dich ganz auf den Design-Prozess
-            konzentrieren kannst</h2>
-          <h1 class="yeseva-one-regular center">Erstelle jetzt deine eingene Schmuckvariation</h1>
-          <h3 class="yeseva-one-regular center">um deinem Style die passenden Akzente zu geben</h3>
+          <h1 class="yeseva-one-regular center">Kreativität beginnt damit etwas zu machen.</h1>
+          <h2 class="yeseva-one-regular center">wir nehmen dir die Arbeit ab, sodass du dich ganz auf den Design-Prozess
+            konzentrieren kannst!</h2>
+          <h1 class="yeseva-one-regular center">Erstelle jetzt deine eingene Schmuckvariationen</h1>
+          <h3 class="yeseva-one-regular center">um deinem Style die passenden Akzente zu verpassen.</h3>
 
         </div>
       </div>
