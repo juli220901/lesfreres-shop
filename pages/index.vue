@@ -139,7 +139,7 @@
         </div>
       </div>
       <div style="padding: 50px;">
-        <NuxtImg class="img border imgSmall" src="/images/startPage/ThunderTransparent.webp" :placeholder="[600, 900]"
+        <NuxtImg class="img border imgSmall" src="/images/startPage/FinalBlitz.webp" :placeholder="[600, 900]"
           width="600" max-height="900px" alt="Thunder" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
