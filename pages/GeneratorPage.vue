@@ -52,6 +52,9 @@
                     <div v-if="freeSpin">
                         <button @click="generateRandomNumbers()">Spin</button>
                     </div>
+                    <div v-if="!showGenerator">
+                        <button @click="generateRandomNumbers()">Test Spin</button>
+                    </div>
 
                     <div v-show="!showGenerator" style="margin-top: 50px;">
                         <h4 style="text-align: center;">Kosten: 5€</h4>
@@ -104,7 +107,9 @@ import { ref } from 'vue';
 import { collection, addDoc, updateDoc, query, where, getDocs } from 'firebase/firestore';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onAuthStateChanged } from 'firebase/auth';
+import { useRouter } from 'vue-router'; // Importiere useRouter
 
+const router = useRouter(); // Erhalte die router-Instanz
 
 const shoppingcartStore = useShoppingcartStore();
 const activeUser = ref(false);
@@ -183,6 +188,9 @@ onMounted(() => {
                 saveOrder(details);
                 showGenerator.value = true;
                 freeSpin.value = true;
+                randomNumber1.value = 0;
+                randomNumber2.value = 0;
+                randomNumber3.value = 0;
 
             },
             onError: (err) => {
@@ -245,6 +253,9 @@ const goToWarenkorb = () => {
         id: 9999998,
         image: ["customizedTee.jpg"],
     });
+
+    router.push({ path: `/ShoppingCartPage` });
+
 };
 </script>
 
