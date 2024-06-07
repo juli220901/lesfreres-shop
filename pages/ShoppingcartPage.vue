@@ -20,7 +20,17 @@
                         <div v-if="item.id != 9999999999" class="horizontal"
                             style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between;">
                             <p style="margin-left: 20px;">Preis: {{ item.costItem.toFixed(2) }}€</p>
-                            <p v-if="item.id != 9999999999" style="margin-right: 20px;"> Länge: {{ item.length }}</p>
+                            <p v-if="item.id != 9999998" style="margin-right: 20px;"> Länge: {{ item.length }}</p>
+                            <div v-if="item.id === 9999998" class="dropdown">
+                                <button class="dropdown-button" @click="toggleDropdown2(index)">
+                                    Größe: {{ item.length }} </button>
+                                <div class="dropdown-content" v-if="dropdownStates2[index]">
+                                    <p @click="updateSize('S', index)">S</p>
+                                    <p @click="updateSize('M', index)">M</p>
+                                    <p @click="updateSize('L', index)">L</p>
+                                </div>
+                            </div>
+
 
                         </div>
                         <div v-if="item.id === 9999999999" class="horizontal"
@@ -153,7 +163,11 @@ const activeUser = ref(false);
 const { $auth, $firebaseFirestore } = useNuxtApp();
 const selectedCount = ref(1)
 const dropdownOpen1 = ref(false);
+const dropdownOpen2 = ref(false);
+
 const dropdownStates = ref({});
+const dropdownStates2 = ref({});
+
 const selectedCounts = ref([])
 const voucherCode = ref('');
 
@@ -260,13 +274,15 @@ onAuthStateChanged($auth, (user) => {
     activeUser.value = user;
 });
 
-const toggleDropdown1 = async () => {
-    dropdownOpen1.value = !dropdownOpen1.value;
+
+const toggleDropdown2 = (index) => {
+    dropdownStates2.value[index] = !dropdownStates2.value[index];
 };
 
 const toggleDropdown = (index) => {
     // Umschalten zwischen true und false für das spezifische Dropdown
     dropdownStates.value[index] = !dropdownStates.value[index];
+
 };
 
 const updateCount = async (count, index) => {
@@ -277,6 +293,17 @@ const updateCount = async (count, index) => {
     shoppingcartStore.setItemCount(selectedCounts.value)
 
     shoppingcartStore.calculateTotalCost()
+
+};
+
+const updateSize = async (size, index) => {
+    console.log("test")
+    // Schließe das Dropdown für das spezifische Item
+    dropdownStates2.value[index] = false;
+
+    shoppingcartStore.changeSize(index, size)
+
+    console.log(shoppingcartStore.items[0])
 
 };
 
