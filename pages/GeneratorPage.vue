@@ -270,6 +270,7 @@ const goToWarenkorb = () => {
     display: flex;
     flex-direction: row;
 
+
     @media (max-width: 768px) {
         flex-direction: column;
     }
@@ -278,7 +279,7 @@ const goToWarenkorb = () => {
 .container {
     margin: auto;
     padding: 20px;
-    width: 80%;
+    width: 90%;
 
     @media (max-width: 768px) {
         padding: 0px;
@@ -347,7 +348,7 @@ button {
 .img {
 
 
-    width: 100%;
+    width: 90%;
 }
 
 .imageContainerTop {
