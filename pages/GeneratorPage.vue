@@ -27,7 +27,7 @@
             <div class="mainContainer">
                 <!-- Button zum Generieren der Zufallszahl -->
 
-                <div class="contentLeft">
+                <div class="contentLeft halfNotMobile">
 
 
 
@@ -70,7 +70,7 @@
                 </div>
 
 
-                <div v-if="showColorway">
+                <div class="halfNotMobile" v-if="showColorway">
                     <h3 style="text-align: center;">Dein Colorway:</h3>
                     <div class="image-stack">
                         <NuxtImg :src="`/images/Generator/${imageTop[randomNumber1]}`" :placeholder="[400, 575]"
@@ -265,11 +265,20 @@ const goToWarenkorb = () => {
 <style scoped lang="scss">
 @import '~/style.scss';
 
+.halfNotMobile {
+    width: 50%;
+
+    @media (max-width: 768px) {
+        width: 100%;
+    }
+}
+
 .mainContainer {
     align-items: center;
     display: flex;
     flex-direction: row;
 
+    width: 100%;
 
     @media (max-width: 768px) {
         flex-direction: column;
