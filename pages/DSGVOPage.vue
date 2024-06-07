@@ -1,6 +1,6 @@
 <template>
     <div>
-        <title>AGB</title>
+        <title>Datenschutzverordnung</title>
         <div style="height: 20px;"></div>
         <div class="container background-color">
             <h1>Datenschutz&shy;erkl&auml;rung</h1>
