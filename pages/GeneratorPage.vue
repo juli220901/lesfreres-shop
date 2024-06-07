@@ -118,7 +118,7 @@ const triggerWebhook = async (code, details) => {
 
     isLoading.value = true;
     try {
-        const response = await fetch('https://hooks.zapier.com/hooks/catch/19055268/2oy03m2/', {
+        const response = await fetch('https://hooks.zapier.com/hooks/catch/19055268/2oynfw4/', {
             method: 'POST',
             headers: {
             },
