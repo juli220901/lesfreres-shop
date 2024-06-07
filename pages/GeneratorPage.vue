@@ -312,6 +312,10 @@ p {
     width: 400px;
     height: 575px;
     margin: 20px auto;
+
+    @media (max-width: 768px) {
+        width: 350px;
+    }
 }
 
 .image-stack .img {
@@ -347,8 +351,10 @@ button {
 
 .img {
 
+    @media (max-width: 768px) {
+        width: 90%;
+    }
 
-    width: 100%;
 }
 
 .imageContainerTop {
