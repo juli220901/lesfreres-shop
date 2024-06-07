@@ -97,8 +97,8 @@
                 </div>
 
             </div>
-        </div>
 
+        </div>
     </div>
 </template>
 
@@ -108,6 +108,41 @@ import { collection, addDoc, updateDoc, query, where, getDocs } from 'firebase/f
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useRouter } from 'vue-router'; // Importiere useRouter
+
+const isLoading = ref(false);
+
+const triggerWebhook = async (code, details) => {
+
+    let email = details.payer.email_address
+
+
+    isLoading.value = true;
+    try {
+        const response = await fetch('https://hooks.zapier.com/hooks/catch/19055268/2oy03m2/', {
+            method: 'POST',
+            headers: {
+            },
+            body: JSON.stringify({
+                // Hier kannst du die Daten angeben, die du an den Webhook senden möchtest
+                message: code,
+                mail: email,
+                timestamp: new Date().toISOString()
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(`Fehler beim Auslösen des Webhooks: ${response.statusText}`);
+        }
+
+        const responseData = await response.json();
+        console.log('Webhook erfolgreich ausgelöst:', responseData);
+    } catch (error) {
+        console.error('Fehler beim Auslösen des Webhooks:', error);
+    } finally {
+        isLoading.value = false;
+    }
+};
+
 
 const router = useRouter(); // Erhalte die router-Instanz
 
@@ -194,6 +229,7 @@ onMounted(() => {
                 randomNumber1.value = 0;
                 randomNumber2.value = 0;
                 randomNumber3.value = 0;
+                addVoucher(details)
 
             },
             onError: (err) => {
@@ -223,6 +259,28 @@ const saveOrder = async (paypalDetails) => {
         console.error('Fehler beim Hinzufügen des Dokuments:', error);
     }
 };
+
+const addVoucher = async (details) => {
+    let code = "";
+    const myObject = {
+        active: true,
+        reuse: false,
+        sale: 5,
+    };
+
+    const collectionRef = collection($firebaseFirestore, 'vouchers');
+
+    try {
+        const docRef = await addDoc(collectionRef, myObject);
+        code = docRef.id;
+        await updateDoc(docRef, { code: docRef.id });
+    } catch (error) {
+        console.error('Fehler beim Hinzufügen des Dokuments:', error);
+    }
+
+    triggerWebhook(code, details);
+
+}
 
 const getColor = (string) => {
     if (string.includes("Black")) {

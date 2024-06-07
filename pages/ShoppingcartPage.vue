@@ -173,6 +173,7 @@ const voucherCode = ref('');
 
 
 const addVoucherAmount = async (amount, id) => {
+    console.log("hier bin ich")
     // Stellen Sie sicher, dass die Menge für Gutscheine immer auf 1 gesetzt wird
     const newItem = {
         costItem: amount,
@@ -213,12 +214,15 @@ const checkVoucherCode = async (code) => {
                 const doc = querySnapshot.docs[0]; // Nehme das erste Dokument aus der Abfrage
 
 
+                console.log(shoppingcartStore.voucher.salePercent)
 
 
                 if (doc.data().value === 'percent') {
                     shoppingcartStore.setVoucher(doc.data())
+                    console.log("test2")
 
                 } else if (shoppingcartStore.voucher.salePercent === 0) {
+                    console.log("test3")
 
                     // Angenommen, doc.data() gibt ein Objekt zurück mit den Eigenschaften sale und code
                     const codeFromDoc = doc.data().code;
