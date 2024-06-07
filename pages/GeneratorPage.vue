@@ -315,6 +315,8 @@ p {
 
     @media (max-width: 768px) {
         width: 350px;
+        height: 505px;
+
     }
 }
 
@@ -352,7 +354,7 @@ button {
 .img {
 
     @media (max-width: 768px) {
-        width: 90%;
+        width: 100%;
     }
 
 }
