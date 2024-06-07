@@ -250,7 +250,7 @@ const saveOrder = async (paypalDetails) => {
     };
 
 
-    const collectionRef = collection($firebaseFirestore, 'orders');
+    const collectionRef = collection($firebaseFirestore, 'ordersSpin');
 
     try {
         const docRef = await addDoc(collectionRef, myObject);
