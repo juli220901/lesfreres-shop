@@ -46,8 +46,14 @@
 
                     </ul>
 
+                    <div v-if="showGenerator">
+                        <button @click="goToWarenkorb()">In den Warenkorb</button>
+                    </div>
+                    <div v-if="freeSpin">
+                        <button @click="generateRandomNumbers()">Spin</button>
+                    </div>
 
-                    <div style="margin-top: 50px;">
+                    <div v-show="!showGenerator" style="margin-top: 50px;">
                         <h4 style="text-align: center;">Kosten: 5€</h4>
                         <div class="paymantBoxData">
 
@@ -55,15 +61,13 @@
                         </div>
                     </div>
 
-                    <div v-if="true">
-                        <button @click="goToWarenkorb()">In den Warenkorb</button>
-                    </div>
+
 
 
                 </div>
 
 
-                <div v-if="showGenerator">
+                <div v-if="true">
                     <h3 style="text-align: center;">Dein Colorway:</h3>
                     <div class="image-stack">
                         <NuxtImg :src="`/images/Generator/${imageTop[randomNumber1]}`" :placeholder="[400, 575]"
@@ -99,34 +103,40 @@
 import { ref } from 'vue';
 import { collection, addDoc, updateDoc, query, where, getDocs } from 'firebase/firestore';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
+import { onAuthStateChanged } from 'firebase/auth';
 
 
 const shoppingcartStore = useShoppingcartStore();
+const activeUser = ref(false);
 
 const { $auth, $firebaseFirestore } = useNuxtApp();
 
 
-
 const showGenerator = ref(false)
+const freeSpin = ref(false)
 
 // Definieren der Datenvariablen
-const randomNumber1 = ref(3);
-const randomNumber2 = ref(2);
-const randomNumber3 = ref(1);
+const randomNumber1 = ref(0);
+const randomNumber2 = ref(0);
+const randomNumber3 = ref(0);
 
 const imageTop = ref(["cloudBlack.png", "cloudGreen.png", "cloudYellow.png", "cloudBlue.png"]);
 const imageMid = ref(["thunderBlack.png", "thunderGreen.png", "thunderYellow.png", "thunderBlue.png"]);
 const imageBotton = ref(["treeBlack.png", "treeGreen.png", "treeYellow.png", "treeBlue.png"]);
 
 
+onAuthStateChanged($auth, (user) => {
+    activeUser.value = user;
+});
+
 // Methode zum Generieren der Zufallszahlen
 const generateRandomNumbers = () => {
-
-    showGenerator.value = true;
 
     randomNumber1.value = Math.floor(Math.random() * imageTop.value.length); // Generiert eine Zahl zwischen 0 und 7
     randomNumber2.value = Math.floor(Math.random() * imageMid.value.length);
     randomNumber3.value = Math.floor(Math.random() * imageBotton.value.length);
+
+    freeSpin.value = false;
 };
 
 
@@ -171,7 +181,9 @@ onMounted(() => {
             onApprove: async (data, actions) => {
                 const details = await actions.order.capture();
                 saveOrder(details);
-                generateRandomNumbers()
+                showGenerator.value = true;
+                freeSpin.value = true;
+
             },
             onError: (err) => {
                 console.error("PayPal-Zahlungsfehler", err);
@@ -312,6 +324,16 @@ button {
     padding: 5px;
     border: 2px solid black;
     border-radius: 5px;
+
+    @media (max-width: 768px) {
+        width: 200px;
+    }
+}
+
+.img {
+
+
+    width: 100%;
 }
 
 .imageContainerTop {
