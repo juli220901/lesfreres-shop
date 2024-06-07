@@ -4,7 +4,7 @@ type Item = {
   costItem: number;
   allDots: string[][];
   description: string;
-  length: number;
+  length: number | string;
   closureType: string;
   customized: boolean;
   id: number;
@@ -88,6 +88,16 @@ export const useShoppingcartStore = defineStore({
       }
       this.calculateTotalCost(); // Berechne die Gesamtkosten nach dem Entfernen eines Elements
     },
+
+    changeSize(index: number, newSize: string) {
+      if (index >= 0 && index < this.items.length) { // Überprüfen, ob der Index gültig ist
+        this.items[index].length = newSize; // Ändere den Wert von length am Index auf den neuen String
+        this.calculateTotalCost(); // Berechne die Gesamtkosten nach der Größenänderung
+      } else {
+        console.error('Ungültiger Index'); // Gib eine Fehlermeldung aus, wenn der Index ungültig ist
+      }
+    },
+
 
     removeAllItems() {
       this.items = [];
