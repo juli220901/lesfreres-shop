@@ -4,6 +4,10 @@
         <div class="container">
             <h1>Maße</h1>
 
+            <p style="text-align: center;">Die Maßangaben der Ketten beinhalten nur die länger der Perlen zwischen dem
+                Verschluss (dieser hat eine
+                länge von ca. 2,5cm)</p>
+            <h2 style="text-align: center;">MORE Information COMING SOON</h2>
 
         </div>
     </div>
