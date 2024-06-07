@@ -46,17 +46,17 @@
 
                     </ul>
 
-                    <div v-if="showGenerator">
+                    <div v-if="showShoppingCart">
                         <button @click="goToWarenkorb()">In den Warenkorb</button>
                     </div>
                     <div v-if="freeSpin">
                         <button @click="generateRandomNumbers()">Spin</button>
                     </div>
-                    <div v-if="!showGenerator">
+                    <div v-if="!showShoppingCart">
                         <button @click="generateRandomNumbers()">Test Spin</button>
                     </div>
 
-                    <div v-show="!showGenerator" style="margin-top: 50px;">
+                    <div v-show="!showShoppingCart" style="margin-top: 50px;">
                         <h4 style="text-align: center;">Kosten: 5€</h4>
                         <div class="paymantBoxData">
 
@@ -70,7 +70,7 @@
                 </div>
 
 
-                <div v-if="true">
+                <div v-if="showColorway">
                     <h3 style="text-align: center;">Dein Colorway:</h3>
                     <div class="image-stack">
                         <NuxtImg :src="`/images/Generator/${imageTop[randomNumber1]}`" :placeholder="[400, 575]"
@@ -117,7 +117,9 @@ const activeUser = ref(false);
 const { $auth, $firebaseFirestore } = useNuxtApp();
 
 
-const showGenerator = ref(false)
+const showShoppingCart = ref(false)
+const showColorway = ref(false)
+
 const freeSpin = ref(false)
 
 // Definieren der Datenvariablen
@@ -137,6 +139,7 @@ onAuthStateChanged($auth, (user) => {
 // Methode zum Generieren der Zufallszahlen
 const generateRandomNumbers = () => {
 
+    showColorway.value = true;
     randomNumber1.value = Math.floor(Math.random() * imageTop.value.length); // Generiert eine Zahl zwischen 0 und 7
     randomNumber2.value = Math.floor(Math.random() * imageMid.value.length);
     randomNumber3.value = Math.floor(Math.random() * imageBotton.value.length);
@@ -186,7 +189,7 @@ onMounted(() => {
             onApprove: async (data, actions) => {
                 const details = await actions.order.capture();
                 saveOrder(details);
-                showGenerator.value = true;
+                showShoppingCart.value = true;
                 freeSpin.value = true;
                 randomNumber1.value = 0;
                 randomNumber2.value = 0;
