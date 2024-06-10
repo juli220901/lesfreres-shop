@@ -9,6 +9,7 @@ type Item = {
   customized: boolean;
   id: number;
   image: string;
+  generatorImages?: any[]; // Neuer optionaler Wert
 };
 
 type Voucher = {

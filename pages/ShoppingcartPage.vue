@@ -70,9 +70,17 @@
                             :style="{ width: `${(dot.sizeX * 40)}px`, height: `${(dot.sizeY * 40)}px` }" />
                     </div>
                     <div v-if="item.id === 9999998" class="imageContainer" style="padding: 5px;">
-                        <NuxtImg @click="goToProduct(item.id)" class="borderBlack"
-                            :src="`/images/produkte/${item.image[0]}`" :alt="produkt" :placeholder="[100, 140]"
-                            width="100" height="140" />
+
+                        <div class="image-stack">
+                            <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[0]}`"
+                                :alt="produkt" class="img" />
+                            <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[1]}`"
+                                :alt="produkt" class="img" />
+                            <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[2]}`"
+                                :alt="produkt" class="img" />
+                        </div>
+
+
                     </div>
                     <div v-else class="imageContainer" style="padding: 5px;">
                         <NuxtImg @click="goToProduct(item.id)" class="borderBlack"
@@ -468,20 +476,29 @@ onMounted(() => {
 <style scoped lang="scss">
 @import '~/style.scss';
 
+.image-stack {
+    position: relative;
+    width: 100px;
+    height: 140px;
+}
+
+.img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100px;
+    height: 140px;
+    border: 2px solid black;
+    border-radius: 5px;
+}
 
 .imageContainer {
     width: 100%;
     display: flex;
-    /* Aktiviert Flexbox */
     justify-content: center;
-    /* Zentriert Inhalte horizontal */
     align-items: center;
-
-    .borderBlack {
-        border: 2px solid black;
-        border-radius: 5px;
-    }
 }
+
 
 .cartItem {
     min-width: 250px;
