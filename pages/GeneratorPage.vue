@@ -5,7 +5,7 @@
             <h1>Generator</h1>
             <div class="imageContainerTop" v-if="true">
                 <div class="img3Container">
-                    <NuxtImg src="/images/Generator/ganz/black.jpg" width="200" max-height="900px" alt="Thunder"
+                    <NuxtImg src="/images/Generator/ganz/match.jpg" width="200" max-height="900px" alt="Thunder"
                         sizes="(max-width: 1000px) 100vw, 600px" class="imgSmall" />
                 </div>
                 <div class="img3Container">
@@ -37,7 +37,7 @@
                         </li>
                         <li>es wird zufällig eine Farbkombination erstellt (siehe verschiedene Colorways)
                         </li>
-                        <li>nach kauf kann man seine genreierte Kombination kaufen
+                        <li>nach kauf kann man seine generierte Kombination kaufen
                         </li>
                         <li>erwirbt man eine der besonderen Kombinationen (siehe oben) erhält man eine speziel Kette
                             dazu...
@@ -312,6 +312,7 @@ const goToWarenkorb = () => {
         description: desc,
         customized: false,
         id: 9999998,
+        generatorImages: [imageTop.value[randomNumber1.value], imageMid.value[randomNumber2.value], imageBotton.value[randomNumber3.value]],
         image: ["customizedTee.jpg"],
     });
 

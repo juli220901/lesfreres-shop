@@ -69,6 +69,19 @@
                             :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                             :style="{ width: `${(dot.sizeX * 40)}px`, height: `${(dot.sizeY * 40)}px` }" />
                     </div>
+                    <div v-if="item.id === 9999998" class="imageContainer" style="padding: 5px;">
+
+                        <div class="image-stack">
+                            <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[0]}`"
+                                :alt="produkt" class="img" />
+                            <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[1]}`"
+                                :alt="produkt" class="img" />
+                            <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[2]}`"
+                                :alt="produkt" class="img" />
+                        </div>
+
+
+                    </div>
                     <div v-else class="imageContainer" style="padding: 5px;">
                         <NuxtImg @click="goToProduct(item.id)" class="borderBlack"
                             :src="`/images/produkte/${item.image[0]}`" :alt="produkt" :placeholder="[140, 140]"
@@ -173,7 +186,6 @@ const voucherCode = ref('');
 
 
 const addVoucherAmount = async (amount, id) => {
-    console.log("hier bin ich")
     // Stellen Sie sicher, dass die Menge für Gutscheine immer auf 1 gesetzt wird
     const newItem = {
         costItem: amount,
@@ -317,6 +329,7 @@ const saveOrder = async (paypalDetails, items, sale) => {
         processed: "no",
         userId: user,
         item: items,
+        amount: shoppingcartStore.itemCount,
         paypalDetails: paypalDetails,
     };
 
@@ -396,7 +409,8 @@ onMounted(() => {
                                 currency_code: "EUR",
                                 value: discountedPrice.toFixed(2)
                             },
-                            quantity: shoppingcartStore.itemCount[index]
+                            quantity: shoppingcartStore.itemCount[index],
+                            description: item.length
                         };
                     });
 
@@ -463,23 +477,32 @@ onMounted(() => {
 <style scoped lang="scss">
 @import '~/style.scss';
 
+.image-stack {
+    position: relative;
+    width: 100px;
+    height: 140px;
+}
+
+.img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100px;
+    height: 140px;
+    border: 2px solid black;
+    border-radius: 5px;
+}
 
 .imageContainer {
     width: 100%;
     display: flex;
-    /* Aktiviert Flexbox */
     justify-content: center;
-    /* Zentriert Inhalte horizontal */
     align-items: center;
-
-    .borderBlack {
-        border: 2px solid black;
-        border-radius: 5px;
-    }
 }
 
+
 .cartItem {
-    min-width: 250px;
+    min-width: 300px;
 }
 
 .cartItemContent {
