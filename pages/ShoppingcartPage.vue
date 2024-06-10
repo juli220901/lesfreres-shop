@@ -502,7 +502,7 @@ onMounted(() => {
 
 
 .cartItem {
-    min-width: 250px;
+    min-width: 300px;
 }
 
 .cartItemContent {
