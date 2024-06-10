@@ -5,7 +5,7 @@
             <h1>Generator</h1>
             <div class="imageContainerTop" v-if="true">
                 <div class="img3Container">
-                    <NuxtImg src="/images/Generator/ganz/black.jpg" width="200" max-height="900px" alt="Thunder"
+                    <NuxtImg src="/images/Generator/ganz/match.jpg" width="200" max-height="900px" alt="Thunder"
                         sizes="(max-width: 1000px) 100vw, 600px" class="imgSmall" />
                 </div>
                 <div class="img3Container">

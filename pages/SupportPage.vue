@@ -33,19 +33,32 @@ import { collection, addDoc, updateDoc } from 'firebase/firestore';
 import { useNuxtApp } from '#imports';
 
 // Firebase Firestore injizieren
-const { $firebaseFirestore } = useNuxtApp();
 
 // Refs für Formulardaten und Banner-Anzeigestatus
 const email = ref('');
 const message = ref('');
 const showBanner = ref(false); // Steuert die Anzeige des Banners
+const activeUser = ref(false);
+const { $auth, $firebaseFirestore } = useNuxtApp();
+import { onAuthStateChanged } from 'firebase/auth';
+
+
+onAuthStateChanged($auth, (user) => {
+    activeUser.value = user;
+});
+
 
 // Funktion zum Absenden des Formulars
 const submitForm = async () => {
+
+    let user = activeUser.value ? activeUser.value.uid : "noUser";
+
+
     const msg = {
         email: email.value,
         message: message.value,
         timestamp: new Date().toISOString(),
+        userId: user,
     };
 
     const collectionRef = collection($firebaseFirestore, 'messages');

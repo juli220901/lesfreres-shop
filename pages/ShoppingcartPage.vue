@@ -69,6 +69,11 @@
                             :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                             :style="{ width: `${(dot.sizeX * 40)}px`, height: `${(dot.sizeY * 40)}px` }" />
                     </div>
+                    <div v-if="item.id === 9999998" class="imageContainer" style="padding: 5px;">
+                        <NuxtImg @click="goToProduct(item.id)" class="borderBlack"
+                            :src="`/images/produkte/${item.image[0]}`" :alt="produkt" :placeholder="[100, 140]"
+                            width="100" height="140" />
+                    </div>
                     <div v-else class="imageContainer" style="padding: 5px;">
                         <NuxtImg @click="goToProduct(item.id)" class="borderBlack"
                             :src="`/images/produkte/${item.image[0]}`" :alt="produkt" :placeholder="[140, 140]"
@@ -173,7 +178,6 @@ const voucherCode = ref('');
 
 
 const addVoucherAmount = async (amount, id) => {
-    console.log("hier bin ich")
     // Stellen Sie sicher, dass die Menge für Gutscheine immer auf 1 gesetzt wird
     const newItem = {
         costItem: amount,
@@ -317,6 +321,7 @@ const saveOrder = async (paypalDetails, items, sale) => {
         processed: "no",
         userId: user,
         item: items,
+        amount: shoppingcartStore.itemCount,
         paypalDetails: paypalDetails,
     };
 

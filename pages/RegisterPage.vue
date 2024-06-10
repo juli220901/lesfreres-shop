@@ -4,25 +4,33 @@
       <h1>Account erstellen</h1>
       <p><input class="inputOnly" type="text" placeholder="Email" v-model="email" /></p>
       <p><input class="inputOnly" type="password" placeholder="Passwort" v-model="password" /></p>
+      <p><input class="inputOnly" type="password" placeholder="Passwort bestätigen" v-model="confirmPassword" /></p>
       <p><button @click="register">Registrieren via Email</button></p>
       <p><button @click="signInWithGoogle">Registrieren mit Google</button></p>
+      <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
     </div>
   </div>
 </template>
+
 
 <script setup>
 import { ref } from 'vue';
 import { getAuth, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { useRouter } from 'vue-router'; // Importiere useRouter
 
-
 const router = useRouter(); // Erhalte die router-Instanz
-
 
 const email = ref('');
 const password = ref('');
+const confirmPassword = ref('');
+const errorMessage = ref('');
 
 const register = () => {
+  if (password.value !== confirmPassword.value) {
+    errorMessage.value = 'Die Passwörter stimmen nicht überein.';
+    return;
+  }
+
   createUserWithEmailAndPassword(getAuth(), email.value, password.value)
     .then(() => {
       console.log('Erfolgreich registriert');
@@ -30,7 +38,7 @@ const register = () => {
     })
     .catch((error) => {
       console.error('Fehler bei der Registrierung:', error.code);
-      alert(error.message);
+      errorMessage.value = error.message;
     });
 };
 
@@ -43,12 +51,17 @@ const signInWithGoogle = () => {
     })
     .catch((error) => {
       console.error('Fehler bei der Google-Anmeldung:', error.code);
-      alert(error.message);
+      errorMessage.value = error.message;
     });
 };
 </script>
 
+
 <style scoped lang="scss">
+.inputOnly {
+  width: 250px;
+}
+
 .button {
   font-size: medium;
   border: 2px solid black;
@@ -56,8 +69,6 @@ const signInWithGoogle = () => {
   border-radius: 5px;
   font-family: Times New Roman, serif;
   color: black;
-
-  /* Abgerundete Ecken */
 }
 
 .containerReg {
@@ -67,5 +78,11 @@ const signInWithGoogle = () => {
 
 .content {
   text-align: center;
+}
+
+.error {
+  color: red;
+  font-size: medium;
+  margin-top: 10px;
 }
 </style>
