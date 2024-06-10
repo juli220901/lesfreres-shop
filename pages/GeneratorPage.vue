@@ -5,19 +5,19 @@
             <h1>Generator</h1>
             <div class="imageContainerTop" v-if="true">
                 <div class="img3Container">
-                    <NuxtImg src="/images/Generator/ganz/match.jpg" width="200" max-height="900px" alt="Thunder"
+                    <NuxtImg src="/images/Generator/ganz/match.webp" width="200" max-height="900px" alt="Thunder"
                         sizes="(max-width: 1000px) 100vw, 600px" class="imgSmall" />
                 </div>
                 <div class="img3Container">
-                    <NuxtImg src="/images/Generator/ganz/blue.jpg" width="200" max-height="900px" alt="Thunder"
+                    <NuxtImg src="/images/Generator/ganz/blue.webp" width="200" max-height="900px" alt="Thunder"
                         sizes="(max-width: 1000px) 100vw, 600px" class="imgSmall" />
                 </div>
                 <div class="img3Container">
-                    <NuxtImg src="/images/Generator/ganz/green.jpg" width="400200" max-height="900px" alt="Thunder"
+                    <NuxtImg src="/images/Generator/ganz/green.webp" width="400200" max-height="900px" alt="Thunder"
                         sizes="(max-width: 1000px) 100vw, 600px" class="imgSmall" />
                 </div>
                 <div class="img3Container">
-                    <NuxtImg src="/images/Generator/ganz/yellow.jpg" width="200" max-height="900px" alt="Thunder"
+                    <NuxtImg src="/images/Generator/ganz/yellow.webp" width="200" max-height="900px" alt="Thunder"
                         sizes="(max-width: 1000px) 100vw, 600px" class="imgSmall" />
                 </div>
 
@@ -91,7 +91,7 @@
                         erhalte eine extra
                         Überraschung</h4>
                     <div class="imgSingle">
-                        <NuxtImg src="/images/Generator/ganz/match.jpg" :placeholder="[400, 575]" width="250"
+                        <NuxtImg src="/images/Generator/ganz/match.webp" :placeholder="[400, 575]" width="250"
                             alt="Thunder" class="img2" />
                     </div>
                 </div>
@@ -162,9 +162,9 @@ const randomNumber1 = ref(0);
 const randomNumber2 = ref(0);
 const randomNumber3 = ref(0);
 
-const imageTop = ref(["cloudBlack.png", "cloudGreen.png", "cloudYellow.png", "cloudBlue.png"]);
-const imageMid = ref(["thunderBlack.png", "thunderGreen.png", "thunderYellow.png", "thunderBlue.png"]);
-const imageBotton = ref(["treeBlack.png", "treeGreen.png", "treeYellow.png", "treeBlue.png"]);
+const imageTop = ref(["cloudBlack.webp", "cloudGreen.webp", "cloudYellow.webp", "cloudBlue.webp"]);
+const imageMid = ref(["thunderBlack.webp", "thunderGreen.webp", "thunderYellow.webp", "thunderBlue.webp"]);
+const imageBotton = ref(["treeBlack.webp", "treeGreen.webp", "treeYellow.webp", "treeBlue.webp"]);
 
 
 onAuthStateChanged($auth, (user) => {
