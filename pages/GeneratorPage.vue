@@ -37,7 +37,7 @@
                         </li>
                         <li>es wird zufällig eine Farbkombination erstellt (siehe verschiedene Colorways)
                         </li>
-                        <li>nach kauf kann man seine genreierte Kombination kaufen
+                        <li>nach kauf kann man seine generierte Kombination kaufen
                         </li>
                         <li>erwirbt man eine der besonderen Kombinationen (siehe oben) erhält man eine speziel Kette
                             dazu...

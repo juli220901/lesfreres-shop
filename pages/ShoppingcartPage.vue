@@ -409,7 +409,8 @@ onMounted(() => {
                                 currency_code: "EUR",
                                 value: discountedPrice.toFixed(2)
                             },
-                            quantity: shoppingcartStore.itemCount[index]
+                            quantity: shoppingcartStore.itemCount[index],
+                            description: item.length
                         };
                     });
 
