@@ -312,7 +312,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -358,7 +358,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
 
                                 </div>
                             </div>
@@ -524,11 +524,11 @@ const deletePressed = ref(false);
 const zoom = ref(0.4);
 
 const zoomIn = () => {
-    zoom.value += 0.05;
+    zoom.value += 0.04;
 };
 
 const zoomOut = () => {
-    zoom.value -= 0.05;
+    zoom.value -= 0.04;
 };
 
 const zoomBack = () => {
