@@ -225,7 +225,7 @@
         <div class="showSmall">
             <div class="horizontal" style="width: 100%">
                 <div class="dropdown horizontal" style="margin-right: 10px;">
-                    <button class="dropdown-button" @click="toggleDropdown3"
+                    <button class="dropdown-button" @click.stop="toggleDropdown3"
                         style="white-space: nowrap; font-size: 26px; box-sizing: border-box;overflow: hidden;height: 100%;">
                         Kategorie
                     </button>
