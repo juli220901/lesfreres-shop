@@ -110,7 +110,7 @@
 
 
         <div class="footerContent footerContentMobile2">
-          <a href="https://www.instagram.com/naturbilder079/" target="_blank" class="contentImage">
+          <a href="https://www.instagram.com/lesfreres_official/" target="_blank" class="contentImage">
             <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
               src="/images/icons/instaLogo.png" />
           </a>
@@ -322,10 +322,16 @@ import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { collection, query, where, getDocs, addDoc, updateDoc } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
 
+import { onBeforeMount } from 'vue';
+
+const shoppingcartStore = useShoppingcartStore();
+
+onBeforeMount(() => {
+  shoppingcartStore.initializeCart();
+});
 
 const email = ref('');
 const activeUser = ref(false);
-const shoppingcartStore = useShoppingcartStore();
 const { $auth, $firebaseFirestore } = useNuxtApp();
 const router = useRouter();
 const { isMobile } = useDevice();
