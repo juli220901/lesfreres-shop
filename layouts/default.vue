@@ -10,40 +10,46 @@
         </svg>
       </div>
 
-
-
-      <div class="headerItem2">
-        <p>
-          {{
-            shoppingcartStore.allCostWithoutShipping.toFixed(2)
-          }}€
-        </p>
+      <div style="align-items: center;width: 100%;">
+        <router-link :to="{ path: '/ShoppingcartPage' }" :class="{ 'active-direction': isActive('/ShoppingcartPage') }"
+          style="display: flex; width: 100%;">
+          <div class="headerItem2">
+            <p>
+              {{
+                shoppingcartStore.allCostWithoutShipping.toFixed(2)
+              }}€
+            </p>
+          </div>
+          <div class="headerItem3">
+            <p style="margin-right: 15px;">Warenkorb</p>
+          </div>
+        </router-link>
       </div>
-      <div class="headerItem3"><router-link :to="{ path: '/ShoppingcartPage' }"
-          :class="{ 'active-direction': isActive('/ShoppingcartPage') }" style="display: flex;">
-          <p style="margin-right: 15px;">Warenkorb</p>
-        </router-link></div>
-
     </div>
 
 
     <div v-show="showMobileMenu" class="mobileMenu showMenu">
-      <router-link :to="{ path: '/' }" :class="{ 'active-direction': isActive('/') }">
+      <router-link :to="{ path: '/' }" :class="{ 'active-direction': isActive('/') }"
+        style="width: 100%; text-align: center;">
         <p>Startseite</p>
-      </router-link> <router-link :to="{ path: '/product' }" :class="{ 'active-direction': isActive('/product') }">
+      </router-link> <router-link :to="{ path: '/product' }" :class="{ 'active-direction': isActive('/product') }"
+        style="width: 100%; text-align: center;">
         <p>Produkte</p>
       </router-link>
       <span v-if="dotsStore.dots.length > 0" class="directionContainer">
-        <router-link :to="`/editor/${dotsStore.length}`" :class="{ 'active-direction': isActive('/editor') }">
+        <router-link :to="`/editor/${dotsStore.length}`" :class="{ 'active-direction': isActive('/editor') }"
+          style="width: 100%; text-align: center;">
           <p>Kette gestalten</p>
         </router-link>
       </span>
       <span v-else class="directionContainer">
-        <router-link :to="{ path: '/editor' }" :class="{ 'active-direction': isActive('/editor') }">
+        <router-link :to="{ path: '/editor' }" :class="{ 'active-direction': isActive('/editor') }"
+          style="width: 100%; text-align: center;">
           <p>Kette gestalten</p>
         </router-link>
       </span>
-      <router-link :to="{ path: '/SavedPage' }" :class="{ 'active-direction': isActive('/SavedPage') }">
+      <router-link :to="{ path: '/SavedPage' }" :class="{ 'active-direction': isActive('/SavedPage') }"
+        style="width: 100%; text-align: center;">
         <p>Gespeicherte Ketten</p>
       </router-link>
       <span v-if="!!activeUser" class="breadcrumb-item" @click="handleSignOut">
@@ -52,7 +58,8 @@
         </p>
       </span>
       <span v-else>
-        <router-link :to="{ path: '/LogInPage' }" :class="{ 'active-direction': isActive('/LogInPage') }">
+        <router-link :to="{ path: '/LogInPage' }" :class="{ 'active-direction': isActive('/LogInPage') }"
+          style="width: 100%; text-align: center;">
           <p>Log in</p>
         </router-link>
       </span>
@@ -209,14 +216,15 @@
             <router-link :to="{ path: '/ShoppingcartPage' }"
               :class="{ 'active-direction': isActive('/ShoppingcartPage') }" style="display: flex;">
               <p>Warenkorb</p>
+
+              <span style="margin-left: 10px; text-decoration: none;">
+                <p>
+                  {{
+                    shoppingcartStore.allCostWithoutShipping.toFixed(2)
+                  }}€
+                </p>
+              </span>
             </router-link>
-            <span style="margin-left: 10px; text-decoration: none;">
-              <p>
-                {{
-                  shoppingcartStore.allCostWithoutShipping.toFixed(2)
-                }}€
-              </p>
-            </span>
           </div>
         </div>
       </div>
