@@ -138,10 +138,14 @@
             </div>
         </div>
 
-        <div style="text-align: center; margin-top: 20px; margin-bottom: 20px;">
-            <input style="text-align: center;" class="inputVoucher" v-model="voucherCode" :maxlength="20"
-                placeholder="Gutschein-Code eingeben" type="text" @keyup.space.prevent @keyup.enter="applyVoucher" />
+
+        <div style="margin-top: 10px;display: flex; justify-content: center; align-items: center;">
+            <form @submit.prevent="applyVoucher()" class="horizontal">
+                <input :maxlength="15" class="inputBtn" placeholder="Gutschein-Code eingeben" v-model="voucherCode" />
+                <button class="buttonInput" type="submit">speichern</button>
+            </form>
         </div>
+
     </div>
 </template>
 
@@ -409,6 +413,30 @@ watch(
 <style scoped lang="scss">
 @import '~/style.scss';
 
+.buttonInput {
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    text-align: center;
+    border-top: 2px solid #000;
+    border-right: 2px solid #000;
+    border-left: 2px solid #000;
+    border-bottom: 2px solid #000;
+}
+
+.inputBtn {
+    text-align: center;
+    border-top: 2px solid #000;
+    border-left: 2px solid #000;
+    border-bottom: 2px solid #000;
+    border-right: none;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
 .image-stack {
     position: relative;
     width: 100px;
@@ -490,20 +518,7 @@ watch(
 }
 
 
-.inputVoucher {
-    font-family: inherit;
-    /* Erbt die Schriftart des Elternelements */
-    /* Erbt die Schriftgröße des Elternelements */
-    background-color: $button-select-input-color;
-    border: 2px solid black;
-    border-radius: 5px;
-    font-size: 18px;
-    margin-left: 10px;
-    margin-right: 10px;
-    height: 25px;
-    width: 300px;
-    color: black;
-}
+
 
 .inputVoucher::placeholder {
     /* Beispiel-Stile für den Placeholder */

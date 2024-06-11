@@ -110,7 +110,7 @@
 
 
         <div class="footerContent footerContentMobile2">
-          <a href="https://www.instagram.com/naturbilder079/" target="_blank" class="contentImage">
+          <a href="https://www.instagram.com/lesfreres_official/" target="_blank" class="contentImage">
             <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
               src="/images/icons/instaLogo.png" />
           </a>
