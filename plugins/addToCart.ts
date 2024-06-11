@@ -23,7 +23,7 @@ export default defineNuxtPlugin(nuxtApp => {
 
         }
 
-
+        maxLength = Math.floor(maxLength);
 
         if (length >= (maxLength - 1)) {
             shoppingcartStore.addItemWithValidation({
@@ -36,7 +36,7 @@ export default defineNuxtPlugin(nuxtApp => {
                 closureType: closure,
                 customized: true,
                 id: 0,
-                image: ''
+                image: []
             });
 
             return "Kette zum Warenkorb hinzugefügt!";
