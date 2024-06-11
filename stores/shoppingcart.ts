@@ -52,13 +52,14 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
 
       await addItemToCart({
         costItem: item.costItem,
-        allDots: JSON.parse(JSON.stringify(item.allDots)),
+        allDots: item.allDots ? JSON.parse(JSON.stringify(item.allDots)) : undefined, // Default to an empty array if undefined
         description: item.description,
         length: item.length,
         closureType: item.closureType,
         customized: item.customized,
         id: item.id,
-        image: JSON.parse(JSON.stringify(item.image)),
+        generatorImages: item.generatorImages,
+        image: item.image ? JSON.parse(JSON.stringify(item.image)) : undefined, // Default to an empty string if undefined
       });
 
 
