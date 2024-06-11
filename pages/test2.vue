@@ -2,9 +2,9 @@
     <div>
         <h1>Shopping Cart</h1>
         <ul>
-            <li v-for="(item, index) in cart.items" :key="item.id">
-                <img :src="item.image" alt="Product Image" width="50" height="50" />
-                <p>{{ item.description }}</p>
+            <li v-for="(item, index) in shoppingcartStore.items" :key="item.id">
+                <img :src="item.image[1]" alt="Product Image" width="50" height="50" />
+                <p>{{ item.allDots[1] }}</p>
                 <button @click="removeItem(index)">Remove</button>
                 <button @click="changeSize(index, 'L')">Change Size to L</button>
             </li>
@@ -19,10 +19,10 @@ import { onBeforeMount } from 'vue';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import type { Item } from '~/services/db';
 
-const cart = useShoppingcartStore();
+const shoppingcartStore = useShoppingcartStore();
 
 onBeforeMount(() => {
-    cart.initializeCart();
+    shoppingcartStore.initializeCart();
 });
 
 const addItem = () => {
@@ -34,20 +34,20 @@ const addItem = () => {
         closureType: 'zip',
         customized: false,
         id: Date.now(),
-        image: 'https://via.placeholder.com/50',
+        image: ['https://via.placeholder.com/50'],
     };
-    cart.addItemWithValidation(newItem);
+    shoppingcartStore.addItemWithValidation(newItem);
 };
 
 const removeItem = (index: number) => {
-    cart.removeItemAtIndex(index);
+    shoppingcartStore.removeItemAtIndex(index);
 };
 
 const clearCart = () => {
-    cart.removeAllItems();
+    shoppingcartStore.removeAllItems();
 };
 
 const changeSize = (index: number, size: string) => {
-    cart.changeSize(index, size);
+    shoppingcartStore.changeSize(index, size);
 };
 </script>

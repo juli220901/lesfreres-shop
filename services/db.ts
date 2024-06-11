@@ -9,7 +9,7 @@ export type Item = {
     closureType: string;
     customized: boolean;
     id: number;
-    image: string;
+    image: string[];
     generatorImages?: string[];
 };
 
@@ -26,6 +26,9 @@ if (typeof window !== 'undefined') {
 export const getCartItems = async (): Promise<Item[]> => {
     if (!dbPromise) return [];
     const db = await dbPromise;
+
+    console.log(db.getAll('cart'))
+
     return db.getAll('cart');
 };
 

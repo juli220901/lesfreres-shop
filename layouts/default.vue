@@ -322,10 +322,16 @@ import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { collection, query, where, getDocs, addDoc, updateDoc } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
 
+import { onBeforeMount } from 'vue';
+
+const shoppingcartStore = useShoppingcartStore();
+
+onBeforeMount(() => {
+  shoppingcartStore.initializeCart();
+});
 
 const email = ref('');
 const activeUser = ref(false);
-const shoppingcartStore = useShoppingcartStore();
 const { $auth, $firebaseFirestore } = useNuxtApp();
 const router = useRouter();
 const { isMobile } = useDevice();

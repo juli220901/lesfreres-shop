@@ -45,7 +45,23 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
     async addItemWithValidation(item: Item) {
       this.items.push(item);
       this.itemCount.push(1);
-      await addItemToCart(item);
+
+      console.log(`item.allDots:`, item.allDots, `Type:`, typeof item.allDots);
+      console.log(`item.image:`, item.image, `Type:`, typeof item.image);
+
+
+      await addItemToCart({
+        costItem: item.costItem,
+        allDots: JSON.parse(JSON.stringify(item.allDots)),
+        description: item.description,
+        length: item.length,
+        closureType: item.closureType,
+        customized: item.customized,
+        id: item.id,
+        image: JSON.parse(JSON.stringify(item.image)),
+      });
+
+
       this.calculateTotalCost();
     },
     async removeItemAtIndex(index: number) {
