@@ -69,7 +69,7 @@
                             :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                             :style="{ width: `${(dot.sizeX * 40)}px`, height: `${(dot.sizeY * 40)}px` }" />
                     </div>
-                    <div v-if="item.id === 9999998" class="imageContainer" style="padding: 5px;">
+                    <div v-else-if="item.id === 9999998" class="imageContainer" style="padding: 5px;">
 
                         <div class="image-stack">
                             <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[0]}`"
