@@ -227,7 +227,7 @@
                 <div class="dropdown horizontal" style="margin-right: 10px;">
                     <button class="dropdown-button" @click="toggleDropdown3"
                         style="white-space: nowrap; font-size: 26px; box-sizing: border-box;overflow: hidden;height: 100%;">
-                        Kategorie: {{ activeCategorie }}
+                        Kategorie
                     </button>
                     <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen3">
                         <p @click="toggleBoom(closure)">{{ closure
@@ -312,7 +312,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -358,7 +358,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
 
                                 </div>
                             </div>
@@ -450,7 +450,7 @@
                 </div>
             </div>
 
-            <div :style="{ border: 'none' }" class="perlen-button-container-info" v-if="!category">
+            <div class="perlen-button-container-info" v-if="!category">
 
                 <h2>Einführung:</h2>
                 <p style="font-weight: bold;">1. Klicke auf eine Kategorie (links) um die dazugehörigen Perlen zu sehen.
@@ -1102,6 +1102,11 @@ button {
     border: 1px solid #000;
     background-color: $primary-color;
 
+    @media (max-width: 768px) {
+        padding: 0px;
+        border: none;
+        background-color: none;
+    }
 }
 
 .categories-buttons-container {
@@ -1130,6 +1135,12 @@ button {
     /* Stelle genug Padding ein, um den Innenabstand zu berücksichtigen */
     box-sizing: border-box;
     /* Damit Padding und Border nicht zur Gesamtbreite hinzugefügt werden */
+
+    @media (max-width: 768px) {
+        padding: 0px;
+        border: none;
+    }
+
 }
 
 .buttonInput {
@@ -1166,10 +1177,14 @@ img {
     flex: 1;
     display: flex;
     flex-direction: column;
-    border: 1px solid black;
-    border-radius: 4px;
     margin: 8px;
     min-height: 215px;
+
+    @media (max-width: 768px) {
+        border: 1px solid black;
+        border-radius: 4px;
+    }
+
 }
 
 .bold {
@@ -1316,6 +1331,13 @@ img {
 
 .editor {
     padding: 15px;
+
+    @media (max-width: 768px) {
+        padding-left: 0px;
+        padding-right: 0px;
+
+
+    }
 }
 
 .cat-container {
