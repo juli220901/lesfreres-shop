@@ -1,4 +1,3 @@
-// services/db.ts
 import { openDB, type IDBPDatabase } from 'idb';
 
 export type Item = {
@@ -8,7 +7,7 @@ export type Item = {
     length: number | string;
     closureType: string;
     customized: boolean;
-    id: number;
+    productId: number; // This is the product ID, not the primary key
     image: string[];
     generatorImages?: string[];
 };
@@ -16,9 +15,12 @@ export type Item = {
 let dbPromise: Promise<IDBPDatabase<any>>;
 
 if (typeof window !== 'undefined') {
-    dbPromise = openDB('shopping-cart-db', 1, {
+    dbPromise = openDB('shopping-cart-db', 2, { // Bump the version number to 2
         upgrade(db) {
-            db.createObjectStore('cart', { keyPath: 'id' });
+            if (!db.objectStoreNames.contains('cart')) {
+                const store = db.createObjectStore('cart', { keyPath: 'id', autoIncrement: true });
+                store.createIndex('productId', 'productId', { unique: false }); // Index on product ID
+            }
         },
     });
 }
@@ -26,22 +28,26 @@ if (typeof window !== 'undefined') {
 export const getCartItems = async (): Promise<Item[]> => {
     if (!dbPromise) return [];
     const db = await dbPromise;
-
-    console.log(db.getAll('cart'))
-
     return db.getAll('cart');
 };
 
 export const addItemToCart = async (item: Item): Promise<void> => {
     if (!dbPromise) return;
     const db = await dbPromise;
-    await db.put('cart', item);
+    await db.add('cart', item); // 'add' generates a new key automatically
 };
 
-export const removeItemFromCart = async (id: number): Promise<void> => {
+export const removeItemFromCart = async (productId: number): Promise<void> => {
     if (!dbPromise) return;
     const db = await dbPromise;
-    await db.delete('cart', id);
+    const tx = db.transaction('cart', 'readwrite');
+    const store = tx.objectStore('cart');
+    const index = store.index('productId');
+    const cursor = await index.openCursor(IDBKeyRange.only(productId));
+    if (cursor) {
+        await cursor.delete();
+    }
+    await tx.done;
 };
 
 export const clearCart = async (): Promise<void> => {

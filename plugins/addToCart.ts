@@ -35,7 +35,7 @@ export default defineNuxtPlugin(nuxtApp => {
                 description: "Personalisierte " + Name,
                 closureType: closure,
                 customized: true,
-                id: 0,
+                productId: 0,
                 image: []
             });
 

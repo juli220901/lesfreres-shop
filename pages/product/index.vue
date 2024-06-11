@@ -90,10 +90,17 @@ const activeCategorie = ref([]);
 const router = useRouter();
 const productStore = useProductStore();
 
+onMounted(async () => {
+    await shoppingcartStore.initializeCart();
+    document.addEventListener('click', handleOutsideClick);
+});
+
+onUnmounted(() => {
+    document.removeEventListener('click', handleOutsideClick);
+});
+
 const filteredProducts = computed(() => {
-    return productStore.products.filter(item =>
-        isActiveProduct(item.productCategories)
-    );
+    return productStore.products.filter(item => isActiveProduct(item.productCategories));
 });
 
 const isActiveProduct = (categoriesProduct) => {
@@ -109,21 +116,21 @@ const isActiveProduct = (categoriesProduct) => {
 };
 
 const goToWarenkorb = async (index, size) => {
-    shoppingcartStore.addItemWithValidation({
+    await shoppingcartStore.addItemWithValidation({
         length: size.value,
         costItem: parseFloat(productStore.products[index].cost),
         allDots: productStore.products[index].dots,
         description: productStore.products[index].name,
         customized: false,
         closureType: productStore.products[index].closure,
-        id: index,
-        image: productStore.products[index].image
+        productId: productStore.products[index].id, // This is the product ID
+        image: productStore.products[index].image,
     });
 };
 
 const setBack = async () => {
     activeCategorie.value = [];
-}
+};
 
 const toggleDropdown1 = async () => {
     dropdownOpen1.value = !dropdownOpen1.value;
@@ -152,21 +159,21 @@ const updateCategorie = async (productCategorie, close) => {
             activeCategorie.value.splice(index, 1);
         }
     } else {
-        activeCategorie.value.push(productCategorie)
+        activeCategorie.value.push(productCategorie);
     }
-    if (close === "close1") {
+    if (close === 'close1') {
         dropdownOpen1.value = false;
         document.removeEventListener('click', handleOutsideClick);
     }
-    if (close === "close2") {
+    if (close === 'close2') {
         dropdownOpen2.value = false;
         document.removeEventListener('click', handleOutsideClick);
     }
-}
+};
 
 const goToProduct = async (index) => {
     router.push({ path: `/product/` + index });
-}
+};
 
 const handleOutsideClick = (event) => {
     const dropdown1 = document.querySelector('.dropdown-content');
@@ -181,15 +188,8 @@ const handleOutsideClick = (event) => {
         document.removeEventListener('click', handleOutsideClick);
     }
 };
-
-onMounted(() => {
-    document.addEventListener('click', handleOutsideClick);
-});
-
-onUnmounted(() => {
-    document.removeEventListener('click', handleOutsideClick);
-});
 </script>
+
 
 <style scoped lang="scss">
 @import '~/style.scss';

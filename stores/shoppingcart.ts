@@ -20,6 +20,7 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
     shippingCost: 4.99,
     discountAmount: 0,
     allCost: 0,
+    counter: 0,
     allCostWithoutShipping: 0,
     allCostWithoutShippingSale: 0,
   }),
@@ -46,8 +47,7 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       this.items.push(item);
       this.itemCount.push(1);
 
-      console.log(`item.allDots:`, item.allDots, `Type:`, typeof item.allDots);
-      console.log(`item.image:`, item.image, `Type:`, typeof item.image);
+      this.counter = this.counter + 1;
 
 
       await addItemToCart({
@@ -57,7 +57,7 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
         length: item.length,
         closureType: item.closureType,
         customized: item.customized,
-        id: item.id,
+        productId: this.counter,
         generatorImages: item.generatorImages,
         image: item.image ? JSON.parse(JSON.stringify(item.image)) : undefined, // Default to an empty string if undefined
       });
@@ -69,7 +69,7 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       if (this.itemCount[index] > 1) {
         this.itemCount[index]--;
       } else {
-        const itemId = this.items[index].id;
+        const itemId = this.items[index].productId; //hier ändern auf index bzw counter
         this.items.splice(index, 1);
         this.itemCount.splice(index, 1);
         await removeItemFromCart(itemId);
@@ -104,7 +104,7 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
         this.allCostWithoutShipping += (item.costItem - item.costItem * sale) * this.itemCount[index];
         this.allCostWithoutShippingSale += item.costItem * this.itemCount[index];
 
-        if (item.id === 9999999999) {
+        if (item.productId === 9999999999) {
           this.discountAmount += Math.abs(item.costItem);
         }
       });
