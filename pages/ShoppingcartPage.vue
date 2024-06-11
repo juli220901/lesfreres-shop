@@ -150,7 +150,7 @@
 </template>
 
 <script setup>
-import { watch, ref, onMounted, nextTick } from 'vue';
+import { watch, ref, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { useRouter } from 'vue-router';
 import { useDotsStore } from '~/stores/dots';
@@ -166,8 +166,6 @@ const shoppingcartStore = useShoppingcartStore();
 const activeUser = ref(false);
 const { $auth, $firebaseFirestore } = useNuxtApp();
 const selectedCount = ref(1);
-const dropdownOpen1 = ref(false);
-const dropdownOpen2 = ref(false);
 
 const dropdownStates = ref({});
 const dropdownStates2 = ref({});
@@ -313,6 +311,17 @@ const goToProduct = async (index) => {
     router.push({ path: `/product/` + index });
 };
 
+const handleClickOutside = (event) => {
+    if (!event.target.closest('.dropdown-button') && !event.target.closest('.dropdown-content')) {
+        Object.keys(dropdownStates.value).forEach(index => {
+            dropdownStates.value[index] = false;
+        });
+        Object.keys(dropdownStates2.value).forEach(index => {
+            dropdownStates2.value[index] = false;
+        });
+    }
+};
+
 const initializePaypalButtons = () => {
     if (!window.paypal || !shoppingcartStore.items.length) return;
 
@@ -398,6 +407,12 @@ onMounted(() => {
     });
 
     initializePaypalButtons();
+
+    document.addEventListener('click', handleClickOutside);
+});
+
+onBeforeUnmount(() => {
+    document.removeEventListener('click', handleClickOutside);
 });
 
 watch(
@@ -409,6 +424,7 @@ watch(
     }
 );
 </script>
+
 
 <style scoped lang="scss">
 @import '~/style.scss';

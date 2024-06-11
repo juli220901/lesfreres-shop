@@ -36,6 +36,7 @@ export default defineNuxtConfig({
         }
       ],
       link: [
+        // @ts-ignore
         { rel: 'icon', type: 'image/x-icon', href: '/LogoIcon.ico' }
       ],
     },
