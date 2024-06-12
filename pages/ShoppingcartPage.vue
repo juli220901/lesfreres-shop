@@ -14,7 +14,7 @@
 
                     <div class="cartItem" style="width: auto; margin-top: 0%;">
                         <div>
-                            <h3>{{ item.key }}</h3>
+                            <h3>{{ item.description }}</h3>
                         </div>
                         <div v-if="item.id != 9999999999" class="horizontal"
                             style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between;">
@@ -24,9 +24,9 @@
                                 <button class="dropdown-button" @click="toggleDropdown2(index)">
                                     Größe: {{ item.length }} </button>
                                 <div class="dropdown-content" v-if="dropdownStates2[index]">
-                                    <p @click="updateSize('S', index)">S</p>
-                                    <p @click="updateSize('M', index)">M</p>
-                                    <p @click="updateSize('L', index)">L</p>
+                                    <p @click="updateSize('S', index, item.key)">S</p>
+                                    <p @click="updateSize('M', index, item.key)">M</p>
+                                    <p @click="updateSize('L', index, item.key)">L</p>
                                 </div>
                             </div>
 
@@ -254,9 +254,9 @@ const updateCount = async (count, key) => {
 };
 
 
-const updateSize = async (size, index) => {
+const updateSize = async (size, index, key) => {
     dropdownStates2.value[index] = false;
-    shoppingcartStore.changeSize(index, size);
+    shoppingcartStore.changeSize(key, size);
 };
 
 const saveOrder = async (paypalDetails, items, sale) => {
@@ -342,7 +342,7 @@ const initializePaypalButtons = () => {
                                 currency_code: "EUR",
                                 value: discountedPrice.toFixed(2)
                             },
-                            quantity: item.count,
+                            quantity: item.itemCount,
                             description: item.length
                         };
                     });

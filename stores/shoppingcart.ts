@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { getCartItems, addItemToCart, updateItemCount, removeItemFromCart, clearCart, type Item } from '~/services/db';
+import { getCartItems, addItemToCart, updateItemSize, updateItemCount, removeItemFromCart, clearCart, type Item } from '~/services/db';
 
 type Voucher = {
   code: string;
@@ -90,13 +90,14 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
         console.error('Item not found');
       }
     },
-    async changeSize(index: number, newSize: string) {
-      if (index >= 0 && index < this.items.length) {
-        this.items[index].length = newSize;
-        await addItemToCart(this.items[index]);
+    async changeSize(key: number, newSize: string) {
+      const itemIndex = this.items.findIndex(item => item.key === key);
+      if (itemIndex !== -1) {
+        this.items[itemIndex].length = newSize;
+        await updateItemSize(key, newSize); // Update the item size in the database
         this.calculateTotalCost();
       } else {
-        console.error('Ungültiger Index');
+        console.error('Item not found');
       }
     },
     async removeAllItems() {

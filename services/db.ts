@@ -77,6 +77,20 @@ export const updateItemCount = async (key: number, count: number): Promise<void>
     await tx.done;
 };
 
+export const updateItemSize = async (key: number, newSize: string): Promise<void> => {
+    if (!dbPromise) return;
+    const db = await dbPromise;
+    const tx = db.transaction('cart', 'readwrite');
+    const store = tx.objectStore('cart');
+    const item = await store.get(key);
+    if (item) {
+        item.length = newSize;
+        await store.put(item);
+    }
+    await tx.done;
+};
+
+
 export const clearCart = async (): Promise<void> => {
     if (!dbPromise) return;
     const db = await dbPromise;
