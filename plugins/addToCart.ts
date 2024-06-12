@@ -27,15 +27,14 @@ export default defineNuxtPlugin(nuxtApp => {
 
         if (length >= (maxLength - 1)) {
             shoppingcartStore.addItemWithValidation({
-
-
                 length: maxLength,
                 costItem: cost,
                 allDots: input,
                 description: "Personalisierte " + Name,
                 closureType: closure,
                 customized: true,
-                productId: 0,
+                id: 0,
+                itemCount: 1,
                 image: []
             });
 

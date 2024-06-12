@@ -100,6 +100,7 @@ const goToWarenkorb = () => {
         closureType: productStore.products[id].closure,
         customized: false,
         id: id,
+        itemCount: 1,
         image: productStore.products[id].image,
     });
 };

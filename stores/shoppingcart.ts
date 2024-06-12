@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { getCartItems, addItemToCart, removeItemFromCart, clearCart, type Item } from '~/services/db';
+import { getCartItems, addItemToCart, updateItemCount, removeItemFromCart, clearCart, type Item } from '~/services/db';
 
 type Voucher = {
   code: string;
@@ -16,11 +16,9 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
     purchaseDetails: [] as Details[],
     purchaseSale: 0,
     voucher: { code: '', sale: 0, active: false, salePercent: 0 } as Voucher,
-    itemCount: [] as number[],
     shippingCost: 4.99,
     discountAmount: 0,
     allCost: 0,
-    counter: 0,
     allCostWithoutShipping: 0,
     allCostWithoutShippingSale: 0,
   }),
@@ -29,52 +27,68 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       if (typeof window === 'undefined') return;
       const savedItems = await getCartItems();
       this.items = savedItems;
-      this.itemCount = savedItems.map(() => 1);
       this.calculateTotalCost();
     },
+
+    async changeCountByKey(count: number, key: number) {
+      const itemIndex = this.items.findIndex(item => item.key === key);
+      if (itemIndex !== -1) {
+        this.items[itemIndex].itemCount = count;
+        await updateItemCount(key, count); // Update the item count in the database
+        this.calculateTotalCost();
+      } else {
+        console.error('Item not found');
+      }
+    },
+
+
+
     async setPurchaseDetails(details: Details, sale: number) {
       this.purchaseSale = sale;
       this.purchaseDetails = details;
     },
-    async setItemCount(itemCount_: number[]) {
-      this.itemCount = itemCount_;
-    },
+
     async setVoucher(voucher_: Voucher) {
       this.voucher = voucher_;
       this.calculateTotalCost();
     },
     async addItemWithValidation(item: Item) {
-      this.items.push(item);
-      this.itemCount.push(1);
-
-      this.counter = this.counter + 1;
 
 
-      await addItemToCart({
+      let itemType = {
         costItem: item.costItem,
         allDots: item.allDots ? JSON.parse(JSON.stringify(item.allDots)) : undefined, // Default to an empty array if undefined
         description: item.description,
         length: item.length,
         closureType: item.closureType,
         customized: item.customized,
-        productId: this.counter,
+        id: item.id,
+        itemCount: item.itemCount,
         generatorImages: item.generatorImages,
         image: item.image ? JSON.parse(JSON.stringify(item.image)) : undefined, // Default to an empty string if undefined
-      });
+      }
+
+      this.items.push(itemType);
+
+      await addItemToCart(itemType);
 
 
       this.calculateTotalCost();
     },
-    async removeItemAtIndex(index: number) {
-      if (this.itemCount[index] > 1) {
-        this.itemCount[index]--;
+    async removeItemAtIndex(key: number) {
+      const itemIndex = this.items.findIndex(item => item.key === key);
+      if (itemIndex !== -1) {
+        if (this.items[itemIndex].itemCount > 1) {
+          this.items[itemIndex].itemCount--;
+          await addItemToCart(this.items[itemIndex]); // Update the item in the database
+        } else {
+          this.items.splice(itemIndex, 1);
+          await removeItemFromCart(key);
+        }
+        this.calculateTotalCost();
       } else {
-        const itemId = this.items[index].productId; //hier ändern auf index bzw counter
-        this.items.splice(index, 1);
-        this.itemCount.splice(index, 1);
-        await removeItemFromCart(itemId);
+        console.error('Item not found');
       }
-      this.calculateTotalCost();
     },
     async changeSize(index: number, newSize: string) {
       if (index >= 0 && index < this.items.length) {
@@ -87,7 +101,6 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
     },
     async removeAllItems() {
       this.items = [];
-      this.itemCount = [];
       await clearCart();
       this.calculateTotalCost();
       this.discountAmount = 0;
@@ -101,10 +114,13 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       this.discountAmount = 0;
 
       this.items.forEach((item, index) => {
-        this.allCostWithoutShipping += (item.costItem - item.costItem * sale) * this.itemCount[index];
-        this.allCostWithoutShippingSale += item.costItem * this.itemCount[index];
 
-        if (item.productId === 9999999999) {
+        console.log(item.itemCount)
+        console.log("hier")
+        this.allCostWithoutShipping += (item.costItem - item.costItem * sale) * item.itemCount;
+        this.allCostWithoutShippingSale += item.costItem * item.itemCount;
+
+        if (item.id === 9999999999) {
           this.discountAmount += Math.abs(item.costItem);
         }
       });

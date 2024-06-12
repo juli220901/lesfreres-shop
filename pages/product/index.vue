@@ -122,8 +122,9 @@ const goToWarenkorb = async (index, size) => {
         allDots: productStore.products[index].dots,
         description: productStore.products[index].name,
         customized: false,
+        itemCount: 1,
         closureType: productStore.products[index].closure,
-        productId: productStore.products[index].id, // This is the product ID
+        id: productStore.products[index].id, // This is the product ID
         image: productStore.products[index].image,
     });
 };

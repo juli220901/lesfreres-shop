@@ -8459,8 +8459,8 @@ export const useProductStore = defineStore({
         ] as Product[],
     }),
     actions: {
-        getProductById(productId: number) {
-            return this.products.find(product => product.id === productId);
+        getProductById(id: number) {
+            return this.products.find(product => product.id === id);
         }
     },
 });

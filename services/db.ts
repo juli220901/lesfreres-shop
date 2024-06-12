@@ -7,28 +7,46 @@ export type Item = {
     length: number | string;
     closureType: string;
     customized: boolean;
-    productId: number; // This is the product ID, not the primary key
+    id: number; // This is the product ID, not the primary key
     image: string[];
+    itemCount: number;
+    key?: number;
     generatorImages?: string[];
 };
 
 let dbPromise: Promise<IDBPDatabase<any>>;
 
 if (typeof window !== 'undefined') {
-    dbPromise = openDB('shopping-cart-db', 2, { // Bump the version number to 2
+    dbPromise = openDB('shopping-cart-db', 3, { // Bump the version number to 3
         upgrade(db) {
             if (!db.objectStoreNames.contains('cart')) {
-                const store = db.createObjectStore('cart', { keyPath: 'id', autoIncrement: true });
-                store.createIndex('productId', 'productId', { unique: false }); // Index on product ID
+                db.createObjectStore('cart', { keyPath: 'key', autoIncrement: true });
             }
         },
     });
 }
 
-export const getCartItems = async (): Promise<Item[]> => {
+export type ItemWithKey = Item & { key: number }; // Ein Typ, der sowohl das Item als auch den Primärschlüssel enthält
+
+export const getCartItems = async (): Promise<ItemWithKey[]> => {
     if (!dbPromise) return [];
     const db = await dbPromise;
-    return db.getAll('cart');
+    const tx = db.transaction('cart', 'readonly');
+    const store = tx.objectStore('cart');
+    const items: ItemWithKey[] = [];
+
+    let cursor = await store.openCursor();
+    while (cursor) {
+        const itemWithKey = {
+            ...cursor.value,
+            key: cursor.primaryKey as number, // Der Primärschlüssel
+        };
+        items.push(itemWithKey);
+        cursor = await cursor.continue();
+    }
+
+    await tx.done;
+    return items;
 };
 
 export const addItemToCart = async (item: Item): Promise<void> => {
@@ -37,15 +55,24 @@ export const addItemToCart = async (item: Item): Promise<void> => {
     await db.add('cart', item); // 'add' generates a new key automatically
 };
 
-export const removeItemFromCart = async (productId: number): Promise<void> => {
+export const removeItemFromCart = async (key: number): Promise<void> => {
     if (!dbPromise) return;
     const db = await dbPromise;
     const tx = db.transaction('cart', 'readwrite');
     const store = tx.objectStore('cart');
-    const index = store.index('productId');
-    const cursor = await index.openCursor(IDBKeyRange.only(productId));
-    if (cursor) {
-        await cursor.delete();
+    await store.delete(key); // Löschen des Eintrags mit dem angegebenen Primärschlüssel
+    await tx.done;
+};
+
+export const updateItemCount = async (key: number, count: number): Promise<void> => {
+    if (!dbPromise) return;
+    const db = await dbPromise;
+    const tx = db.transaction('cart', 'readwrite');
+    const store = tx.objectStore('cart');
+    const item = await store.get(key);
+    if (item) {
+        item.itemCount = count;
+        await store.put(item);
     }
     await tx.done;
 };
