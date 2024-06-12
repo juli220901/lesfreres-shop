@@ -80,7 +80,7 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       if (itemIndex !== -1) {
         if (this.items[itemIndex].itemCount > 1) {
           this.items[itemIndex].itemCount--;
-          await addItemToCart(this.items[itemIndex]); // Update the item in the database
+          await updateItemCount(key, this.items[itemIndex].itemCount); // Update the item count in the database
         } else {
           this.items.splice(itemIndex, 1);
           await removeItemFromCart(key);
@@ -90,6 +90,7 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
         console.error('Item not found');
       }
     },
+
     async changeSize(key: number, newSize: string) {
       const itemIndex = this.items.findIndex(item => item.key === key);
       if (itemIndex !== -1) {
@@ -108,6 +109,10 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       this.voucher = { code: '', sale: 0, active: false, salePercent: 0 };
     },
     calculateTotalCost() {
+
+      console.log("jo")
+
+
       this.allCost = 0;
       this.allCostWithoutShipping = 0;
       this.allCostWithoutShippingSale = 0;
@@ -116,8 +121,7 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
 
       this.items.forEach((item, index) => {
 
-        console.log(item.itemCount)
-        console.log("hier")
+
         this.allCostWithoutShipping += (item.costItem - item.costItem * sale) * item.itemCount;
         this.allCostWithoutShippingSale += item.costItem * item.itemCount;
 

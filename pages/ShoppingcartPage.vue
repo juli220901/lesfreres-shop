@@ -53,9 +53,9 @@
                                     Menge: {{ item.itemCount }}
                                 </button>
                                 <div class="dropdown-content" v-if="dropdownStates[index]">
-                                    <p @click="updateCount(1, item.key)">1</p>
-                                    <p @click="updateCount(2, item.key)">2</p>
-                                    <p @click="updateCount(3, item.key)">3</p>
+                                    <p @click="updateCount(1, item.key, index)">1</p>
+                                    <p @click="updateCount(2, item.key, index)">2</p>
+                                    <p @click="updateCount(3, item.key, index)">3</p>
                                 </div>
                             </div>
                         </div>
@@ -244,12 +244,12 @@ const toggleDropdown = (index) => {
     dropdownStates.value[index] = !dropdownStates.value[index];
 };
 
-const updateCount = async (count, key) => {
+const updateCount = async (count, key, index) => {
     // Finden Sie den Index des Items basierend auf dem Schlüssel
 
     // Setzen Sie den itemCount für das gefundene Item
     shoppingcartStore.changeCountByKey(count, key)
-    dropdownStates.value[itemIndex] = false;
+    dropdownStates.value[index] = false;
 
 };
 
