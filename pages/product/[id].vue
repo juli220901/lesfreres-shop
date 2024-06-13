@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div @click="handleClickOutside">
         <title>Produkt</title>
         <div class="container">
             <div class="containerTop">
@@ -40,7 +40,7 @@
                             :style="productStore.products[id].customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
                             Bearbeiten
                         </button>
-                        <div class="dropdown" v-if="isValidLength">
+                        <div class="dropdown" v-if="isValidLength" ref="dropdown1">
                             <button class="dropdown-button" @click="toggleDropdown1">
                                 Länge: {{ selectedMaxLength }}cm
                             </button>
@@ -52,7 +52,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="dropdown" v-else>
+                        <div class="dropdown" v-else ref="dropdown2">
                             <button class="dropdown-button" @click="toggleDropdown1">
                                 Größe: {{ selectedMaxSize }}
                             </button>
@@ -81,6 +81,7 @@ import { useRoute } from 'vue-router';
 import { useProductStore } from '~/stores/product';
 import { useDotsStore } from '~/stores/dots';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 
 const router = useRouter();
 const productStore = useProductStore();
@@ -95,7 +96,6 @@ const description = productStore.products[id].description;
 const imageCount = ref(0);
 
 const isValidLength = computed(() => !isNaN(selectedMaxLength.value));
-
 
 const nextImage = (direction) => {
     if (direction == "left") {
@@ -114,7 +114,6 @@ const nextImage = (direction) => {
 };
 
 const goToWarenkorb = () => {
-
     if (isValidLength.value) {
         shoppingcartStore.addItemWithValidation({
             length: selectedMaxLength.value,
@@ -140,8 +139,6 @@ const goToWarenkorb = () => {
             image: productStore.products[id].image,
         });
     }
-
-
 };
 
 const toggleDropdown1 = () => {
@@ -162,9 +159,24 @@ const goToEditor = () => {
     dotsStore.setDots(productStore.products[id].dots, selectedMaxLength, productStore.products[id].closure);
     router.push({ path: `/editor/${selectedMaxLength}` });
 };
+
 const goToGenerator = () => {
     router.push({ path: `/GeneratorPage` });
 };
+
+const handleClickOutside = (event) => {
+    if (!event.target.closest('.dropdown-button') && !event.target.closest('.dropdown-content')) {
+        dropdownOpen1.value = false;
+    }
+};
+
+onMounted(() => {
+    document.addEventListener('click', handleClickOutside);
+});
+
+onBeforeUnmount(() => {
+    document.removeEventListener('click', handleClickOutside);
+});
 </script>
 
 <style scoped lang="scss">
@@ -199,7 +211,6 @@ const goToGenerator = () => {
     align-items: center;
     width: 100%;
 }
-
 
 .right {
     padding: 7px;
@@ -263,8 +274,6 @@ const goToGenerator = () => {
             width: 320px;
         }
     }
-
-
 
     .leftArrow {
         left: 0;
