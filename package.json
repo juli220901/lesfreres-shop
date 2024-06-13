@@ -20,6 +20,7 @@
     "vue-router": "^4.2.5"
   },
   "dependencies": {
+    "@nuxt/types": "^2.17.3",
     "@paypal/paypal-js": "^7.1.1",
     "@pinia/nuxt": "^0.5.1",
     "firebase": "^10.7.1",
