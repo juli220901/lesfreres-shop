@@ -329,6 +329,9 @@ const initializePaypalButtons = () => {
     if (!window.paypal || !shoppingcartStore.items.length) return;
 
     nextTick(() => {
+        const paypalContainer = document.getElementById('paypal-button-container');
+        paypalContainer.innerHTML = ''; // Clear the container before rendering the new button
+
         window.paypal.Buttons({
             createOrder(data, actions) {
                 let itemsPayload = shoppingcartStore.items
@@ -401,6 +404,7 @@ const initializePaypalButtons = () => {
     });
 };
 
+
 onMounted(() => {
 
     shoppingcartStore.initializeCart();
@@ -431,6 +435,7 @@ watch(
     }
 );
 </script>
+
 
 
 <style scoped lang="scss">
