@@ -57,7 +57,7 @@
                         <p>Size</p>
                         <div v-for="size in productStore.products[item.id - 1].size" :key="size.value">
                             <p :disabled="!size.active" :style="size.active ? '' : 'opacity: 0.5; cursor: not-allowed;'"
-                                class="block center" @click="updateLength(size.value)">
+                                class="block center">
                                 {{ size.value }}
                             </p>
                         </div>
@@ -124,7 +124,7 @@ const goToWarenkorb = async (index, size) => {
         customized: false,
         itemCount: 1,
         closureType: productStore.products[index].closure,
-        id: productStore.products[index].id, // This is the product ID
+        id: productStore.products[index].id - 1, // This is the product ID
         image: productStore.products[index].image,
     });
 };
