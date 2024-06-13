@@ -7,17 +7,17 @@ export type Item = {
     length: number | string;
     closureType: string;
     customized: boolean;
-    id: number; // This is the product ID, not the primary key
+    id: number;
     image: string[];
     itemCount: number;
     key?: number;
     generatorImages?: string[];
 };
 
-let dbPromise: Promise<IDBPDatabase<any>>;
+let dbPromise: Promise<IDBPDatabase<any>> | undefined;
 
-if (typeof window !== 'undefined') {
-    dbPromise = openDB('shopping-cart-db', 3, { // Bump the version number to 3
+async function initDB() {
+    dbPromise = openDB('shopping-cart-db', 3, {
         upgrade(db) {
             if (!db.objectStoreNames.contains('cart')) {
                 db.createObjectStore('cart', { keyPath: 'key', autoIncrement: true });
@@ -26,10 +26,20 @@ if (typeof window !== 'undefined') {
     });
 }
 
-export type ItemWithKey = Item & { key: number }; // Ein Typ, der sowohl das Item als auch den Primärschlüssel enthält
+if (typeof window !== 'undefined') {
+    initDB().catch((e) => {
+        console.error('Failed to initialize IndexedDB:', e);
+        dbPromise = undefined;
+    });
+}
+
+export type ItemWithKey = Item & { key: number };
 
 export const getCartItems = async (): Promise<ItemWithKey[]> => {
-    if (!dbPromise) return [];
+    if (!dbPromise) {
+        await initDB();
+        if (!dbPromise) return [];
+    }
     const db = await dbPromise;
     const tx = db.transaction('cart', 'readonly');
     const store = tx.objectStore('cart');
@@ -39,7 +49,7 @@ export const getCartItems = async (): Promise<ItemWithKey[]> => {
     while (cursor) {
         const itemWithKey = {
             ...cursor.value,
-            key: cursor.primaryKey as number, // Der Primärschlüssel
+            key: cursor.primaryKey as number,
         };
         items.push(itemWithKey);
         cursor = await cursor.continue();
@@ -49,23 +59,56 @@ export const getCartItems = async (): Promise<ItemWithKey[]> => {
     return items;
 };
 
-export const addItemToCart = async (item: Item): Promise<void> => {
-    if (!dbPromise) return;
-    const db = await dbPromise;
-    await db.add('cart', item); // 'add' generates a new key automatically
+const generateRandomKey = (): number => {
+    return Math.floor(Math.random() * 999999999) + 1;
 };
 
-export const removeItemFromCart = async (key: number): Promise<void> => {
-    if (!dbPromise) return;
+export const addItemToCart = async (item: Item): Promise<void> => {
+    if (!dbPromise) {
+        await initDB();
+        if (!dbPromise) return;
+    }
     const db = await dbPromise;
     const tx = db.transaction('cart', 'readwrite');
     const store = tx.objectStore('cart');
-    await store.delete(key); // Löschen des Eintrags mit dem angegebenen Primärschlüssel
+
+    if (!item.key) {
+        let randomKey;
+        let existingItem;
+        do {
+            randomKey = generateRandomKey();
+            existingItem = await store.get(randomKey);
+        } while (existingItem);
+        item.key = randomKey;
+    }
+
+    const existingItem = await store.get(item.key);
+    if (existingItem) {
+        await store.put(item);
+    } else {
+        await store.add(item);
+    }
+
+    await tx.done;
+};
+
+export const removeItemFromCart = async (key: number): Promise<void> => {
+    if (!dbPromise) {
+        await initDB();
+        if (!dbPromise) return;
+    }
+    const db = await dbPromise;
+    const tx = db.transaction('cart', 'readwrite');
+    const store = tx.objectStore('cart');
+    await store.delete(key);
     await tx.done;
 };
 
 export const updateItemCount = async (key: number, count: number): Promise<void> => {
-    if (!dbPromise) return;
+    if (!dbPromise) {
+        await initDB();
+        if (!dbPromise) return;
+    }
     const db = await dbPromise;
     const tx = db.transaction('cart', 'readwrite');
     const store = tx.objectStore('cart');
@@ -78,7 +121,10 @@ export const updateItemCount = async (key: number, count: number): Promise<void>
 };
 
 export const updateItemSize = async (key: number, newSize: string): Promise<void> => {
-    if (!dbPromise) return;
+    if (!dbPromise) {
+        await initDB();
+        if (!dbPromise) return;
+    }
     const db = await dbPromise;
     const tx = db.transaction('cart', 'readwrite');
     const store = tx.objectStore('cart');
@@ -90,9 +136,11 @@ export const updateItemSize = async (key: number, newSize: string): Promise<void
     await tx.done;
 };
 
-
 export const clearCart = async (): Promise<void> => {
-    if (!dbPromise) return;
+    if (!dbPromise) {
+        await initDB();
+        if (!dbPromise) return;
+    }
     const db = await dbPromise;
     await db.clear('cart');
 };
