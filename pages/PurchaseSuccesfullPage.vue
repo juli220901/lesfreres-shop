@@ -10,9 +10,9 @@
                     class="containerOutside" style="display: flex; align-items: center;">
                     <p class="containerText" style="margin-right: 10px; text-align: center;">{{ item.description }}</p>
                     <div>
-                        <p class="containerText" style="text-align: center;">{{ item.costItem.toFixed(2) -
+                        <p class="containerText" style="text-align: center;">{{ (item.costItem.toFixed(2) -
                             item.costItem.toFixed(2) *
-                            shoppingcartStore.purchaseSale }} €</p>
+                            shoppingcartStore.purchaseSale).toFixed(2) }} €</p>
 
                     </div>
                     <p v-if="shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].items[index]"
