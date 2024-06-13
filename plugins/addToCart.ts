@@ -27,8 +27,6 @@ export default defineNuxtPlugin(nuxtApp => {
 
         if (length >= (maxLength - 1)) {
             shoppingcartStore.addItemWithValidation({
-
-
                 length: maxLength,
                 costItem: cost,
                 allDots: input,
@@ -36,6 +34,7 @@ export default defineNuxtPlugin(nuxtApp => {
                 closureType: closure,
                 customized: true,
                 id: 0,
+                itemCount: 1,
                 image: []
             });
 

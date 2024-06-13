@@ -12,23 +12,7 @@
     </div>
 
     <!--<h1 class="yeseva-one-regular center">Les Freres</h1>-->
-    <div class="horizontal block1">
-      <div style="padding: 50px;">
 
-        <NuxtImg class="img" src="/images/startPage/BlockLogo.webp" :placeholder="[432, 460]" width="460" height="432"
-          alt="BlockLogo" sizes="(max-width: 1000px) 100vw, 600px" />
-      </div>
-      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
-        <p class="yeseva-one-regular center">
-          <a href="/editor/10" style="font-size: 30px">Erstelle deine eigenen Ketten</a> und lasse deiner Fantasie
-          freien Raum. Les
-          Freres steht für den Drang nach
-          Individualismus in einer schnelllebigen Zeit, welche meist durch Fast Fashion dominiert wird. Wir bieten
-          unseren Kunden eine einfache Art und Weiße um sich individuel auszudrücken. In einer gradlinigen Welt steht
-          Les Freres steht für den Drang nach einer einfachen Art und Weise um sich individuell auszudrücken.
-        </p>
-      </div>
-    </div>
 
 
 
@@ -141,6 +125,24 @@
       <div style="padding: 50px;">
         <NuxtImg class="img border imgSmall" src="/images/startPage/FinalBlitz.webp" :placeholder="[600, 900]"
           width="600" max-height="900px" alt="Thunder" sizes="(max-width: 1000px) 100vw, 600px" />
+      </div>
+    </div>
+
+    <div class="horizontal block1">
+      <div style="padding: 50px;">
+
+        <NuxtImg class="img" src="/images/startPage/BlockLogo.webp" :placeholder="[432, 460]" width="460" height="432"
+          alt="BlockLogo" sizes="(max-width: 1000px) 100vw, 600px" />
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
+        <p class="yeseva-one-regular center">
+          <a href="/editor/10" style="font-size: 30px">Erstelle deine eigenen Ketten</a> und lasse deiner Fantasie
+          freien Raum. Les
+          Freres steht für den Drang nach
+          Individualismus in einer schnelllebigen Zeit, welche meist durch Fast Fashion dominiert wird. Wir bieten
+          unseren Kunden eine einfache Art und Weiße um sich individuel auszudrücken. In einer gradlinigen Welt steht
+          Les Freres steht für den Drang nach einer einfachen Art und Weise um sich individuell auszudrücken.
+        </p>
       </div>
     </div>
 

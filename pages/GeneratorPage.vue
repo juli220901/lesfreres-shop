@@ -312,6 +312,7 @@ const goToWarenkorb = () => {
         description: desc,
         customized: false,
         id: 9999998,
+        itemCount: 1,
         generatorImages: [imageTop.value[randomNumber1.value], imageMid.value[randomNumber2.value], imageBotton.value[randomNumber3.value]],
         image: ["customizedTee.jpg"],
     });

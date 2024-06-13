@@ -24,9 +24,9 @@
                                 <button class="dropdown-button" @click="toggleDropdown2(index)">
                                     Größe: {{ item.length }} </button>
                                 <div class="dropdown-content" v-if="dropdownStates2[index]">
-                                    <p @click="updateSize('S', index)">S</p>
-                                    <p @click="updateSize('M', index)">M</p>
-                                    <p @click="updateSize('L', index)">L</p>
+                                    <p @click="updateSize('S', index, item.key)">S</p>
+                                    <p @click="updateSize('M', index, item.key)">M</p>
+                                    <p @click="updateSize('L', index, item.key)">L</p>
                                 </div>
                             </div>
 
@@ -39,7 +39,7 @@
 
                         </div>
                         <div style=" display: flex; justify-content: center;">
-                            <button style="margin-left: 5px;" @click="removeCostItemAtIndex(index)">Löschen</button>
+                            <button style="margin-left: 5px;" @click="removeCostItemAtIndex(item.key)">Löschen</button>
 
                             <div style="width: 5px;"></div>
                             <button v-if="item.id != 9999999999" @click="openEditor(index)" :disabled="!item.customized"
@@ -50,12 +50,12 @@
 
                             <div v-if="item.id != 9999999999" class="dropdown">
                                 <button class="dropdown-button" @click="toggleDropdown(index)">
-                                    Menge: {{ selectedCounts[index] }}
+                                    Menge: {{ item.itemCount }}
                                 </button>
                                 <div class="dropdown-content" v-if="dropdownStates[index]">
-                                    <p @click="updateCount(1, index)">1</p>
-                                    <p @click="updateCount(2, index)">2</p>
-                                    <p @click="updateCount(3, index)">3</p>
+                                    <p @click="updateCount(1, item.key, index)">1</p>
+                                    <p @click="updateCount(2, item.key, index)">2</p>
+                                    <p @click="updateCount(3, item.key, index)">3</p>
                                 </div>
                             </div>
                         </div>
@@ -100,7 +100,7 @@
                     </div>
                     <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="horizontal">
                         <p style="width: 50%;">{{ item.description }}</p>
-                        <p style="width: 20%; text-align: center;">{{ shoppingcartStore.itemCount[index] }}</p>
+                        <p style="width: 20%; text-align: center;">{{ item.itemCount }}</p>
                         <p style="width: 20%;">{{ item.costItem }} €</p>
                     </div>
                     <div class="horizontal">
@@ -150,7 +150,7 @@
 </template>
 
 <script setup>
-import { watch, ref, onMounted, nextTick } from 'vue';
+import { watch, ref, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { useRouter } from 'vue-router';
 import { useDotsStore } from '~/stores/dots';
@@ -166,8 +166,6 @@ const shoppingcartStore = useShoppingcartStore();
 const activeUser = ref(false);
 const { $auth, $firebaseFirestore } = useNuxtApp();
 const selectedCount = ref(1);
-const dropdownOpen1 = ref(false);
-const dropdownOpen2 = ref(false);
 
 const dropdownStates = ref({});
 const dropdownStates2 = ref({});
@@ -182,6 +180,7 @@ const addVoucherAmount = async (amount, id) => {
         image: ['product2.png'],
         id: 9999999999,
         closureType: id,
+        itemCount: 1,
     };
     shoppingcartStore.addItemWithValidation(newItem);
     const itemIndex = shoppingcartStore.items.findIndex(item => item.id === 9999999999);
@@ -245,17 +244,19 @@ const toggleDropdown = (index) => {
     dropdownStates.value[index] = !dropdownStates.value[index];
 };
 
-const updateCount = async (count, index) => {
-    selectedCounts.value[index] = count;
+const updateCount = async (count, key, index) => {
+    // Finden Sie den Index des Items basierend auf dem Schlüssel
+
+    // Setzen Sie den itemCount für das gefundene Item
+    shoppingcartStore.changeCountByKey(count, key)
     dropdownStates.value[index] = false;
 
-    shoppingcartStore.setItemCount(selectedCounts.value);
-    shoppingcartStore.calculateTotalCost();
 };
 
-const updateSize = async (size, index) => {
+
+const updateSize = async (size, index, key) => {
     dropdownStates2.value[index] = false;
-    shoppingcartStore.changeSize(index, size);
+    shoppingcartStore.changeSize(key, size);
 };
 
 const saveOrder = async (paypalDetails, items, sale) => {
@@ -285,8 +286,8 @@ const openEditor = async (index) => {
     router.push({ path: `/editor/${shoppingcartStore.items[index].length}` });
 };
 
-const removeCostItemAtIndex = (index) => {
-    shoppingcartStore.removeItemAtIndex(index);
+const removeCostItemAtIndex = (key) => {
+    shoppingcartStore.removeItemAtIndex(key);
 };
 
 const deactivateVoucher = async (code) => {
@@ -313,10 +314,24 @@ const goToProduct = async (index) => {
     router.push({ path: `/product/` + index });
 };
 
+const handleClickOutside = (event) => {
+    if (!event.target.closest('.dropdown-button') && !event.target.closest('.dropdown-content')) {
+        Object.keys(dropdownStates.value).forEach(index => {
+            dropdownStates.value[index] = false;
+        });
+        Object.keys(dropdownStates2.value).forEach(index => {
+            dropdownStates2.value[index] = false;
+        });
+    }
+};
+
 const initializePaypalButtons = () => {
     if (!window.paypal || !shoppingcartStore.items.length) return;
 
     nextTick(() => {
+        const paypalContainer = document.getElementById('paypal-button-container');
+        paypalContainer.innerHTML = ''; // Clear the container before rendering the new button
+
         window.paypal.Buttons({
             createOrder(data, actions) {
                 let itemsPayload = shoppingcartStore.items
@@ -330,7 +345,7 @@ const initializePaypalButtons = () => {
                                 currency_code: "EUR",
                                 value: discountedPrice.toFixed(2)
                             },
-                            quantity: shoppingcartStore.itemCount[index],
+                            quantity: item.itemCount,
                             description: item.length
                         };
                     });
@@ -389,7 +404,12 @@ const initializePaypalButtons = () => {
     });
 };
 
+
 onMounted(() => {
+
+    shoppingcartStore.initializeCart();
+
+
     if (shoppingcartStore.itemCount) {
         selectedCounts.value = shoppingcartStore.itemCount;
     }
@@ -398,6 +418,12 @@ onMounted(() => {
     });
 
     initializePaypalButtons();
+
+    document.addEventListener('click', handleClickOutside);
+});
+
+onBeforeUnmount(() => {
+    document.removeEventListener('click', handleClickOutside);
 });
 
 watch(
@@ -409,6 +435,8 @@ watch(
     }
 );
 </script>
+
+
 
 <style scoped lang="scss">
 @import '~/style.scss';
