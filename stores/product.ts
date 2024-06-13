@@ -533,6 +533,14 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
+                    {
                         "value": 14,
                         "active": true
                     },
@@ -1037,6 +1045,14 @@ export const useProductStore = defineStore({
                     "gr\u00fcn"
                 ],
                 "size": [
+                    {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
                     {
                         "value": 14,
                         "active": true
@@ -1544,6 +1560,14 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
+                    {
                         "value": 14,
                         "active": true
                     },
@@ -2048,6 +2072,14 @@ export const useProductStore = defineStore({
                     "rot"
                 ],
                 "size": [
+                    {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
                     {
                         "value": 14,
                         "active": true
@@ -2556,6 +2588,14 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
+                    {
                         "value": 14,
                         "active": true
                     },
@@ -3032,6 +3072,14 @@ export const useProductStore = defineStore({
                     "gr\u00fcn"
                 ],
                 "size": [
+                    {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
                     {
                         "value": 14,
                         "active": true
@@ -3511,6 +3559,14 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
+                    {
                         "value": 14,
                         "active": true
                     },
@@ -3989,6 +4045,14 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
+                    {
                         "value": 14,
                         "active": true
                     },
@@ -4465,6 +4529,14 @@ export const useProductStore = defineStore({
                     "schwarz"
                 ],
                 "size": [
+                    {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
                     {
                         "value": 14,
                         "active": true
@@ -4943,6 +5015,14 @@ export const useProductStore = defineStore({
                     "blau"
                 ],
                 "size": [
+                    {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
                     {
                         "value": 14,
                         "active": true
@@ -5471,6 +5551,14 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
+                    {
                         "value": 14,
                         "active": true
                     },
@@ -5997,6 +6085,14 @@ export const useProductStore = defineStore({
                     "schwarz"
                 ],
                 "size": [
+                    {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
                     {
                         "value": 14,
                         "active": true
@@ -6525,6 +6621,14 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
+                    {
                         "value": 14,
                         "active": true
                     },
@@ -7052,6 +7156,14 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
+                    {
                         "value": 14,
                         "active": true
                     },
@@ -7578,6 +7690,14 @@ export const useProductStore = defineStore({
                     "bunt"
                 ],
                 "size": [
+                    {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
                     {
                         "value": 14,
                         "active": true
