@@ -541,7 +541,7 @@ const setselectedMaxLengthValues = async () => {
     } else if (id > 16) {
         selectedMaxLengthValues.value = [31, 35, 39];
     } else {
-        selectedMaxLengthValues.value = [14, 15, 16, 17, 18];
+        selectedMaxLengthValues.value = [12,13,14, 15, 16, 17];
     }
 };
 
@@ -618,6 +618,11 @@ const totalCost = async () => {
         return 6 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (selectedMaxLength.value.toFixed(2) == 7) {
         return 6 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    }
+    else if (selectedMaxLength.value.toFixed(2) == 12) {
+        return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    }else if (selectedMaxLength.value.toFixed(2) == 13) {
+        return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
     else if (selectedMaxLength.value.toFixed(2) == 14) {
         return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
