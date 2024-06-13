@@ -20,7 +20,7 @@ export default defineNuxtConfig({
       },
       script: [
         {
-          src: `https://www.paypal.com/sdk/js?client-id=${process.env.PAYPAL_CLIENT_ID}&currency=EUR`,
+          src: `https://www.paypal.com/sdk/js?client-id=${process.env.PAYPAL_CLIENT_ID_Live}&currency=EUR`,
           async: true,
         },
       ],
