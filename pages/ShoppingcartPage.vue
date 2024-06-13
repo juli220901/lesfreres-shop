@@ -19,8 +19,9 @@
                         <div v-if="item.id != 9999999999" class="horizontal"
                             style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between;">
                             <p style="margin-left: 20px;">Preis: {{ item.costItem.toFixed(2) }}€</p>
-                            <p v-if="item.id != 9999998" style="margin-right: 20px;"> Länge: {{ item.length }}</p>
-                            <div v-if="item.id === 9999998" class="dropdown">
+                            <p v-if="item.id != 9999998 && item.id != 20" style="margin-right: 20px;"> Länge: {{
+                                item.length }}</p>
+                            <div v-if="item.id == 9999998 || item.id == 20" class="dropdown">
                                 <button class="dropdown-button" @click="toggleDropdown2(index)">
                                     Größe: {{ item.length }} </button>
                                 <div class="dropdown-content" v-if="dropdownStates2[index]">
@@ -32,7 +33,7 @@
 
 
                         </div>
-                        <div v-if="item.id === 9999999999" class="horizontal"
+                        <div v-if="item.id == 9999999999" class="horizontal"
                             style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between; width: 100%; text-align: center;">
                             <p style="width: 100%; text-align: center; ">Wert: {{
                                 item.costItem.toFixed(2) }}€</p>
@@ -141,7 +142,7 @@
 
         <div style="margin-top: 10px;display: flex; justify-content: center; align-items: center;">
             <form @submit.prevent="applyVoucher()" class="horizontal">
-                <input :maxlength="15" class="inputBtn" placeholder="Gutschein-Code eingeben" v-model="voucherCode" />
+                <input :maxlength="25" class="inputBtn" placeholder="Gutschein-Code eingeben" v-model="voucherCode" />
                 <button class="buttonInput" type="submit">speichern</button>
             </form>
         </div>
@@ -172,6 +173,7 @@ const dropdownStates2 = ref({});
 
 const selectedCounts = ref([]);
 const voucherCode = ref('');
+
 
 const addVoucherAmount = async (amount, id) => {
     const newItem = {
@@ -223,6 +225,7 @@ const checkVoucherCode = async (code) => {
 };
 
 const applyVoucher = () => {
+    console.log(voucherCode.value)
     if (voucherCode.value.trim() !== '') {
         checkVoucherCode(voucherCode.value);
     } else {

@@ -8575,7 +8575,37 @@ export const useProductStore = defineStore({
                         "active": true
                     }
                 ]
-            }
+            },
+            {
+                "name": "T-Shirt",
+                "id": 21.0,
+                "image": [
+                    "black.webp"
+                ],
+                "cost": 40.00,
+                "closure": "silver",
+                "customize": true,
+                "description": "Thunder T-Shirt",
+                "active": true,
+                "dots": [],
+                "productCategories": [
+                    "T-Shirt"
+                ],
+                "size": [
+                    {
+                        "value": "S",
+                        "active": true
+                    },
+                    {
+                        "value": "M",
+                        "active": true
+                    },
+                    {
+                        "value": "L",
+                        "active": true
+                    }
+                ]
+            },
         ] as Product[],
     }),
     actions: {
