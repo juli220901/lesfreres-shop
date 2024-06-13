@@ -30,12 +30,17 @@
                         Warenkorb
                     </button>
                     <div style="margin-top: 20px;">
-                        <button style="margin-right: 10px;" @click="productStore.products[id].customize && goToEditor()"
+                        <button v-if="isValidLength" style="margin-right: 10px;"
+                            @click="productStore.products[id].customize && goToEditor()"
                             :disabled="!productStore.products[id].customize"
                             :style="productStore.products[id].customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
                             Bearbeiten
                         </button>
-                        <div class="dropdown">
+                        <button v-else style="margin-right: 10px;" @click="goToGenerator()"
+                            :style="productStore.products[id].customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
+                            Bearbeiten
+                        </button>
+                        <div class="dropdown" v-if="isValidLength">
                             <button class="dropdown-button" @click="toggleDropdown1">
                                 Länge: {{ selectedMaxLength }}cm
                             </button>
@@ -43,6 +48,18 @@
                                 <div v-for="size in productStore.products[id].size" :key="size.value">
                                     <p v-if="size.active" @click="updateLength(size.value)">
                                         {{ size.value }}cm
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdown" v-else>
+                            <button class="dropdown-button" @click="toggleDropdown1">
+                                Größe: {{ selectedMaxSize }}
+                            </button>
+                            <div class="dropdown-content" v-if="dropdownOpen1">
+                                <div v-for="size in productStore.products[id].size" :key="size.value">
+                                    <p v-if="size.active" @click="updateSize(size.value)">
+                                        {{ size.value }}
                                     </p>
                                 </div>
                             </div>
@@ -71,9 +88,14 @@ const shoppingcartStore = useShoppingcartStore();
 const { id } = useRoute().params;
 const dotsStore = useDotsStore();
 const selectedMaxLength = ref(parseInt(productStore.products[id].size[0].value, 10));
+const selectedMaxSize = ref(productStore.products[id].size[0].value);
+
 const dropdownOpen1 = ref(false);
 const description = productStore.products[id].description;
 const imageCount = ref(0);
+
+const isValidLength = computed(() => !isNaN(selectedMaxLength.value));
+
 
 const nextImage = (direction) => {
     if (direction == "left") {
@@ -92,17 +114,34 @@ const nextImage = (direction) => {
 };
 
 const goToWarenkorb = () => {
-    shoppingcartStore.addItemWithValidation({
-        length: selectedMaxLength.value,
-        costItem: parseFloat(productStore.products[id].cost),
-        allDots: productStore.products[id].dots,
-        description: productStore.products[id].name,
-        closureType: productStore.products[id].closure,
-        customized: false,
-        id: id,
-        itemCount: 1,
-        image: productStore.products[id].image,
-    });
+
+    if (isValidLength.value) {
+        shoppingcartStore.addItemWithValidation({
+            length: selectedMaxLength.value,
+            costItem: parseFloat(productStore.products[id].cost),
+            allDots: productStore.products[id].dots,
+            description: productStore.products[id].name,
+            closureType: productStore.products[id].closure,
+            customized: false,
+            id: id,
+            itemCount: 1,
+            image: productStore.products[id].image,
+        });
+    } else {
+        shoppingcartStore.addItemWithValidation({
+            length: selectedMaxSize.value,
+            costItem: parseFloat(productStore.products[id].cost),
+            allDots: productStore.products[id].dots,
+            description: productStore.products[id].name,
+            closureType: productStore.products[id].closure,
+            customized: false,
+            id: id,
+            itemCount: 1,
+            image: productStore.products[id].image,
+        });
+    }
+
+
 };
 
 const toggleDropdown1 = () => {
@@ -114,9 +153,17 @@ const updateLength = (length_) => {
     selectedMaxLength.value = length_;
 };
 
+const updateSize = (size_) => {
+    dropdownOpen1.value = false;
+    selectedMaxSize.value = size_;
+};
+
 const goToEditor = () => {
     dotsStore.setDots(productStore.products[id].dots, selectedMaxLength, productStore.products[id].closure);
     router.push({ path: `/editor/${selectedMaxLength}` });
+};
+const goToGenerator = () => {
+    router.push({ path: `/GeneratorPage` });
 };
 </script>
 

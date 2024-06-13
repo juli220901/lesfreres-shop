@@ -41,7 +41,11 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       }
     },
 
-
+    async clearVoucher() {
+      this.voucher = { code: '', sale: 0, active: false, salePercent: 0 };
+      this.items = this.items.filter(item => item.id !== 9999999999);
+      this.calculateTotalCost();
+    },
 
     async setPurchaseDetails(details: Details, sale: number) {
       this.purchaseSale = sale;

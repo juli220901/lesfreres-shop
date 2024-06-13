@@ -19,8 +19,9 @@
                         <div v-if="item.id != 9999999999" class="horizontal"
                             style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between;">
                             <p style="margin-left: 20px;">Preis: {{ item.costItem.toFixed(2) }}€</p>
-                            <p v-if="item.id != 9999998" style="margin-right: 20px;"> Länge: {{ item.length }}</p>
-                            <div v-if="item.id === 9999998" class="dropdown">
+                            <p v-if="item.id != 9999998 && item.id != 20" style="margin-right: 20px;"> Länge: {{
+                                item.length }}</p>
+                            <div v-if="item.id == 9999998 || item.id == 20" class="dropdown">
                                 <button class="dropdown-button" @click="toggleDropdown2(index)">
                                     Größe: {{ item.length }} </button>
                                 <div class="dropdown-content" v-if="dropdownStates2[index]">
@@ -29,25 +30,19 @@
                                     <p @click="updateSize('L', index, item.key)">L</p>
                                 </div>
                             </div>
-
-
                         </div>
-                        <div v-if="item.id === 9999999999" class="horizontal"
+                        <div v-if="item.id == 9999999999" class="horizontal"
                             style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between; width: 100%; text-align: center;">
-                            <p style="width: 100%; text-align: center; ">Wert: {{
-                                item.costItem.toFixed(2) }}€</p>
-
+                            <p style="width: 100%; text-align: center;">Wert: {{ item.costItem.toFixed(2) }}€</p>
                         </div>
-                        <div style=" display: flex; justify-content: center;">
+                        <div style="display: flex; justify-content: center;">
                             <button style="margin-left: 5px;" @click="removeCostItemAtIndex(item.key)">Löschen</button>
-
                             <div style="width: 5px;"></div>
                             <button v-if="item.id != 9999999999" @click="openEditor(index)" :disabled="!item.customized"
                                 :style="item.customized ? '' : 'opacity: 0.5; cursor: not-allowed;'">
                                 Bearbeiten
                             </button>
                             <div style="width: 5px;"></div>
-
                             <div v-if="item.id != 9999999999" class="dropdown">
                                 <button class="dropdown-button" @click="toggleDropdown(index)">
                                     Menge: {{ item.itemCount }}
@@ -62,14 +57,12 @@
                         <div style="height: 10px;"></div>
                     </div>
 
-
                     <div v-if="item.customized" class="image-container" style="height: 100px;">
                         <img v-for=" (dot, dotIndex) in item.allDots" :key="dotIndex"
                             :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
                             :style="{ width: `${(dot.sizeX * 40)}px`, height: `${(dot.sizeY * 40)}px` }" />
                     </div>
                     <div v-else-if="item.id === 9999998" class="imageContainer" style="padding: 5px;">
-
                         <div class="image-stack">
                             <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[0]}`"
                                 :alt="produkt" class="img" />
@@ -78,16 +71,12 @@
                             <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[2]}`"
                                 :alt="produkt" class="img" />
                         </div>
-
-
                     </div>
                     <div v-else class="imageContainer" style="padding: 5px;">
                         <NuxtImg @click="goToProduct(item.id)" class="borderBlack"
                             :src="`/images/produkte/${item.image[0]}`" :alt="produkt" :placeholder="[140, 140]"
                             width="140" height="140" />
                     </div>
-
-
                 </div>
             </div>
             <div class="overviewContainer" v-if="shoppingcartStore.items.length > 0">
@@ -138,14 +127,12 @@
             </div>
         </div>
 
-
-        <div style="margin-top: 10px;display: flex; justify-content: center; align-items: center;">
+        <div style="margin-top: 10px; display: flex; justify-content: center; align-items: center;">
             <form @submit.prevent="applyVoucher()" class="horizontal">
-                <input :maxlength="15" class="inputBtn" placeholder="Gutschein-Code eingeben" v-model="voucherCode" />
+                <input :maxlength="25" class="inputBtn" placeholder="Gutschein-Code eingeben" v-model="voucherCode" />
                 <button class="buttonInput" type="submit">speichern</button>
             </form>
         </div>
-
     </div>
 </template>
 
@@ -188,48 +175,56 @@ const addVoucherAmount = async (amount, id) => {
 };
 
 const checkVoucherCode = async (code) => {
-    if (shoppingcartStore.items.some(item => item.id === 9999999999)) {
-        // Code already exists
-    } else {
-        const vouchersRef = collection($firebaseFirestore, 'vouchers');
-        const q = query(vouchersRef, where("code", "==", code), where("active", "==", true));
+    // Entfernen Sie den bestehenden Gutscheinartikel
+    const existingVoucherIndex = shoppingcartStore.items.findIndex(item => item.id === 9999999999);
+    if (existingVoucherIndex !== -1) {
+        shoppingcartStore.removeItemAtIndex(shoppingcartStore.items[existingVoucherIndex].key);
+    }
 
-        try {
-            const querySnapshot = await getDocs(q);
-            if (querySnapshot.empty) {
-                console.log('Ungültiger oder inaktiver Gutscheincode');
-            } else {
-                const doc = querySnapshot.docs[0];
+    // Entfernen Sie den bestehenden Prozentgutschein
+    if (shoppingcartStore.voucher.code) {
+        shoppingcartStore.clearVoucher();
+    }
 
-                if (doc.data().value === 'percent') {
-                    shoppingcartStore.setVoucher(doc.data());
-                } else if (shoppingcartStore.voucher.salePercent === 0) {
-                    const codeFromDoc = doc.data().code;
-                    const saleFromDoc = -doc.data().sale;
+    const vouchersRef = collection($firebaseFirestore, 'vouchers');
+    const q = query(vouchersRef, where("code", "==", code), where("active", "==", true));
 
-                    const codeExists = shoppingcartStore.items.some(item => item.closureType === codeFromDoc);
+    try {
+        const querySnapshot = await getDocs(q);
+        if (querySnapshot.empty) {
+            console.log('Ungültiger oder inaktiver Gutscheincode');
+        } else {
+            const doc = querySnapshot.docs[0];
 
-                    if (!codeExists) {
-                        addVoucherAmount(saleFromDoc, codeFromDoc);
-                    }
+            if (doc.data().value === 'percent') {
+                shoppingcartStore.setVoucher(doc.data());
+            } else if (shoppingcartStore.voucher.salePercent === 0) {
+                const codeFromDoc = doc.data().code;
+                const saleFromDoc = -doc.data().sale;
+
+                const codeExists = shoppingcartStore.items.some(item => item.closureType === codeFromDoc);
+
+                if (!codeExists) {
+                    addVoucherAmount(saleFromDoc, codeFromDoc);
                 }
-
-                console.log('Der Gutscheincode wurde erfolgreich angewendet!');
             }
-        } catch (error) {
-            console.error("Fehler bei der Gutscheincodesuche:", error);
+
+            console.log('Der Gutscheincode wurde erfolgreich angewendet!');
         }
+    } catch (error) {
+        console.error("Fehler bei der Gutscheincodesuche:", error);
     }
 };
 
 const applyVoucher = () => {
+    console.log(voucherCode.value);
     if (voucherCode.value.trim() !== '') {
         checkVoucherCode(voucherCode.value);
     } else {
         alert('Bitte geben Sie einen Gutscheincode ein.');
     }
 
-    voucherCode.value = null;
+    voucherCode.value = '';
 };
 
 onAuthStateChanged($auth, (user) => {
@@ -245,14 +240,9 @@ const toggleDropdown = (index) => {
 };
 
 const updateCount = async (count, key, index) => {
-    // Finden Sie den Index des Items basierend auf dem Schlüssel
-
-    // Setzen Sie den itemCount für das gefundene Item
-    shoppingcartStore.changeCountByKey(count, key)
+    shoppingcartStore.changeCountByKey(count, key);
     dropdownStates.value[index] = false;
-
 };
-
 
 const updateSize = async (size, index, key) => {
     dropdownStates2.value[index] = false;
@@ -261,13 +251,31 @@ const updateSize = async (size, index, key) => {
 
 const saveOrder = async (paypalDetails, items, sale) => {
     let user = activeUser.value ? activeUser.value.uid : "noUser";
+
+    // Helper function to remove undefined fields
+    const removeUndefinedFields = (obj) => {
+        Object.keys(obj).forEach(key => {
+            if (obj[key] === undefined) {
+                delete obj[key];
+            } else if (typeof obj[key] === 'object' && !Array.isArray(obj[key])) {
+                removeUndefinedFields(obj[key]);
+            }
+        });
+    };
+
     const myObject = {
         processed: "no",
         userId: user,
-        item: items,
+        item: items.map(item => {
+            const cleanedItem = { ...item };
+            removeUndefinedFields(cleanedItem);
+            return cleanedItem;
+        }),
         amount: shoppingcartStore.itemCount,
         paypalDetails: paypalDetails,
     };
+
+    removeUndefinedFields(myObject);
 
     shoppingcartStore.setPurchaseDetails(myObject, sale);
 
@@ -280,6 +288,7 @@ const saveOrder = async (paypalDetails, items, sale) => {
         console.error('Fehler beim Hinzufügen des Dokuments:', error);
     }
 };
+
 
 const openEditor = async (index) => {
     dotsStore.setDots(shoppingcartStore.items[index].allDots, shoppingcartStore.items[index].length, shoppingcartStore.items[index].closureType);
@@ -404,11 +413,8 @@ const initializePaypalButtons = () => {
     });
 };
 
-
 onMounted(() => {
-
     shoppingcartStore.initializeCart();
-
 
     if (shoppingcartStore.itemCount) {
         selectedCounts.value = shoppingcartStore.itemCount;
@@ -435,8 +441,6 @@ watch(
     }
 );
 </script>
-
-
 
 <style scoped lang="scss">
 @import '~/style.scss';
@@ -519,7 +523,6 @@ watch(
 
 .linieTopGrey {
     border-top: 2px solid #71817f;
-
 }
 
 .paymantBoxData {
@@ -545,24 +548,18 @@ watch(
     margin-right: 15px;
 }
 
-
-
-
 .inputVoucher::placeholder {
     /* Beispiel-Stile für den Placeholder */
     color: gray;
-
     font-family: inherit;
     font-size: inherit;
     text-align: center;
-
 }
 
 button {
     max-height: 28px;
     white-space: nowrap;
     /* Verhindert den Textumbruch im Button */
-
 }
 
 .cartItemContainer {
