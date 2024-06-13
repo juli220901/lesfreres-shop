@@ -78,7 +78,6 @@
                 </p>
             </div>
 
-
             <div class="agb-section">
                 <h2>§ 4 Preise und Versandkosten</h2>
                 <p>(1) Sämtliche Preisangaben in unserem Online-Shop sind Bruttopreise inklusive der gesetzlichen
@@ -159,6 +158,12 @@
                 <p>(3) Wenn Sie Kaufmann sind und Ihren Sitz zum Zeitpunkt der Bestellung in Deutschland haben, ist
                     ausschließlicher Gerichtsstand der Sitz des Verkäufers. Im Übrigen gelten für die örtliche und die
                     internationale Zuständigkeit die anwendbaren gesetzlichen Bestimmungen.</p>
+            </div>
+
+            <div class="agb-section">
+                <h2>§ 11 Gutscheinbedingungen</h2>
+                <p>Es kann lediglich ein Gutschein-Code gleichzeitig verwendet werden. Mehrere Gutschein-Codes sind
+                    nicht kombinierbar.</p>
             </div>
 
             <div class="footer">
