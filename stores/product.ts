@@ -8586,7 +8586,7 @@ export const useProductStore = defineStore({
                 "closure": "silver",
                 "customize": true,
                 "description": "Thunder T-Shirt",
-                "active": true,
+                "active": false,
                 "dots": [],
                 "productCategories": [
                     "T-Shirt"
@@ -8602,6 +8602,47 @@ export const useProductStore = defineStore({
                     },
                     {
                         "value": "L",
+                        "active": true
+                    }
+                ]
+            }, {
+                "name": "EM Special Kette",
+                "id": 22.0,
+                "image": [
+                    "germany.webp"
+                ],
+                "cost": 20.00,
+                "closure": "silver",
+                "customize": false,
+                "description": "Besonderes Speciel für die Heim-Em. Supporte in den Farben unseres Teams! (man munkelt es gibt Rabattcodes auf Instagram nach einem deutschen Sieg)",
+                "active": false,
+                "dots": [],
+                "productCategories": [
+                    "gelb", "schwarz", "rot"
+                ],
+                "size": [
+                    {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
+                    {
+                        "value": 14,
+                        "active": true
+                    },
+                    {
+                        "value": 15,
+                        "active": true
+                    },
+                    {
+                        "value": 16,
+                        "active": true
+                    },
+                    {
+                        "value": 17,
                         "active": true
                     }
                 ]
