@@ -117,7 +117,7 @@
           <h1 class="yeseva-one-regular center">Kreativität beginnt damit etwas zu machen.</h1>
           <h2 class="yeseva-one-regular center">wir nehmen dir die Arbeit ab, sodass du dich ganz auf den Design-Prozess
             konzentrieren kannst!</h2>
-          <h1 class="yeseva-one-regular center">Erstelle jetzt deine eingene Schmuckvariationen</h1>
+          <h1 class="yeseva-one-regular center">Erstelle jetzt deine eigene Schmuckvariationen</h1>
           <h3 class="yeseva-one-regular center">um deinem Style die passenden Akzente zu verpassen.</h3>
 
         </div>
