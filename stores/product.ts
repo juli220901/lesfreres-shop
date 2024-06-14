@@ -8585,7 +8585,7 @@ export const useProductStore = defineStore({
                 "cost": 40.00,
                 "closure": "silver",
                 "customize": true,
-                "description": "Thunder T-Shirt",
+                "description": "<h2>Thunder T-Shirt</h2> <br> Aufgrund von Lieferschwierigkeiten dauert der Versand 1-2 Wochen.",
                 "active": false,
                 "dots": [],
                 "productCategories": [
