@@ -114,9 +114,6 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
     },
     calculateTotalCost() {
 
-      console.log("jo")
-
-
       this.allCost = 0;
       this.allCostWithoutShipping = 0;
       this.allCostWithoutShippingSale = 0;
