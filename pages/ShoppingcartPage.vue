@@ -105,6 +105,11 @@
                                 shoppingcartStore.allCostWithoutShippingSale).toFixed(2) }} €</p>
                         </div>
                         <div class="horizontal linieTopGrey">
+                            <p style="width: 50%;">MwSt.</p>
+                            <p style="width: 20%;"></p>
+                            <p style="width: 20%;">{{ (shoppingcartStore.allCost.toFixed(2) * 0.19).toFixed(2) }}€</p>
+                        </div>
+                        <div class="horizontal linieTopGrey">
                             <p style="width: 50%;">Gesamt</p>
                             <p style="width: 20%;"></p>
                             <p style="width: 20%;">{{ shoppingcartStore.allCost.toFixed(2) }}€</p>
