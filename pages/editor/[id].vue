@@ -149,67 +149,69 @@
 
 
             </div>
-        </div>
 
-        <div style="width: 100%; display: flex; justify-content: center;">
-            <div class="showSmall" style="width: 100%;">
-                <div class="horizontal" style="width: 100%;">
-                    <div style="width: 33%; text-align:center;">
-                        <h3 v-if="dataLoaded"> {{ cost.toFixed(2) }}€</h3>
-                        <h3 v-else>0.00€</h3>
-                    </div>
-                    <div style="width: 33%;display: flex; justify-content: center; align-items: center;">
-                        <button @click="addAllDotsToCart(dots)" class="cart-button">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="currentColor"
-                                class="bi bi-cart" viewBox="0 0 16 16">
-                                <path
-                                    d="M0 1.5A.5.5 0 0 1 .5 1h1a.5.5 0 0 1 .485.379L2.89 5H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 14H4a.5.5 0 0 1-.491-.408L1.01 1H.5a.5.5 0 0 1-.5-.5zM3.5 6l1.354 6h8.292l1.25-6H3.5zm6.5 8a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
-                            </svg>
-                        </button>
-                    </div>
-                    <div style="width: 33%; text-align:center;">
-                        <h3 v-if="dataLoaded">{{ length.toFixed(2) }}cm</h3>
-                        <h3 v-else> 0cm</h3>
-                    </div>
 
+            <div style="width: 100%; display: flex; justify-content: center;">
+                <div class="showSmall" style="width: 100%;">
+                    <div class="horizontal" style="width: 100%;">
+                        <div style="width: 33%; text-align:center;">
+                            <h3 v-if="dataLoaded"> {{ cost.toFixed(2) }}€</h3>
+                            <h3 v-else>0.00€</h3>
+                        </div>
+                        <div style="width: 33%;display: flex; justify-content: center; align-items: center;">
+                            <button @click="addAllDotsToCart(dots)" class="cart-button">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="currentColor"
+                                    class="bi bi-cart" viewBox="0 0 16 16">
+                                    <path
+                                        d="M0 1.5A.5.5 0 0 1 .5 1h1a.5.5 0 0 1 .485.379L2.89 5H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 14H4a.5.5 0 0 1-.491-.408L1.01 1H.5a.5.5 0 0 1-.5-.5zM3.5 6l1.354 6h8.292l1.25-6H3.5zm6.5 8a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div style="width: 33%; text-align:center;">
+                            <h3 v-if="dataLoaded">{{ length.toFixed(2) }}cm</h3>
+                            <h3 v-else> 0cm</h3>
+                        </div>
+
+                    </div>
+                    <div style="margin-top: 10px;display: flex; justify-content: center; align-items: center;">
+                        <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal"
+                            :disabled="!isValidSaveName">
+                            <input :maxlength="15" class="inputBtn" placeholder="Name der Kette" v-model="saveName" />
+                            <button class="buttonInput" type="submit">speichern</button>
+                        </form>
+                    </div>
                 </div>
-                <div style="margin-top: 10px;display: flex; justify-content: center; align-items: center;">
-                    <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal" :disabled="!isValidSaveName">
-                        <input :maxlength="15" class="inputBtn" placeholder="Name der Kette" v-model="saveName" />
-                        <button class="buttonInput" type="submit">speichern</button>
-                    </form>
+
+                <div class="showBig" style="width: 100%; justify-items: center;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: center;">
+                        <tr>
+                            <td style="padding: 10px;">
+                                <h3 v-if="dataLoaded">Preis: {{ cost.toFixed(2) }}€</h3>
+                                <h3 v-else>Preis: 0.00€</h3>
+                            </td>
+                            <td style="padding: 10px;">
+                                <h3 v-if="dataLoaded">Länge: {{ length.toFixed(2) }}cm</h3>
+                                <h3 v-else>Länge: 0cm</h3>
+                            </td>
+
+                            <td style="padding: 10px;padding-right: 100px;"> <button @click="addAllDotsToCart(dots)">In
+                                    den
+                                    Warenkorb</button>
+                            </td>
+                            <td>
+                                <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal"
+                                    :disabled="!isValidSaveName">
+                                    <input :maxlength="15" class="inputBtn" placeholder="Name der Kette"
+                                        v-model="saveName" />
+                                    <button class="buttonInput" type="submit">speichern</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </table>
                 </div>
+
             </div>
-
-            <div class="showBig" style="width: 100%; justify-items: center;">
-                <table style="width: 100%; border-collapse: collapse; text-align: center;">
-                    <tr>
-                        <td style="padding: 10px;">
-                            <h3 v-if="dataLoaded">Preis: {{ cost.toFixed(2) }}€</h3>
-                            <h3 v-else>Preis: 0.00€</h3>
-                        </td>
-                        <td style="padding: 10px;">
-                            <h3 v-if="dataLoaded">Länge: {{ length.toFixed(2) }}cm</h3>
-                            <h3 v-else>Länge: 0cm</h3>
-                        </td>
-
-                        <td style="padding: 10px;padding-right: 100px;"> <button @click="addAllDotsToCart(dots)">In den
-                                Warenkorb</button>
-                        </td>
-                        <td>
-                            <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal"
-                                :disabled="!isValidSaveName">
-                                <input :maxlength="15" class="inputBtn" placeholder="Name der Kette"
-                                    v-model="saveName" />
-                                <button class="buttonInput" type="submit">speichern</button>
-                            </form>
-                        </td>
-                    </tr>
-                </table>
-            </div>
-
         </div>
-
 
         <div style="height: 48px; width:100%;">
             <div v-if="errorMsg">
@@ -312,7 +314,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -358,7 +360,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
 
                                 </div>
                             </div>
@@ -541,7 +543,7 @@ const setselectedMaxLengthValues = async () => {
     } else if (id > 16) {
         selectedMaxLengthValues.value = [31, 35, 39];
     } else {
-        selectedMaxLengthValues.value = [12,13,14, 15, 16, 17];
+        selectedMaxLengthValues.value = [12, 13, 14, 15, 16, 17];
     }
 };
 
@@ -621,7 +623,7 @@ const totalCost = async () => {
     }
     else if (selectedMaxLength.value.toFixed(2) == 12) {
         return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    }else if (selectedMaxLength.value.toFixed(2) == 13) {
+    } else if (selectedMaxLength.value.toFixed(2) == 13) {
         return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
     else if (selectedMaxLength.value.toFixed(2) == 14) {
