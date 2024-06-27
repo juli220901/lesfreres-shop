@@ -128,10 +128,10 @@
 
 
                 <div>
-                    <div :style="{ width: `${mid * 2}px` }">
+                    <div :style="{ width: `${mid * 2}px` }" class="mitte" v-if="mid > 100">
                         <div class="borderTop" v-if="mid > 100"
                             :style="{ width: `${mid}px`, display: 'flex', justifyContent: 'space-around' }">
-                            mitte </div>
+                        </div>mitte
                     </div>
                 </div>
 
@@ -313,7 +313,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -359,7 +359,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
 
                                 </div>
                             </div>
@@ -932,6 +932,10 @@ const fetchDataFromPiniaStore = async () => {
 
 <style scoped lang="scss">
 @import '~/style.scss';
+
+.mitte {
+    text-align: center;
+}
 
 
 .sticky-buttons {
