@@ -149,6 +149,7 @@
 
 
             </div>
+
         </div>
 
         <div style="width: 100%; display: flex; justify-content: center;">
@@ -222,7 +223,7 @@
         </div>
 
 
-        <div class="showSmall">
+        <div class="showSmall sticky-buttons">
             <div class="horizontal" style="width: 100%">
                 <div class="dropdown horizontal" style="margin-right: 10px;">
                     <button class="dropdown-button" @click.stop="toggleDropdown3"
@@ -932,6 +933,24 @@ const fetchDataFromPiniaStore = async () => {
 <style scoped lang="scss">
 @import '~/style.scss';
 
+
+.sticky-buttons {
+    position: sticky;
+    z-index: 10;
+    /* Ensure it is above other elements */
+    top: 250px;
+    /* Adjust top value as needed */
+    /* Ensure background color matches your design */
+}
+
+.sticky {
+    position: sticky;
+    z-index: 1;
+    /* Stellt sicher, dass der Header über anderen Elementen liegt */
+    top: 60px;
+    background-image: url("/images/startPage/background.jpg");
+}
+
 button {
     height: 30px;
 }
@@ -1387,13 +1406,7 @@ select {
     margin-top: 25px;
 }
 
-.sticky {
-    position: sticky;
-    z-index: 1;
-    /* Stellt sicher, dass der Header über anderen Elementen liegt */
-    top: 60px;
-    background-image: url("/images/startPage/background.jpg");
-}
+
 
 .cart-button {
     display: flex;
