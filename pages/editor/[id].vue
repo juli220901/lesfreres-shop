@@ -128,10 +128,10 @@
 
 
                 <div>
-                    <div :style="{ width: `${mid * 2}px` }">
+                    <div :style="{ width: `${mid * 2}px` }" class="mitte" v-if="mid > 100">
                         <div class="borderTop" v-if="mid > 100"
                             :style="{ width: `${mid}px`, display: 'flex', justifyContent: 'space-around' }">
-                            mitte </div>
+                        </div>mitte
                     </div>
                 </div>
 
@@ -149,6 +149,7 @@
 
 
             </div>
+
         </div>
 
         <div style="width: 100%; display: flex; justify-content: center;">
@@ -222,7 +223,7 @@
         </div>
 
 
-        <div class="showSmall">
+        <div class="showSmall sticky-buttons">
             <div class="horizontal" style="width: 100%">
                 <div class="dropdown horizontal" style="margin-right: 10px;">
                     <button class="dropdown-button" @click.stop="toggleDropdown3"
@@ -541,7 +542,7 @@ const setselectedMaxLengthValues = async () => {
     } else if (id > 16) {
         selectedMaxLengthValues.value = [31, 35, 39];
     } else {
-        selectedMaxLengthValues.value = [12,13,14, 15, 16, 17];
+        selectedMaxLengthValues.value = [12, 13, 14, 15, 16, 17];
     }
 };
 
@@ -621,7 +622,7 @@ const totalCost = async () => {
     }
     else if (selectedMaxLength.value.toFixed(2) == 12) {
         return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    }else if (selectedMaxLength.value.toFixed(2) == 13) {
+    } else if (selectedMaxLength.value.toFixed(2) == 13) {
         return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
     else if (selectedMaxLength.value.toFixed(2) == 14) {
@@ -931,6 +932,28 @@ const fetchDataFromPiniaStore = async () => {
 
 <style scoped lang="scss">
 @import '~/style.scss';
+
+.mitte {
+    text-align: center;
+}
+
+
+.sticky-buttons {
+    position: sticky;
+    z-index: 10;
+    /* Ensure it is above other elements */
+    top: 250px;
+    /* Adjust top value as needed */
+    /* Ensure background color matches your design */
+}
+
+.sticky {
+    position: sticky;
+    z-index: 1;
+    /* Stellt sicher, dass der Header über anderen Elementen liegt */
+    top: 60px;
+    background-image: url("/images/startPage/background.jpg");
+}
 
 button {
     height: 30px;
@@ -1387,13 +1410,7 @@ select {
     margin-top: 25px;
 }
 
-.sticky {
-    position: sticky;
-    z-index: 1;
-    /* Stellt sicher, dass der Header über anderen Elementen liegt */
-    top: 60px;
-    background-image: url("/images/startPage/background.jpg");
-}
+
 
 .cart-button {
     display: flex;
