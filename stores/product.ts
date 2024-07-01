@@ -7200,6 +7200,9 @@ export const useProductStore = defineStore({
                 "name": "Thunder Shirt",
                 "id": 21.0,
                 "image": [
+                    "shirt1.png",
+                    "shirt2.png",
+                    "shirt3.png",
                     "black.webp"
                 ],
                 "cost": 40.0,
