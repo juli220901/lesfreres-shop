@@ -6,6 +6,10 @@
         <div class="sticky">
             <div class="button-row-top" style="margin-bottom: 15px;">
 
+                <div v-if="true">
+                    <button @click="exportDotsAsJSON">Export as JSON</button>
+                </div>
+
                 <div class="showSmall">
 
                     <div class="button-row-top" style="justify-content: center; width: 100%;">
@@ -523,6 +527,19 @@ const gruppenObjekt = dataStore.gruppen;
 const dotContainerRef = ref(null);
 const deletePressed = ref(false);
 const zoom = ref(0.4);
+
+const exportDotsAsJSON = () => {
+    const dataStr = JSON.stringify(dots.value, null, 2);
+    const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+
+    const exportFileDefaultName = 'dots.json';
+
+    const linkElement = document.createElement('a');
+    linkElement.setAttribute('href', dataUri);
+    linkElement.setAttribute('download', exportFileDefaultName);
+    linkElement.click();
+};
+
 
 const zoomIn = () => {
     zoom.value += 0.04;
