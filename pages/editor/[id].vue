@@ -6,7 +6,7 @@
         <div class="sticky">
             <div class="button-row-top" style="margin-bottom: 15px;">
 
-                <div v-if="true">
+                <div v-if="false">
                     <button @click="exportDotsAsJSON">Export as JSON</button>
                 </div>
 
