@@ -720,13 +720,13 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.6,
+    "length": 0.7,
     "special": "",
     "name": "flowersBlue1",
     "image": "flowersBlue1.png",
     "cost": 0.1,
-    "sizeX": 0.6,
-    "sizeY": 0.6,
+    "sizeX": 0.7,
+    "sizeY": 0.7,
     "color": "blue",
     "active": true,
     "gruppe": [
@@ -738,13 +738,13 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.6,
+    "length": 0.7,
     "special": "",
     "name": "flowersBlue2",
     "image": "flowersBlue2.png",
     "cost": 0.1,
-    "sizeX": 0.6,
-    "sizeY": 0.6,
+    "sizeX": 0.7,
+    "sizeY": 0.7,
     "color": "blue",
     "active": true,
     "gruppe": [
@@ -756,13 +756,13 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.6,
+    "length": 0.7,
     "special": "",
     "name": "flowersWhite1",
     "image": "flowersWhite1.png",
     "cost": 0.1,
-    "sizeX": 0.6,
-    "sizeY": 0.6,
+    "sizeX": 0.7,
+    "sizeY": 0.7,
     "color": "white",
     "active": true,
     "gruppe": [
@@ -774,13 +774,13 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.6,
+    "length": 0.7,
     "special": "",
     "name": "flowersWhite2",
     "image": "flowersWhite2.png",
     "cost": 0.1,
-    "sizeX": 0.6,
-    "sizeY": 0.6,
+    "sizeX": 0.7,
+    "sizeY": 0.7,
     "color": "white",
     "active": true,
     "gruppe": [
@@ -792,13 +792,13 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.6,
+    "length": 0.7,
     "special": "",
     "name": "flowersGreen",
     "image": "flowersGreen.png",
     "cost": 0.1,
-    "sizeX": 0.6,
-    "sizeY": 0.6,
+    "sizeX": 0.7,
+    "sizeY": 0.7,
     "color": "green",
     "active": true,
     "gruppe": [
@@ -810,13 +810,13 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.6,
+    "length": 0.7,
     "special": "",
     "name": "flowersRed",
     "image": "flowersRed.png",
     "cost": 0.1,
-    "sizeX": 0.6,
-    "sizeY": 0.6,
+    "sizeX": 0.7,
+    "sizeY": 0.7,
     "color": "red",
     "active": true,
     "gruppe": [
@@ -828,13 +828,13 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.6,
+    "length": 0.7,
     "special": "",
     "name": "flowersYellow",
     "image": "flowersYellow.png",
     "cost": 0.1,
-    "sizeX": 0.6,
-    "sizeY": 0.6,
+    "sizeX": 0.7,
+    "sizeY": 0.7,
     "color": "yellow",
     "active": true,
     "gruppe": [
@@ -846,13 +846,13 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.6,
+    "length": 0.7,
     "special": "",
     "name": "flowersBlack",
     "image": "flowersBlack.png",
     "cost": 0.1,
-    "sizeX": 0.6,
-    "sizeY": 0.6,
+    "sizeX": 0.7,
+    "sizeY": 0.7,
     "color": "black",
     "active": true,
     "gruppe": [
