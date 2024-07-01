@@ -56,477 +56,7 @@ export const useProductStore = defineStore({
                 "customize": true,
                 "description": "Blaues Armband aus der <h1>Star Edition</h1>",
                 "active": true,
-                "dots": [
-                    {
-                        "cost": 0,
-                        "length": 0.2,
-                        "image": "b3.png",
-                        "sizeY": 0.3,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "image": "t3.png"
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "image": "b4.png",
-                        "cost": 0
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "image": "t3.png",
-                        "sizeY": 0.3
-                    },
-                    {
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "image": "b4.png",
-                        "length": 0.2,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "image": "t1.png",
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "image": "b5.png",
-                        "length": 0.2
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "image": "b2.png",
-                        "sizeX": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "image": "b4.png",
-                        "sizeX": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "image": "t2.png",
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "image": "b1.png"
-                    },
-                    {
-                        "image": "b4.png",
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "image": "b3.png",
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "length": 0.2
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "image": "t2.png"
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "image": "b5.png",
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "image": "l4.png",
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "image": "t3.png",
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "length": 0.2
-                    },
-                    {
-                        "cost": 0,
-                        "image": "b1.png",
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "image": "t1.png"
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "image": "t1.png",
-                        "length": 0.2
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "image": "b5.png",
-                        "sizeY": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "cost": 0,
-                        "image": "b5.png",
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "cost": 0,
-                        "image": "b1.png",
-                        "sizeX": 0.3
-                    },
-                    {
-                        "length": 0.2,
-                        "cost": 0,
-                        "image": "t2.png",
-                        "sizeX": 0.3,
-                        "sizeY": 0.3
-                    },
-                    {
-                        "length": 0.2,
-                        "cost": 0,
-                        "image": "b4.png",
-                        "sizeY": 0.3,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "image": "t2.png",
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeY": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "image": "b3.png"
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "image": "b1.png",
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "length": 0.2
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "image": "b1.png",
-                        "length": 0.2,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "image": "b3.png",
-                        "sizeY": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "cost": 0,
-                        "image": "t2.png",
-                        "sizeY": 0.3
-                    },
-                    {
-                        "cost": 0,
-                        "image": "t2.png",
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "image": "b2.png",
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "length": 0.2
-                    },
-                    {
-                        "sizeY": 0.7,
-                        "cost": 0,
-                        "length": 0.7,
-                        "sizeX": 0.7,
-                        "image": "starWhite.png"
-                    },
-                    {
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "image": "b2.png"
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "image": "b4.png",
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "image": "b4.png",
-                        "length": 0.2
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "image": "b2.png",
-                        "sizeY": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "image": "t3.png"
-                    },
-                    {
-                        "cost": 0,
-                        "image": "t2.png",
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "image": "b2.png"
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "image": "t1.png",
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeY": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "image": "l4.png"
-                    },
-                    {
-                        "length": 0.2,
-                        "cost": 0,
-                        "image": "b1.png",
-                        "sizeX": 0.3,
-                        "sizeY": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "image": "b2.png",
-                        "length": 0.2,
-                        "sizeY": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "image": "b5.png",
-                        "length": 0.2,
-                        "cost": 0
-                    },
-                    {
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "image": "b4.png"
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "image": "b2.png",
-                        "length": 0.2
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "image": "b3.png"
-                    },
-                    {
-                        "image": "t1.png",
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "image": "b4.png",
-                        "sizeY": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "image": "b5.png",
-                        "sizeY": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "length": 0.2,
-                        "image": "b4.png",
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "cost": 0,
-                        "image": "t1.png"
-                    },
-                    {
-                        "image": "b1.png",
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "image": "t2.png",
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "image": "t1.png",
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "length": 0.2,
-                        "image": "b5.png",
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "sizeY": 0.3
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "image": "b5.png",
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "length": 0.2,
-                        "image": "b1.png",
-                        "sizeY": 0.3
-                    },
-                    {
-                        "image": "t1.png",
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "image": "t2.png",
-                        "sizeY": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "length": 0.2,
-                        "cost": 0,
-                        "image": "t2.png",
-                        "sizeX": 0.3,
-                        "sizeY": 0.3
-                    },
-                    {
-                        "image": "b4.png",
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "image": "l4.png",
-                        "cost": 0
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "image": "b5.png",
-                        "length": 0.2
-                    },
-                    {
-                        "image": "b4.png",
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "sizeX": 0.3
-                    }
-                ],
+                "dots": [],
                 "productCategories": [
                     "StarChain",
                     "blau"
@@ -570,41 +100,6 @@ export const useProductStore = defineStore({
                 "description": "Gr\u00fcnes Armband aus der <h1>Star Edition</h1>",
                 "active": true,
                 "dots": [
-                    {
-                        "cost": 0,
-                        "image": "g3.png",
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "image": "g4.png",
-                        "cost": 0
-                    },
-                    {
-                        "image": "g1.png",
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "cost": 0
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "image": "g3.png",
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "image": "g2.png",
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "length": 0.2
-                    },
                     {
                         "sizeX": 0.3,
                         "cost": 0,
@@ -970,41 +465,6 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3
                     },
                     {
-                        "image": "g2.png",
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "image": "g3.png"
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "length": 0.2,
-                        "image": "g3.png",
-                        "sizeX": 0.3
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "image": "g5.png",
-                        "sizeY": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "image": "g3.png",
-                        "length": 0.2,
-                        "cost": 0
-                    },
-                    {
                         "image": "g1.png",
                         "cost": 0,
                         "length": 0.2,
@@ -1084,41 +544,6 @@ export const useProductStore = defineStore({
                 "description": "Pinkes Armband aus der <h1>Star Edition</h1>",
                 "active": true,
                 "dots": [
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "image": "l3.png",
-                        "length": 0.2,
-                        "sizeY": 0.3
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "image": "p4.png",
-                        "sizeX": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "image": "p4.png",
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "cost": 0,
-                        "image": "p3.png",
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "image": "w2.png",
-                        "length": 0.2
-                    },
                     {
                         "length": 0.2,
                         "sizeX": 0.3,
@@ -1517,41 +942,6 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3,
                         "cost": 0,
                         "length": 0.2
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "image": "t2.png",
-                        "sizeY": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "image": "l3.png"
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "length": 0.2,
-                        "image": "p1.png",
-                        "sizeY": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "image": "p1.png",
-                        "length": 0.2
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "image": "l3.png",
-                        "length": 0.2
                     }
                 ],
                 "productCategories": [
@@ -1597,41 +987,6 @@ export const useProductStore = defineStore({
                 "description": "Rotes Armband aus der <h1>Star Edition</h1>",
                 "active": true,
                 "dots": [
-                    {
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "image": "r1.png"
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "image": "r1.png"
-                    },
-                    {
-                        "image": "r2.png",
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "image": "r2.png",
-                        "sizeX": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "image": "r2.png",
-                        "sizeX": 0.3,
-                        "cost": 0
-                    },
                     {
                         "image": "o1.png",
                         "sizeY": 0.3,
@@ -2018,41 +1373,6 @@ export const useProductStore = defineStore({
                         "cost": 0
                     },
                     {
-                        "image": "o1.png",
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "image": "r3.png",
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "cost": 0,
-                        "image": "r1.png",
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "cost": 0,
-                        "image": "r2.png"
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "image": "r1.png"
-                    },
-                    {
                         "length": 0.2,
                         "cost": 0,
                         "sizeY": 0.3,
@@ -2112,41 +1432,6 @@ export const useProductStore = defineStore({
                 "description": "Gelbes Armband aus der <h1>Star Edition</h1>",
                 "active": true,
                 "dots": [
-                    {
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "image": "l7.png"
-                    },
-                    {
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "image": "y2.png",
-                        "sizeX": 0.3
-                    },
-                    {
-                        "image": "y1.png",
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "length": 0.2
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "length": 0.2,
-                        "image": "l7.png",
-                        "sizeX": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "image": "l7.png"
-                    },
                     {
                         "sizeX": 0.3,
                         "cost": 0,
@@ -2461,41 +1746,6 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3,
                         "image": "y1.png",
                         "sizeY": 0.3
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "image": "y1.png"
-                    },
-                    {
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "image": "y1.png"
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "image": "y1.png",
-                        "sizeY": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "cost": 0,
-                        "image": "l7.png",
-                        "sizeY": 0.3
-                    },
-                    {
-                        "image": "y3.png",
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "cost": 0
                     },
                     {
                         "sizeY": 0.3,
@@ -2668,13 +1918,6 @@ export const useProductStore = defineStore({
                         "length": 0.2
                     },
                     {
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "image": "g5.png"
-                    },
-                    {
                         "image": "g4.png",
                         "sizeY": 0.3,
                         "length": 0.2,
@@ -2690,31 +1933,10 @@ export const useProductStore = defineStore({
                     },
                     {
                         "sizeX": 0.3,
-                        "length": 0.2,
-                        "cost": 0,
-                        "image": "y3.png",
-                        "sizeY": 0.3
-                    },
-                    {
-                        "cost": 0,
-                        "image": "g3.png",
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "sizeX": 0.3,
                         "cost": 0,
                         "sizeY": 0.3,
                         "length": 0.2,
                         "image": "g3.png"
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "image": "g1.png",
-                        "cost": 0,
-                        "sizeX": 0.3
                     },
                     {
                         "length": 0.2,
@@ -2815,13 +2037,6 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3
                     },
                     {
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "image": "g3.png",
-                        "sizeY": 0.3,
-                        "cost": 0
-                    },
-                    {
                         "sizeY": 0.3,
                         "length": 0.2,
                         "sizeX": 0.3,
@@ -2841,20 +2056,6 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3,
                         "image": "g2.png",
                         "sizeX": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "image": "g2.png",
-                        "sizeY": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "image": "g2.png",
-                        "length": 0.2
                     },
                     {
                         "image": "g3.png",
@@ -2955,25 +2156,11 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3
                     },
                     {
-                        "sizeY": 0.3,
-                        "image": "y3.png",
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "cost": 0
-                    },
-                    {
                         "length": 0.2,
                         "sizeY": 0.3,
                         "cost": 0,
                         "image": "g2.png",
                         "sizeX": 0.3
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "image": "g4.png",
-                        "cost": 0
                     },
                     {
                         "sizeY": 0.3,
@@ -3037,13 +2224,6 @@ export const useProductStore = defineStore({
                         "length": 0.2,
                         "image": "g3.png",
                         "sizeY": 0.3
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "image": "g1.png",
-                        "sizeX": 0.3
                     },
                     {
                         "cost": 0,
@@ -3161,13 +2341,6 @@ export const useProductStore = defineStore({
                         "image": "y3.png"
                     },
                     {
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "image": "y1.png"
-                    },
-                    {
                         "image": "l7.png",
                         "sizeX": 0.3,
                         "cost": 0,
@@ -3189,11 +2362,11 @@ export const useProductStore = defineStore({
                         "cost": 0
                     },
                     {
+                        "image": "y1.png",
                         "length": 0.2,
-                        "sizeY": 0.3,
                         "cost": 0,
                         "sizeX": 0.3,
-                        "image": "y2.png"
+                        "sizeY": 0.3
                     },
                     {
                         "cost": 0,
@@ -3201,13 +2374,6 @@ export const useProductStore = defineStore({
                         "image": "y2.png",
                         "sizeY": 0.3,
                         "sizeX": 0.3
-                    },
-                    {
-                        "image": "y2.png",
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "length": 0.2
                     },
                     {
                         "cost": 0,
@@ -3294,34 +2460,6 @@ export const useProductStore = defineStore({
                         "cost": 0
                     },
                     {
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "image": "y2.png",
-                        "sizeX": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "image": "y2.png",
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "cost": 0
-                    },
-                    {
-                        "image": "y2.png",
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "image": "y2.png",
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "sizeY": 0.3
-                    },
-                    {
                         "cost": 0,
                         "image": "y3.png",
                         "sizeX": 0.3,
@@ -3375,13 +2513,6 @@ export const useProductStore = defineStore({
                         "image": "y1.png",
                         "length": 0.2,
                         "cost": 0,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "image": "y1.png",
                         "sizeX": 0.3
                     },
                     {
@@ -3427,13 +2558,6 @@ export const useProductStore = defineStore({
                         "image": "y3.png"
                     },
                     {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "image": "y3.png"
-                    },
-                    {
                         "sizeY": 0.3,
                         "length": 0.2,
                         "image": "y3.png",
@@ -3452,13 +2576,6 @@ export const useProductStore = defineStore({
                         "cost": 0,
                         "image": "y1.png",
                         "length": 0.2,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "length": 0.2,
-                        "image": "y1.png",
-                        "cost": 0,
-                        "sizeY": 0.3,
                         "sizeX": 0.3
                     },
                     {
@@ -3502,13 +2619,6 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3,
                         "length": 0.2,
                         "image": "l7.png"
-                    },
-                    {
-                        "image": "y2.png",
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "sizeX": 0.3
                     },
                     {
                         "image": "y2.png",
@@ -3668,13 +2778,6 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3
                     },
                     {
-                        "sizeX": 0.3,
-                        "image": "p4.png",
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeY": 0.3
-                    },
-                    {
                         "image": "w2.png",
                         "sizeX": 0.3,
                         "cost": 0,
@@ -3687,13 +2790,6 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3,
                         "image": "l1.png",
                         "length": 0.2
-                    },
-                    {
-                        "image": "l3.png",
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "cost": 0
                     },
                     {
                         "length": 0.2,
@@ -3752,13 +2848,6 @@ export const useProductStore = defineStore({
                         "cost": 0
                     },
                     {
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "image": "l1.png",
-                        "cost": 0
-                    },
-                    {
                         "length": 0.2,
                         "sizeX": 0.3,
                         "cost": 0,
@@ -3773,46 +2862,11 @@ export const useProductStore = defineStore({
                         "length": 0.2
                     },
                     {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "image": "l1.png"
-                    },
-                    {
                         "sizeY": 0.3,
                         "cost": 0,
                         "image": "p3.png",
                         "length": 0.2,
                         "sizeX": 0.3
-                    },
-                    {
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "image": "l1.png",
-                        "sizeX": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "image": "p2.png"
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "image": "p1.png",
-                        "sizeX": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "image": "p1.png"
                     },
                     {
                         "image": "t2.png",
@@ -3920,13 +2974,6 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3
                     },
                     {
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "image": "w2.png",
-                        "length": 0.2
-                    },
-                    {
                         "length": 0.2,
                         "sizeX": 0.3,
                         "image": "p2.png",
@@ -3952,13 +2999,6 @@ export const useProductStore = defineStore({
                         "cost": 0,
                         "sizeY": 0.3,
                         "length": 0.2,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "image": "p2.png",
-                        "length": 0.2,
-                        "cost": 0,
                         "sizeX": 0.3
                     },
                     {
@@ -4090,13 +3130,6 @@ export const useProductStore = defineStore({
                         "cost": 0
                     },
                     {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "image": "bl1.png",
-                        "cost": 0,
-                        "sizeY": 0.3
-                    },
-                    {
                         "sizeY": 0.3,
                         "sizeX": 0.3,
                         "image": "bl1.png",
@@ -4116,13 +3149,6 @@ export const useProductStore = defineStore({
                         "length": 0.2,
                         "sizeY": 0.3,
                         "image": "s1.png"
-                    },
-                    {
-                        "image": "w3.png",
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "cost": 0
                     },
                     {
                         "cost": 0,
@@ -4153,24 +3179,10 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3
                     },
                     {
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "length": 0.2,
-                        "image": "s1.png"
-                    },
-                    {
                         "image": "s1.png",
                         "cost": 0,
                         "sizeX": 0.3,
                         "length": 0.2,
-                        "sizeY": 0.3
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "image": "w3.png",
-                        "cost": 0,
                         "sizeY": 0.3
                     },
                     {
@@ -4186,13 +3198,6 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3,
                         "length": 0.2,
                         "cost": 0
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "image": "s1.png",
-                        "length": 0.2,
-                        "sizeY": 0.3
                     },
                     {
                         "length": 0.2,
@@ -4281,23 +3286,9 @@ export const useProductStore = defineStore({
                     {
                         "sizeY": 0.3,
                         "image": "bl1.png",
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "image": "bl1.png",
                         "sizeX": 0.3,
                         "cost": 0,
                         "length": 0.2
-                    },
-                    {
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "image": "s1.png",
-                        "sizeX": 0.3
                     },
                     {
                         "length": 0.2,
@@ -4319,13 +3310,6 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3,
                         "length": 0.2,
                         "sizeY": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "image": "bl1.png",
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "cost": 0
                     },
                     {
                         "sizeY": 0.3,
@@ -4398,13 +3382,6 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3
                     },
                     {
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "image": "w1.png"
-                    },
-                    {
                         "sizeX": 0.3,
                         "length": 0.2,
                         "cost": 0,
@@ -4452,13 +3429,6 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3,
                         "cost": 0,
                         "sizeY": 0.3
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "image": "bl1.png",
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "cost": 0
                     },
                     {
                         "sizeX": 0.3,
@@ -5068,13 +4038,6 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3
                     },
                     {
-                        "sizeX": 0.3,
-                        "image": "w3.png",
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "cost": 0
-                    },
-                    {
                         "length": 0.2,
                         "sizeY": 0.3,
                         "cost": 0,
@@ -5167,31 +4130,10 @@ export const useProductStore = defineStore({
                     },
                     {
                         "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "cost": 0,
-                        "image": "w3.png"
-                    },
-                    {
-                        "sizeY": 0.3,
                         "length": 0.2,
                         "sizeX": 0.3,
                         "cost": 0,
                         "image": "w3.png"
-                    },
-                    {
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "image": "w1.png",
-                        "length": 0.2,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "image": "w3.png",
-                        "cost": 0
                     },
                     {
                         "image": "w2.png",
@@ -5252,13 +4194,6 @@ export const useProductStore = defineStore({
                     {
                         "cost": 0,
                         "image": "w3.png",
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "cost": 0,
-                        "image": "w3.png",
                         "length": 0.2,
                         "sizeY": 0.3,
                         "sizeX": 0.3
@@ -5355,24 +4290,10 @@ export const useProductStore = defineStore({
                         "cost": 0
                     },
                     {
-                        "image": "w3.png",
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "sizeX": 0.3
-                    },
-                    {
                         "cost": 0,
                         "sizeY": 0.3,
                         "length": 0.2,
                         "image": "w3.png",
-                        "sizeX": 0.3
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "image": "w1.png",
-                        "cost": 0,
                         "sizeX": 0.3
                     },
                     {
@@ -5418,25 +4339,11 @@ export const useProductStore = defineStore({
                         "image": "w2.png"
                     },
                     {
-                        "image": "w3.png",
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeY": 0.3
-                    },
-                    {
                         "length": 0.2,
                         "sizeY": 0.3,
                         "cost": 0,
                         "sizeX": 0.3,
                         "image": "w3.png"
-                    },
-                    {
-                        "image": "w3.png",
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "cost": 0
                     },
                     {
                         "image": "w3.png",
@@ -5514,13 +4421,6 @@ export const useProductStore = defineStore({
                         "cost": 0,
                         "sizeY": 0.3,
                         "image": "w1.png"
-                    },
-                    {
-                        "image": "w3.png",
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "cost": 0
                     },
                     {
                         "sizeY": 0.3,
@@ -5624,27 +4524,6 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3
                     },
                     {
-                        "sizeY": 0.3,
-                        "image": "w3.png",
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "image": "w3.png",
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "length": 0.2,
-                        "image": "w1.png",
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3
-                    },
-                    {
                         "cost": 0,
                         "length": 0.2,
                         "sizeY": 0.3,
@@ -5771,20 +4650,6 @@ export const useProductStore = defineStore({
                         "image": "w2.png"
                     },
                     {
-                        "image": "w3.png",
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "length": 0.2,
-                        "image": "w3.png",
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3
-                    },
-                    {
                         "length": 0.2,
                         "image": "w3.png",
                         "cost": 0,
@@ -5869,25 +4734,11 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3
                     },
                     {
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "image": "w3.png",
-                        "cost": 0
-                    },
-                    {
                         "sizeY": 0.3,
                         "sizeX": 0.3,
                         "cost": 0,
                         "length": 0.2,
                         "image": "w3.png"
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "image": "w3.png",
-                        "length": 0.2,
-                        "cost": 0
                     },
                     {
                         "sizeY": 0.3,
@@ -5925,13 +4776,6 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3
                     },
                     {
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "image": "w3.png"
-                    },
-                    {
                         "sizeX": 0.3,
                         "sizeY": 0.3,
                         "image": "w3.png",
@@ -5958,13 +4802,6 @@ export const useProductStore = defineStore({
                         "image": "w3.png",
                         "sizeX": 0.3,
                         "cost": 0
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "length": 0.2,
-                        "image": "w3.png",
-                        "sizeX": 0.3
                     },
                     {
                         "cost": 0,
@@ -6028,13 +4865,6 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3,
                         "cost": 0,
                         "sizeX": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "image": "w3.png"
                     },
                     {
                         "sizeX": 0.3,
@@ -6167,27 +4997,6 @@ export const useProductStore = defineStore({
                     },
                     {
                         "image": "w3.png",
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "image": "w1.png"
-                    },
-                    {
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "image": "w3.png",
-                        "sizeY": 0.3
-                    },
-                    {
-                        "image": "w3.png",
                         "length": 0.2,
                         "sizeX": 0.3,
                         "cost": 0,
@@ -6236,20 +5045,6 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3
                     },
                     {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "image": "w3.png"
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "image": "w3.png",
-                        "length": 0.2,
-                        "cost": 0
-                    },
-                    {
                         "image": "w1.png",
                         "sizeY": 0.3,
                         "sizeX": 0.3,
@@ -6306,13 +5101,6 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3
                     },
                     {
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "image": "w3.png"
-                    },
-                    {
                         "sizeY": 0.3,
                         "length": 0.2,
                         "cost": 0,
@@ -6325,13 +5113,6 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3,
                         "sizeY": 0.3,
                         "image": "w3.png"
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "image": "w3.png",
-                        "sizeX": 0.3,
-                        "cost": 0
                     },
                     {
                         "sizeX": 0.3,
@@ -6408,13 +5189,6 @@ export const useProductStore = defineStore({
                         "image": "w3.png",
                         "length": 0.2,
                         "cost": 0,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "image": "w3.png",
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "length": 0.2,
                         "sizeX": 0.3
                     },
                     {
@@ -6479,20 +5253,6 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3,
                         "length": 0.2,
                         "image": "w2.png"
-                    },
-                    {
-                        "length": 0.2,
-                        "image": "w2.png",
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "image": "w3.png"
                     },
                     {
                         "image": "w3.png",
@@ -6757,13 +5517,6 @@ export const useProductStore = defineStore({
                         "image": "w2.png"
                     },
                     {
-                        "image": "w3.png",
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "length": 0.2
-                    },
-                    {
                         "sizeY": 0.3,
                         "sizeX": 0.3,
                         "cost": 0,
@@ -6782,13 +5535,6 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3,
                         "image": "w3.png",
                         "sizeY": 0.3,
-                        "cost": 0
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "image": "w1.png",
-                        "sizeX": 0.3,
                         "cost": 0
                     },
                     {
@@ -6841,24 +5587,10 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3
                     },
                     {
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "image": "w3.png",
-                        "cost": 0,
-                        "length": 0.2
-                    },
-                    {
                         "image": "w3.png",
                         "sizeY": 0.3,
                         "sizeX": 0.3,
                         "cost": 0,
-                        "length": 0.2
-                    },
-                    {
-                        "image": "w3.png",
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "sizeX": 0.3,
                         "length": 0.2
                     },
                     {
@@ -6873,13 +5605,6 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3,
                         "length": 0.2,
                         "image": "w3.png",
-                        "sizeX": 0.3
-                    },
-                    {
-                        "image": "w1.png",
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "cost": 0,
                         "sizeX": 0.3
                     },
                     {
@@ -6939,25 +5664,11 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3
                     },
                     {
-                        "sizeY": 0.3,
-                        "image": "w3.png",
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "length": 0.2
-                    },
-                    {
                         "cost": 0,
                         "sizeX": 0.3,
                         "length": 0.2,
                         "image": "w3.png",
                         "sizeY": 0.3
-                    },
-                    {
-                        "cost": 0,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "image": "w3.png",
-                        "sizeX": 0.3
                     },
                     {
                         "cost": 0,
@@ -7017,13 +5728,6 @@ export const useProductStore = defineStore({
                     },
                     {
                         "cost": 0,
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "image": "w2.png"
-                    },
-                    {
-                        "cost": 0,
                         "length": 0.2,
                         "image": "w3.png",
                         "sizeY": 0.3,
@@ -7035,13 +5739,6 @@ export const useProductStore = defineStore({
                         "cost": 0,
                         "image": "w3.png",
                         "sizeY": 0.3
-                    },
-                    {
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeY": 0.3,
-                        "image": "w3.png",
-                        "sizeX": 0.3
                     },
                     {
                         "sizeY": 0.3,
@@ -7104,13 +5801,6 @@ export const useProductStore = defineStore({
                         "image": "w3.png",
                         "cost": 0,
                         "sizeX": 0.3,
-                        "length": 0.2
-                    },
-                    {
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "image": "w3.png",
-                        "sizeY": 0.3,
                         "length": 0.2
                     },
                     {
@@ -7208,25 +5898,11 @@ export const useProductStore = defineStore({
                         "sizeX": 0.3
                     },
                     {
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "image": "w3.png",
-                        "length": 0.2,
-                        "sizeY": 0.3
-                    },
-                    {
                         "image": "w2.png",
                         "length": 0.2,
                         "sizeY": 0.3,
                         "sizeX": 0.3,
                         "cost": 0
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "image": "w3.png",
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeX": 0.3
                     },
                     {
                         "sizeX": 0.3,
@@ -7285,25 +5961,11 @@ export const useProductStore = defineStore({
                         "image": "w3.png"
                     },
                     {
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "cost": 0,
-                        "image": "w2.png"
-                    },
-                    {
                         "image": "w3.png",
                         "length": 0.2,
                         "sizeY": 0.3,
                         "sizeX": 0.3,
                         "cost": 0
-                    },
-                    {
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "length": 0.2,
-                        "cost": 0,
-                        "image": "w3.png"
                     },
                     {
                         "sizeY": 0.3,
@@ -7363,13 +6025,6 @@ export const useProductStore = defineStore({
                     },
                     {
                         "sizeY": 0.3,
-                        "cost": 0,
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "image": "w3.png"
-                    },
-                    {
-                        "sizeY": 0.3,
                         "sizeX": 0.3,
                         "image": "w2.png",
                         "cost": 0,
@@ -7381,13 +6036,6 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3,
                         "cost": 0,
                         "length": 0.2
-                    },
-                    {
-                        "length": 0.2,
-                        "cost": 0,
-                        "sizeX": 0.3,
-                        "sizeY": 0.3,
-                        "image": "w3.png"
                     },
                     {
                         "sizeX": 0.3,
@@ -7439,25 +6087,11 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3
                     },
                     {
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "cost": 0,
-                        "length": 0.2,
-                        "image": "w3.png"
-                    },
-                    {
                         "cost": 0,
                         "image": "w3.png",
                         "sizeX": 0.3,
                         "sizeY": 0.3,
                         "length": 0.2
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "image": "w3.png",
-                        "sizeX": 0.3,
-                        "length": 0.2,
-                        "cost": 0
                     },
                     {
                         "image": "w2.png",
@@ -7472,13 +6106,6 @@ export const useProductStore = defineStore({
                         "sizeY": 0.3,
                         "image": "w3.png",
                         "sizeX": 0.3
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "image": "w3.png",
-                        "length": 0.2,
-                        "sizeX": 0.3,
-                        "cost": 0
                     },
                     {
                         "sizeX": 0.3,
@@ -7633,13 +6260,6 @@ export const useProductStore = defineStore({
                         "image": "w3.png",
                         "cost": 0,
                         "sizeX": 0.3
-                    },
-                    {
-                        "sizeY": 0.3,
-                        "sizeX": 0.3,
-                        "image": "w3.png",
-                        "cost": 0,
-                        "length": 0.2
                     },
                     {
                         "sizeY": 0.3,
@@ -8577,16 +7197,16 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "T-Shirt",
+                "name": "Thunder Shirt",
                 "id": 21.0,
                 "image": [
                     "black.webp"
                 ],
-                "cost": 40.00,
+                "cost": 40.0,
                 "closure": "silver",
                 "customize": true,
                 "description": "<h2>Thunder T-Shirt</h2> <br> Aufgrund von Lieferschwierigkeiten dauert der Versand 1-2 Wochen.",
-                "active": false,
+                "active": true,
                 "dots": [],
                 "productCategories": [
                     "T-Shirt"
@@ -8605,20 +7225,23 @@ export const useProductStore = defineStore({
                         "active": true
                     }
                 ]
-            }, {
+            },
+            {
                 "name": "EM Special Kette",
                 "id": 22.0,
                 "image": [
                     "germany.webp"
                 ],
-                "cost": 20.00,
-                "closure": "silver",
-                "customize": false,
-                "description": "Besonderes Speciel für die Heim-Em. Supporte in den Farben unseres Teams! (man munkelt es gibt Rabattcodes auf Instagram nach einem deutschen Sieg)",
-                "active": false,
+                "cost": 20.0,
+                "closure": "gold",
+                "customize": true,
+                "description": "Besonderes Speciel f\u00fcr die Heim-Em. Supporte in den Farben unseres Teams! (man munkelt es gibt Rabattcodes auf Instagram nach einem deutschen Sieg)",
+                "active": true,
                 "dots": [],
                 "productCategories": [
-                    "gelb", "schwarz", "rot"
+                    "gelb",
+                    "schwarz",
+                    "rot"
                 ],
                 "size": [
                     {
@@ -8646,7 +7269,7 @@ export const useProductStore = defineStore({
                         "active": true
                     }
                 ]
-            },
+            }
         ] as Product[],
     }),
     actions: {
