@@ -217,6 +217,8 @@ const handleOutsideClick = (event) => {
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: auto;
+    /* ensures it is pushed to the bottom */
 }
 
 .filterContainer {
@@ -260,7 +262,6 @@ const handleOutsideClick = (event) => {
 
     @media (max-width: 768px) {
         padding: 0px;
-
     }
 }
 
@@ -279,11 +280,11 @@ const handleOutsideClick = (event) => {
         height: auto;
     }
 
+    height: auto;
     width: 24%;
     background-color: $primary-color;
     border-radius: 5px;
     border: 2px solid black;
-    max-height: 300;
 }
 
 .item-container img {
