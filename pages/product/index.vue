@@ -63,7 +63,7 @@
                         </div>
                     </div>
 
-                    <div class="center2 vertikalSmall">
+                    <div class="center2">
                         <h4 style="text-align: center; margin-top: 15px; margin-bottom: 15px; margin-right: 20px;">{{
                             item.cost }}€</h4>
                         <button class="shoppingCartBtn" style="width: 100px; height: min-content; margin-top: 10px;"
