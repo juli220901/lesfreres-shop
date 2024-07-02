@@ -53,7 +53,7 @@
                         <h2 style="text-align: center;">{{ item.name }}</h2>
                     </div>
 
-                    <div class="sizeContainer">
+                    <div class="sizeContainer" @click="goToProduct(item.id - 1)">
                         <p>Size</p>
                         <div v-for="size in productStore.products[item.id - 1].size" :key="size.value">
                             <p :disabled="!size.active" :style="size.active ? '' : 'opacity: 0.5; cursor: not-allowed;'"
@@ -63,10 +63,9 @@
                         </div>
                     </div>
 
-                    <div class="center2 vertikalSmall">
-                        <h4 style="text-align: center; margin-top: 15px; margin-bottom: 15px; margin-right: 20px;">{{
-                            item.cost }}€</h4>
-                        <button class="shoppingCartBtn" style="width: 100px; height: min-content; margin-top: 10px;"
+                    <div class="center2">
+                        <h4 style="text-align: center; margin: 15px 20px 15px 0;">{{ item.cost }}€</h4>
+                        <button class="shoppingCartBtn" style="width: 100px; height: min-content;"
                             @click="goToWarenkorb(item.id - 1, productStore.products[item.id - 1].size[0])">
                             Warenkorb
                         </button>
@@ -191,7 +190,6 @@ const handleOutsideClick = (event) => {
 };
 </script>
 
-
 <style scoped lang="scss">
 @import '~/style.scss';
 
@@ -219,6 +217,8 @@ const handleOutsideClick = (event) => {
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: auto;
+    /* ensures it is pushed to the bottom */
 }
 
 .filterContainer {
@@ -236,7 +236,7 @@ const handleOutsideClick = (event) => {
 
 .shoppingCartBtn {
     @media (max-width: 768px) {
-        margin-bottom: 5px;
+        // margin-bottom: 5px;
     }
 }
 
@@ -259,6 +259,10 @@ const handleOutsideClick = (event) => {
 
 .container {
     padding: 20px;
+
+    @media (max-width: 768px) {
+        padding: 0px;
+    }
 }
 
 .containerProduct {
@@ -272,15 +276,15 @@ const handleOutsideClick = (event) => {
 
 .item-container {
     @media (max-width: 768px) {
-        width: 45%;
+        width: 46%;
         height: auto;
     }
 
+    height: auto;
     width: 24%;
     background-color: $primary-color;
     border-radius: 5px;
     border: 2px solid black;
-    max-height: 300;
 }
 
 .item-container img {
