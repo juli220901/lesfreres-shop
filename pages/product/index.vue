@@ -259,6 +259,11 @@ const handleOutsideClick = (event) => {
 
 .container {
     padding: 20px;
+
+    @media (max-width: 768px) {
+        padding: 0px;
+
+    }
 }
 
 .containerProduct {
@@ -272,7 +277,7 @@ const handleOutsideClick = (event) => {
 
 .item-container {
     @media (max-width: 768px) {
-        width: 45%;
+        width: 46%;
         height: auto;
     }
 
