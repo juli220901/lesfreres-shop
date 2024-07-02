@@ -53,7 +53,7 @@
                         <h2 style="text-align: center;">{{ item.name }}</h2>
                     </div>
 
-                    <div class="sizeContainer">
+                    <div class="sizeContainer" @click="goToProduct(item.id - 1)">
                         <p>Size</p>
                         <div v-for="size in productStore.products[item.id - 1].size" :key="size.value">
                             <p :disabled="!size.active" :style="size.active ? '' : 'opacity: 0.5; cursor: not-allowed;'"
