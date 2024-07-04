@@ -317,7 +317,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -363,7 +363,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
 
                                 </div>
                             </div>
@@ -409,14 +409,14 @@
                             'activeClosure': dotsStore.closureType === 'gold',
                             'closureContainer': true
                         }" @click="changeClosure('gold')">
-                            <img :alt="goldClosure" src="/images/perlen/closer/GoldClose.png" alt="Mein Bild"
+                            <img :alt="Verschluss Gold" src="/images/perlen/closer/GoldClose.png" alt="Mein Bild"
                                 class="dot-size5" />
                             <p style="margin-top: 0px;">Gold</p>
                         </div>
                         <div :class="{
                             'activeClosure': dotsStore.closureType === 'silver',
                             'closureContainer': true
-                        }" @click="changeClosure('silver')"> <img :alt="silberClosure"
+                        }" @click="changeClosure('silver')"> <img :alt="Verschluss Silber"
                                 src="/images/perlen/closer/SilverClose.png" alt="Mein Bild" class="dot-size5" />
                             <p style="margin-top: 0px;">Silber</p>
                         </div>
