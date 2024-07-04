@@ -7,7 +7,7 @@
         style="width: 100%; height: auto; object-fit: contain;" />
     </div>-->
     <div class="center">
-      <NuxtImg class="img" src="/images/startPage/Logo.png" alt="BeispielBild1"
+      <NuxtImg class="img" src="/images/startPage/Logo.png" alt="Les Freres Logo"
         style="object-fit: contain; max-width: 500px;" />
     </div>
 
@@ -21,7 +21,8 @@
       <a :href="`/product/${product1}`" class="productContainerStart center" style="padding-top: 20px;">
         <NuxtImg style="object-fit: contain;" class="img imgProductSmall"
           :src="`/images/produkte/${productStore.products[product1].image[0]}`" :placeholder="[350, 350]"
-          alt="BeispielBild1" width="350" height="350" sizes="(max-width: 1000px) 100vw, 600px" />
+          :alt="`Produktbild ${productStore.products[product1].name}`" width="350" height="350"
+          sizes="(max-width: 1000px) 100vw, 600px" />
 
         <h1>{{ productStore.products[product1].name }}</h1>
         <h3>{{ productStore.products[product1].cost }} €</h3>
@@ -29,16 +30,16 @@
 
       <a :href="`/product/${product2}`" class="productContainerStart center" style="padding-top: 20px;">
         <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[product2].image[1]}`"
-          :placeholder="[350, 350]" width="350" height="350" alt="BeispielBild1"
-          sizes="(max-width: 1000px) 100vw, 600px" />
+          :placeholder="[350, 350]" width="350" height="350"
+          :alt="`Produktbild ${productStore.products[product2].name}`" sizes="(max-width: 1000px) 100vw, 600px" />
         <h1>{{ productStore.products[product2].name }}</h1>
         <h3>{{ productStore.products[product2].cost }} €</h3>
       </a>
 
       <a :href="`/product/${product3}`" class="productContainerStart center" style="padding-top: 20px;">
         <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[product3].image[1]}`"
-          :placeholder="[350, 350]" width="350" height="350" alt="BeispielBild1"
-          sizes="(max-width: 1000px) 100vw, 600px" />
+          :placeholder="[350, 350]" width="350" height="350"
+          :alt="`Produktbild ${productStore.products[product3].name}`" sizes="(max-width: 1000px) 100vw, 600px" />
         <h1>{{ productStore.products[product3].name }}</h1>
         <h3>{{ productStore.products[product3].cost }} €</h3>
       </a>
@@ -61,7 +62,7 @@
       </div>
       <div style="padding: 50px;">
         <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
-          :placeholder="[600, 500]" width="500" height="600" alt="BeispielBild1"
+          :placeholder="[600, 500]" width="500" height="600" alt="Ketten Kombinationen"
           sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </div>
@@ -75,7 +76,7 @@
           <h1 class="yeseva-one-regular center">Kombiniere mehrer Ketten zur Halsketten!</h1>
           <div style="padding: 50px;">
             <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
-              :placeholder="[600, 500]" width="500" height="600" alt="BeispielBild1"
+              :placeholder="[600, 500]" width="500" height="600" alt="Ketten Kombinationen"
               sizes="(max-width: 1000px) 100vw, 600px" />
           </div>
           <h2 class="yeseva-one-regular center">Verbinde zwei Handketten mit einer Verbindung zu deiner individuelen
@@ -94,7 +95,7 @@
       <div style="display: flex; padding: 50px; justify-content: center; align-items: center;">
         <div>
           <NuxtImg class="img imgSmall border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]"
-            width="400" height="400" alt="Blumen" sizes="(max-width: 1000px) 100vw, 600px" />
+            width="400" height="400" alt="Blumen Perle" sizes="(max-width: 1000px) 100vw, 600px" />
         </div>
 
       </div>
@@ -125,7 +126,7 @@
       <a href="/product/20">
         <div style="padding: 50px;">
           <NuxtImg class="img border imgSmall" src="/images/startPage/FinalBlitz.webp" :placeholder="[600, 900]"
-            width="600" max-height="900px" alt="Thunder" sizes="(max-width: 1000px) 100vw, 600px" />
+            width="600" max-height="900px" alt="Thunder Motive" sizes="(max-width: 1000px) 100vw, 600px" />
         </div>
       </a>
     </div>
@@ -134,7 +135,7 @@
       <div style="padding: 50px;">
 
         <NuxtImg class="img" src="/images/startPage/BlockLogo.webp" :placeholder="[432, 460]" width="460" height="432"
-          alt="BlockLogo" sizes="(max-width: 1000px) 100vw, 600px" />
+          alt="Block-Logo" sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
         <p class="yeseva-one-regular center">

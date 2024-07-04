@@ -5,20 +5,20 @@
             <h1>Generator</h1>
             <div class="imageContainerTop" v-if="true">
                 <div class="img3Container">
-                    <NuxtImg src="/images/Generator/ganz/match.webp" width="200" max-height="900px" alt="Thunder"
+                    <NuxtImg src="/images/Generator/ganz/match.webp" width="200" max-height="900px" alt="Thunder Motive"
                         sizes="(max-width: 1000px) 100vw, 600px" class="imgSmall" />
                 </div>
                 <div class="img3Container">
-                    <NuxtImg src="/images/Generator/ganz/blue.webp" width="200" max-height="900px" alt="Thunder"
+                    <NuxtImg src="/images/Generator/ganz/blue.webp" width="200" max-height="900px" alt="Thunder Motive"
                         sizes="(max-width: 1000px) 100vw, 600px" class="imgSmall" />
                 </div>
                 <div class="img3Container">
-                    <NuxtImg src="/images/Generator/ganz/green.webp" width="400200" max-height="900px" alt="Thunder"
-                        sizes="(max-width: 1000px) 100vw, 600px" class="imgSmall" />
+                    <NuxtImg src="/images/Generator/ganz/green.webp" width="400200" max-height="900px"
+                        alt="Thunder Motive" sizes="(max-width: 1000px) 100vw, 600px" class="imgSmall" />
                 </div>
                 <div class="img3Container">
-                    <NuxtImg src="/images/Generator/ganz/yellow.webp" width="200" max-height="900px" alt="Thunder"
-                        sizes="(max-width: 1000px) 100vw, 600px" class="imgSmall" />
+                    <NuxtImg src="/images/Generator/ganz/yellow.webp" width="200" max-height="900px"
+                        alt="Thunder Motive" sizes="(max-width: 1000px) 100vw, 600px" class="imgSmall" />
                 </div>
 
 
@@ -74,13 +74,13 @@
                     <h3 style="text-align: center;">Dein Colorway:</h3>
                     <div class="image-stack">
                         <NuxtImg :src="`/images/Generator/${imageTop[randomNumber1]}`" :placeholder="[400, 575]"
-                            width="400" max-height="575px" alt="Thunder" class="img border"
+                            width="400" max-height="575px" alt="Wolke" class="img border"
                             sizes="(max-width: 1000px) 100vw, 600px" />
                         <NuxtImg :src="`/images/Generator/${imageMid[randomNumber2]}`" :placeholder="[400, 575]"
                             width="400" max-height="575px" alt="Thunder" class="img border"
                             sizes="(max-width: 1000px) 100vw, 600px" />
                         <NuxtImg :src="`/images/Generator/${imageBotton[randomNumber3]}`" :placeholder="[400, 575]"
-                            width="400" max-height="575px" alt="Thunder" class="img border"
+                            width="400" max-height="575px" alt="Baum" class="img border"
                             sizes="(max-width: 1000px) 100vw, 600px" />
                     </div>
 
@@ -92,7 +92,7 @@
                         Überraschung</h4>
                     <div class="imgSingle">
                         <NuxtImg src="/images/Generator/ganz/match.webp" :placeholder="[400, 575]" width="250"
-                            alt="Thunder" class="img2" />
+                            alt="Thunder Motive" class="img2" />
                     </div>
                 </div>
 

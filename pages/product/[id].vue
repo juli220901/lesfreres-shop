@@ -13,8 +13,8 @@
                     </div>
                     <div class="center">
                         <NuxtImg :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
-                            :placeholder="[500, 500]" :alt="productStore.products[id].image[imageCount]"
-                            :sizes="'(max-width: 500px) 100vw, 500px'" width="500" height="500"
+                            :placeholder="[500, 500]" :sizes="'(max-width: 500px) 100vw, 500px'" width="500"
+                            height="500" :alt="`Produktbild ${productStore.products[id].name}`"
                             class="image-container" />
                     </div>
                     <div class="arrow-container rightArrow">
