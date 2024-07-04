@@ -59,23 +59,23 @@
 
                     <div v-if="item.customized" class="image-container" style="height: 100px;">
                         <img v-for=" (dot, dotIndex) in item.allDots" :key="dotIndex"
-                            :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
+                            :src="`/images/perlen/${dot.image}`" alt="Perle"
                             :style="{ width: `${(dot.sizeX * 40)}px`, height: `${(dot.sizeY * 40)}px` }" />
                     </div>
                     <div v-else-if="item.id === 9999998" class="imageContainer" style="padding: 5px;">
                         <div class="image-stack">
                             <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[0]}`"
-                                :alt="produkt" class="img" />
+                                alt="produkt Thunder Shirt" class="img" />
                             <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[1]}`"
-                                :alt="produkt" class="img" />
+                                alt="produkt Thunder Shirt" class="img" />
                             <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[2]}`"
-                                :alt="produkt" class="img" />
+                                alt="produkt Thunder Shirt" class="img" />
                         </div>
                     </div>
                     <div v-else class="imageContainer" style="padding: 5px;">
                         <NuxtImg @click="goToProduct(item.id)" class="borderBlack"
-                            :src="`/images/produkte/${item.image[0]}`" :alt="produkt" :placeholder="[140, 140]"
-                            width="140" height="140" />
+                            :src="`/images/produkte/${item.image[0]}`" :alt="`Produktbild ${item.description}`"
+                            :placeholder="[140, 140]" width="140" height="140" />
                     </div>
                 </div>
             </div>

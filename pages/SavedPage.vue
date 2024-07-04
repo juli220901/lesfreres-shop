@@ -40,11 +40,11 @@
         <div class="image-container space"
           @click="openEditor(chainInfo.dots, chainInfo.length, chainInfo.name, chainInfo.closure)">
           <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/perlen/${dot.image}`"
-            alt="Mein Bild" class="showBig"
+            alt="Perle" class="showBig"
             :style="{ width: `${0.58 * (dot.sizeX * 100)}px`, height: `${0.58 * (dot.sizeY * 100)}px` }" />
 
           <img v-for="(dot, dotIndex) in chainInfo.dots" :key="dotIndex" :src="`/images/perlen/${dot.image}`"
-            alt="Mein Bild" class="showSmall"
+            alt="Perle" class="showSmall"
             :style="{ width: `${0.23 * (dot.sizeX * 100)}px`, height: `${0.23 * (dot.sizeY * 100)}px` }" />
         </div>
 
