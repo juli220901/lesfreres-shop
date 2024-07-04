@@ -45,7 +45,7 @@ export default defineNuxtConfig({
     '@nuxtjs/device'
   ],
   gtag: {
-    id: process.env.GTAG_ID,
+    id: process.env.GTAG_ID_Live,
   },
 });
 
