@@ -7237,7 +7237,7 @@ export const useProductStore = defineStore({
                 ],
                 "cost": 13.99,
                 "closure": "gold",
-                "customize": true,
+                "customize": false,
                 "description": "Besonderes Speciel f\u00fcr die Heim-Em. Supporte in den Farben unseres Teams! (man munkelt es gibt Rabattcodes auf Instagram nach einem deutschen Sieg)",
                 "active": true,
                 "dots": [],
