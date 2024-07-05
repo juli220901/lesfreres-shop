@@ -2,10 +2,9 @@
   <div>
 
     <head>
-      <Meta name="facebook-domain-verification" content="" />
+      <Meta name="facebook-domain-verification" content="1obsp4kodqcuwawipddozsm9ag03kq" />
     </head>
   </div>
-
   <div class="mobileContainer" v-if="isMobile">
 
     <div class="horizontal hamburger">
