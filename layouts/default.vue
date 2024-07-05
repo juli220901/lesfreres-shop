@@ -1,4 +1,11 @@
 <template>
+  <div>
+
+    <head>
+      <Meta name="facebook-domain-verification" content="" />
+    </head>
+  </div>
+
   <div class="mobileContainer" v-if="isMobile">
 
     <div class="horizontal hamburger">
