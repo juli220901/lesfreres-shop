@@ -13,7 +13,14 @@
 
     <!--<h1 class="yeseva-one-regular center">Les Freres</h1>-->
 
-
+    <div>
+      <p style="text-align: center; margin: 30px;">Leider sind wir momentan in Sommerpause und Bestellungen werden erst
+        wieder im Herbst entgegen genommen.
+        Erstelle
+        dennoch bereits jetzt deine eigene Perlenkette und speicher diese in deinem Account um sie so schnell es geht
+        dann
+        zu bestellen!</p>
+    </div>
 
 
     <h1 class="center">Bestseller</h1>
@@ -52,8 +59,8 @@
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
-          <h1 class="yeseva-one-regular center">Kombiniere mehrer Ketten zur Halsketten!</h1>
-          <h2 class="yeseva-one-regular center">Verbinde zwei Handketten, mit einer Verbindung, zu deiner individuelen
+          <h1 class="yeseva-one-regular center">Kombiniere mehrere Ketten zur Halsketten!</h1>
+          <h2 class="yeseva-one-regular center">Verbinde zwei Handketten, mit einer Verbindung, zu deiner individuellen
             Halskette</h2>
           <h1 class="yeseva-one-regular center">Wechsel kreativ einzelne Stücke aus</h1>
           <h3 class="yeseva-one-regular center">für noch mehr Freiheit und neue Kombinationen</h3>
@@ -73,13 +80,13 @@
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
-          <h1 class="yeseva-one-regular center">Kombiniere mehrer Ketten zur Halsketten!</h1>
+          <h1 class="yeseva-one-regular center">Kombiniere mehrere Ketten zur Halsketten!</h1>
           <div style="padding: 50px;">
             <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
               :placeholder="[600, 500]" width="500" height="600" alt="Ketten Kombinationen"
               sizes="(max-width: 1000px) 100vw, 600px" />
           </div>
-          <h2 class="yeseva-one-regular center">Verbinde zwei Handketten mit einer Verbindung zu deiner individuelen
+          <h2 class="yeseva-one-regular center">Verbinde zwei Handketten mit einer Verbindung zu deiner individuellen
             Halskette</h2>
           <h1 class="yeseva-one-regular center">Wechsel kreativ einzelne Stücke aus</h1>
           <h3 class="yeseva-one-regular center">für noch mehr Freiheit und neue Kombinationen</h3>
@@ -118,7 +125,7 @@
           <h1 class="yeseva-one-regular center">Kreativität beginnt damit etwas zu machen.</h1>
           <h2 class="yeseva-one-regular center">wir nehmen dir die Arbeit ab, sodass du dich ganz auf den Design-Prozess
             konzentrieren kannst!</h2>
-          <h1 class="yeseva-one-regular center">Erstelle jetzt deine eigene Schmuckvariationen</h1>
+          <h1 class="yeseva-one-regular center">Erstelle jetzt deine eigenen Schmuckvariationen</h1>
           <h3 class="yeseva-one-regular center">um deinem Style die passenden Akzente zu verpassen.</h3>
 
         </div>

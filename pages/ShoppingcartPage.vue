@@ -132,11 +132,14 @@
                     <div v-if="shoppingcartStore.shippingCost > 0">
                         <h3>Gratis versand ab 30€</h3>
                     </div>
-                    <div style="margin-top: 5%;" class="paymantBox" v-if="shoppingcartStore.items.length > 0">
-                        <div class="paymantBoxData">
-                            <div id="paypal-button-container"></div>
+                    <div v-if="false">
+                        <div style="margin-top: 5%;" class="paymantBox" v-if="shoppingcartStore.items.length > 0">
+                            <div class="paymantBoxData">
+                                <div id="paypal-button-container"></div>
+                            </div>
                         </div>
                     </div>
+
                 </div>
             </div>
         </div>
