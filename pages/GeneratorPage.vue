@@ -56,13 +56,17 @@
                         <button @click="generateRandomNumbers()">Test Spin</button>
                     </div>
 
-                    <div v-show="!showShoppingCart" style="margin-top: 50px;">
-                        <h4 style="text-align: center;">Kosten: 5€</h4>
-                        <div class="paymantBoxData">
 
-                            <div id="paypal-button-container"></div>
+                    <div v-if="false">
+                        <div v-show="!showShoppingCart" style="margin-top: 50px;">
+                            <h4 style="text-align: center;">Kosten: 5€</h4>
+                            <div class="paymantBoxData">
+
+                                <div id="paypal-button-container"></div>
+                            </div>
                         </div>
                     </div>
+
 
 
 
