@@ -111,9 +111,6 @@ const nextImage = (direction) => {
         imageCount.value = (imageCount.value + 1) % productStore.products[id].image.length;
     }
 
-    // Preload the next image
-    const nextIndex = (imageCount.value + 1) % productStore.products[id].image.length;
-    preloadImage(`/images/produkte/${productStore.products[id].image[nextIndex]}`);
 };
 
 
@@ -176,6 +173,8 @@ const handleClickOutside = (event) => {
 
 onMounted(() => {
     document.addEventListener('click', handleClickOutside);
+    preloadImage(`/images/produkte/${productStore.products[id].image[1]}`);
+
 });
 
 onBeforeUnmount(() => {
