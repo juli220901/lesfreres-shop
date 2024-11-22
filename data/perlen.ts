@@ -1079,7 +1079,7 @@ export const perlenData = [
     "length": 0.2,
     "special": "Babyblau",
     "name": "b2",
-    "image": "b2.png",
+    "image": "b2.webp",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
