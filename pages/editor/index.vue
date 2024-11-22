@@ -10,7 +10,7 @@
                     <button @click="exportDotsAsJSON">Export as JSON</button>
                 </div>
 
-                <div class="showSmall">
+                <div class="showSmall" style="width: 100%;">
 
                     <div class="button-row-top" style="justify-content: center; width: 100%;">
                         <div class="dropdown" style="margin-right: 10px;">
@@ -37,10 +37,8 @@
 
                     <div class="button-row-top" style="justify-content: center; width: 100%;">
 
-                        <div style="margin-left: 10px;margin-right: 10px;">
-                            <button style="height: auto;" @click="deleteAll()">Alles
-                                löschen</button>
-                        </div>
+                        <button style="height: auto;" @click="deleteAll()">Alles
+                            löschen</button>
 
 
                         <div class="zoomBtn button-mid" style="margin-left: 10px;margin-right: 10px;height: auto;">
