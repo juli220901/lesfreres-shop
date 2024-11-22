@@ -108,7 +108,7 @@
       </div>
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 432px">
         <p class="yeseva-one-regular center">
-          <a href="/editor/10" style="font-size: 30px">Du designst, wir Spenden</a> für jede personalisierte Kette
+          <a href="/editor" style="font-size: 30px">Du designst, wir Spenden</a> für jede personalisierte Kette
           welche eine Blumenperle beinhaltet wird je 1€ an eine Naturschutz-Organisation gespendet. Genauere Infos und
           Nachweise werden auf Instagram bekannt gegeben.
         </p>
@@ -146,7 +146,7 @@
       </div>
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
         <p class="yeseva-one-regular center">
-          <a href="/editor/12" style="font-size: 30px">Erstelle deine eigenen Ketten</a> und lasse deiner Fantasie
+          <a href="/editor" style="font-size: 30px">Erstelle deine eigenen Ketten</a> und lasse deiner Fantasie
           freien Raum. Les
           Freres steht für den Drang nach
           Individualismus in einer schnelllebigen Zeit, welche meist durch Fast Fashion dominiert wird. Wir bieten

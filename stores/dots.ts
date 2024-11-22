@@ -8,7 +8,7 @@ type DotsType = Array<string>;
 export const useDotsStore = defineStore('dots', {
   state: (): { dots: DotsType, length: number, saveName: string, closureType: string } => ({
     dots: [],
-    length: 10,
+    length: 11,
     saveName: "",
     closureType: "silver"
   }),

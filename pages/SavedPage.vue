@@ -109,11 +109,11 @@ const opendLogin = () => {
 const openEditor = (dots, length, saveName, closure) => {
   dotsStore.setDots(dots, length, closure);
   dotsStore.setSaveName(saveName);
-  router.push({ path: `/editor/${length}` });
+  router.push({ path: `/editor` });
 };
 
 const addAllDotsToCart = async (input) => {
-  const resultMessage = await $addAllDotsToCart(input.dots, input.cost, input.length, input.dots.reduce((total, dot) => total + dot.length, 0), input.closure);
+  const resultMessage = await $addAllDotsToCart(input.dots, input.cost, input.dots.reduce((total, dot) => total + dot.length, 0), input.closure);
   if (resultMessage === "Kette zum Warenkorb hinzugefügt!") {
     completMsg.value = resultMessage;
   } else {

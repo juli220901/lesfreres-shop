@@ -156,8 +156,8 @@ const updateSize = (size_) => {
 };
 
 const goToEditor = () => {
-    dotsStore.setDots(productStore.products[id].dots, selectedMaxLength, productStore.products[id].closure);
-    router.push({ path: `/editor/${selectedMaxLength}` });
+    dotsStore.setDots(productStore.products[id].dots, selectedMaxLength.value, productStore.products[id].closure);
+    router.push({ path: `/editor` });
 };
 
 const goToGenerator = () => {

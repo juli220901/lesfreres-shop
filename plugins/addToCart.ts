@@ -9,7 +9,6 @@ export default defineNuxtPlugin(nuxtApp => {
         input: string[][],
         cost: number, // Direkte Verwendung von 'number' Typ
         maxLength: number, // Direkte Verwendung von 'number' Typ
-        length: number,
         closure: string
     ) => {
 
@@ -25,7 +24,7 @@ export default defineNuxtPlugin(nuxtApp => {
 
         maxLength = Math.floor(maxLength);
 
-        if (length >= (maxLength - 1)) {
+        if (true) {
             shoppingcartStore.addItemWithValidation({
                 length: maxLength,
                 costItem: cost,
@@ -39,8 +38,6 @@ export default defineNuxtPlugin(nuxtApp => {
             });
 
             return "Kette zum Warenkorb hinzugefügt!";
-        } else {
-            return "Zu wenig Perlen ausgewählt";
         }
     };
 
