@@ -36,13 +36,8 @@
         style="width: 100%; text-align: center;">
         <p>Produkte</p>
       </router-link>
-      <span v-if="dotsStore.dots.length > 0" class="directionContainer">
-        <router-link :to="`/editor/${dotsStore.length}`" :class="{ 'active-direction': isActive('/editor') }"
-          style="width: 100%; text-align: center;">
-          <p>Kette gestalten</p>
-        </router-link>
-      </span>
-      <span v-else class="directionContainer">
+
+      <span class="directionContainer">
         <router-link :to="{ path: '/editor' }" :class="{ 'active-direction': isActive('/editor') }"
           style="width: 100%; text-align: center;">
           <p>Kette gestalten</p>
@@ -173,7 +168,7 @@
             </div>
 
             <div v-if="dotsStore.dots.length > 0" class="directionContainer">
-              <router-link :to="`/editor/${dotsStore.length}`" :class="{ 'active-direction': isActive('/editor') }">
+              <router-link :to="`/editor`" :class="{ 'active-direction': isActive('/editor') }">
                 <p>Kette gestalten</p>
               </router-link>
             </div>
@@ -440,7 +435,7 @@ watch(useDevice(), () => {
 router.afterEach((to, from) => {
   // Achte darauf, dass gtag.js bereits geladen ist
   console.log("hier   " + to.path)
-  gtag('config', process.env['GTAG_ID'], { page_path: to.path });
+  gtag('config', process.env['GTAG_ID_Live'], { page_path: to.path });
 });
 
 const handleSignOut = () => {

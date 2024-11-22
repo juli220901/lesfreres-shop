@@ -50,17 +50,7 @@
                         </div>
 
 
-                        <div class="dropdown" style="margin-left: 10px;margin-right: 10px;">
-                            <button style="height: auto;" class="dropdown-button" @click.stop="toggleDropdown1">
-                                Länge: {{ selectedMaxLength }}cm
-                            </button>
-                            <div style="z-index: 10" class="dropdown-content" v-if="dropdownOpen1">
-                                <a v-for="item in selectedMaxLengthValues">
 
-                                    <p @click="updateLength(item)">{{ item }}cm</p>
-                                </a>
-                            </div>
-                        </div>
 
                     </div>
 
@@ -104,17 +94,7 @@
 
                         <div class="button-rigth">
 
-                            <div class="dropdown">
-                                <button class="dropdown-button" @click.stop="toggleDropdown1">
-                                    Länge: {{ selectedMaxLength }}cm
-                                </button>
-                                <div style="z-index: 10" class="dropdown-content" v-if="dropdownOpen1">
-                                    <a v-for="item in selectedMaxLengthValues">
 
-                                        <p @click="updateLength(item)">{{ item }}cm</p>
-                                    </a>
-                                </div>
-                            </div>
 
                             <button @click="deleteAll()" style="margin-left: 10px; margin-right: opx;">Alles
                                 löschen</button>
@@ -318,7 +298,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -365,7 +345,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
 
                                 </div>
                             </div>
@@ -495,7 +475,6 @@ const dataStore = useData();
 const dotsStore = useDotsStore();
 const router = useRouter();
 
-const { id } = useRoute().params;
 const closure = ref("Verschluss");
 const all = ref("Alle");
 const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
@@ -521,8 +500,6 @@ const dots = ref([]);
 const dotsForReset = ref([]);
 const dataLoaded = ref(false);
 const activeUser = ref(false);
-const selectedMaxLength = ref(Number(id));
-const selectedMaxLengthValues = ref([]);
 const mid = ref(0);
 const activeCategorie = ref(null);
 const gruppenObjekt = dataStore.gruppen;
@@ -555,15 +532,6 @@ const zoomBack = () => {
     zoom.value = 0.4;
 };
 
-const setselectedMaxLengthValues = async () => {
-    if (id < 8) {
-        selectedMaxLengthValues.value = [4, 5, 6, 7];
-    } else if (id > 16) {
-        selectedMaxLengthValues.value = [31, 35, 39];
-    } else {
-        selectedMaxLengthValues.value = [12, 13, 14, 15, 16, 17];
-    }
-};
 
 const calculateMid = async () => {
     mid.value = 0;
@@ -582,7 +550,6 @@ const resetDots = async () => {
 };
 
 onMounted(() => {
-    setselectedMaxLengthValues();
     onAuthStateChanged($auth, (user) => {
         activeUser.value = user;
     });
@@ -600,7 +567,7 @@ watch(dots, () => {
     calculateTotalCost();
 }, { deep: true });
 
-watch(selectedMaxLength, () => {
+watch(length, () => {                //hier muss watch Length
     calculateTotalCost();
 }, { deep: true });
 
@@ -628,36 +595,47 @@ const buttonText = computed(() => {
     return isToggled.value ? 'Einsetzen per Klick' : 'Löschen per Klick';
 });
 
-const totalCost = async () => {
-    if (selectedMaxLength.value.toFixed(2) == 4) {
-        return 5 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+const totalCost = async () => {  //
+    if (length.value.toFixed(2) <= 4) {
+        return 4 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
-    else if (selectedMaxLength.value.toFixed(2) == 5) {
-        return 5 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value.toFixed(2) == 6) {
+    else if (length.value.toFixed(2) <= 6) {
         return 6 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value.toFixed(2) == 7) {
-        return 6 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (length.value.toFixed(2) <= 7) {
+        return 16 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (length.value.toFixed(2) <= 8) {
+        return 18 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
-    else if (selectedMaxLength.value.toFixed(2) == 12) {
+    else if (length.value.toFixed(2) <= 10) {
+        return 22 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    }
+    else if (length.value.toFixed(2) <= 12) {
         return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value.toFixed(2) == 13) {
+    } else if (length.value.toFixed(2) <= 13) {
         return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
-    else if (selectedMaxLength.value.toFixed(2) == 14) {
+    else if (length.value.toFixed(2) <= 14) {
         return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value.toFixed(2) == 15) {
+    } else if (length.value.toFixed(2) <= 15) {
         return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value.toFixed(2) == 16) {
+    } else if (length.value.toFixed(2) <= 16) {
         return 26 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value.toFixed(2) == 17) {
+    } else if (length.value.toFixed(2) <= 17) {
         return 27 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value.toFixed(2) == 18) {
+    } else if (length.value.toFixed(2) <= 18) {
         return 27 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (length.value.toFixed(2) <= 20) {
+        return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (length.value.toFixed(2) <= 23) {
+        return 29 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (length.value.toFixed(2) <= 26) {
+        return 34 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (length.value.toFixed(2) <= 29) {
+        return 39 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
-    else if (selectedMaxLength.value.toFixed(2) == 31) {
-        return 45 + dots.value.reduce((total, dot) => total + dot.cost, 0);
-    } else if (selectedMaxLength.value.toFixed(2) == 35) {
+    else if (length.value.toFixed(2) <= 31) {
+        return 43 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+    } else if (length.value.toFixed(2) <= 35) {
         return 47 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else {
         return 48 + dots.value.reduce((total, dot) => total + dot.cost, 0);
@@ -667,6 +645,7 @@ const totalCost = async () => {
 // Berechnen Sie den Preis asynchron und aktualisieren Sie cost, wenn die Berechnung abgeschlossen ist
 const calculateTotalCost = async () => {
     cost.value = await totalCost();
+
 };
 
 const toggleDropdown1 = () => {
@@ -810,7 +789,6 @@ const addDotRandom = (dots) => {
 
 const addDot = (dot) => {
     saveOldDots();
-    dotsStore.updateLength(selectedMaxLength.value);
     for (let i = 0; i < dotAmount.value; i++) {
         let dot_ = [];
         if (dot.length >= 1) {
@@ -819,9 +797,8 @@ const addDot = (dot) => {
         } else {
             dot_ = dot;
         }
-        const lengthValue = Number(selectedMaxLength.value);
         const currentLength = (parseFloat(length.value) + parseFloat(dot_.length)).toFixed(2);
-        const maxLength = parseFloat(lengthValue);
+        const maxLength = parseFloat(40);
         if (currentLength <= maxLength) {
             const noneIndex = dots.value.findIndex(dot_ => dot_.image === 'none');
             if (saveSpace.value) {
@@ -845,16 +822,6 @@ const scrollRight = () => {
     container.scrollLeft = container.scrollWidth;
 };
 
-const updateLength = (length_) => {
-    selectedMaxLength.value = Number(length_);
-    if (length.value.toFixed(2) < selectedMaxLength.value.toFixed(2)) {
-        dotsStore.updateLength(Number(length_));
-    } else {
-        selectedMaxLength.value = Number(dotsStore.length);
-        errorMsg.value = "Kette zu lang. Bitte entferne zuerst ein paar Perlen";
-    }
-    dropdownOpen1.value = false;
-};
 
 const saveKetteFirestore = async (input) => {
     const loggedIn = !!activeUser.value;
@@ -873,7 +840,7 @@ const saveKetteFirestore = async (input) => {
         errorMsg.value = "Kein Namen vergeben";
         return;
     }
-    if (length.value.toFixed(2) > selectedMaxLength.value.toFixed(2)) {
+    if (length.value.toFixed(2) > 100) {
         console.log('Kette zu lang. Perlen entfernen/Kette verlängern');
         errorMsg.value = "Kette zu Lang";
         return;
@@ -888,7 +855,7 @@ const saveKetteFirestore = async (input) => {
     if (!querySnapshot.empty) {
         const doc = querySnapshot.docs[0];
         await updateDoc(doc.ref, {
-            length: selectedMaxLength.value.toFixed(2),
+            length: 10,
             dots: input,
             cost: cost.value,
             closure: dotsStore.closureType
@@ -896,7 +863,7 @@ const saveKetteFirestore = async (input) => {
         console.log('Dokument erfolgreich aktualisiert.');
     } else {
         const myObject = {
-            length: selectedMaxLength.value.toFixed(2),
+            length: 10,
             name: saveName.value,
             userId: activeUser.value.uid,
             dots: input,
@@ -919,9 +886,9 @@ const saveKetteFirestore = async (input) => {
 };
 
 const addAllDotsToCart = async (input) => {
-    if (length.value.toFixed(2) <= selectedMaxLength.value.toFixed(2)) {
+    if (length.value.toFixed(2) <= 100) {
         const resultMessage = ref('');
-        resultMessage.value = await $addAllDotsToCart(input, cost.value, selectedMaxLength.value.toFixed(2), length.value, dotsStore.closureType);
+        resultMessage.value = await $addAllDotsToCart(input, cost.value, length.value.toFixed(2), dotsStore.closureType);
         if (resultMessage.value === "Kette zum Warenkorb hinzugefügt!") {
             completMsg.value = resultMessage.value;
         } else {
@@ -941,9 +908,7 @@ const fetchDataFromPiniaStore = async () => {
     dots.value = dotsStore.dots;
     saveName.value = dotsStore.saveName;
 
-    if (dots.value.length !== 0) {
-        selectedMaxLength.value = Number(dotsStore.length);
-    }
+
     updateChainLength();
 };
 </script>
