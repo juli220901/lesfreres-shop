@@ -173,9 +173,17 @@ const handleClickOutside = (event) => {
 
 onMounted(() => {
     document.addEventListener('click', handleClickOutside);
-    preloadImage(`/images/produkte/${productStore.products[id].image[1]}`);
-    preloadImage(`/images/produkte/${productStore.products[id].image[2]}`);
+    if (productStore.products[id].image.length > 1) {
+        preloadImage(`/images/produkte/${productStore.products[id].image[1]}`);
+    }
 
+    if (productStore.products[id].image.length > 2) {
+        preloadImage(`/images/produkte/${productStore.products[id].image[2]}`);
+    }
+
+    if (productStore.products[id].image.length > 3) {
+        preloadImage(`/images/produkte/${productStore.products[id].image[3]}`);
+    }
 
 });
 
