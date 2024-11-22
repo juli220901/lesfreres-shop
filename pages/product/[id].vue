@@ -14,7 +14,7 @@
                     <div class="center">
                         <NuxtImg :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
                             :placeholder="[500, 500]" :sizes="'(max-width: 500px) 100vw, 500px'" width="500"
-                            height="500" :alt="`Produktbild ${productStore.products[id].name}`"
+                            loading="lazy" height="500" :alt="`Produktbild ${productStore.products[id].name}`"
                             class="image-container" />
                     </div>
                     <div class="arrow-container rightArrow">
@@ -97,21 +97,25 @@ const imageCount = ref(0);
 
 const isValidLength = computed(() => !isNaN(selectedMaxLength.value));
 
-const nextImage = (direction) => {
-    if (direction == "left") {
-        if (imageCount.value > 0) {
-            imageCount.value = imageCount.value - 1;
-        } else {
-            imageCount.value = productStore.products[id].image.length - 1;
-        }
-    } else {
-        if (imageCount.value == (productStore.products[id].image.length - 1)) {
-            imageCount.value = 0;
-        } else {
-            imageCount.value = imageCount.value + 1;
-        }
-    }
+const preloadImage = (src) => {
+    const img = new Image();
+    img.src = src;
 };
+
+const nextImage = (direction) => {
+    if (direction === "left") {
+        imageCount.value = imageCount.value > 0
+            ? imageCount.value - 1
+            : productStore.products[id].image.length - 1;
+    } else {
+        imageCount.value = (imageCount.value + 1) % productStore.products[id].image.length;
+    }
+
+    // Preload the next image
+    const nextIndex = (imageCount.value + 1) % productStore.products[id].image.length;
+    preloadImage(`/images/produkte/${productStore.products[id].image[nextIndex]}`);
+};
+
 
 const goToWarenkorb = () => {
     if (isValidLength.value) {
