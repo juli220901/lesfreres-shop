@@ -318,7 +318,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -365,7 +365,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
 
                                 </div>
                             </div>
@@ -411,7 +411,7 @@
                             'activeClosure': dotsStore.closureType === 'gold',
                             'closureContainer': true
                         }" @click="changeClosure('gold')">
-                            <img alt="Verschluss Gold" src="/images/perlen/closer/GoldClose.png" class="dot-size5"
+                            <img alt="Verschluss Gold" src="/images/perlen/closer/GoldClose.webp" class="dot-size5"
                                 loading="lazy" />
                             <p style="margin-top: 0px;">Gold</p>
                         </div>
