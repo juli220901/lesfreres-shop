@@ -12,9 +12,9 @@
                         <button @click="nextImage('left')" class="arrow">◄</button>
                     </div>
                     <div class="center">
-                        <NuxtImg :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
+                        <img :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
                             :placeholder="[500, 500]" :sizes="'(max-width: 500px) 100vw, 500px'" width="500"
-                            loading="lazy" height="500" :alt="`Produktbild ${productStore.products[id].name}`"
+                            height="500" :alt="`Produktbild ${productStore.products[id].name}`"
                             class="image-container" />
                     </div>
                     <div class="arrow-container rightArrow">
@@ -174,6 +174,8 @@ const handleClickOutside = (event) => {
 onMounted(() => {
     document.addEventListener('click', handleClickOutside);
     preloadImage(`/images/produkte/${productStore.products[id].image[1]}`);
+    preloadImage(`/images/produkte/${productStore.products[id].image[2]}`);
+
 
 });
 
