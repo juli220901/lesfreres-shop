@@ -145,7 +145,8 @@
                         <div style="display: flex; justify-content: space-around;">
                             <div v-show="index === saveSpaceIndex" style="width: 20px;"></div>
                             <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild"
-                                :style="{ width: `${zoom * (15 + (dot.sizeX * 100))}px`, height: `${zoom * (15 + (dot.sizeY * 100))}px` }" />
+                                loading="lazy" class="perlen-image"
+                                :style="{ '--zoom': zoom, '--sizeX': dot.sizeX, '--sizeY': dot.sizeY }" />
                             <!-- pixel * faktor-->
                         </div>
                     </div>
@@ -306,7 +307,7 @@
                             <div class="perlenContainer padding5px" v-if="dot.active" @click="addDot(dot)">
 
                                 <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
-                                    alt="Mein Bild" class="dot-size1" />
+                                    loading="lazy" alt="Mein Bild" class="dot-size1" />
 
                                 <div style="display: flex; justify-content: space-between;">
                                     <p v-if="dot.cost != 0"
@@ -323,7 +324,7 @@
                             <div class="perlenContainer padding5px" v-else>
 
                                 <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
-                                    alt="Mein Bild" class="dot-size1" />
+                                    loading="lazy" alt="Mein Bild" class="dot-size1" />
 
                                 <div style="display: flex; justify-content: space-between;">
 
@@ -347,7 +348,8 @@
 
 
                                 <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
-                                    alt="Mein Bild" class="dot-size2" />
+                                    loading="lazy" alt="Mein Bild" class="dot-size2" />
+
 
                                 <p class="showBigNoFlex">
                                     {{ dot.special
@@ -371,7 +373,7 @@
 
 
                                 <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
-                                    alt="Mein Bild" style="width:110px; height: 110px" />
+                                    loading="lazy" alt="Mein Bild" style="width:110px; height: 110px" />
 
                                 <p
                                     style="font-size: 18px; margin-top: 3px; display: flex; justify-content: space-between;">
@@ -395,7 +397,7 @@
                                 <div v-for="(detail, index) in gruppe.details" :key="index" class="perlenContainer"
                                     @click="addDotRandom(gruppe.dotGroup)">
                                     <img :alt="`perlenCat${detail.name}`"
-                                        :src="`/images/perlen/gruppen/${detail.image}`" alt="Mein Bild"
+                                        :src="`/images/perlen/gruppen/${detail.image}`" alt="Mein Bild" loading="lazy"
                                         class="dot-size4" />
                                     <p style="margin-top: 0px;">{{ gruppenName }}</p>
                                 </div>
@@ -409,14 +411,15 @@
                             'activeClosure': dotsStore.closureType === 'gold',
                             'closureContainer': true
                         }" @click="changeClosure('gold')">
-                            <img alt="Verschluss Gold" src="/images/perlen/closer/GoldClose.png" class="dot-size5" />
+                            <img alt="Verschluss Gold" src="/images/perlen/closer/GoldClose.png" class="dot-size5"
+                                loading="lazy" />
                             <p style="margin-top: 0px;">Gold</p>
                         </div>
                         <div :class="{
                             'activeClosure': dotsStore.closureType === 'silver',
                             'closureContainer': true
                         }" @click="changeClosure('silver')"> <img alt="Verschluss Silber"
-                                src="/images/perlen/closer/SilverClose.png" class="dot-size5" />
+                                src="/images/perlen/closer/SilverClose.png" class="dot-size5" loading="lazy" />
                             <p style="margin-top: 0px;">Silber</p>
                         </div>
                     </div>
@@ -425,7 +428,7 @@
                     <div v-if="all === activeCategorie" v-for="(dot, index) in AllPerlen" :key="dot.id">
                         <div v-if="dot.active" class="perlenContainer" @click="addDot(dot)">
                             <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
-                                alt="Mein Bild" class="dot-size1" />
+                                alt="Mein Bild" class="dot-size1" loading="lazy" />
 
                             <div style="display: flex; justify-content: space-between;">
                                 <p v-if="dot.cost != 0"
@@ -441,7 +444,7 @@
                         </div>
                         <div v-else class="perlenContainer padding5px">
                             <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
-                                alt="Mein Bild" class="dot-size1" />
+                                alt="Mein Bild" class="dot-size1" loading="lazy" />
 
                             <div style="display: flex; justify-content: space-between;">
 
@@ -948,6 +951,11 @@ const fetchDataFromPiniaStore = async () => {
 
 <style scoped lang="scss">
 @import '~/style.scss';
+
+.perlen-image {
+    width: calc(var(--zoom) * (15px + (var(--sizeX) * 100px)));
+    height: calc(var(--zoom) * (15px + (var(--sizeY) * 100px)));
+}
 
 .mitte {
     text-align: center;
