@@ -284,7 +284,7 @@
 
                             <div class="perlenContainer padding5px" v-if="dot.active" @click="addDot(dot)">
 
-                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
+                                <img :alt="`perlenBild ${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
                                     loading="lazy" alt="Mein Bild" class="dot-size1" />
 
                                 <div style="display: flex; justify-content: space-between;">
@@ -296,12 +296,12 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
 
-                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
+                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
                                     loading="lazy" alt="Mein Bild" class="dot-size1" />
 
                                 <div style="display: flex; justify-content: space-between;">
@@ -325,7 +325,7 @@
                             <div class="perlenContainer" v-if="dot.active" @click="addDot(dot)">
 
 
-                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
+                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
                                     loading="lazy" alt="Mein Bild" class="dot-size2" />
 
 
@@ -343,14 +343,14 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
 
                                 </div>
                             </div>
                             <div class="perlenContainer" v-else>
 
 
-                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
+                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
                                     loading="lazy" alt="Mein Bild" style="width:110px; height: 110px" />
 
                                 <p
@@ -405,7 +405,7 @@
 
                     <div v-if="all === activeCategorie" v-for="(dot, index) in AllPerlen" :key="dot.id">
                         <div v-if="dot.active" class="perlenContainer" @click="addDot(dot)">
-                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
+                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
                                 alt="Mein Bild" class="dot-size1" loading="lazy" />
 
                             <div style="display: flex; justify-content: space-between;">
@@ -421,7 +421,7 @@
 
                         </div>
                         <div v-else class="perlenContainer padding5px">
-                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/editorImage/${dot.image}`"
+                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
                                 alt="Mein Bild" class="dot-size1" loading="lazy" />
 
                             <div style="display: flex; justify-content: space-between;">
