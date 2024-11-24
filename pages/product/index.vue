@@ -38,7 +38,8 @@
                             </div>
                         </div>
 
-                        <div class="dropdown onlyMobile" style="margin-right: 10px; margin-left: 10px;">
+                        <div v-show="activeCategorie.length == 0" class="dropdown onlyMobile"
+                            style="margin-right: 10px; margin-left: 10px;">
                             <button class="toggle-button" @click="toggleFeature" :class="{ active: isFeatureActive }">
                                 Raster {{ isFeatureActive ? '1' : '2' }}
                             </button>
@@ -187,7 +188,6 @@ const updateWidthForSmallScreens = () => {
         else {
             itemWidthPercentage.value = 95; // Feste Breite bei kleinen Bildschirmen
         }
-        console.log(isFeatureActive.value)
     }
 };
 
