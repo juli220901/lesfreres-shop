@@ -67,8 +67,9 @@
             <div class="containerProduct">
                 <div v-for="(item, index) in filteredProducts" :key="index" class="item-container"
                     :style="{ width: itemWidthPercentage + '%' }">
+
                     <div @click="goToProduct(item.id - 1)">
-                        <NuxtImg class="imgSmall" :src="`/images/produkte/${item.image[0]}`"
+                        <NuxtImg class="imgSmall" :src="`/images/produkte/${item.image[productStatus[item.id]]}`"
                             :alt="`Produktbild ${item.name}`" :placeholder="[390, 390]" width="390" height="390" />
                         <h2 style="text-align: center;">{{ item.name }}</h2>
                     </div>
@@ -109,6 +110,8 @@ const activeCategorie = ref([]);
 const router = useRouter();
 const productStore = useProductStore();
 const itemWidthPercentage = ref(22); // Standardbreite in Prozent
+const productStatus = ref({});
+
 
 const updateWidthForSmallScreens = () => {
     if (window.innerWidth <= 768) {
@@ -119,6 +122,10 @@ const updateWidthForSmallScreens = () => {
 onMounted(async () => {
     updateWidthForSmallScreens();
     window.addEventListener('resize', updateWidthForSmallScreens);
+
+    productStore.products.forEach(product => {
+        productStatus.value[product.id] = 0; // Setze Standardwert auf 0
+    });
 
     await shoppingcartStore.initializeCart();
     document.addEventListener('click', handleOutsideClick);
