@@ -38,7 +38,7 @@ type Product = {
 export const useProductStore = defineStore({
     id: 'productStore',
     state: () => ({
-        activeProductCategories: ["StarChain", "SmileyChain", "Verbindung", "Classic"] as string[],
+        activeProductCategories: ["StarEdition", "SmileyEdition", "Verbindung", "Classic"] as string[],
 
         activeProductColors: ["blau", "grün", "gelb", "schwarz", "rot", "pink", "lila", "bunt", "weiß"] as string[],
 
@@ -58,7 +58,7 @@ export const useProductStore = defineStore({
                 "active": true,
                 "dots": [],
                 "productCategories": [
-                    "StarChain",
+                    "StarEdition",
                     "blau"
                 ],
                 "size": [
@@ -501,7 +501,7 @@ export const useProductStore = defineStore({
                     }
                 ],
                 "productCategories": [
-                    "StarChain",
+                    "StarEdition",
                     "gr\u00fcn"
                 ],
                 "size": [
@@ -945,7 +945,7 @@ export const useProductStore = defineStore({
                     }
                 ],
                 "productCategories": [
-                    "StarChain",
+                    "StarEdition",
                     "pink"
                 ],
                 "size": [
@@ -1388,7 +1388,7 @@ export const useProductStore = defineStore({
                     }
                 ],
                 "productCategories": [
-                    "StarChain",
+                    "StarEdition",
                     "rot"
                 ],
                 "size": [
@@ -1833,7 +1833,7 @@ export const useProductStore = defineStore({
                     }
                 ],
                 "productCategories": [
-                    "StarChain",
+                    "StarEdition",
                     "gelb"
                 ],
                 "size": [
@@ -2248,7 +2248,7 @@ export const useProductStore = defineStore({
                     }
                 ],
                 "productCategories": [
-                    "SmileyChain",
+                    "SmileyEdition",
                     "gr\u00fcn"
                 ],
                 "size": [
@@ -2664,7 +2664,7 @@ export const useProductStore = defineStore({
                     }
                 ],
                 "productCategories": [
-                    "SmileyChain",
+                    "SmileyEdition",
                     "gelb"
                 ],
                 "size": [
@@ -3080,7 +3080,7 @@ export const useProductStore = defineStore({
                     }
                 ],
                 "productCategories": [
-                    "SmileyChain",
+                    "SmileyEdition",
                     "pink"
                 ],
                 "size": [
@@ -3495,7 +3495,7 @@ export const useProductStore = defineStore({
                     }
                 ],
                 "productCategories": [
-                    "SmileyChain",
+                    "SmileyEdition",
                     "schwarz"
                 ],
                 "size": [
@@ -3981,7 +3981,7 @@ export const useProductStore = defineStore({
                     }
                 ],
                 "productCategories": [
-                    "SmileyChain",
+                    "SmileyEdition",
                     "blau"
                 ],
                 "size": [
