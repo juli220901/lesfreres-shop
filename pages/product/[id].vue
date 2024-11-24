@@ -12,7 +12,8 @@
                         <button @click="nextImage('left')" class="arrow">◄</button>
                     </div>
                     <div class="center">
-                        <NuxtImg :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
+                        <img @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd()"
+                            :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
                             :placeholder="[500, 500]" :sizes="'(max-width: 500px) 100vw, 500px'" width="500"
                             height="500" :alt="`Produktbild ${productStore.products[id].name}`"
                             class="image-container" />
@@ -94,24 +95,48 @@ const selectedMaxSize = ref(productStore.products[id].size[0].value);
 const dropdownOpen1 = ref(false);
 const description = productStore.products[id].description;
 const imageCount = ref(0);
+const touchStartX = ref(0); // Startpunkt des Touches
+const touchEndX = ref(0);   // Endpunkt des Touches
+
+const handleTouchStart = (event) => {
+    touchStartX.value = event.changedTouches[0].clientX;
+};
+
+const handleTouchMove = (event) => {
+    touchEndX.value = event.changedTouches[0].clientX;
+};
+
+const handleTouchEnd = () => {
+    const swipeDistance = touchEndX.value - touchStartX.value;
+    const swipeThreshold = 50; // Mindestdistanz für einen Swipe
+
+    if (swipeDistance > swipeThreshold) {
+        // Swipe nach rechts
+        nextImage('left');
+    } else if (swipeDistance < -swipeThreshold) {
+        // Swipe nach links
+        nextImage('right');
+    }
+};
 
 const isValidLength = computed(() => !isNaN(selectedMaxLength.value));
 
-const nextImage = (direction) => {
-    if (direction == "left") {
-        if (imageCount.value > 0) {
-            imageCount.value = imageCount.value - 1;
-        } else {
-            imageCount.value = productStore.products[id].image.length - 1;
-        }
-    } else {
-        if (imageCount.value == (productStore.products[id].image.length - 1)) {
-            imageCount.value = 0;
-        } else {
-            imageCount.value = imageCount.value + 1;
-        }
-    }
+const preloadImage = (src) => {
+    const img = new Image();
+    img.src = src;
 };
+
+const nextImage = (direction) => {
+    if (direction === "left") {
+        imageCount.value = imageCount.value > 0
+            ? imageCount.value - 1
+            : productStore.products[id].image.length - 1;
+    } else {
+        imageCount.value = (imageCount.value + 1) % productStore.products[id].image.length;
+    }
+
+};
+
 
 const goToWarenkorb = () => {
     if (isValidLength.value) {
@@ -156,8 +181,8 @@ const updateSize = (size_) => {
 };
 
 const goToEditor = () => {
-    dotsStore.setDots(productStore.products[id].dots, selectedMaxLength, productStore.products[id].closure);
-    router.push({ path: `/editor/${selectedMaxLength}` });
+    dotsStore.setDots(productStore.products[id].dots, selectedMaxLength.value, productStore.products[id].closure);
+    router.push({ path: `/editor` });
 };
 
 const goToGenerator = () => {
@@ -172,6 +197,18 @@ const handleClickOutside = (event) => {
 
 onMounted(() => {
     document.addEventListener('click', handleClickOutside);
+    if (productStore.products[id].image.length > 1) {
+        preloadImage(`/images/produkte/${productStore.products[id].image[1]}`);
+    }
+
+    if (productStore.products[id].image.length > 2) {
+        preloadImage(`/images/produkte/${productStore.products[id].image[2]}`);
+    }
+
+    if (productStore.products[id].image.length > 3) {
+        preloadImage(`/images/produkte/${productStore.products[id].image[3]}`);
+    }
+
 });
 
 onBeforeUnmount(() => {

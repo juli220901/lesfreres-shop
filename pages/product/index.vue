@@ -3,37 +3,64 @@
         <title>Produkte Les Freres</title>
         <h1 class="yeseva-one-regular center" style="text-align: center;">Produkte</h1>
         <div class="container">
-            <div class="filterContainer">
-                <div>
-                    <div class="dropdown" style="margin-right: 10px">
-                        <button class="dropdown-button" @click.stop="toggleDropdown1" style="min-width: 80px;">
-                            Filter
-                        </button>
-                        <div :class="{ 'dropdown-content': true, 'dropdown-content-left': dropdownLeftAligned }"
-                            v-if="dropdownOpen1" ref="dropdownContent" style="min-width: 130px;">
-                            <div class="input" v-for="(item, index) in productStore.activeProductCategories"
-                                :key="index">
-                                <label :for="'checkbox-' + index">{{ item }}</label>
-                                <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
-                                    :checked="activeCategorie.includes(item)" @change="updateCategorie(item, 'close1')">
+            <div class="filterContainer" style="flex-direction: column;
+">
+                <div class="filterContainerTop">
+                    <div style="display: flex; align-items: center; margin-left: 10px;">
+                        <!-- Filter Dropdown -->
+                        <div class="dropdown" style="margin-right: 10px;">
+                            <button class="dropdown-button" @click.stop="toggleDropdown1"
+                                style="min-width: 80px;">Filter</button>
+                            <div :class="{ 'dropdown-content': true, 'dropdown-content-left': dropdownLeftAligned }"
+                                v-if="dropdownOpen1" ref="dropdownContent" style="min-width: 120px;">
+                                <div class="input" v-for="(item, index) in productStore.activeProductCategories"
+                                    :key="index">
+                                    <label :for="'checkbox-' + index">{{ item }}</label>
+                                    <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
+                                        :checked="activeCategorie.includes(item)"
+                                        @change="updateCategorie(item, 'close1')">
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="dropdown" style="margin-right: 10px;margin-left: 10px;">
-                        <button class="dropdown-button" @click.stop="toggleDropdown2" style="min-width: 90px;">
-                            Farbe
-                        </button>
-                        <div style="min-width: 80px;" class="dropdown-content" v-if="dropdownOpen2">
-                            <div class="input" v-for="(item, index) in productStore.activeProductColors" :key="index">
-                                <label :for="'checkbox-' + index">{{ item }}</label>
-                                <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
-                                    :checked="activeCategorie.includes(item)" @change="updateCategorie(item, 'close2')">
+
+                        <!-- Farben Dropdown -->
+                        <div class="dropdown" style="margin-right: 10px; margin-left: 10px;">
+                            <button class="dropdown-button" @click.stop="toggleDropdown2"
+                                style="min-width: 90px;">Farbe</button>
+                            <div style="min-width: 80px;" class="dropdown-content" v-if="dropdownOpen2">
+                                <div class="input" v-for="(item, index) in productStore.activeProductColors"
+                                    :key="index">
+                                    <label :for="'checkbox-' + index">{{ item }}</label>
+                                    <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
+                                        :checked="activeCategorie.includes(item)"
+                                        @change="updateCategorie(item, 'close2')">
+                                </div>
                             </div>
                         </div>
+
+                        <div v-show="activeCategorie.length == 0" class="dropdown onlyMobile"
+                            style="margin-right: 10px; margin-left: 10px;">
+                            <button class="toggle-button" @click="toggleFeature" :class="{ active: isFeatureActive }"
+                                style="min-width: 80px;">
+                                Raster {{ isFeatureActive ? '1' : '2' }}
+                            </button>
+                        </div>
+
+                        <!-- Reset Button -->
+                        <div class="dropdown" style="margin-right: 10px; margin-left: 10px;">
+                            <button class="dropdown-button" v-show="activeCategorie.length != 0" @click="setBack()"
+                                style="max-height: 27px; padding-left: 3px; padding-right: 3px;">zurücksetzen</button>
+                        </div>
+
                     </div>
-                    <button v-show="activeCategorie.length != 0" @click="setBack()"
-                        style="max-height: 27px; padding-left: 1px; padding-right: 1px;">zurücksetzen</button>
+
+                    <!-- Skalierungs-Slider -->
+                    <div class="slider-container">
+                        <label for="width-slider" style="margin-right: 10px;">Skalierung:</label>
+                        <input id="width-slider" type="range" min="14" max="35" v-model="itemWidthPercentage" />
+                    </div>
                 </div>
+
 
                 <div class="smallMarginTop">
                     <div class="horizontal" v-show="activeCategorie.length != 0">
@@ -46,12 +73,33 @@
                 </div>
             </div>
             <div class="containerProduct">
-                <div v-for="(item, index) in filteredProducts" :key="index" class="item-container">
-                    <div @click="goToProduct(item.id - 1)">
-                        <NuxtImg class="imgSmall" :src="`/images/produkte/${item.image[0]}`"
-                            :alt="`Produktbild ${item.name}`" :placeholder="[390, 390]" width="390" height="390" />
-                        <h2 style="text-align: center;">{{ item.name }}</h2>
+                <div v-for="(item, index) in filteredProducts" :key="index" class="item-container"
+                    :style="{ width: itemWidthPercentage + '%' }">
+
+
+                    <div>
+
+                        <div>
+                            <div v-if="item.image.length > 1" class="arrow-container leftArrow">
+                                <button @click="nextImage('left', item)" class="arrow">◄</button>
+                            </div>
+
+                            <img @touchstart="handleTouchStart" @touchmove="handleTouchMove"
+                                @touchend="handleTouchEnd(item)" @click="goToProduct(item.id - 1)" class="imgSmall"
+                                :src="`/images/produkte/${item.image[productStatus[item.id]]}`"
+                                :alt="`Produktbild ${item.name}`" :placeholder="[390, 390]" width="390" height="390" />
+
+                            <div v-if="item.image.length > 1" class="arrow-container rightArrow">
+                                <button @click="nextImage('right', item)" class="arrow">►</button>
+                            </div>
+                        </div>
+
                     </div>
+
+                    <h2 @click="goToProduct(item.id - 1)" style="text-align: center;">{{ item.name }}</h2>
+
+
+
 
                     <div class="sizeContainer" @click="goToProduct(item.id - 1)">
                         <p>Size</p>
@@ -88,14 +136,77 @@ const dropdownOpen2 = ref(false);
 const activeCategorie = ref([]);
 const router = useRouter();
 const productStore = useProductStore();
+const itemWidthPercentage = ref(22); // Standardbreite in Prozent
+const productStatus = ref({});
+const isFeatureActive = ref(false);
+const touchStartX = ref(0); // Startpunkt des Touches
+const touchEndX = ref(0);   // Endpunkt des Touches
+
+const handleTouchStart = (event) => {
+    touchStartX.value = event.changedTouches[0].clientX;
+};
+
+const handleTouchMove = (event) => {
+    touchEndX.value = event.changedTouches[0].clientX;
+};
+
+const handleTouchEnd = (product) => {
+    const swipeDistance = touchEndX.value - touchStartX.value;
+    const swipeThreshold = 50; // Mindestdistanz für einen Swipe
+
+    if (swipeDistance > swipeThreshold) {
+        // Swipe nach rechts
+        nextImage('left', product);
+    } else if (swipeDistance < -swipeThreshold) {
+        // Swipe nach links
+        nextImage('right', product);
+    }
+};
+
+
+const toggleFeature = () => {
+    isFeatureActive.value = !isFeatureActive.value;
+    updateWidthForSmallScreens()
+};
+
+const nextImage = (direction, product) => {
+
+    if (direction === "left") {
+        productStatus.value[product.id] = productStatus.value[product.id] > 0
+            ? productStatus.value[product.id] - 1
+            : product.image.length - 1;
+    } else {
+        productStatus.value[product.id] = (productStatus.value[product.id] + 1) % product.image.length;
+    }
+
+};
+
+const updateWidthForSmallScreens = () => {
+    if (window.innerWidth <= 768) {
+        if (!isFeatureActive.value) {
+            itemWidthPercentage.value = 46; // Feste Breite bei kleinen Bildschirmen
+        }
+        else {
+            itemWidthPercentage.value = 95; // Feste Breite bei kleinen Bildschirmen
+        }
+    }
+};
 
 onMounted(async () => {
+    updateWidthForSmallScreens();
+    window.addEventListener('resize', updateWidthForSmallScreens);
+
+    productStore.products.forEach(product => {
+        productStatus.value[product.id] = 0; // Setze Standardwert auf 0
+    });
+
     await shoppingcartStore.initializeCart();
     document.addEventListener('click', handleOutsideClick);
 });
 
 onUnmounted(() => {
     document.removeEventListener('click', handleOutsideClick);
+    window.removeEventListener('resize', updateWidthForSmallScreens);
 });
 
 const filteredProducts = computed(() => {
@@ -206,6 +317,14 @@ const handleOutsideClick = (event) => {
     }
 }
 
+.onlyMobile {
+    display: none;
+
+    @media (max-width: 768px) {
+        display: flex;
+    }
+}
+
 .center {
     width: 100%;
     display: flex;
@@ -223,6 +342,8 @@ const handleOutsideClick = (event) => {
 
 .filterContainer {
     display: flex;
+    justify-content: space-between;
+    /* Teilt Platz zwischen Buttons und Slider */
     align-items: center;
     margin-bottom: 10px;
     margin-left: 30px;
@@ -230,8 +351,34 @@ const handleOutsideClick = (event) => {
 
     @media (max-width: 768px) {
         flex-direction: column;
+        align-items: center;
+        /* Mobile: linksbündig */
         margin-left: 0px;
     }
+}
+
+.filterContainerTop {
+    width: 100%;
+    margin: 0px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: center;
+        /* Mobile: linksbündig */
+        margin-left: 0px;
+    }
+}
+
+.leftArrow {
+    left: 0;
+}
+
+.rightArrow {
+    right: 0;
 }
 
 .shoppingCartBtn {
@@ -265,6 +412,38 @@ const handleOutsideClick = (event) => {
     }
 }
 
+.arrow-container {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: transparent;
+
+
+    .arrow {
+        background-color: transparent;
+        border: none;
+        opacity: 0.5;
+        color: black;
+        cursor: pointer;
+        font-size: 24px;
+    }
+
+    .arrow:hover {
+        opacity: 1;
+        border-radius: 5px;
+        border: 2px solid black;
+
+        @media (max-width: 768px) {
+            border: none;
+        }
+    }
+}
+
 .containerProduct {
     width: 100%;
     margin: 0px;
@@ -276,22 +455,24 @@ const handleOutsideClick = (event) => {
 
 .item-container {
     @media (max-width: 768px) {
-        width: 46%;
+        width: 49%;
+        /* Feste Breite von 49% */
         height: auto;
     }
 
-    height: auto;
-    width: 24%;
+    position: relative; // Hinzufügen
+
     background-color: $primary-color;
     border-radius: 5px;
     border: 2px solid black;
-}
+    height: auto;
 
-.item-container img {
-    width: 100%;
-    height: 80%;
-    object-fit: cover;
-    object-position: center;
+    img {
+        width: 100%;
+        height: 80%;
+        object-fit: cover;
+        object-position: center;
+    }
 }
 
 .block {
@@ -310,6 +491,31 @@ const handleOutsideClick = (event) => {
 
     @media (min-width: 769px) {
         display: flex;
+    }
+}
+
+.slider-container {
+    border-radius: 5px;
+    border: 2px solid black;
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    margin-right: 50px;
+    padding: 2px;
+    background-color: white;
+    /* Rechtsbündig ausgerichtet */
+    //margin-right: 20px;
+
+    @media (max-width: 768px) {
+        display: none;
+    }
+}
+
+.dropdown {
+    margin-right: 10px;
+
+    @media (max-width: 768px) {
+        margin-bottom: 10px;
     }
 }
 </style>
