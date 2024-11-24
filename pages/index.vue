@@ -13,14 +13,6 @@
 
     <!--<h1 class="yeseva-one-regular center">Les Freres</h1>-->
 
-    <div>
-      <p style="text-align: center; margin: 30px;">Leider sind wir momentan in Sommerpause und Bestellungen werden erst
-        wieder im Herbst entgegen genommen.
-        Erstelle
-        dennoch bereits jetzt deine eigene Perlenkette und speicher diese in deinem Account um sie so schnell es geht
-        dann
-        zu bestellen!</p>
-    </div>
 
 
     <h1 class="center">Bestseller</h1>
@@ -251,6 +243,8 @@ const nextImage = (direction) => {
 // Funktion, um den Counter zu aktualisieren
 const updateCounter = () => {
   cycleCounter.value = (cycleCounter.value + 1) % 5;
+
+  // nextImage('right');
 };
 
 let intervalId; // Variable zur Speicherung der Interval-ID
