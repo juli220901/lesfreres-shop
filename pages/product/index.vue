@@ -77,17 +77,21 @@
 
                     <div>
 
-                        <div v-if="item.image.length > 1" class="arrow-container leftArrow">
-                            <button @click="nextImage('left', item)" class="arrow">◄</button>
+                        <div>
+                            <div v-if="item.image.length > 1" class="arrow-container leftArrow">
+                                <button @click="nextImage('left', item)" class="arrow">◄</button>
+                            </div>
 
-                        </div>
-                        <img @click="goToProduct(item.id - 1)" class="imgSmall"
-                            :src="`/images/produkte/${item.image[productStatus[item.id]]}`"
-                            :alt="`Produktbild ${item.name}`" :placeholder="[390, 390]" width="390" height="390" />
+                            <img @touchstart="handleTouchStart" @touchmove="handleTouchMove"
+                                @touchend="handleTouchEnd(item)" @click="goToProduct(item.id - 1)" class="imgSmall"
+                                :src="`/images/produkte/${item.image[productStatus[item.id]]}`"
+                                :alt="`Produktbild ${item.name}`" :placeholder="[390, 390]" width="390" height="390" />
 
-                        <div v-if="item.image.length > 1" class="arrow-container rightArrow">
-                            <button @click="nextImage('right', item)" class="arrow">►</button>
+                            <div v-if="item.image.length > 1" class="arrow-container rightArrow">
+                                <button @click="nextImage('right', item)" class="arrow">►</button>
+                            </div>
                         </div>
+
                     </div>
 
                     <h2 @click="goToProduct(item.id - 1)" style="text-align: center;">{{ item.name }}</h2>
@@ -133,6 +137,30 @@ const productStore = useProductStore();
 const itemWidthPercentage = ref(22); // Standardbreite in Prozent
 const productStatus = ref({});
 const isFeatureActive = ref(false);
+const touchStartX = ref(0); // Startpunkt des Touches
+const touchEndX = ref(0);   // Endpunkt des Touches
+
+const handleTouchStart = (event) => {
+    touchStartX.value = event.changedTouches[0].clientX;
+};
+
+const handleTouchMove = (event) => {
+    touchEndX.value = event.changedTouches[0].clientX;
+};
+
+const handleTouchEnd = (product) => {
+    const swipeDistance = touchEndX.value - touchStartX.value;
+    const swipeThreshold = 50; // Mindestdistanz für einen Swipe
+
+    if (swipeDistance > swipeThreshold) {
+        // Swipe nach rechts
+        nextImage('left', product);
+    } else if (swipeDistance < -swipeThreshold) {
+        // Swipe nach links
+        nextImage('right', product);
+    }
+};
+
 
 const toggleFeature = () => {
     isFeatureActive.value = !isFeatureActive.value;
