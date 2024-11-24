@@ -6,13 +6,13 @@
             <div class="filterContainer" style="flex-direction: column;
 ">
                 <div class="filterContainerTop">
-                    <div style="display: flex; align-items: center;">
+                    <div style="display: flex; align-items: center; margin-left: 10px;">
                         <!-- Filter Dropdown -->
                         <div class="dropdown" style="margin-right: 10px;">
                             <button class="dropdown-button" @click.stop="toggleDropdown1"
                                 style="min-width: 80px;">Filter</button>
                             <div :class="{ 'dropdown-content': true, 'dropdown-content-left': dropdownLeftAligned }"
-                                v-if="dropdownOpen1" ref="dropdownContent" style="min-width: 130px;">
+                                v-if="dropdownOpen1" ref="dropdownContent" style="min-width: 120px;">
                                 <div class="input" v-for="(item, index) in productStore.activeProductCategories"
                                     :key="index">
                                     <label :for="'checkbox-' + index">{{ item }}</label>
@@ -40,7 +40,8 @@
 
                         <div v-show="activeCategorie.length == 0" class="dropdown onlyMobile"
                             style="margin-right: 10px; margin-left: 10px;">
-                            <button class="toggle-button" @click="toggleFeature" :class="{ active: isFeatureActive }">
+                            <button class="toggle-button" @click="toggleFeature" :class="{ active: isFeatureActive }"
+                                style="min-width: 80px;">
                                 Raster {{ isFeatureActive ? '1' : '2' }}
                             </button>
                         </div>
@@ -363,7 +364,6 @@ const handleOutsideClick = (event) => {
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    overflow: hidden;
 
     @media (max-width: 768px) {
         flex-direction: column;
