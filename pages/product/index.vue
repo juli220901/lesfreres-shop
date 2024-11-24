@@ -68,11 +68,26 @@
                 <div v-for="(item, index) in filteredProducts" :key="index" class="item-container"
                     :style="{ width: itemWidthPercentage + '%' }">
 
-                    <div @click="goToProduct(item.id - 1)">
-                        <NuxtImg class="imgSmall" :src="`/images/produkte/${item.image[productStatus[item.id]]}`"
+
+                    <div>
+
+                        <div v-if="item.image.length > 1" class="arrow-container leftArrow">
+                            <button @click="nextImage('left', item)" class="arrow">◄</button>
+
+                        </div>
+                        <img @click="goToProduct(item.id - 1)" class="imgSmall"
+                            :src="`/images/produkte/${item.image[productStatus[item.id]]}`"
                             :alt="`Produktbild ${item.name}`" :placeholder="[390, 390]" width="390" height="390" />
-                        <h2 style="text-align: center;">{{ item.name }}</h2>
+
+                        <div v-if="item.image.length > 1" class="arrow-container rightArrow">
+                            <button @click="nextImage('right', item)" class="arrow">►</button>
+                        </div>
                     </div>
+
+                    <h2 @click="goToProduct(item.id - 1)" style="text-align: center;">{{ item.name }}</h2>
+
+
+
 
                     <div class="sizeContainer" @click="goToProduct(item.id - 1)">
                         <p>Size</p>
@@ -112,6 +127,17 @@ const productStore = useProductStore();
 const itemWidthPercentage = ref(22); // Standardbreite in Prozent
 const productStatus = ref({});
 
+const nextImage = (direction, product) => {
+
+    if (direction === "left") {
+        productStatus.value[product.id] = productStatus.value[product.id] > 0
+            ? productStatus.value[product.id] - 1
+            : product.image.length - 1;
+    } else {
+        productStatus.value[product.id] = (productStatus.value[product.id] + 1) % product.image.length;
+    }
+
+};
 
 const updateWidthForSmallScreens = () => {
     if (window.innerWidth <= 768) {
@@ -276,6 +302,13 @@ const handleOutsideClick = (event) => {
     }
 }
 
+.leftArrow {
+    left: 0;
+}
+
+.rightArrow {
+    right: 0;
+}
 
 .shoppingCartBtn {
     @media (max-width: 768px) {
@@ -308,6 +341,34 @@ const handleOutsideClick = (event) => {
     }
 }
 
+.arrow-container {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: transparent;
+
+
+    .arrow {
+        background-color: transparent;
+        border: none;
+        opacity: 0.5;
+        color: black;
+        cursor: pointer;
+        font-size: 24px;
+    }
+
+    .arrow:hover {
+        opacity: 1;
+        border-radius: 5px;
+        border: 2px solid black;
+    }
+}
+
 .containerProduct {
     width: 100%;
     margin: 0px;
@@ -323,6 +384,8 @@ const handleOutsideClick = (event) => {
         /* Feste Breite von 49% */
         height: auto;
     }
+
+    position: relative; // Hinzufügen
 
     background-color: $primary-color;
     border-radius: 5px;
