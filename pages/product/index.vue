@@ -366,6 +366,10 @@ const handleOutsideClick = (event) => {
         opacity: 1;
         border-radius: 5px;
         border: 2px solid black;
+
+        @media (max-width: 768px) {
+            border: none;
+        }
     }
 }
 
