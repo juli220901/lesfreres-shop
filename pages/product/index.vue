@@ -5,7 +5,7 @@
         <div class="container">
             <div class="filterContainer" style="flex-direction: column;
 ">
-                <div class="filterContainer">
+                <div class="filterContainerTop">
                     <div style="display: flex; align-items: center;">
                         <!-- Filter Dropdown -->
                         <div class="dropdown" style="margin-right: 10px;">
@@ -356,6 +356,23 @@ const handleOutsideClick = (event) => {
     }
 }
 
+.filterContainerTop {
+    width: 100%;
+    margin: 0px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    overflow: hidden;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: center;
+        /* Mobile: linksbündig */
+        margin-left: 0px;
+    }
+}
+
 .leftArrow {
     left: 0;
 }
@@ -483,10 +500,11 @@ const handleOutsideClick = (event) => {
     display: flex;
     align-items: center;
     margin-left: auto;
+    margin-right: 50px;
     padding: 2px;
     background-color: white;
     /* Rechtsbündig ausgerichtet */
-    margin-right: 20px;
+    //margin-right: 20px;
 
     @media (max-width: 768px) {
         display: none;
