@@ -28,12 +28,14 @@
       <div class="arrow-container leftArrow">
         <button @click="nextImage('left')" class="arrow">◄</button>
       </div>
-      <div class="vertikalSmall horizontal midBased">
+      <div class="vertikalSmall horizontal midBased" @touchstart="handleTouchStart" @touchmove="handleTouchMove"
+        @touchend="handleTouchEnd()">
         <a :href="`/product/${carouselProductIds[currentIndex[0]]}`" class="productContainerStart center"
           style="padding-top: 20px;">
-          <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[0]]
-          ].image[0]}`" :placeholder="[350, 350]" :alt="`Produktbild ${productStore.products[product1].name}`"
-            width="350" height="350" sizes="(max-width: 1000px) 100vw, 600px" />
+          <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[0]]].image[1] ||
+            productStore.products[carouselProductIds[currentIndex[0]]].image[0]}`" :placeholder="[350, 350]"
+            :alt="`Produktbild ${productStore.products[currentIndex[0]].name}`" width="350" height="350"
+            sizes="(max-width: 1000px) 100vw, 600px" />
 
           <h1>{{ productStore.products[carouselProductIds[currentIndex[0]]
           ].name }}</h1>
@@ -42,24 +44,24 @@
         </a>
 
         <a :href="`/product/${carouselProductIds[currentIndex[1]]
-          }`" class="productContainerStart center" style="padding-top: 20px;">
-          <NuxtImg class="img imgProductSmall"
-            :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[1]]].image[1]}`"
-            :placeholder="[350, 350]" width="350" height="350"
-            :alt="`Produktbild ${productStore.products[product2].name}`" sizes="(max-width: 1000px) 100vw, 600px" />
+          }`" class="productContainerStart center showBig" style="padding-top: 20px;">
+          <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[1]]].image[1] ||
+            productStore.products[carouselProductIds[currentIndex[1]]].image[0]}`" :placeholder="[350, 350]"
+            width="350" height="350" :alt="`Produktbild ${productStore.products[currentIndex[1]].name}`"
+            sizes="(max-width: 1000px) 100vw, 600px" />
           <h1>{{ productStore.products[carouselProductIds[currentIndex[1]]].name }}</h1>
           <h3>{{ productStore.products[carouselProductIds[currentIndex[1]]].cost }} €</h3>
         </a>
 
-        <a :href="`/product/${carouselProductIds[currentIndex[1]]}`" class="productContainerStart center"
+        <a :href="`/product/${carouselProductIds[currentIndex[2]]}`" class="productContainerStart center showBig"
           style="padding-top: 20px;">
-          <NuxtImg class="img imgProductSmall"
-            :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[1]]].image[1]}`"
-            :placeholder="[350, 350]" width="350" height="350"
-            :alt="`Produktbild ${productStore.products[carouselProductIds[currentIndex[1]]].name}`"
+          <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[2]]].image[1] ||
+            productStore.products[carouselProductIds[currentIndex[2]]].image[0]}`" :placeholder="[350, 350]"
+            width="350" height="350"
+            :alt="`Produktbild ${productStore.products[carouselProductIds[currentIndex[2]]].name}`"
             sizes="(max-width: 1000px) 100vw, 600px" />
-          <h1>{{ productStore.products[carouselProductIds[currentIndex[1]]].name }}</h1>
-          <h3>{{ productStore.products[carouselProductIds[currentIndex[1]]].cost }} €</h3>
+          <h1>{{ productStore.products[carouselProductIds[currentIndex[2]]].name }}</h1>
+          <h3>{{ productStore.products[carouselProductIds[currentIndex[2]]].cost }} €</h3>
         </a>
       </div>
       <div class="arrow-container rightArrow">
@@ -183,25 +185,66 @@ const cycleCounter = ref(0); // Initialisiert die Zählvariable mit 0
 const productStore = useProductStore();
 
 const router = useRouter();
-const product1 = ref(20);
-const product2 = ref(9);
-const product3 = ref(2);
 
-const carouselProductIds = ref[20, 9, 2, 20]
+const carouselProductIds = ref([20, 9, 2, 4, 3]);
 
-const currentIndex = ref([0, 0, 0]); // Aktueller Index im Array
+const currentIndex = ref([0, 1, 2]); // Aktueller Index im Array
+
+const touchStartX = ref(0); // Startpunkt des Touches
+const touchEndX = ref(0);   // Endpunkt des Touches
+
+const handleTouchStart = (event) => {
+  touchStartX.value = event.changedTouches[0].clientX;
+};
+
+const handleTouchMove = (event) => {
+  touchEndX.value = event.changedTouches[0].clientX;
+};
+
+const preloadImage = (src) => {
+  const img = new Image();
+  img.src = src;
+};
+
+const preloadCarouselImages = () => {
+  carouselProductIds.value.forEach((id) => {
+    const product = productStore.products[id];
+
+    // Lade beide Bilder vor (image[1] und image[0], falls vorhanden)
+    if (product.image[0]) {
+      preloadImage(`/images/produkte/${product.image[0]}`);
+    }
+    if (product.image[1]) {
+      preloadImage(`/images/produkte/${product.image[1]}`);
+    }
+  });
+};
+
+
+const handleTouchEnd = () => {
+  const swipeDistance = touchEndX.value - touchStartX.value;
+  const swipeThreshold = 50; // Mindestdistanz für einen Swipe
+
+  if (swipeDistance > swipeThreshold) {
+    // Swipe nach rechts
+    nextImage('left');
+  } else if (swipeDistance < -swipeThreshold) {
+    // Swipe nach links
+    nextImage('right');
+  }
+};
 
 const nextImage = (direction) => {
   if (direction === 'right') {
-    currentIndex[0].value = (currentIndex.value + 1) % carouselProductIds.value.length; // Nächster Index oder zurück zu 0
-    currentIndex[1].value = ((currentIndex.value + 1) + 1) % carouselProductIds.value.length; // Nächster Index oder zurück zu 0
-    currentIndex[2].value = ((currentIndex.value + 2) + 1) % carouselProductIds.value.length; // Nächster Index oder zurück zu 0
-
+    // Für jedes Element im Index-Array berechnen wir den nächsten Index
+    currentIndex.value = currentIndex.value.map((index, i) =>
+      (index + 1) % carouselProductIds.value.length
+    );
   } else if (direction === 'left') {
-    currentIndex[0].value = (currentIndex.value - 1 + carouselProductIds.value.length) % carouselProductIds.value.length; // Vorheriger Index oder zurück zum letzten
-    currentIndex[1].value = ((currentIndex.value - 1) - 1 + carouselProductIds.value.length) % carouselProductIds.value.length; // Vorheriger Index oder zurück zum letzten
-    currentIndex[2].value = ((currentIndex.value - 2) - 1 + carouselProductIds.value.length) % carouselProductIds.value.length; // Vorheriger Index oder zurück zum letzten
-
+    // Für jedes Element im Index-Array berechnen wir den vorherigen Index
+    currentIndex.value = currentIndex.value.map((index, i) =>
+      (index - 1 + carouselProductIds.value.length) % carouselProductIds.value.length
+    );
   }
 };
 
@@ -213,6 +256,7 @@ const updateCounter = () => {
 let intervalId; // Variable zur Speicherung der Interval-ID
 
 onMounted(() => {
+  preloadCarouselImages();
   intervalId = setInterval(updateCounter, 2000); // Setzt das Interval, um den Counter alle 3 Sekunden zu aktualisieren
 });
 
