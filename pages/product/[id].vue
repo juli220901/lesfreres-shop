@@ -12,7 +12,8 @@
                         <button @click="nextImage('left')" class="arrow">◄</button>
                     </div>
                     <div class="center">
-                        <img :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
+                        <img @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd()"
+                            :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
                             :placeholder="[500, 500]" :sizes="'(max-width: 500px) 100vw, 500px'" width="500"
                             height="500" :alt="`Produktbild ${productStore.products[id].name}`"
                             class="image-container" />
@@ -94,6 +95,29 @@ const selectedMaxSize = ref(productStore.products[id].size[0].value);
 const dropdownOpen1 = ref(false);
 const description = productStore.products[id].description;
 const imageCount = ref(0);
+const touchStartX = ref(0); // Startpunkt des Touches
+const touchEndX = ref(0);   // Endpunkt des Touches
+
+const handleTouchStart = (event) => {
+    touchStartX.value = event.changedTouches[0].clientX;
+};
+
+const handleTouchMove = (event) => {
+    touchEndX.value = event.changedTouches[0].clientX;
+};
+
+const handleTouchEnd = () => {
+    const swipeDistance = touchEndX.value - touchStartX.value;
+    const swipeThreshold = 50; // Mindestdistanz für einen Swipe
+
+    if (swipeDistance > swipeThreshold) {
+        // Swipe nach rechts
+        nextImage('left');
+    } else if (swipeDistance < -swipeThreshold) {
+        // Swipe nach links
+        nextImage('right');
+    }
+};
 
 const isValidLength = computed(() => !isNaN(selectedMaxLength.value));
 
