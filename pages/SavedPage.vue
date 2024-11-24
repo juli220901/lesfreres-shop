@@ -27,8 +27,8 @@
 
 
         <div class="cartItem" style="width: auto;">
-          <div style="margin-bottom: 5px; margin-top: -5px;">
-            Name: {{ chainInfo.name }}
+          <div class="chainNameStyle">
+            {{ chainInfo.name }}
           </div>
           <div class="midSmall" style=" display: flex;">
             <button style="margin-left: 5px;" @click="deleteCustomKetteById(chainInfo.id)">Löschen</button>
@@ -163,10 +163,33 @@ onMounted(() => {
   }
 }
 
+.chainNameStyle {
+  margin-bottom: 5px;
+  margin-top: -5px;
+
+  @media (max-width: 768px) {
+    margin-left: 5px;
+  }
+}
+
+.cartItem {
+  @media (max-width: 768px) {
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    /* Buttons rechts, Name links */
+    align-items: center;
+    /* Gleiche vertikale Höhe für Name und Buttons */
+  }
+}
+
+
+
 .midSmall {
   @media (max-width: 768px) {
-    justify-content: center;
-
+    justify-content: flex-end;
+    /* Buttons nach rechts verschieben */
+    margin-right: 5px;
   }
 }
 </style>
