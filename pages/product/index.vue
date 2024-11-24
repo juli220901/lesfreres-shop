@@ -38,6 +38,12 @@
                             </div>
                         </div>
 
+                        <div class="dropdown onlyMobile" style="margin-right: 10px; margin-left: 10px;">
+                            <button class="toggle-button" @click="toggleFeature" :class="{ active: isFeatureActive }">
+                                Raster {{ isFeatureActive ? '1' : '2' }}
+                            </button>
+                        </div>
+
                         <!-- Reset Button -->
                         <div class="dropdown" style="margin-right: 10px; margin-left: 10px;">
                             <button class="dropdown-button" v-show="activeCategorie.length != 0" @click="setBack()"
@@ -126,6 +132,12 @@ const router = useRouter();
 const productStore = useProductStore();
 const itemWidthPercentage = ref(22); // Standardbreite in Prozent
 const productStatus = ref({});
+const isFeatureActive = ref(false);
+
+const toggleFeature = () => {
+    isFeatureActive.value = !isFeatureActive.value;
+    updateWidthForSmallScreens()
+};
 
 const nextImage = (direction, product) => {
 
@@ -141,7 +153,13 @@ const nextImage = (direction, product) => {
 
 const updateWidthForSmallScreens = () => {
     if (window.innerWidth <= 768) {
-        itemWidthPercentage.value = 46; // Feste Breite bei kleinen Bildschirmen
+        if (!isFeatureActive.value) {
+            itemWidthPercentage.value = 46; // Feste Breite bei kleinen Bildschirmen
+        }
+        else {
+            itemWidthPercentage.value = 95; // Feste Breite bei kleinen Bildschirmen
+        }
+        console.log(isFeatureActive.value)
     }
 };
 
@@ -267,6 +285,14 @@ const handleOutsideClick = (event) => {
 .smallMarginTop {
     @media (max-width: 768px) {
         margin-top: 20px;
+    }
+}
+
+.onlyMobile {
+    display: none;
+
+    @media (max-width: 768px) {
+        display: flex;
     }
 }
 
