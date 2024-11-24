@@ -24,33 +24,47 @@
 
 
     <h1 class="center">Bestseller</h1>
-    <div class="vertikalSmall horizontal midBased">
-      <a :href="`/product/${product1}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg style="object-fit: contain;" class="img imgProductSmall"
-          :src="`/images/produkte/${productStore.products[product1].image[0]}`" :placeholder="[350, 350]"
-          :alt="`Produktbild ${productStore.products[product1].name}`" width="350" height="350"
-          sizes="(max-width: 1000px) 100vw, 600px" />
+    <div class="carouselContainer">
+      <div class="arrow-container leftArrow">
+        <button @click="nextImage('left')" class="arrow">◄</button>
+      </div>
+      <div class="vertikalSmall horizontal midBased">
+        <a :href="`/product/${carouselProductIds[currentIndex[0]]}`" class="productContainerStart center"
+          style="padding-top: 20px;">
+          <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[0]]
+          ].image[0]}`" :placeholder="[350, 350]" :alt="`Produktbild ${productStore.products[product1].name}`"
+            width="350" height="350" sizes="(max-width: 1000px) 100vw, 600px" />
 
-        <h1>{{ productStore.products[product1].name }}</h1>
-        <h3>{{ productStore.products[product1].cost }} €</h3>
-      </a>
+          <h1>{{ productStore.products[carouselProductIds[currentIndex[0]]
+          ].name }}</h1>
+          <h3>{{ productStore.products[carouselProductIds[currentIndex[0]]
+          ].cost }} €</h3>
+        </a>
 
-      <a :href="`/product/${product2}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[product2].image[1]}`"
-          :placeholder="[350, 350]" width="350" height="350"
-          :alt="`Produktbild ${productStore.products[product2].name}`" sizes="(max-width: 1000px) 100vw, 600px" />
-        <h1>{{ productStore.products[product2].name }}</h1>
-        <h3>{{ productStore.products[product2].cost }} €</h3>
-      </a>
+        <a :href="`/product/${carouselProductIds[currentIndex[1]]
+          }`" class="productContainerStart center" style="padding-top: 20px;">
+          <NuxtImg class="img imgProductSmall"
+            :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[1]]].image[1]}`"
+            :placeholder="[350, 350]" width="350" height="350"
+            :alt="`Produktbild ${productStore.products[product2].name}`" sizes="(max-width: 1000px) 100vw, 600px" />
+          <h1>{{ productStore.products[carouselProductIds[currentIndex[1]]].name }}</h1>
+          <h3>{{ productStore.products[carouselProductIds[currentIndex[1]]].cost }} €</h3>
+        </a>
 
-      <a :href="`/product/${product3}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[product3].image[1]}`"
-          :placeholder="[350, 350]" width="350" height="350"
-          :alt="`Produktbild ${productStore.products[product3].name}`" sizes="(max-width: 1000px) 100vw, 600px" />
-        <h1>{{ productStore.products[product3].name }}</h1>
-        <h3>{{ productStore.products[product3].cost }} €</h3>
-      </a>
-
+        <a :href="`/product/${carouselProductIds[currentIndex[1]]}`" class="productContainerStart center"
+          style="padding-top: 20px;">
+          <NuxtImg class="img imgProductSmall"
+            :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[1]]].image[1]}`"
+            :placeholder="[350, 350]" width="350" height="350"
+            :alt="`Produktbild ${productStore.products[carouselProductIds[currentIndex[1]]].name}`"
+            sizes="(max-width: 1000px) 100vw, 600px" />
+          <h1>{{ productStore.products[carouselProductIds[currentIndex[1]]].name }}</h1>
+          <h3>{{ productStore.products[carouselProductIds[currentIndex[1]]].cost }} €</h3>
+        </a>
+      </div>
+      <div class="arrow-container rightArrow">
+        <button @click="nextImage('right')" class="arrow">►</button>
+      </div>
     </div>
 
 
@@ -173,6 +187,23 @@ const product1 = ref(20);
 const product2 = ref(9);
 const product3 = ref(2);
 
+const carouselProductIds = ref[20, 9, 2, 20]
+
+const currentIndex = ref([0, 0, 0]); // Aktueller Index im Array
+
+const nextImage = (direction) => {
+  if (direction === 'right') {
+    currentIndex[0].value = (currentIndex.value + 1) % carouselProductIds.value.length; // Nächster Index oder zurück zu 0
+    currentIndex[1].value = ((currentIndex.value + 1) + 1) % carouselProductIds.value.length; // Nächster Index oder zurück zu 0
+    currentIndex[2].value = ((currentIndex.value + 2) + 1) % carouselProductIds.value.length; // Nächster Index oder zurück zu 0
+
+  } else if (direction === 'left') {
+    currentIndex[0].value = (currentIndex.value - 1 + carouselProductIds.value.length) % carouselProductIds.value.length; // Vorheriger Index oder zurück zum letzten
+    currentIndex[1].value = ((currentIndex.value - 1) - 1 + carouselProductIds.value.length) % carouselProductIds.value.length; // Vorheriger Index oder zurück zum letzten
+    currentIndex[2].value = ((currentIndex.value - 2) - 1 + carouselProductIds.value.length) % carouselProductIds.value.length; // Vorheriger Index oder zurück zum letzten
+
+  }
+};
 
 // Funktion, um den Counter zu aktualisieren
 const updateCounter = () => {
@@ -218,6 +249,41 @@ onUnmounted(() => {
 }
 
 
+.leftArrow {
+  left: 0;
+}
+
+.rightArrow {
+  right: 0;
+}
+
+.arrow-container {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+
+  .arrow {
+    background-color: transparent;
+    border: none;
+    opacity: 0.5;
+    color: black;
+    cursor: pointer;
+    font-size: 24px;
+  }
+
+  .arrow:hover {
+    opacity: 1;
+    border-radius: 5px;
+    border: 2px solid black;
+  }
+}
+
 .imgProductSmall {
   // Standard-Styling für größere Geräte
   width: 100%;
@@ -240,6 +306,17 @@ onUnmounted(() => {
     width: 70%;
     height: auto;
   }
+}
+
+.carouselContainer {
+  position: relative;
+  /* Erforderlich für absolute Positionierung der Pfeile */
+  display: flex;
+  /* Flexbox aktivieren */
+  align-items: center;
+  /* Vertikale Zentrierung des Inhalts */
+  justify-content: space-between;
+  /* Platz zwischen den Pfeilen */
 }
 
 
@@ -279,6 +356,8 @@ onUnmounted(() => {
 p {
   font-size: 20px;
 }
+
+
 
 .center {
   text-align: center;
