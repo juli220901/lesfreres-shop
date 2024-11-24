@@ -156,6 +156,8 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .space {
+  width: 95%;
+
   @media (max-width: 768px) {
     padding-top: 10px;
     padding-bottom: 10px;
