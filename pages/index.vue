@@ -24,33 +24,49 @@
 
 
     <h1 class="center">Bestseller</h1>
-    <div class="vertikalSmall horizontal midBased">
-      <a :href="`/product/${product1}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg style="object-fit: contain;" class="img imgProductSmall"
-          :src="`/images/produkte/${productStore.products[product1].image[0]}`" :placeholder="[350, 350]"
-          :alt="`Produktbild ${productStore.products[product1].name}`" width="350" height="350"
-          sizes="(max-width: 1000px) 100vw, 600px" />
+    <div class="carouselContainer">
+      <div class="arrow-container leftArrow">
+        <button @click="nextImage('left')" class="arrow">◄</button>
+      </div>
+      <div class="vertikalSmall horizontal midBased" @touchstart="handleTouchStart" @touchmove="handleTouchMove"
+        @touchend="handleTouchEnd()">
+        <a :href="`/product/${carouselProductIds[currentIndex[0]]}`" class="productContainerStart center"
+          style="padding-top: 20px;">
+          <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[0]]].image[1] ||
+            productStore.products[carouselProductIds[currentIndex[0]]].image[0]}`" :placeholder="[350, 350]"
+            :alt="`Produktbild ${productStore.products[currentIndex[0]].name}`" width="350" height="350"
+            sizes="(max-width: 1000px) 100vw, 600px" />
 
-        <h1>{{ productStore.products[product1].name }}</h1>
-        <h3>{{ productStore.products[product1].cost }} €</h3>
-      </a>
+          <h1>{{ productStore.products[carouselProductIds[currentIndex[0]]
+          ].name }}</h1>
+          <h3>{{ productStore.products[carouselProductIds[currentIndex[0]]
+          ].cost }} €</h3>
+        </a>
 
-      <a :href="`/product/${product2}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[product2].image[1]}`"
-          :placeholder="[350, 350]" width="350" height="350"
-          :alt="`Produktbild ${productStore.products[product2].name}`" sizes="(max-width: 1000px) 100vw, 600px" />
-        <h1>{{ productStore.products[product2].name }}</h1>
-        <h3>{{ productStore.products[product2].cost }} €</h3>
-      </a>
+        <a :href="`/product/${carouselProductIds[currentIndex[1]]
+          }`" class="productContainerStart center showBig" style="padding-top: 20px;">
+          <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[1]]].image[1] ||
+            productStore.products[carouselProductIds[currentIndex[1]]].image[0]}`" :placeholder="[350, 350]"
+            width="350" height="350" :alt="`Produktbild ${productStore.products[currentIndex[1]].name}`"
+            sizes="(max-width: 1000px) 100vw, 600px" />
+          <h1>{{ productStore.products[carouselProductIds[currentIndex[1]]].name }}</h1>
+          <h3>{{ productStore.products[carouselProductIds[currentIndex[1]]].cost }} €</h3>
+        </a>
 
-      <a :href="`/product/${product3}`" class="productContainerStart center" style="padding-top: 20px;">
-        <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[product3].image[1]}`"
-          :placeholder="[350, 350]" width="350" height="350"
-          :alt="`Produktbild ${productStore.products[product3].name}`" sizes="(max-width: 1000px) 100vw, 600px" />
-        <h1>{{ productStore.products[product3].name }}</h1>
-        <h3>{{ productStore.products[product3].cost }} €</h3>
-      </a>
-
+        <a :href="`/product/${carouselProductIds[currentIndex[2]]}`" class="productContainerStart center showBig"
+          style="padding-top: 20px;">
+          <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[2]]].image[1] ||
+            productStore.products[carouselProductIds[currentIndex[2]]].image[0]}`" :placeholder="[350, 350]"
+            width="350" height="350"
+            :alt="`Produktbild ${productStore.products[carouselProductIds[currentIndex[2]]].name}`"
+            sizes="(max-width: 1000px) 100vw, 600px" />
+          <h1>{{ productStore.products[carouselProductIds[currentIndex[2]]].name }}</h1>
+          <h3>{{ productStore.products[carouselProductIds[currentIndex[2]]].cost }} €</h3>
+        </a>
+      </div>
+      <div class="arrow-container rightArrow">
+        <button @click="nextImage('right')" class="arrow">►</button>
+      </div>
     </div>
 
 
@@ -169,10 +185,68 @@ const cycleCounter = ref(0); // Initialisiert die Zählvariable mit 0
 const productStore = useProductStore();
 
 const router = useRouter();
-const product1 = ref(20);
-const product2 = ref(9);
-const product3 = ref(2);
 
+const carouselProductIds = ref([20, 9, 2, 4, 3]);
+
+const currentIndex = ref([0, 1, 2]); // Aktueller Index im Array
+
+const touchStartX = ref(0); // Startpunkt des Touches
+const touchEndX = ref(0);   // Endpunkt des Touches
+
+const handleTouchStart = (event) => {
+  touchStartX.value = event.changedTouches[0].clientX;
+};
+
+const handleTouchMove = (event) => {
+  touchEndX.value = event.changedTouches[0].clientX;
+};
+
+const preloadImage = (src) => {
+  const img = new Image();
+  img.src = src;
+};
+
+const preloadCarouselImages = () => {
+  carouselProductIds.value.forEach((id) => {
+    const product = productStore.products[id];
+
+    // Lade beide Bilder vor (image[1] und image[0], falls vorhanden)
+    if (product.image[0]) {
+      preloadImage(`/images/produkte/${product.image[0]}`);
+    }
+    if (product.image[1]) {
+      preloadImage(`/images/produkte/${product.image[1]}`);
+    }
+  });
+};
+
+
+const handleTouchEnd = () => {
+  const swipeDistance = touchEndX.value - touchStartX.value;
+  const swipeThreshold = 50; // Mindestdistanz für einen Swipe
+
+  if (swipeDistance > swipeThreshold) {
+    // Swipe nach rechts
+    nextImage('left');
+  } else if (swipeDistance < -swipeThreshold) {
+    // Swipe nach links
+    nextImage('right');
+  }
+};
+
+const nextImage = (direction) => {
+  if (direction === 'right') {
+    // Für jedes Element im Index-Array berechnen wir den nächsten Index
+    currentIndex.value = currentIndex.value.map((index, i) =>
+      (index + 1) % carouselProductIds.value.length
+    );
+  } else if (direction === 'left') {
+    // Für jedes Element im Index-Array berechnen wir den vorherigen Index
+    currentIndex.value = currentIndex.value.map((index, i) =>
+      (index - 1 + carouselProductIds.value.length) % carouselProductIds.value.length
+    );
+  }
+};
 
 // Funktion, um den Counter zu aktualisieren
 const updateCounter = () => {
@@ -182,6 +256,7 @@ const updateCounter = () => {
 let intervalId; // Variable zur Speicherung der Interval-ID
 
 onMounted(() => {
+  preloadCarouselImages();
   intervalId = setInterval(updateCounter, 2000); // Setzt das Interval, um den Counter alle 3 Sekunden zu aktualisieren
 });
 
@@ -218,6 +293,41 @@ onUnmounted(() => {
 }
 
 
+.leftArrow {
+  left: 0;
+}
+
+.rightArrow {
+  right: 0;
+}
+
+.arrow-container {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+
+  .arrow {
+    background-color: transparent;
+    border: none;
+    opacity: 0.5;
+    color: black;
+    cursor: pointer;
+    font-size: 24px;
+  }
+
+  .arrow:hover {
+    opacity: 1;
+    border-radius: 5px;
+    border: 2px solid black;
+  }
+}
+
 .imgProductSmall {
   // Standard-Styling für größere Geräte
   width: 100%;
@@ -240,6 +350,17 @@ onUnmounted(() => {
     width: 70%;
     height: auto;
   }
+}
+
+.carouselContainer {
+  position: relative;
+  /* Erforderlich für absolute Positionierung der Pfeile */
+  display: flex;
+  /* Flexbox aktivieren */
+  align-items: center;
+  /* Vertikale Zentrierung des Inhalts */
+  justify-content: space-between;
+  /* Platz zwischen den Pfeilen */
 }
 
 
@@ -279,6 +400,8 @@ onUnmounted(() => {
 p {
   font-size: 20px;
 }
+
+
 
 .center {
   text-align: center;
