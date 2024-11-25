@@ -37,6 +37,7 @@
 
                     <div class="button-row-top" style="justify-content: center; width: 100%;">
 
+
                         <button style="height: auto;" @click="deleteAll()">Alles
                             löschen</button>
 
@@ -47,6 +48,7 @@
                             <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="zoomIn">+</button>
                         </div>
 
+                        <button style="margin-right: 10px;" @click="toggleButtonView">{{ buttonTextView }}</button>
 
 
 
@@ -93,6 +95,7 @@
                         <div class="button-rigth">
 
 
+                            <button style="margin-right: 10px;" @click="toggleButtonView">{{ buttonTextView }}</button>
 
                             <button @click="deleteAll()" style="margin-left: 10px; margin-right: opx;">Alles
                                 löschen</button>
@@ -105,7 +108,21 @@
 
             </div>
 
-            <div style="min-height: 80px; width: 100%; margin-bottom: 15px; display: flex; flex-direction: column;"
+            <div v-if="isToggledView" class="circle-container">
+                <div v-for="(dot, index) in dots" :key="index" :style="calculateCirclePosition(index, dots.length)"
+                    @dblclick="handleDoubleClick(index, dot)" @click="handleClick(index)" class="circle-item">
+                    <div v-show="index === saveSpaceIndex" style="width: 20px;">*</div>
+                    <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" alt="Mein Bild" loading="lazy"
+                        class="perlen-imageCircle" :style="{
+                            width: dot.sizeX * (zoom * 100) + 'px',
+                            height: dot.sizeY * (zoom * 100) + 'px'
+                        }" />
+                </div>
+            </div>
+
+
+            <div v-if="!isToggledView"
+                style="min-height: 80px; width: 100%; margin-bottom: 15px; display: flex; flex-direction: column;"
                 class="frame" id="scrollBox">
 
 
@@ -129,7 +146,6 @@
                         </div>
                     </div>
                 </div>
-
 
             </div>
 
@@ -206,7 +222,7 @@
         </div>
 
 
-        <div class="showSmall sticky-buttons">
+        <div class="showSmall sticky-buttons" :style="{ top: isToggledView ? '450px' : '250px' }">
             <div class="horizontal" style="width: 100%">
                 <div class="dropdown horizontal" style="margin-right: 10px;">
                     <button class="dropdown-button" @click.stop="toggleDropdown3"
@@ -296,7 +312,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -343,7 +359,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
 
                                 </div>
                             </div>
@@ -494,6 +510,8 @@ const dropdownOpen2 = ref(false);
 const dropdownOpen3 = ref(false);
 
 const isToggled = ref(false);
+const isToggledView = ref(false);
+
 const dots = ref([]);
 const dotsForReset = ref([]);
 const dataLoaded = ref(false);
@@ -593,6 +611,10 @@ const buttonText = computed(() => {
     return isToggled.value ? 'Einsetzen per Klick' : 'Löschen per Klick';
 });
 
+const buttonTextView = computed(() => {
+    return isToggledView.value ? 'Gerade Ansicht' : 'Runde Ansicht';
+});
+
 const totalCost = async () => {  //
     if (length.value.toFixed(2) <= 4) {
         return 4 + dots.value.reduce((total, dot) => total + dot.cost, 0);
@@ -683,6 +705,10 @@ const toggleButton = () => {
     saveSpace.value = null;
 };
 
+const toggleButtonView = () => {
+    isToggledView.value = !isToggledView.value;
+};
+
 const handleClick = (index) => {
     if (isToggled.value) {
         removeDot(index);
@@ -755,6 +781,7 @@ const handleDoubleClick = (index) => {
     clickTimeout.value = null;
     removeDot(index);
     resetClick();
+
 };
 
 const removeDot = (index) => {
@@ -765,6 +792,7 @@ const removeDot = (index) => {
 };
 
 const handleSingleClick = (index) => {
+
     if (true) {
         saveSpace.value = true;
         if (saveSpaceIndex.value === index) {
@@ -772,8 +800,11 @@ const handleSingleClick = (index) => {
             saveSpace.value = null;
         } else {
             saveSpaceIndex.value = index;
+            console.log(index)
+
         }
     }
+    console.log("hier  " + saveSpaceIndex.value)
 };
 
 const updateDotAmount = (amount) => {
@@ -909,16 +940,55 @@ const fetchDataFromPiniaStore = async () => {
 
     updateChainLength();
 };
+
+const calculateCirclePosition = (index, totalDots) => {
+
+    const radius = 140; // Radius des Kreises in Pixel
+    const angle = (index / totalDots) * 2 * Math.PI; // Winkel für jede Perle
+    const x = radius * Math.cos(angle) + radius; // X-Position
+    const y = radius * Math.sin(angle) + radius; // Y-Position
+
+    //console.log(`Perle ${index}: Winkel=${(index / totalDots) * 360}°, X=${x}, Y=${y}`);
+
+
+    return {
+        left: `${x}px`,
+        top: `${y}px`
+    };
+};
 </script>
 
 
 <style scoped lang="scss">
 @import '~/style.scss';
 
+.circle-container {
+    position: relative;
+    width: 300px;
+    /* Größe des Kreises */
+    height: 300px;
+    margin: auto;
+    //border: 1px dashed #ccc;
+    /* Optional, um den Kreis sichtbar zu machen */
+    border-radius: 50%;
+}
+
+.circle-item {
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+.perlen-imageCircle {
+    width: var(--sizeX, 20px);
+    /* Beispielwerte */
+    height: var(--sizeY, 20px);
+}
+
 .perlen-image {
     width: calc(var(--zoom) * (15px + (var(--sizeX) * 100px)));
     height: calc(var(--zoom) * (15px + (var(--sizeY) * 100px)));
 }
+
 
 .mitte {
     text-align: center;
@@ -1077,6 +1147,8 @@ button,
 img {
     touch-action: manipulation;
 }
+
+.circle-container img {}
 
 
 .perlen-button-container-info {
