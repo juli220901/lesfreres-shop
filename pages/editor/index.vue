@@ -255,10 +255,13 @@
 
         <div class="categories-container">
 
-            <div class="showBig" style="width: 20%;">
+            <div class="showBig" style="width: 10%;">
+
                 <div class="categories-buttons-container">
 
-
+                    <div>
+                        <h2 style="text-align: center;">Kategorien</h2>
+                    </div>
                     <div style="justify-content: center;">
                         <div :class="{ 'cat-container-bold': closure === activeCategorie, 'cat-container': true }">
                             <div @click="toggleBoom(closure)">
@@ -1077,7 +1080,7 @@ button {
     min-height: 200px;
     border-radius: 4px;
     border: 1px solid #000;
-    background-color: $primary-color;
+    // background-color: $primary-color;
 
     @media (max-width: 768px) {
         padding: 0px;
@@ -1089,7 +1092,7 @@ button {
 .categories-buttons-container {
     display: flex;
     flex-direction: column;
-    margin: 8px;
+    margin: 4px;
     min-height: 215px;
     //justify-content: center;
 
@@ -1318,7 +1321,7 @@ img {
 }
 
 .cat-container {
-    margin: 8px;
+    margin: 2px;
     border-radius: 4px;
     text-align: center;
     border: 1px solid black;
@@ -1333,7 +1336,6 @@ input:focus {
 
 
 .cat-container-bold {
-    margin: 8px;
     border-radius: 4px;
     text-align: center;
     border: 2px solid black;
