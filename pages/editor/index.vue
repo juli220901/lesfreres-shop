@@ -48,7 +48,8 @@
                             <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="zoomIn">+</button>
                         </div>
 
-                        <button style="margin-right: 10px;" @click="toggleButtonView">{{ buttonTextView }}</button>
+                        <button style="margin-right: 10px;height: auto;" @click="toggleButtonView">{{ buttonTextView
+                            }}</button>
 
 
 
@@ -312,7 +313,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -359,7 +360,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
 
                                 </div>
                             </div>
