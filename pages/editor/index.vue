@@ -108,7 +108,7 @@
 
             </div>
 
-            <div v-if="isToggledView" class="circle-container">
+            <div v-if="isToggledView" class="circle-container" style="margin-top: 20px;">
                 <div v-for="(dot, index) in dots" :key="index" :style="calculateCirclePosition(index, dots.length)"
                     @dblclick="handleDoubleClick(index, dot)" @click="handleClick(index)" class="circle-item">
                     <div v-show="index === saveSpaceIndex" style="width: 20px;">*</div>
@@ -222,7 +222,7 @@
         </div>
 
 
-        <div class="showSmall sticky-buttons" :style="{ top: isToggledView ? '450px' : '250px' }">
+        <div class="showSmall sticky-buttons" :style="{ top: isToggledView ? '460px' : '250px' }">
             <div class="horizontal" style="width: 100%">
                 <div class="dropdown horizontal" style="margin-right: 10px;">
                     <button class="dropdown-button" @click.stop="toggleDropdown3"
@@ -1147,8 +1147,6 @@ button,
 img {
     touch-action: manipulation;
 }
-
-.circle-container img {}
 
 
 .perlen-button-container-info {
