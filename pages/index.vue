@@ -319,9 +319,6 @@ onUnmounted(() => {
   right: 0;
 }
 
-.strikethrough {
-  text-decoration: line-through;
-}
 
 .arrow-container {
   position: absolute;

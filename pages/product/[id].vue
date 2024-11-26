@@ -26,7 +26,7 @@
                     <h1 class="showBig" style="margin-top: 50px;">
                         {{ productStore.products[id].name }}
                     </h1>
-                    <h2 v-show="productStore.products[id].sale"> {{
+                    <h2 v-show="productStore.products[id].sale"> Spezial Preis: {{
                         productStore.products[id].saleCost }} €</h2>
                     <h2>Preis: <a :class="{ strikethrough: productStore.products[id].sale }">
                             {{
@@ -333,9 +333,5 @@ onBeforeUnmount(() => {
     .rightArrow {
         right: 0;
     }
-}
-
-.strikethrough {
-    text-decoration: line-through;
 }
 </style>

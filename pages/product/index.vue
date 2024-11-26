@@ -336,10 +336,6 @@ const handleOutsideClick = (event) => {
     }
 }
 
-.strikethrough {
-    text-decoration: line-through;
-}
-
 .onlyMobile {
     display: none;
 
