@@ -26,7 +26,13 @@
                     <h1 class="showBig" style="margin-top: 50px;">
                         {{ productStore.products[id].name }}
                     </h1>
-                    <h2>Preis: {{ productStore.products[id].cost }} €</h2>
+                    <h2 v-show="productStore.products[id].sale"> {{
+                        productStore.products[id].saleCost }} €</h2>
+                    <h2>Preis: <a :class="{ strikethrough: productStore.products[id].sale }">
+                            {{
+                                productStore.products[id].cost }} €
+                        </a></h2>
+
                     <button @click="goToWarenkorb()" style="margin-top: 20px; font-size: 30px;">
                         Warenkorb
                     </button>
@@ -139,10 +145,16 @@ const nextImage = (direction) => {
 
 
 const goToWarenkorb = () => {
+    let cost = 0
+    if (productStore.products[id].sale) {
+        cost = productStore.products[id].saleCost
+    } else {
+        cost = productStore.products[id].cost
+    }
     if (isValidLength.value) {
         shoppingcartStore.addItemWithValidation({
             length: selectedMaxLength.value,
-            costItem: parseFloat(productStore.products[id].cost),
+            costItem: parseFloat(cost),
             allDots: productStore.products[id].dots,
             description: productStore.products[id].name,
             closureType: productStore.products[id].closure,
@@ -154,7 +166,7 @@ const goToWarenkorb = () => {
     } else {
         shoppingcartStore.addItemWithValidation({
             length: selectedMaxSize.value,
-            costItem: parseFloat(productStore.products[id].cost),
+            costItem: parseFloat(cost),
             allDots: productStore.products[id].dots,
             description: productStore.products[id].name,
             closureType: productStore.products[id].closure,
@@ -312,6 +324,8 @@ onBeforeUnmount(() => {
         }
     }
 
+
+
     .leftArrow {
         left: 0;
     }
@@ -319,5 +333,9 @@ onBeforeUnmount(() => {
     .rightArrow {
         right: 0;
     }
+}
+
+.strikethrough {
+    text-decoration: line-through;
 }
 </style>

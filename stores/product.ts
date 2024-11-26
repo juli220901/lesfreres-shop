@@ -52,6 +52,8 @@ export const useProductStore = defineStore({
                     "BlueStarChain2.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Blaues Armband aus der <h1>Star Edition</h1>",
@@ -95,6 +97,8 @@ export const useProductStore = defineStore({
                     "GreenStarChain.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Gr\u00fcnes Armband aus der <h1>Star Edition</h1>",
@@ -539,6 +543,8 @@ export const useProductStore = defineStore({
                     "PinkStarChain2.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Pinkes Armband aus der <h1>Star Edition</h1>",
@@ -982,6 +988,8 @@ export const useProductStore = defineStore({
                     "RedStarChain.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Rotes Armband aus der <h1>Star Edition</h1>",
@@ -1427,6 +1435,8 @@ export const useProductStore = defineStore({
                     "YellowStarChain3.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Gelbes Armband aus der <h1>Star Edition</h1>",
@@ -1870,6 +1880,8 @@ export const useProductStore = defineStore({
                     "GreenSmileChain.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Gr\u00fcnes Armband aus der <h1>Smiley Edition</h1>\"",
@@ -2286,6 +2298,8 @@ export const useProductStore = defineStore({
                     "YellowSmileChain2.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Gelbes Armband aus der <h1>Smiley Edition</h1>\"",
@@ -2702,6 +2716,8 @@ export const useProductStore = defineStore({
                     "PinkSmileChain2.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Pinkes Armband aus der <h1>Smiley Edition</h1>\"",
@@ -3117,6 +3133,8 @@ export const useProductStore = defineStore({
                     "BlackSmileChain.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Schwarzes Armband aus der <h1>Smiley Edition</h1>\"",
@@ -3533,6 +3551,8 @@ export const useProductStore = defineStore({
                     "BlueSmileChain2.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 9.99,
+                "sale": true,
                 "closure": "silver",
                 "customize": true,
                 "description": "Blaues Armband aus der <h1>Smiley Edition</h1>\"",
@@ -4018,6 +4038,8 @@ export const useProductStore = defineStore({
                     "PurpleClassicChain.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Lilanes Armband aus der <h1>Classic Edition</h1>",
@@ -4483,6 +4505,8 @@ export const useProductStore = defineStore({
                     "BlackClassicChain.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Schwarzes Armband aus der <h1>Classic Edition</h1>",
@@ -4948,6 +4972,8 @@ export const useProductStore = defineStore({
                     "YellowClassicChain.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Gelbes Armband aus der <h1>Classic Edition</h1>",
@@ -5413,6 +5439,8 @@ export const useProductStore = defineStore({
                     "RedClassicChain.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Rotes Armband aus der <h1>Classic Edition</h1>",
@@ -5878,6 +5906,8 @@ export const useProductStore = defineStore({
                     "RainbowClassicChain.webp"
                 ],
                 "cost": 12.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Buntes Armband aus der <h1>Classic Edition</h1>",
@@ -6343,6 +6373,8 @@ export const useProductStore = defineStore({
                     "BlueConnect.webp"
                 ],
                 "cost": 3.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Blaues Verbindungsst\u00fcck <h3>erstelle deine pers\u00f6nnliche Halskette</h3>kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
@@ -6515,6 +6547,8 @@ export const useProductStore = defineStore({
                     "YellowConnect.webp"
                 ],
                 "cost": 3.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Gelbes Verbindungsst\u00fcck <h3>erstelle deine pers\u00f6nnliche Halskette</h3>kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
@@ -6687,6 +6721,8 @@ export const useProductStore = defineStore({
                     "TurquoiseConnect.webp"
                 ],
                 "cost": 3.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "T\u00fcrkisenes Verbindungsst\u00fcck <h3>erstelle deine pers\u00f6nnliche Halskette</h3>kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
@@ -6859,6 +6895,8 @@ export const useProductStore = defineStore({
                     "WhiteConnect.webp"
                 ],
                 "cost": 3.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Wei\u00dfes Verbindungsst\u00fcck <h3>erstelle deine pers\u00f6nnliche Halskette</h3>kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
@@ -7031,6 +7069,8 @@ export const useProductStore = defineStore({
                     "PinkConnect.webp"
                 ],
                 "cost": 3.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "Pinkes Verbindungsst\u00fcck <h3>erstelle deine pers\u00f6nnliche Halskette</h3>kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
@@ -7206,6 +7246,8 @@ export const useProductStore = defineStore({
                     "black.webp"
                 ],
                 "cost": 40.0,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "silver",
                 "customize": true,
                 "description": "<h2>Thunder T-Shirt</h2> <br> Aufgrund von Lieferschwierigkeiten dauert der Versand 1-2 Wochen.",
@@ -7236,6 +7278,8 @@ export const useProductStore = defineStore({
                     "germany.webp"
                 ],
                 "cost": 13.99,
+                "saleCost": 0.0,
+                "sale": false,
                 "closure": "gold",
                 "customize": false,
                 "description": "Besonderes Speciel f\u00fcr die Heim-Em. Supporte in den Farben unseres Teams! (man munkelt es gibt Rabattcodes auf Instagram nach einem deutschen Sieg)",

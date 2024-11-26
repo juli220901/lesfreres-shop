@@ -96,7 +96,8 @@
 
                     </div>
 
-                    <h2 @click="goToProduct(item.id - 1)" style="text-align: center;">{{ item.name }}</h2>
+                    <h3 @click="goToProduct(item.id - 1)" style="text-align: center; margin-bottom: 0px;">{{ item.name
+                        }}</h3>
 
 
 
@@ -112,11 +113,21 @@
                     </div>
 
                     <div class="center2">
-                        <h4 style="text-align: center; margin: 15px 20px 15px 0;">{{ item.cost }}€</h4>
-                        <button class="shoppingCartBtn" style="width: 100px; height: min-content;"
-                            @click="goToWarenkorb(item.id - 1, productStore.products[item.id - 1].size[0])">
-                            Warenkorb
-                        </button>
+
+                        <div class="costContainer">
+                            <h4 v-show="item.sale" style="align-items: center; margin: 15px 5px 15px 0;">
+                                {{ item.saleCost }}€
+                            </h4>
+
+                            <h4 style="text-align: center; " :class="{ strikethrough: item.sale }">
+                                {{ item.cost }}€
+                            </h4>
+                        </div>
+                        <div class="shoppingCartBtnContainer"> <button style="width: 100px; height: min-content;"
+                                @click="goToWarenkorb(item.id - 1, productStore.products[item.id - 1].size[0])">
+                                Warenkorb
+                            </button></div>
+
                     </div>
                 </div>
             </div>
@@ -226,9 +237,17 @@ const isActiveProduct = (categoriesProduct) => {
 };
 
 const goToWarenkorb = async (index, size) => {
+
+    let cost = 0
+    if (productStore.products[index].sale) {
+        cost = productStore.products[index].saleCost
+    } else {
+        cost = productStore.products[index].cost
+    }
+
     await shoppingcartStore.addItemWithValidation({
         length: size.value,
-        costItem: parseFloat(productStore.products[index].cost),
+        costItem: parseFloat(cost),
         allDots: productStore.products[index].dots,
         description: productStore.products[index].name,
         customized: false,
@@ -317,6 +336,10 @@ const handleOutsideClick = (event) => {
     }
 }
 
+.strikethrough {
+    text-decoration: line-through;
+}
+
 .onlyMobile {
     display: none;
 
@@ -337,7 +360,18 @@ const handleOutsideClick = (event) => {
     justify-content: center;
     align-items: center;
     margin-top: auto;
+
     /* ensures it is pushed to the bottom */
+    @media (max-width: 768px) {
+        display: block;
+    }
+}
+
+.costContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: auto;
 }
 
 .filterContainer {
@@ -381,11 +415,18 @@ const handleOutsideClick = (event) => {
     right: 0;
 }
 
-.shoppingCartBtn {
+.shoppingCartBtnContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    // margin-top: auto;
+
     @media (max-width: 768px) {
-        // margin-bottom: 5px;
+        margin-bottom: 5px;
     }
 }
+
+
 
 .horizontal p {
     margin: 0px;
