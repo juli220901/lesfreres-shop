@@ -330,6 +330,11 @@ const handleOutsideClick = (event) => {
     }
 }
 
+button {
+    touch-action: manipulation;
+    /* Verhindert Zoom bei Doppelklick */
+}
+
 .smallMarginTop {
     @media (max-width: 768px) {
         margin-top: 20px;
