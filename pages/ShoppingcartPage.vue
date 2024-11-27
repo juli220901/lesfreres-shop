@@ -282,6 +282,7 @@ const saveOrder = async (paypalDetails, items, sale) => {
 
     const myObject = {
         processed: "no",
+        Bestellnummer: paypalDetails.id
         userId: user,
         item: items.map(item => {
             const cleanedItem = { ...item };
@@ -291,7 +292,6 @@ const saveOrder = async (paypalDetails, items, sale) => {
         amount: shoppingcartStore.itemCount,
         paypalDetails: paypalDetails,
         timestamp: new Date().toISOString(),
-        Bestellnummer: paypalDetails.id
     };
 
     removeUndefinedFields(myObject);
