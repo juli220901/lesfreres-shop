@@ -316,7 +316,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -363,7 +363,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
 
                                 </div>
                             </div>
@@ -1250,7 +1250,7 @@ img {
 }
 
 .cat {
-    background-color: $primary-color-2;
+    background-color: $primary-color;
     border: none;
     margin: 5px;
     height: 40px;
@@ -1267,7 +1267,7 @@ img {
 }
 
 .all {
-    background-color: $primary-color-2;
+    background-color: $primary-color;
     border: none;
     margin: 5px;
     height: 40px;
@@ -1279,7 +1279,7 @@ img {
 }
 
 .closure {
-    background-color: $primary-color-2;
+    background-color: $primary-color;
     border: none;
     margin: 5px;
     height: 40px;
@@ -1322,7 +1322,7 @@ img {
     border-radius: 4px;
     text-align: center;
     border: 1px solid black;
-    background-color: $primary-color-2;
+    background-color: $primary-color;
 }
 
 input:focus {

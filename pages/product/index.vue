@@ -330,6 +330,7 @@ const handleOutsideClick = (event) => {
     }
 }
 
+
 .smallMarginTop {
     @media (max-width: 768px) {
         margin-top: 20px;
