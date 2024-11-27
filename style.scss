@@ -12,6 +12,15 @@ button:hover {
 
 @import url('https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap');
 
+button {
+    touch-action: manipulation;
+    /* Verhindert Zoom bei Doppelklick */
+}
+
+img {
+    touch-action: manipulation;
+    /* Verhindert Zoom bei Doppelklick */
+}
 
 .background-color {
     background-color: $main-background-color;
