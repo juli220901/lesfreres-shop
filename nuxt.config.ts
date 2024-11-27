@@ -20,7 +20,7 @@ export default defineNuxtConfig({
       },
       script: [
         {
-          src: `https://www.paypal.com/sdk/js?client-id=${process.env.PAYPAL_CLIENT_ID}&currency=EUR`,
+          src: `https://www.paypal.com/sdk/js?client-id=${process.env.PAYPAL_CLIENT_ID_Live}&currency=EUR`,
           async: true,
         },
       ],
@@ -45,7 +45,7 @@ export default defineNuxtConfig({
     '@nuxtjs/device'
   ],
   gtag: {
-    id: process.env.GTAG_ID,
+    id: process.env.GTAG_ID_Live,
   },
 });
 
