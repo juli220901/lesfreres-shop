@@ -12,11 +12,8 @@ button:hover {
 
 @import url('https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap');
 
-html,
-body {
-    touch-action: none;
-    /* Verhindert Zoom und andere Touch-Gesten */
-}
+
+
 
 button {
     touch-action: manipulation;
