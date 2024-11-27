@@ -132,7 +132,7 @@
                     <div v-if="shoppingcartStore.shippingCost > 0">
                         <h3>Gratis versand ab 30€</h3>
                     </div>
-                    <div v-if="false">
+                    <div v-if="true">
                         <div style="margin-top: 5%;" class="paymantBox" v-if="shoppingcartStore.items.length > 0">
                             <div class="paymantBoxData">
                                 <div id="paypal-button-container"></div>
@@ -282,6 +282,7 @@ const saveOrder = async (paypalDetails, items, sale) => {
 
     const myObject = {
         processed: "no",
+        Bestellnummer: paypalDetails.id,
         userId: user,
         item: items.map(item => {
             const cleanedItem = { ...item };
@@ -290,6 +291,7 @@ const saveOrder = async (paypalDetails, items, sale) => {
         }),
         amount: shoppingcartStore.itemCount,
         paypalDetails: paypalDetails,
+        timestamp: new Date().toISOString(),
     };
 
     removeUndefinedFields(myObject);

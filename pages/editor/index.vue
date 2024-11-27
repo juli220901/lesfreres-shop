@@ -316,7 +316,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -363,7 +363,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
 
                                 </div>
                             </div>
@@ -804,11 +804,8 @@ const handleSingleClick = (index) => {
             saveSpace.value = null;
         } else {
             saveSpaceIndex.value = index;
-            console.log(index)
-
         }
     }
-    console.log("hier  " + saveSpaceIndex.value)
 };
 
 const updateDotAmount = (amount) => {

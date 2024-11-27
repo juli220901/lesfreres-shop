@@ -19,6 +19,11 @@ button:hover {
     background-color: $main-background-color;
 }
 
+.strikethrough {
+    text-decoration: line-through;
+    color: red;
+}
+
 .yeseva-one-regular {
     font-family: "Yeseva One", serif;
     font-weight: 400;
