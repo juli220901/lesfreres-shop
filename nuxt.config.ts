@@ -28,8 +28,12 @@ export default defineNuxtConfig({
         {
           hid: 'google-site-verification',
           name: 'google-site-verification',
-          content: 'eAccgXAtMZdUMp36yYYiyI8xGaNRgC74CUk7RyyOg6I, width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no'
-        }
+          content: 'eAccgXAtMZdUMp36yYYiyI8xGaNRgC74CUk7RyyOg6I',
+        },
+        {
+          name: 'viewport',
+          content: 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no',
+        },
       ],
       link: [
         // @ts-ignore
