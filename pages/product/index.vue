@@ -7,21 +7,6 @@
 ">
                 <div class="filterContainerTop">
                     <div style="display: flex; align-items: center; margin-left: 10px;">
-                        <!-- Filter Dropdown -->
-                        <div class="dropdown" style="margin-right: 10px;">
-                            <button class="dropdown-button" @click.stop="toggleDropdown1"
-                                style="min-width: 80px;">Filter</button>
-                            <div :class="{ 'dropdown-content': true, 'dropdown-content-left': dropdownLeftAligned }"
-                                v-if="dropdownOpen1" ref="dropdownContent" style="min-width: 120px;">
-                                <div class="input" v-for="(item, index) in productStore.activeProductCategories"
-                                    :key="index">
-                                    <label :for="'checkbox-' + index">{{ item }}</label>
-                                    <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
-                                        :checked="activeCategorie.includes(item)"
-                                        @change="updateCategorie(item, 'close1')">
-                                </div>
-                            </div>
-                        </div>
 
                         <!-- Farben Dropdown -->
                         <div class="dropdown" style="margin-right: 10px; margin-left: 10px;">
@@ -34,6 +19,22 @@
                                     <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
                                         :checked="activeCategorie.includes(item)"
                                         @change="updateCategorie(item, 'close2')">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filter Dropdown -->
+                        <div class="dropdown" style="margin-right: 10px;">
+                            <button class="dropdown-button" @click.stop="toggleDropdown1"
+                                style="min-width: 80px;">Filter</button>
+                            <div :class="{ 'dropdown-content': true, 'dropdown-content-left': dropdownLeftAligned }"
+                                v-if="dropdownOpen1" ref="dropdownContent" style="min-width: 120px;">
+                                <div class="input" v-for="(item, index) in productStore.activeProductCategories"
+                                    :key="index">
+                                    <label :for="'checkbox-' + index">{{ item }}</label>
+                                    <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
+                                        :checked="activeCategorie.includes(item)"
+                                        @change="updateCategorie(item, 'close1')">
                                 </div>
                             </div>
                         </div>
