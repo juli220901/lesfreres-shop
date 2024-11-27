@@ -181,7 +181,7 @@ const addVoucherAmount = async (amount, id) => {
     const newItem = {
         costItem: amount,
         description: 'Gutschein',
-        image: ['product2.png'],
+        image: ['gutschein.png'],
         id: 9999999999,
         closureType: id,
         itemCount: 1,
