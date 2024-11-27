@@ -282,7 +282,7 @@ const saveOrder = async (paypalDetails, items, sale) => {
 
     const myObject = {
         processed: "no",
-        Bestellnummer: paypalDetails.id
+        Bestellnummer: paypalDetails.id,
         userId: user,
         item: items.map(item => {
             const cleanedItem = { ...item };
