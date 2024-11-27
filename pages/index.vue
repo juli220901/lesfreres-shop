@@ -16,74 +16,7 @@
 
 
     <h1 class="center">Bestseller</h1>
-    <div class="carouselContainer">
-      <div class="arrow-container leftArrow">
-        <button @click="nextImage('left')" class="arrow">◄</button>
-      </div>
-      <div class="vertikalSmall horizontal midBased" @touchstart="handleTouchStart" @touchmove="handleTouchMove"
-        @touchend="handleTouchEnd()">
-        <a :href="`/product/${carouselProductIds[currentIndex[0]]}`" class="productContainerStart center"
-          style="padding-top: 20px;">
-          <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[0]]].image[1] ||
-            productStore.products[carouselProductIds[currentIndex[0]]].image[0]}`" :placeholder="[350, 350]"
-            :alt="`Produktbild ${productStore.products[currentIndex[0]].name}`" width="350" height="350"
-            sizes="(max-width: 1000px) 100vw, 600px" />
 
-          <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[currentIndex[0]]
-          ].name }}</h1>
-          <div
-            style="display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 0px;">
-
-            <h3 :class="{ strikethrough: productStore.products[carouselProductIds[currentIndex[0]]].sale }">{{
-              productStore.products[carouselProductIds[currentIndex[0]]
-              ].cost }} €</h3>
-            <h3 v-show="productStore.products[carouselProductIds[currentIndex[0]]].sale" style="margin-left: 12px;">{{
-              productStore.products[carouselProductIds[currentIndex[0]]
-              ].saleCost }} €</h3>
-          </div>
-        </a>
-
-        <a :href="`/product/${carouselProductIds[currentIndex[1]]
-          }`" class="productContainerStart center showBig" style="padding-top: 20px;">
-          <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[1]]].image[1] ||
-            productStore.products[carouselProductIds[currentIndex[1]]].image[0]}`" :placeholder="[350, 350]"
-            width="350" height="350" :alt="`Produktbild ${productStore.products[currentIndex[1]].name}`"
-            sizes="(max-width: 1000px) 100vw, 600px" />
-          <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[currentIndex[1]]].name }}</h1>
-          <div style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
-
-            <h3 :class="{ strikethrough: productStore.products[carouselProductIds[currentIndex[1]]].sale }">{{
-              productStore.products[carouselProductIds[currentIndex[1]]
-              ].cost }} €</h3>
-            <h3 v-show="productStore.products[carouselProductIds[currentIndex[1]]].sale" style="margin-left: 12px;">{{
-              productStore.products[carouselProductIds[currentIndex[1]]
-              ].saleCost }} €</h3>
-          </div>
-        </a>
-
-        <a :href="`/product/${carouselProductIds[currentIndex[2]]}`" class="productContainerStart center showBig"
-          style="padding-top: 20px;">
-          <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[2]]].image[1] ||
-            productStore.products[carouselProductIds[currentIndex[2]]].image[0]}`" :placeholder="[350, 350]"
-            width="350" height="350"
-            :alt="`Produktbild ${productStore.products[carouselProductIds[currentIndex[2]]].name}`"
-            sizes="(max-width: 1000px) 100vw, 600px" />
-          <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[currentIndex[2]]].name }}</h1>
-          <div style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
-            <h3 :class="{ strikethrough: productStore.products[carouselProductIds[currentIndex[2]]].sale }">{{
-              productStore.products[carouselProductIds[currentIndex[2]]
-              ].cost }} €</h3>
-            <h3 v-show="productStore.products[carouselProductIds[currentIndex[2]]].sale" style="margin-left: 12px;">{{
-              productStore.products[carouselProductIds[currentIndex[2]]
-              ].saleCost }} €</h3>
-          </div>
-
-        </a>
-      </div>
-      <div class="arrow-container rightArrow">
-        <button @click="nextImage('right')" class="arrow">►</button>
-      </div>
-    </div>
 
 
 
