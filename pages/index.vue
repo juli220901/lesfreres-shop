@@ -375,6 +375,9 @@ onUnmounted(() => {
   position: relative;
   /* Erforderlich für absolute Positionierung der Pfeile */
   display: flex;
+  overflow: hidden;
+  /* Prevent overflow */
+  width: 100%;
   /* Flexbox aktivieren */
   align-items: center;
   /* Vertikale Zentrierung des Inhalts */
