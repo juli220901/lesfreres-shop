@@ -65,6 +65,9 @@
                     beispielsweise eine Perle in der falschen Reihenfolge oder der Einsatz einer anderen Perle als
                     ursprünglich ausgewählt. Die Perlen sind nicht zu 100% identisch zu den Bildern im Online-Shop und
                     können leicht abweichen.</p>
+                <p>(5) Bitte beachten Sie, dass die gelieferten Ketten nicht mit Wasser in Berührung gebracht werden
+                    sollten, da dies die Materialien beschädigen und die Lebensdauer des Produkts erheblich verkürzen
+                    kann.</p>
             </div>
 
             <div class="agb-section">
