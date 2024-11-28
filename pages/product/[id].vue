@@ -8,7 +8,7 @@
                 </h1>
 
                 <div class="left horizontal generellContainer">
-                    <div class="arrow-container leftArrow">
+                    <div class="arrow-container leftArrow" v-if="productStore.products[id].image.length > 1">
                         <button @click="nextImage('left')" class="arrow">◄</button>
                     </div>
                     <div class="center">
@@ -18,7 +18,7 @@
                             height="500" :alt="`Produktbild ${productStore.products[id].name}`"
                             class="image-container" />
                     </div>
-                    <div class="arrow-container rightArrow">
+                    <div class="arrow-container rightArrow" v-if="productStore.products[id].image.length > 1">
                         <button @click="nextImage('right')" class="arrow">►</button>
                     </div>
                 </div>
