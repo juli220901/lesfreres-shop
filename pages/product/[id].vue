@@ -73,7 +73,24 @@
                         </div>
                     </div>
                     <div style="margin-top: 40px;">
-                        <h2>Beschreibung</h2>
+                        <p v-if="description1">{{ description1 }}</p>
+                        <p v-if="description2">{{ description2 }}</p>
+                        <h3 v-if="descriptionheader"> {{ descriptionheader }}</h3>
+                        <ul v-if="descriptionul1">
+                            <li>{{ descriptionul1 }}</li>
+                        </ul>
+                        <ul v-if="descriptionul2">
+                            <li>{{ descriptionul2 }}</li>
+                        </ul>
+                        <ul v-if="descriptionul3">
+                            <li>{{ descriptionul3 }}</li>
+                        </ul>
+                        <ul v-if="descriptionul4">
+                            <li>{{ descriptionul4 }}</li>
+                        </ul>
+
+
+
                         <p v-html="description"></p>
                     </div>
                 </div>
@@ -99,7 +116,15 @@ const selectedMaxLength = ref(parseInt(productStore.products[id].size[0].value, 
 const selectedMaxSize = ref(productStore.products[id].size[0].value);
 
 const dropdownOpen1 = ref(false);
-const description = productStore.products[id].description;
+const description1 = productStore.products[id].description1;
+const description2 = productStore.products[id].description2;
+const descriptionheader = productStore.products[id].descriptionheader;
+const descriptionul1 = productStore.products[id].descriptionul1;
+const descriptionul2 = productStore.products[id].descriptionul2;
+const descriptionul3 = productStore.products[id].descriptionul3;
+const descriptionul4 = productStore.products[id].descriptionul4;
+
+
 const imageCount = ref(0);
 const touchStartX = ref(0); // Startpunkt des Touches
 const touchEndX = ref(0);   // Endpunkt des Touches
@@ -234,6 +259,18 @@ onBeforeUnmount(() => {
 .container {
     padding: 20px;
 }
+
+ul {
+    list-style-type: disc;
+    /* Punkt als Aufzählungszeichen */
+    margin-left: 0;
+    /* Kein zusätzlicher Abstand */
+    padding-left: 20px;
+    /* Einrückung, um Platz für die Punkte zu schaffen */
+    text-align: left;
+    /* Links ausrichten */
+}
+
 
 .containerTop {
     margin-bottom: 20px;
