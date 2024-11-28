@@ -1,7 +1,7 @@
 <template>
     <div @click="handleOutsideClick">
         <title>Produkte Les Freres</title>
-        <h1 class="yeseva-one-regular center" style="text-align: center;">Produkte</h1>
+        <h1 class=" center" style="text-align: center;">Produkte</h1>
         <div class="container">
             <div class="filterContainer" style="flex-direction: column;
 ">
@@ -104,7 +104,7 @@
 
 
 
-                        <div class="sizeContainer" @click="goToProduct(item.id - 1)">
+                        <div v-show="false" class="sizeContainer" @click="goToProduct(item.id - 1)">
                             <p>Size</p>
                             <div v-for="size in productStore.products[item.id - 1].size" :key="size.value">
                                 <p :disabled="!size.active"
@@ -126,7 +126,8 @@
                                     {{ item.cost }}€
                                 </h4>
                             </div>
-                            <div class="shoppingCartBtnContainer"> <button style="width: 100px; height: min-content;"
+                            <div class="shoppingCartBtnContainer"> <button
+                                    style="width: min-content; height: min-content;"
                                     @click="goToWarenkorb(item.id - 1, productStore.products[item.id - 1].size[0])">
                                     Warenkorb
                                 </button></div>
@@ -510,6 +511,7 @@ const handleOutsideClick = (event) => {
     }
 
     position: relative; // Hinzufügen
+    overflow: hidden;
 
     background-color: $primary-color;
     border-radius: 5px;

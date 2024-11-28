@@ -67,7 +67,7 @@ const signInWithGoogle = () => {
   border: 2px solid black;
   background-color: white;
   border-radius: 5px;
-  font-family: Times New Roman, serif;
+  font-family: "Courier New", Courier, monospace;
   color: black;
 }
 
