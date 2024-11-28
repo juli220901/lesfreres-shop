@@ -87,7 +87,7 @@
 
 
 
-    <div class="vertikalSmall horizontal block1">
+    <a class="vertikalSmall horizontal block1" href="/editor">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
@@ -104,7 +104,7 @@
           :placeholder="[600, 500]" width="500" height="600" alt="Ketten Kombinationen"
           sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
-    </div>
+    </a>
 
 
 
