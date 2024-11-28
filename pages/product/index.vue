@@ -99,12 +99,12 @@
 
                         <h3 @click="goToProduct(item.id - 1)" style="text-align: center; margin-bottom: 0px;">{{
                             item.name
-                            }}</h3>
+                        }}</h3>
 
 
 
 
-                        <div class="sizeContainer" @click="goToProduct(item.id - 1)">
+                        <div v-show="false" class="sizeContainer" @click="goToProduct(item.id - 1)">
                             <p>Size</p>
                             <div v-for="size in productStore.products[item.id - 1].size" :key="size.value">
                                 <p :disabled="!size.active"
@@ -126,7 +126,8 @@
                                     {{ item.cost }}€
                                 </h4>
                             </div>
-                            <div class="shoppingCartBtnContainer"> <button style="width: 100px; height: min-content;"
+                            <div class="shoppingCartBtnContainer"> <button
+                                    style="width: min-content; height: min-content;"
                                     @click="goToWarenkorb(item.id - 1, productStore.products[item.id - 1].size[0])">
                                     Warenkorb
                                 </button></div>
@@ -510,6 +511,7 @@ const handleOutsideClick = (event) => {
     }
 
     position: relative; // Hinzufügen
+    overflow: hidden;
 
     background-color: $primary-color;
     border-radius: 5px;

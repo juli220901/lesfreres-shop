@@ -14,8 +14,8 @@
 
                     <div class="button-row-top" style="justify-content: center; width: 100%;">
                         <div class="dropdown" style="margin-right: 10px;">
-                            <button class="dropdown-button" @click.stop="toggleDropdown2">
-                                Perlen pro Klick: {{ dotAmount }}
+                            <button class="dropdown-button" @click.stop="toggleDropdown2" style=" height: auto;">
+                                Perlen pro <br> Klick: {{ dotAmount }}
                             </button>
                             <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen2">
                                 <p @click="updateDotAmount(1)">1</p>
@@ -31,7 +31,7 @@
                             </div>
                         </div>
 
-                        <button @click="toggleButton">{{ buttonText }}</button>
+                        <button @click="toggleButton" style=" height: auto;">{{ buttonText }}</button>
 
                     </div>
 
@@ -61,7 +61,7 @@
                     <div class="button-row-top">
                         <div class="button-left">
                             <div class="dropdown" style="margin-right: 10px;">
-                                <button class="dropdown-button" @click.stop="toggleDropdown2">
+                                <button class="dropdown-button" @click.stop="toggleDropdown2" style="height: auto;">
                                     Perlen pro Klick: {{ dotAmount }}
                                 </button>
                                 <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen2">
@@ -78,7 +78,8 @@
                                 </div>
                             </div>
 
-                            <button style="margin-right: 10px;" @click="toggleButton">{{ buttonText }}</button>
+                            <button style="margin-right: 10px;" @click="toggleButton">{{ buttonText
+                                }}</button>
                             <button @click="resetDots()"> Zurücksetzen</button>
 
                         </div>
@@ -1512,8 +1513,8 @@ select {
     height: 80px;
 
     @media (max-width: 768px) {
-        width: 50px;
-        height: 50px;
+        width: 70px;
+        height: 70px;
 
     }
 }
@@ -1523,8 +1524,8 @@ select {
     height: 110px;
 
     @media (max-width: 768px) {
-        width: 50px;
-        height: 50px;
+        width: 70px;
+        height: 70px;
 
     }
 }
@@ -1534,8 +1535,8 @@ select {
     height: 100px;
 
     @media (max-width: 768px) {
-        width: 40px;
-        height: 40px;
+        width: 70px;
+        height: 70px;
 
     }
 }
@@ -1545,8 +1546,8 @@ select {
     height: 100px;
 
     @media (max-width: 768px) {
-        width: 60px;
-        height: 60px;
+        width: 70px;
+        height: 70px;
 
     }
 }
@@ -1556,8 +1557,8 @@ select {
     height: 100px;
 
     @media (max-width: 768px) {
-        width: 60px;
-        height: 60px;
+        width: 70px;
+        height: 70px;
 
     }
 }
