@@ -1,7 +1,7 @@
 <template>
     <div @click="handleOutsideClick">
         <title>Produkte Les Freres</title>
-        <h1 class="yeseva-one-regular center" style="text-align: center;">Produkte</h1>
+        <h1 class=" center" style="text-align: center;">Produkte</h1>
         <div class="container">
             <div class="filterContainer" style="flex-direction: column;
 ">
@@ -99,7 +99,7 @@
 
                         <h3 @click="goToProduct(item.id - 1)" style="text-align: center; margin-bottom: 0px;">{{
                             item.name
-                        }}</h3>
+                            }}</h3>
 
 
 

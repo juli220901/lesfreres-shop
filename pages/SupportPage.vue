@@ -111,14 +111,14 @@ const submitForm = async () => {
     border-radius: 5px;
     width: 80%;
     margin-bottom: 20px;
-    font-family: Times New Roman, serif;
+    // font-family: Times New Roman, serif;
 
 }
 
 .messageInput {
     min-height: 200px;
     font-size: 18px;
-    font-family: Times New Roman, serif;
+    //   font-family: Times New Roman, serif;
 
 
 }

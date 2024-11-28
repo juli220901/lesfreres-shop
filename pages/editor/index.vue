@@ -227,7 +227,7 @@
             <div class="horizontal" style="width: 100%">
                 <div class="dropdown horizontal" style="margin-right: 10px;">
                     <button class="dropdown-button" @click.stop="toggleDropdown3"
-                        style="white-space: nowrap; font-size: 26px; box-sizing: border-box;overflow: hidden;height: 100%;">
+                        style="white-space: nowrap; font-size: 22px; box-sizing: border-box;overflow: hidden;height: 100%;">
                         Kategorie
                     </button>
                     <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen3">
@@ -255,12 +255,12 @@
 
         <div class="categories-container">
 
-            <div class="showBig" style="width: 10%;">
+            <div class="showBig" style="width: 12%;">
 
                 <div class="categories-buttons-container">
 
                     <div>
-                        <h2 style="text-align: center;">Kategorien</h2>
+                        <h3 style="text-align: center;">Kategorien</h3>
                     </div>
                     <div style="justify-content: center;">
                         <div :class="{ 'cat-container-bold': closure === activeCategorie, 'cat-container': true }">
@@ -316,7 +316,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -363,7 +363,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
 
                                 </div>
                             </div>
@@ -1374,7 +1374,7 @@ input:focus {
 }
 
 span {
-    font-family: Arial, sans-serif;
+    //  font-family: Arial, sans-serif;
     /* Beispiel für eine globale Schriftart */
     font-size: large;
     margin-left: 6px;
@@ -1422,7 +1422,7 @@ span {
     /* Speziell für WebKit-Browser */
     -moz-appearance: none;
     /* Speziell für Mozilla-Browser */
-    font-family: Times New Roman, serif;
+    //   font-family: Times New Roman, serif;
     font-size: medium;
 }
 

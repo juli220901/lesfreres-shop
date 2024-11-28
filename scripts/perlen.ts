@@ -455,7 +455,7 @@ export const perlenData = [
     "gruppe": [],
     "order": 32,
     "categories": [
-      "Verschiedenes"
+      "Diverses"
     ]
   },
   {
@@ -778,7 +778,7 @@ export const perlenData = [
     ],
     "order": 62,
     "categories": [
-      "Verschiedenes"
+      "Diverses"
     ]
   },
   {
@@ -797,7 +797,7 @@ export const perlenData = [
     ],
     "order": 63,
     "categories": [
-      "Verschiedenes"
+      "Diverses"
     ]
   },
   {
@@ -816,7 +816,7 @@ export const perlenData = [
     ],
     "order": 64,
     "categories": [
-      "Verschiedenes"
+      "Diverses"
     ]
   },
   {
@@ -835,7 +835,7 @@ export const perlenData = [
     ],
     "order": 65,
     "categories": [
-      "Verschiedenes"
+      "Diverses"
     ]
   },
   {
@@ -854,7 +854,7 @@ export const perlenData = [
     ],
     "order": 66,
     "categories": [
-      "Verschiedenes"
+      "Diverses"
     ]
   },
   {
@@ -873,7 +873,7 @@ export const perlenData = [
     ],
     "order": 67,
     "categories": [
-      "Verschiedenes"
+      "Diverses"
     ]
   },
   {
@@ -892,7 +892,7 @@ export const perlenData = [
     ],
     "order": 68,
     "categories": [
-      "Verschiedenes"
+      "Diverses"
     ]
   },
   {
@@ -911,7 +911,7 @@ export const perlenData = [
     ],
     "order": 69,
     "categories": [
-      "Verschiedenes"
+      "Diverses"
     ]
   },
   {
@@ -1099,7 +1099,7 @@ export const perlenData = [
     "gruppe": [],
     "order": 85,
     "categories": [
-      "Verschiedenes"
+      "Diverses"
     ]
   },
   {
@@ -1116,7 +1116,7 @@ export const perlenData = [
     "gruppe": [],
     "order": 86,
     "categories": [
-      "Verschiedenes"
+      "Diverses"
     ]
   },
   {
@@ -1955,7 +1955,7 @@ export const categoriesData = [
   "Farbig",
   "Farbig Shiny",
   "Smileys",
-  "Verschiedenes",
+  "Diverses",
   "Zahlen",
   "Gruppen"
 ];
