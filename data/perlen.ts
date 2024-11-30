@@ -1536,7 +1536,7 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Dunkelt\u00fcrkis",
+    "special": "Smaragd",
     "name": "t3",
     "image": "t3.png",
     "imageEditor": "t3Editor.webp",
@@ -1555,7 +1555,7 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Weis gl\u00e4nzend",
+    "special": "Kristall",
     "name": "w1",
     "image": "w1.png",
     "imageEditor": "w1Editor.webp",
@@ -2089,7 +2089,7 @@ export const gruppenData = {
       },
       {
         "length": 0.2,
-        "special": "Dunkelt\u00fcrkis",
+        "special": "Smaragd",
         "name": "t3",
         "image": "t3.png",
         "imageEditor": "t3Editor.webp",
