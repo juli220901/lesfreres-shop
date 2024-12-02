@@ -1,5 +1,5 @@
 <template>
-    <div v-if="purchase_units">
+    <div>
         <title>Erfolgreich bestellt :)</title>
 
         <h1 style="text-align: center; margin-bottom: 90px;">Ihr Kauf war erfolgreich!</h1>
@@ -26,14 +26,14 @@
                     <p class="containerText" style=" text-align: center;">Versand: </p>
                     <p style=" text-align: center;" class="containerText">{{
                         shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.breakdown.shipping.value
-                    }} €</p>
+                        }} €</p>
                 </div>
 
                 <div class="containerOutsideGesamt" style="display: flex; text-align: center;">
                     <p class="containerText" style=" text-align: center;">Gesamtpreis: </p>
                     <p class="containerText">{{
                         shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.value
-                    }} €</p>
+                        }} €</p>
                 </div>
             </div>
         </div>
@@ -50,10 +50,6 @@ import { useShoppingcartStore } from '~/stores/shoppingcart';
 const router = useRouter(); // Erhalte die router-Instanz
 const shoppingcartStore = useShoppingcartStore();
 
-// Diese Funktion scheint nur zu Testzwecken zu existieren. Wenn sie nicht benötigt wird, kann sie entfernt werden.
-const test = async () => {
-    console.log(shoppingcartStore.purchaseDetails);
-};
 
 const goToStart = async () => {
     router.push({ path: `/` });
