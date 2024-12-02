@@ -6,6 +6,10 @@ export default defineNuxtConfig({
     xslColumns: [
       { label: 'URL', width: '75%' },
     ],
+    exclude: [
+      '/PurchaseSuccesfullPage', // Seite von der Sitemap ausschließen
+      '/documents/returnForm.pdf', // PDF von der Sitemap ausschließen
+    ],
   },
   devtools: { enabled: true },
   plugins: [
@@ -20,7 +24,7 @@ export default defineNuxtConfig({
       },
       script: [
         {
-          src: `https://www.paypal.com/sdk/js?client-id=${process.env.PAYPAL_CLIENT_ID_Live}&currency=EUR`,
+          src: `https://www.paypal.com/sdk/js?client-id=${process.env.PAYPAL_CLIENT_ID}&currency=EUR`,
           async: true,
         },
       ],

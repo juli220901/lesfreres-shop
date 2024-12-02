@@ -37,9 +37,9 @@
                 </div>
             </div>
         </div>
-        <div style="display: flex; margin-top: 25px; width: 100%; justify-content: center;">
-            <button @click="goToStart">Zur Startseite</button>
-        </div>
+    </div>
+    <div style="display: flex; margin-top: 25px; width: 100%; justify-content: center;">
+        <button @click="goToStart">Zur Startseite</button>
     </div>
 </template>
 
@@ -50,10 +50,6 @@ import { useShoppingcartStore } from '~/stores/shoppingcart';
 const router = useRouter(); // Erhalte die router-Instanz
 const shoppingcartStore = useShoppingcartStore();
 
-// Diese Funktion scheint nur zu Testzwecken zu existieren. Wenn sie nicht benötigt wird, kann sie entfernt werden.
-const test = async () => {
-    console.log(shoppingcartStore.purchaseDetails);
-};
 
 const goToStart = async () => {
     router.push({ path: `/` });
