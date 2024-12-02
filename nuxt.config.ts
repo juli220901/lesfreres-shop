@@ -6,6 +6,10 @@ export default defineNuxtConfig({
     xslColumns: [
       { label: 'URL', width: '75%' },
     ],
+    exclude: [
+      '/PurchaseSuccesfullPage', // Seite von der Sitemap ausschließen
+      '/documents/returnForm.pdf', // PDF von der Sitemap ausschließen
+    ],
   },
   devtools: { enabled: true },
   plugins: [
