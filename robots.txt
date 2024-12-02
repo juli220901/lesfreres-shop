@@ -1,2 +1,3 @@
 User-agent: *
 Disallow: /documents/returnForm.pdf
+Disallow: /PurchaseSuccesfullPage

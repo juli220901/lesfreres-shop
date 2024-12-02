@@ -90,7 +90,7 @@
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
-          <h1 class="center">Kombiniere mehrere Ketten zur Halsketten!</h1>
+          <h1 class="center">Kombiniere mehrere Ketten zur Halskette!</h1>
           <h2 class="center">Verbinde zwei Handketten, mit einer Verbindung, zu deiner individuellen
             Halskette</h2>
           <h1 class="center">Wechsel kreativ einzelne Stücke aus</h1>
@@ -139,7 +139,7 @@
       </div>
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 432px">
         <p class="center">
-          <a href="/editor" style="font-size: 30px">Du designst, wir Spenden</a> für jede personalisierte Kette
+          <a href="/editor" style="font-size: 30px">Du designst, wir spenden</a> für jede personalisierte Kette
           welche eine Blumenperle beinhaltet wird je 1€ an eine Naturschutz-Organisation gespendet. Genauere Infos und
           Nachweise werden auf Instagram bekannt gegeben.
         </p>
@@ -154,7 +154,7 @@
         <div style="display: flex; flex-direction: column; align-items: center;">
 
           <h1 class="center">Kreativität beginnt damit etwas zu machen.</h1>
-          <h2 class="center">wir nehmen dir die Arbeit ab, sodass du dich ganz auf den Design-Prozess
+          <h2 class="center">Wir nehmen dir die Arbeit ab, sodass du dich ganz auf den Design-Prozess
             konzentrieren kannst!</h2>
           <h1 class="center">Erstelle jetzt deine eigenen Schmuckvariationen</h1>
           <h3 class="center">um deinem Style die passenden Akzente zu verpassen.</h3>
