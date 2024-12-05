@@ -18,6 +18,9 @@ export default defineNuxtConfig({
   ],
   app: {
     head: {
+
+      link: [{ rel: 'icon', type: 'image/png', href: '/LogoIcon.png' }],
+
       htmlAttrs: {
         lang: 'de',
       },
@@ -46,12 +49,6 @@ export default defineNuxtConfig({
         {
           name: 'viewport',
           content: 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no',
-        },
-      ],
-      link: [
-        {
-          rel: 'icon',
-          href: '/LogoIcon.ico',
         },
       ],
     },
