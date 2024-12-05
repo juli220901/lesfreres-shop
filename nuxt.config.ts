@@ -26,14 +26,6 @@ export default defineNuxtConfig({
           src: `https://www.paypal.com/sdk/js?client-id=${process.env.PAYPAL_CLIENT_ID}&currency=EUR`,
           async: true,
         },
-        {
-          id: 'Cookiebot',
-          src: 'https://consent.cookiebot.com/uc.js',
-          async: true,
-          type: 'text/javascript',
-          'data-cbid': 'f4322814-4443-4310-a401-04698ee3f353',
-          'data-blockingmode': 'auto',
-        },
       ],
       meta: [
         {
@@ -47,7 +39,8 @@ export default defineNuxtConfig({
         },
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/LogoIcon.ico' },
+        // @ts-ignore
+        { rel: 'icon', type: 'image/x-icon', href: '/LogoIcon.ico' }
       ],
     },
   },
@@ -56,7 +49,7 @@ export default defineNuxtConfig({
     '@nuxt/image',
     'nuxt-simple-sitemap',
     'nuxt-gtag',
-    '@nuxtjs/device',
+    '@nuxtjs/device'
   ],
   gtag: {
     id: process.env.GTAG_ID_Live,
