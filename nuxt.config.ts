@@ -7,8 +7,8 @@ export default defineNuxtConfig({
       { label: 'URL', width: '75%' },
     ],
     exclude: [
-      '/PurchaseSuccesfullPage', // Seite von der Sitemap ausschließen
-      '/documents/returnForm.pdf', // PDF von der Sitemap ausschließen
+      '/PurchaseSuccesfullPage',
+      '/documents/returnForm.pdf',
     ],
   },
   devtools: { enabled: true },
@@ -29,6 +29,16 @@ export default defineNuxtConfig({
       ],
       meta: [
         {
+          name: 'content-security-policy',
+          content: `
+            default-src 'self'; 
+            script-src 'self' https://www.paypal.com https://*.paypal.com; 
+            img-src 'self' https://www.paypalobjects.com https://*.paypal.com; 
+            frame-src 'self' https://www.paypal.com https://*.paypal.com; 
+            connect-src 'self' https://*.paypal.com https://www.sandbox.paypal.com;
+          `,
+        },
+        {
           hid: 'google-site-verification',
           name: 'google-site-verification',
           content: 'eAccgXAtMZdUMp36yYYiyI8xGaNRgC74CUk7RyyOg6I',
@@ -39,8 +49,10 @@ export default defineNuxtConfig({
         },
       ],
       link: [
-        // @ts-ignore
-        { rel: 'icon', type: 'image/x-icon', href: '/LogoIcon.ico' }
+        {
+          rel: 'icon',
+          href: '/LogoIcon.ico',
+        },
       ],
     },
   },
@@ -49,9 +61,12 @@ export default defineNuxtConfig({
     '@nuxt/image',
     'nuxt-simple-sitemap',
     'nuxt-gtag',
-    '@nuxtjs/device'
+    '@nuxtjs/device',
   ],
   gtag: {
     id: process.env.GTAG_ID_Live,
+  },
+  image: {
+    domains: ['www.paypalobjects.com'],
   },
 });
