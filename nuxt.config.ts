@@ -35,7 +35,7 @@ export default defineNuxtConfig({
           name: 'content-security-policy',
           content: `
             default-src 'self'; 
-            script-src 'self' https://www.paypal.com https://*.paypal.com; 
+            script-src 'self' https://www.paypal.com https://*.paypal.com 'unsafe-inline'; 
             img-src 'self' https://www.paypalobjects.com https://*.paypal.com; 
             frame-src 'self' https://www.paypal.com https://*.paypal.com; 
             connect-src 'self' https://*.paypal.com https://www.sandbox.paypal.com;
