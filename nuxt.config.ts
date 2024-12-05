@@ -19,7 +19,7 @@ export default defineNuxtConfig({
   app: {
     head: {
 
-      link: [{ rel: 'icon', type: 'image/png', href: '/LogoIcon.png' }],
+      link: [{ rel: 'icon', type: 'image/png', href: '/logoIcon.png' }],
 
       htmlAttrs: {
         lang: 'de',
