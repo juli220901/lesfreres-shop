@@ -9,9 +9,9 @@
       <p><button @click="signInWithGoogle">Registrieren mit Google</button></p>
       <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
     </div>
+
   </div>
 </template>
-
 
 <script setup>
 import { ref } from 'vue';
