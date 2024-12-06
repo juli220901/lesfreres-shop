@@ -34,6 +34,7 @@ export default defineNuxtConfig({
           content: 'eAccgXAtMZdUMp36yYYiyI8xGaNRgC74CUk7RyyOg6I',
         },
         {
+          hid: 'csp',
           name: 'content-security-policy',
           content: `
             default-src 'self'; 
