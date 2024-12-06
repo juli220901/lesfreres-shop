@@ -19,8 +19,10 @@ export default defineNuxtConfig({
   app: {
     head: {
 
-      link: [{ rel: 'icon', type: 'image/png', href: '/logoIcon.png' }],
-
+      link: [
+        // @ts-ignore
+        { rel: 'icon', type: 'image/x-icon', href: '/LogoIcon.ico' }
+      ],
       htmlAttrs: {
         lang: 'de',
       },
