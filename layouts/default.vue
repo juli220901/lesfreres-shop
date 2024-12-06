@@ -4,7 +4,7 @@
 
     <head>
       <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' https://www.paypal.com https://*.paypal.com; connect-src 'self' https://www.sandbox.paypal.com https://*.paypal.com;">
+        content="default-src 'self'; script-src 'self' https://www.paypal.com https://*.paypal.com 'unsafe-inline'; connect-src 'self' https://www.sandbox.paypal.com https://*.paypal.com;">
     </head>
   </head>
 
