@@ -44,23 +44,6 @@ export default defineNuxtConfig({
       ],
     },
   },
-  nitro: {
-    routeRules: {
-      // CSP-Header für Ihre Routen
-      '/**': {
-        headers: {
-          'Content-Security-Policy': `
-            default-src 'self';
-            script-src 'self' https://www.paypal.com 'unsafe-inline';
-            connect-src 'self' https://api.paypal.com;
-            img-src 'self' https://www.paypalobjects.com;
-            frame-src https://www.paypal.com;
-          `,
-        },
-
-      },
-    },
-  },
   modules: [
     '@pinia/nuxt',
     '@nuxt/image',
