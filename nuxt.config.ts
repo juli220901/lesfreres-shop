@@ -34,6 +34,18 @@ export default defineNuxtConfig({
           content: 'eAccgXAtMZdUMp36yYYiyI8xGaNRgC74CUk7RyyOg6I',
         },
         {
+          hid: 'csp',
+          name: 'content-security-policy',
+          content: `
+            default-src 'self'; 
+            script-src 'self' https://www.paypal.com https://*.paypal.com 'unsafe-inline' https://www.googletagmanager.com;
+            style-src 'self' 'unsafe-inline';
+            img-src 'self' https://www.paypalobjects.com https://*.paypal.com;  // Erlaubt Bilder von PayPal-Servern
+            frame-src 'self' https://www.paypal.com https://*.paypal.com; 
+            connect-src 'self' https://*.paypal.com https://www.sandbox.paypal.com;
+          `,
+        },
+        {
           name: 'viewport',
           content: 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no',
         },
@@ -53,5 +65,8 @@ export default defineNuxtConfig({
   ],
   gtag: {
     id: process.env.GTAG_ID_Live,
+  },
+  image: {
+    domains: ['www.paypalobjects.com'],
   },
 });
