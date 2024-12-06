@@ -39,6 +39,7 @@ export default defineNuxtConfig({
           content: `
             default-src 'self'; 
             script-src 'self' https://www.paypal.com https://*.paypal.com 'unsafe-inline' https://www.googletagmanager.com;
+            style-src 'self' 'unsafe-inline';
             img-src 'self' https://www.paypalobjects.com https://*.paypal.com; 
             frame-src 'self' https://www.paypal.com https://*.paypal.com; 
             connect-src 'self' https://*.paypal.com https://www.sandbox.paypal.com;
