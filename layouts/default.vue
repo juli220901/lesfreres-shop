@@ -2,7 +2,7 @@
 
   <head>
     <meta http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' https://www.paypal.com https://*.paypal.com; connect-src 'self' https://www.sandbox.paypal.com https://*.paypal.com;">
+      content="default-src 'self'; script-src 'self' *.paypal.com *.paypalobjects.com *.venmo.com 'unsafe-inline'; connect-src 'self' *.paypal.com *.paypalobjects.com *.venmo.com; child-src 'self' *.paypal.com *.paypalobjects.com *.venmo.com; frame-src 'self' *.paypal.com *.paypalobjects.com *.venmo.com; img-src 'self' *.paypal.com *.paypalobjects.com *.venmo.com data:; style-src 'self' *.paypal.com *.paypalobjects.com *.venmo.com 'unsafe-inline'; ">
   </head>
 
   <div class="mobileContainer" v-if="isMobile">
