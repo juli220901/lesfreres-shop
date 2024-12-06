@@ -40,7 +40,7 @@ export default defineNuxtConfig({
             default-src 'self'; 
             script-src 'self' https://www.paypal.com https://*.paypal.com 'unsafe-inline' https://www.googletagmanager.com;
             style-src 'self' 'unsafe-inline';
-            img-src 'self' https://www.paypalobjects.com https://*.paypal.com; 
+            img-src 'self' https://www.paypalobjects.com https://*.paypal.com;  // Erlaubt Bilder von PayPal-Servern
             frame-src 'self' https://www.paypal.com https://*.paypal.com; 
             connect-src 'self' https://*.paypal.com https://www.sandbox.paypal.com;
           `,
@@ -65,5 +65,8 @@ export default defineNuxtConfig({
   ],
   gtag: {
     id: process.env.GTAG_ID_Live,
+  },
+  image: {
+    domains: ['www.paypalobjects.com'],
   },
 });
