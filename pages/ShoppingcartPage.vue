@@ -132,26 +132,18 @@
                     <div v-if="shoppingcartStore.shippingCost > 0">
                         <h3>Gratis versand ab 30€</h3>
                     </div>
-                    <div v-if="true">
-                        <div style="margin-top: 5%;" class="paymantBox" v-if="shoppingcartStore.items.length > 0">
-                            <div class="paymantBoxData">
-                                <div id="paypal-button-container"></div>
-                                <button @click="handleCheckout">Zahlen mit Stripe</button>
+                    <div v-if="true" class="center" style=" padding-right: 30px">
 
-                            </div>
-                        </div>
+                        <button class="kasseBtn" @click="handleCheckout">
+                            <p class="kasseTxt">ZUR KASSE</p>
+                        </button>
+
                     </div>
 
                 </div>
             </div>
         </div>
 
-        <div style="margin-top: 10px; display: flex; justify-content: center; align-items: center;">
-            <form @submit.prevent="applyVoucher()" class="horizontal">
-                <input :maxlength="25" class="inputBtn" placeholder="Gutschein-Code eingeben" v-model="voucherCode" />
-                <button class="buttonInput" type="submit">speichern</button>
-            </form>
-        </div>
     </div>
 </template>
 
@@ -490,28 +482,29 @@ const handleCheckout = async () => {
 <style scoped lang="scss">
 @import '~/style.scss';
 
-.buttonInput {
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
-    border-top-right-radius: 4px;
-    border-bottom-right-radius: 4px;
-    text-align: center;
-    border-top: 2px solid #000;
-    border-right: 2px solid #000;
-    border-left: 2px solid #000;
-    border-bottom: 2px solid #000;
+
+.kasseBtn {
+    width: 100%;
+    margin-right: 300px;
+    background-color: black;
+    min-height: fit-content;
+    font-size: 32px;
+    margin-bottom: 10px;
 }
 
-.inputBtn {
-    text-align: center;
-    border-top: 2px solid #000;
-    border-left: 2px solid #000;
-    border-bottom: 2px solid #000;
-    border-right: none;
-    border-top-left-radius: 4px;
-    border-bottom-left-radius: 4px;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
+.kasseBtn:hover {
+    background-color: white;
+
+}
+
+.kasseTxt {
+    color: white;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.kasseTxt:hover {
+    color: black;
 }
 
 .image-stack {
@@ -609,20 +602,26 @@ button {
 
 .cartItemContainer {
     width: 70%;
+    height: fit-content;
 
     @media (max-width: 768px) {
         // Passt für Tablets und größere Geräte
         width: 100%;
+        height: fit-content;
+
     }
 }
 
 .overviewContainer {
     width: 30%;
     margin-top: 38px;
+    height: fit-content;
 
     @media (max-width: 768px) {
         // Passt für Tablets und größere Geräte
         width: 100%;
+        height: fit-content;
+
     }
 }
 </style>
