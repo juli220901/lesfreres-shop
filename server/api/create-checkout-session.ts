@@ -9,7 +9,8 @@ const stripe = new Stripe('sk_test_ENTFERNT', {
 export default defineEventHandler(async (event) => {
   try {
     const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card'],
+      payment_method_types: ['card', 'paypal',
+      ],
       line_items: [
         {
           price_data: {
