@@ -97,25 +97,8 @@
                         <p style="width: 20%; text-align: center;"></p>
                         <p style="width: 20%;">{{ shoppingcartStore.shippingCost }} €</p>
                     </div>
-                    <div v-if="shoppingcartStore.voucher.sale != 0">
-                        <div class="horizontal linieTop">
-                            <p style="width: 50%;">Rabatt</p>
-                            <p style="width: 20%;">{{ shoppingcartStore.voucher.salePercent }}%</p>
-                            <p style="width: 20%;">{{ (shoppingcartStore.allCostWithoutShipping -
-                                shoppingcartStore.allCostWithoutShippingSale).toFixed(2) }} €</p>
-                        </div>
-                        <div class="horizontal linieTopGrey">
-                            <p style="width: 50%;">MwSt.</p>
-                            <p style="width: 20%;"></p>
-                            <p style="width: 20%;">{{ (shoppingcartStore.allCost.toFixed(2) * 0.19).toFixed(2) }}€</p>
-                        </div>
-                        <div class="horizontal linieTopGrey">
-                            <p style="width: 50%;">Gesamt</p>
-                            <p style="width: 20%;"></p>
-                            <p style="width: 20%;">{{ shoppingcartStore.allCost.toFixed(2) }}€</p>
-                        </div>
-                    </div>
-                    <div v-else>
+
+                    <div>
                         <div class="horizontal linieTopGrey">
                             <p style="width: 50%;">MwSt.</p>
                             <p style="width: 20%;"></p>
@@ -143,7 +126,12 @@
                 </div>
             </div>
         </div>
-
+        <div style="margin-top: 10px; display: flex; justify-content: center; align-items: center;">
+            <form @submit.prevent="applyVoucher()" class="horizontal">
+                <input :maxlength="25" class="inputBtn" placeholder="Gutschein-Code eingeben" v-model="voucherCode" />
+                <button class="buttonInput" type="submit">speichern</button>
+            </form>
+        </div>
     </div>
 </template>
 
@@ -170,6 +158,8 @@ const dropdownStates2 = ref({});
 
 const selectedCounts = ref([]);
 const voucherCode = ref('');
+const voucher = ref(null); // Hier wird das Ergebnis der Gutscheinprüfung gespeichert
+
 
 const addVoucherAmount = async (amount, id) => {
     const newItem = {
@@ -185,50 +175,12 @@ const addVoucherAmount = async (amount, id) => {
     shoppingcartStore.itemCount[itemIndex] = 1;
 };
 
-const checkVoucherCode = async (code) => {
-    // Entfernen Sie den bestehenden Gutscheinartikel
-    const existingVoucherIndex = shoppingcartStore.items.findIndex(item => item.id === 9999999999);
-    if (existingVoucherIndex !== -1) {
-        shoppingcartStore.removeItemAtIndex(shoppingcartStore.items[existingVoucherIndex].key);
-    }
 
-    // Entfernen Sie den bestehenden Prozentgutschein
-    if (shoppingcartStore.voucher.code) {
-        shoppingcartStore.clearVoucher();
-    }
 
-    const vouchersRef = collection($firebaseFirestore, 'vouchers');
-    const q = query(vouchersRef, where("code", "==", code), where("active", "==", true));
 
-    try {
-        const querySnapshot = await getDocs(q);
-        if (querySnapshot.empty) {
-            console.log('Ungültiger oder inaktiver Gutscheincode');
-        } else {
-            const doc = querySnapshot.docs[0];
 
-            if (doc.data().value === 'percent') {
-                shoppingcartStore.setVoucher(doc.data());
-            } else if (shoppingcartStore.voucher.salePercent === 0) {
-                const codeFromDoc = doc.data().code;
-                const saleFromDoc = -doc.data().sale;
-
-                const codeExists = shoppingcartStore.items.some(item => item.closureType === codeFromDoc);
-
-                if (!codeExists) {
-                    addVoucherAmount(saleFromDoc, codeFromDoc);
-                }
-            }
-
-            console.log('Der Gutscheincode wurde erfolgreich angewendet!');
-        }
-    } catch (error) {
-        console.error("Fehler bei der Gutscheincodesuche:", error);
-    }
-};
 
 const applyVoucher = () => {
-    console.log(voucherCode.value);
     if (voucherCode.value.trim() !== '') {
         checkVoucherCode(voucherCode.value);
     } else {
@@ -312,25 +264,6 @@ const removeCostItemAtIndex = (key) => {
     shoppingcartStore.removeItemAtIndex(key);
 };
 
-const deactivateVoucher = async (code) => {
-    const vouchersRef = collection($firebaseFirestore, 'vouchers');
-    const q = query(vouchersRef, where("code", "==", code), where("reuse", "==", false));
-
-    try {
-        const querySnapshot = await getDocs(q);
-        if (!querySnapshot.empty) {
-            const doc = querySnapshot.docs[0];
-            const voucherRef = doc.ref;
-
-            await updateDoc(voucherRef, { active: false });
-            console.log('Gutschein erfolgreich deaktiviert.');
-        } else {
-            console.log('Gutscheincode nicht gefunden oder bereits deaktiviert.');
-        }
-    } catch (error) {
-        console.error("Fehler beim Deaktivieren des Gutscheins:", error);
-    }
-};
 
 const goToProduct = async (index) => {
     router.push({ path: `/product/` + index });
@@ -347,84 +280,6 @@ const handleClickOutside = (event) => {
     }
 };
 
-const initializePaypalButtons = () => {
-    if (!window.paypal || !shoppingcartStore.items.length) return;
-
-    nextTick(() => {
-        const paypalContainer = document.getElementById('paypal-button-container');
-        paypalContainer.innerHTML = ''; // Clear the container before rendering the new button
-
-        window.paypal.Buttons({
-            createOrder(data, actions) {
-                let itemsPayload = shoppingcartStore.items
-                    .filter(item => item.id !== 9999999999)
-                    .map((item, index) => {
-                        const discountedPrice = item.costItem - (item.costItem * shoppingcartStore.voucher.sale);
-
-                        return {
-                            name: item.description,
-                            unit_amount: {
-                                currency_code: "EUR",
-                                value: discountedPrice.toFixed(2)
-                            },
-                            quantity: item.itemCount,
-                            description: item.length
-                        };
-                    });
-
-                const calculatedItemTotal = itemsPayload.reduce((total, item) => {
-                    return total + (item.unit_amount.value * item.quantity);
-                }, 0);
-
-                return actions.order.create({
-                    purchase_units: [{
-                        amount: {
-                            currency_code: "EUR",
-                            value: shoppingcartStore.allCost.toFixed(2),
-                            breakdown: {
-                                item_total: {
-                                    currency_code: "EUR",
-                                    value: calculatedItemTotal.toFixed(2)
-                                },
-                                shipping: {
-                                    currency_code: "EUR",
-                                    value: shoppingcartStore.shippingCost.toFixed(2)
-                                },
-                                discount: {
-                                    currency_code: "EUR",
-                                    value: shoppingcartStore.discountAmount.toFixed(2)
-                                }
-                            }
-                        },
-                        items: itemsPayload
-                    }]
-                });
-            },
-            onApprove: async (data, actions) => {
-                const details = await actions.order.capture();
-                saveOrder(details, shoppingcartStore.items, shoppingcartStore.voucher.sale);
-                deactivateVoucher(shoppingcartStore.voucher.code);
-                shoppingcartStore.items.forEach((item) => {
-                    if (item.id === 9999999999) {
-                        deactivateVoucher(item.closureType);
-                    }
-                });
-
-                shoppingcartStore.removeAllItems();
-                router.push('/PurchaseSuccesfullPage');
-            },
-            onError: (err) => {
-                console.error("PayPal-Zahlungsfehler", err);
-                alert("Ein Fehler ist aufgetreten: " + err.message);
-            },
-            shipping: {
-                address: {
-                    country_code: 'DE'
-                }
-            },
-        }).render('#paypal-button-container');
-    });
-};
 
 onMounted(() => {
     shoppingcartStore.initializeCart();
@@ -436,8 +291,6 @@ onMounted(() => {
         dropdownStates.value[index] = false;
     });
 
-    initializePaypalButtons();
-
     document.addEventListener('click', handleClickOutside);
 });
 
@@ -445,14 +298,6 @@ onBeforeUnmount(() => {
     document.removeEventListener('click', handleClickOutside);
 });
 
-watch(
-    () => shoppingcartStore.items.length,
-    (newLength) => {
-        if (newLength > 0) {
-            initializePaypalButtons();
-        }
-    }
-);
 import { loadStripe } from '@stripe/stripe-js';
 
 const stripePromise = loadStripe('pk_test_51QSziuRxbxOapuxiyKdyEUGbMsMR8zxipNu52n3nxj6tiEEmDxII3LeT6TyfHvslTW4pbWQR5k1mafp79J7Mv3Lm00D0pJutIU');
@@ -500,6 +345,54 @@ const handleCheckout = async () => {
         }
     } catch (error) {
         console.error("Fehler beim Checkout:", error);
+    }
+};
+
+const checkVoucherCode = async (code) => {
+    // Entfernen Sie den bestehenden Gutscheinartikel
+    const existingVoucherIndex = shoppingcartStore.items.findIndex(item => item.id === 9999999999);
+    if (existingVoucherIndex !== -1) {
+        shoppingcartStore.removeItemAtIndex(shoppingcartStore.items[existingVoucherIndex].key);
+    }
+
+    try {
+        // Sende die Anfrage an dein Backend oder Stripe-Server
+        const response = await fetch('/api/verify-voucher', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ voucherCode: code }), // Code an das Backend schicken
+        });
+
+        // Überprüfe, ob die Antwort erfolgreich war
+        if (!response.ok) {
+            throw new Error("Fehler bei der Gutscheinprüfung.");
+        }
+
+        // Verarbeite die Antwort (z.B. JSON)
+        const voucherData = await response.json();
+        console.log("test")
+        console.log(voucherData)
+
+        // Wenn der Gutschein erfolgreich ist, speichere ihn
+        if (voucherData.valid) {
+            // Hier kannst du das voucher-Objekt erstellen und speichern
+            const voucher = {
+                code: code,
+                discount: voucherData.amount, // Beispiel: Rabattbetrag
+            };
+
+            console.log('Voucher successfully applied:', voucher);
+
+            // Füge den Gutschein in den Warenkorb ein (optional)
+            //addVoucherAmount(voucher.discount, 'gutschein');  // Beispiel: Gutschein anwenden
+        } else {
+            alert("Ungültiger Gutscheincode.");
+        }
+    } catch (error) {
+        console.error("Fehler bei der Gutscheinanfrage:", error);
+        alert("Es gab einen Fehler bei der Gutscheinprüfung. Bitte versuche es später erneut.");
     }
 };
 

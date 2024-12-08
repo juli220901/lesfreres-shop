@@ -1,13 +1,6 @@
 import { defineStore } from 'pinia';
 import { getCartItems, addItemToCart, updateItemSize, updateItemCount, removeItemFromCart, clearCart, type Item } from '~/services/db';
 
-type Voucher = {
-  code: string;
-  sale: number;
-  active: boolean;
-  salePercent: number;
-};
-
 type Details = any;
 
 export const useShoppingcartStore = defineStore('shoppingcart', {
@@ -15,9 +8,7 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
     items: [] as Item[],
     purchaseDetails: [] as Details[],
     purchaseSale: 0,
-    voucher: { code: '', sale: 0, active: false, salePercent: 0 } as Voucher,
     shippingCost: 4.99,
-    discountAmount: 0,
     allCost: 0,
     allCostWithoutShipping: 0,
     allCostWithoutShippingSale: 0,
@@ -41,21 +32,13 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       }
     },
 
-    async clearVoucher() {
-      this.voucher = { code: '', sale: 0, active: false, salePercent: 0 };
-      this.items = this.items.filter(item => item.id !== 9999999999);
-      this.calculateTotalCost();
-    },
 
     async setPurchaseDetails(details: Details, sale: number) {
       this.purchaseSale = sale;
       this.purchaseDetails = details;
     },
 
-    async setVoucher(voucher_: Voucher) {
-      this.voucher = voucher_;
-      this.calculateTotalCost();
-    },
+
     async addItemWithValidation(item: Item) {
 
 
@@ -109,26 +92,19 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       this.items = [];
       await clearCart();
       this.calculateTotalCost();
-      this.discountAmount = 0;
-      this.voucher = { code: '', sale: 0, active: false, salePercent: 0 };
     },
     calculateTotalCost() {
 
       this.allCost = 0;
       this.allCostWithoutShipping = 0;
       this.allCostWithoutShippingSale = 0;
-      const sale = this.voucher?.sale ?? 0;
-      this.discountAmount = 0;
 
       this.items.forEach((item, index) => {
 
 
-        this.allCostWithoutShipping += (item.costItem - item.costItem * sale) * item.itemCount;
+        this.allCostWithoutShipping += (item.costItem) * item.itemCount;
         this.allCostWithoutShippingSale += item.costItem * item.itemCount;
 
-        if (item.id === 9999999999) {
-          this.discountAmount += Math.abs(item.costItem);
-        }
       });
 
       this.calculateShippingCost();
