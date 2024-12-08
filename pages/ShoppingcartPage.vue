@@ -457,26 +457,51 @@ import { loadStripe } from '@stripe/stripe-js';
 
 const stripePromise = loadStripe('pk_test_51QSziuRxbxOapuxiyKdyEUGbMsMR8zxipNu52n3nxj6tiEEmDxII3LeT6TyfHvslTW4pbWQR5k1mafp79J7Mv3Lm00D0pJutIU');
 
+const shoppingCartStripe = [
+    { description: "Produkt 1", costItem: 1500, itemCount: 2 },
+    { description: "Produkt 2", costItem: 3000, itemCount: 1 },
+];
+
+
 const handleCheckout = async () => {
     try {
         const stripe = await stripePromise;
 
-        // Anfrage an dein Backend, um eine Checkout-Session zu erstellen
-        const response = await fetch('/api/create-checkout-session', { method: 'POST' });
+        // Anfrage an das Backend senden
+        const response = await fetch("/api/create-checkout-session", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                items: shoppingCartStripe,
+                totalCost: shoppingCartStripe.reduce(
+                    (acc, item) => acc + item.costItem * item.itemCount,
+                    0
+                ), // Berechne die Gesamtkosten
+            }),
+        });
+
+        if (!response.ok) {
+            throw new Error("Fehler bei der Erstellung der Checkout-Session.");
+        }
+
         const session = await response.json();
+        console.log("Session ID:", session.id);
 
-        console.log(session)
-
-        // Leite den Benutzer zu Stripe Checkout weiter
-        const { error } = await stripe.redirectToCheckout({ sessionId: session.id });
+        // Weiterleitung zu Stripe Checkout
+        const { error } = await stripe.redirectToCheckout({
+            sessionId: session.id,
+        });
 
         if (error) {
-            console.error(error.message);
+            console.error("Stripe-Fehler:", error.message);
         }
     } catch (error) {
-        console.error('Fehler im Event-Handler:', error);
+        console.error("Fehler beim Checkout:", error);
     }
 };
+
 </script>
 
 <style scoped lang="scss">
