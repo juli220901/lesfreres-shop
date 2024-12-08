@@ -457,13 +457,14 @@ import { loadStripe } from '@stripe/stripe-js';
 
 const stripePromise = loadStripe('pk_test_51QSziuRxbxOapuxiyKdyEUGbMsMR8zxipNu52n3nxj6tiEEmDxII3LeT6TyfHvslTW4pbWQR5k1mafp79J7Mv3Lm00D0pJutIU');
 
-const shoppingCartStripe = [
-    { description: "Produkt 1", costItem: 1500, itemCount: 2 },
-    { description: "Produkt 2", costItem: 3000, itemCount: 1 },
-];
 
 
 const handleCheckout = async () => {
+    const shoppingCartStripe = shoppingcartStore.items.map(item => ({
+        costItem: item.costItem * 100,
+        itemCount: item.itemCount,
+        description: item.description,
+    }));
     try {
         const stripe = await stripePromise;
 
