@@ -217,47 +217,6 @@ const updateSize = async (size, index, key) => {
     shoppingcartStore.changeSize(key, size);
 };
 
-const saveOrder = async (paypalDetails, items, sale) => {
-    let user = activeUser.value ? activeUser.value.uid : "noUser";
-
-    // Helper function to remove undefined fields
-    const removeUndefinedFields = (obj) => {
-        Object.keys(obj).forEach(key => {
-            if (obj[key] === undefined) {
-                delete obj[key];
-            } else if (typeof obj[key] === 'object' && !Array.isArray(obj[key])) {
-                removeUndefinedFields(obj[key]);
-            }
-        });
-    };
-
-    const myObject = {
-        processed: "no",
-        Bestellnummer: paypalDetails.id,
-        userId: user,
-        item: items.map(item => {
-            const cleanedItem = { ...item };
-            removeUndefinedFields(cleanedItem);
-            return cleanedItem;
-        }),
-        amount: shoppingcartStore.itemCount,
-        paypalDetails: paypalDetails,
-        timestamp: new Date().toISOString(),
-    };
-
-    removeUndefinedFields(myObject);
-
-    shoppingcartStore.setPurchaseDetails(myObject, sale);
-
-    const collectionRef = collection($firebaseFirestore, 'orders');
-
-    try {
-        const docRef = await addDoc(collectionRef, myObject);
-        await updateDoc(docRef, { id: docRef.id });
-    } catch (error) {
-        console.error('Fehler beim Hinzufügen des Dokuments:', error);
-    }
-};
 
 
 const openEditor = async (index) => {

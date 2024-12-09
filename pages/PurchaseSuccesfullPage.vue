@@ -17,19 +17,71 @@
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useShoppingcartStore } from '~/stores/shoppingcart';
+import { onAuthStateChanged } from 'firebase/auth';
+const { $auth, $firebaseFirestore } = useNuxtApp();
+import { collection, addDoc, updateDoc, query, where, getDocs } from 'firebase/firestore';
+
 
 const shoppingcartStore = useShoppingcartStore();
+const activeUser = ref(false);
+
 
 // Reaktive Variablen
 const orderDetails = ref(null)
 const route = useRoute()
 const router = useRouter()
 
+onAuthStateChanged($auth, (user) => {
+    activeUser.value = user;
+});
+
 const saveOrder = async (data) => {
+    let user = activeUser.value ? activeUser.value.uid : "noUser";
+    console.log("innnnn")
+    const items = shoppingcartStore.items
+
+    // Helper function to remove undefined fields
+    const removeUndefinedFields = (obj) => {
+        Object.keys(obj).forEach(key => {
+            if (obj[key] === undefined) {
+                delete obj[key];
+            } else if (typeof obj[key] === 'object' && !Array.isArray(obj[key])) {
+                removeUndefinedFields(obj[key]);
+            }
+        });
+    };
+
+    const myObject = {
+        processed: "no",
+        Bestellnummer: data.id,
+        userId: user,
+        item: items.map(item => {
+            const cleanedItem = { ...item };
+            removeUndefinedFields(cleanedItem);
+            return cleanedItem;
+        }),
+        amount: shoppingcartStore.itemCount,
+        paypalDetails: data,
+        timestamp: new Date().toISOString(),
+    };
+
+    removeUndefinedFields(myObject);
+
+    const collectionRef = collection($firebaseFirestore, 'orders');
+
+    try {
+        const docRef = await addDoc(collectionRef, myObject);
+        await updateDoc(docRef, { id: docRef.id });
+    } catch (error) {
+        console.error('Fehler beim Hinzufügen des Dokuments:', error);
+    }
+    console.log("hieeeerrr")
     console.log(data)
 
     deleteCart()
-}
+
+};
+
 
 const deleteCart = async () => {
     shoppingcartStore.removeVoucher()
