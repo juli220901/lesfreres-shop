@@ -281,7 +281,7 @@ const handleCheckout = async () => {
     try {
         const stripe = await stripePromise;
 
-        const apiUrl = 'https://test.d3995srhy0ykxf.amplifyapp.com/api/create-checkout-session';
+        const apiUrl = '/api/create-checkout-session';
 
 
         const response = await fetch(apiUrl, {
@@ -327,7 +327,7 @@ const checkVoucherCode = async (code) => {
 
     try {
         // Sende die Anfrage an dein Backend oder Stripe-Server
-        const response = await fetch('/api/verify-voucher', {
+        const response = await fetch('https://eeu44jvtjswobjwddxvbvg4x7i0ockbs.lambda-url.eu-north-1.on.aws/test/voucher', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
