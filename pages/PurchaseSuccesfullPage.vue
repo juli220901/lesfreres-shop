@@ -6,6 +6,8 @@
         <div v-if="orderDetails">
             <h2>Bestelldetails</h2>
             <p><strong>Bestell-ID:</strong> {{ orderDetails.id }}</p>
+            <p><strong>Bestell-ID:</strong> {{ orderDetails.id_order }}</p>
+
             <p><strong>Gesamtbetrag:</strong> {{ orderDetails.amount }} EUR</p>
         </div>
 
@@ -53,7 +55,7 @@ const saveOrder = async (data) => {
 
     const myObject = {
         processed: "no",
-        Bestellnummer: data.id,
+        Bestellnummer: data.id_order,
         userId: user,
         item: items.map(item => {
             const cleanedItem = { ...item };
@@ -110,6 +112,7 @@ onMounted(async () => {
             orderDetails.value = {
                 id: data.id,
                 amount: (data.amount_total / 100).toFixed(2), // Betrag in EUR
+                id_order: data.payment_intent_id
             }
 
             saveOrder(data)

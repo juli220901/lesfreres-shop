@@ -12,16 +12,18 @@ export default defineEventHandler(async (event) => {
     }
 
     try {
-        const session = await stripe.checkout.sessions.retrieve(session_id)
+        const session = await stripe.checkout.sessions.retrieve(session_id);
 
+        // Wenn die Zahlung erfolgreich war
         if (session.payment_status === 'paid') {
             return {
                 status: 'paid',
-                id: session.id,
-                amount_total: session.amount_total,
+                id: session.id,  // Die Checkout-Session ID
+                amount_total: session.amount_total,  // Der Gesamtbetrag
+                payment_intent_id: session.payment_intent,  // Die ID des PaymentIntents
             }
         } else {
-            throw new Error('Zahlung nicht erfolgreich')
+            throw new Error('Zahlung nicht erfolgreich');
         }
     } catch (error) {
         console.error('Fehler beim Abrufen der Session:', error)
