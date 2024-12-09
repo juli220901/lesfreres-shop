@@ -92,31 +92,19 @@
                         <p style="width: 20%; text-align: center;">{{ item.itemCount }}</p>
                         <p style="width: 20%;">{{ item.costItem }} €</p>
                     </div>
-                    <div class="horizontal">
+                    <div class="horizontal linieTopGrey" v-if="shoppingcartStore.voucherPercent != 0">
+                        <p style="width: 50%;">Rabatt</p>
+                        <p style="width: 20%; text-align: center;"></p>
+                        <p style="width: 20%;">- {{ shoppingcartStore.voucherPercent }} %</p>
+                    </div>
+                    <div class="horizontal linieTopGrey">
                         <p style="width: 50%;">Versand</p>
                         <p style="width: 20%; text-align: center;"></p>
                         <p style="width: 20%;">{{ shoppingcartStore.shippingCost }} €</p>
                     </div>
-                    <div v-if="shoppingcartStore.voucher.sale != 0">
-                        <div class="horizontal linieTop">
-                            <p style="width: 50%;">Rabatt</p>
-                            <p style="width: 20%;">{{ shoppingcartStore.voucher.salePercent }}%</p>
-                            <p style="width: 20%;">{{ (shoppingcartStore.allCostWithoutShipping -
-                                shoppingcartStore.allCostWithoutShippingSale).toFixed(2) }} €</p>
-                        </div>
-                        <div class="horizontal linieTopGrey">
-                            <p style="width: 50%;">MwSt.</p>
-                            <p style="width: 20%;"></p>
-                            <p style="width: 20%;">{{ (shoppingcartStore.allCost.toFixed(2) * 0.19).toFixed(2) }}€</p>
-                        </div>
-                        <div class="horizontal linieTopGrey">
-                            <p style="width: 50%;">Gesamt</p>
-                            <p style="width: 20%;"></p>
-                            <p style="width: 20%;">{{ shoppingcartStore.allCost.toFixed(2) }}€</p>
-                        </div>
-                    </div>
-                    <div v-else>
-                        <div class="horizontal linieTopGrey">
+
+                    <div>
+                        <div v-if="false" class="horizontal linieTopGrey">
                             <p style="width: 50%;">MwSt.</p>
                             <p style="width: 20%;"></p>
                             <p style="width: 20%;">{{ (shoppingcartStore.allCost.toFixed(2) * 0.19).toFixed(2) }}€</p>
@@ -132,18 +120,17 @@
                     <div v-if="shoppingcartStore.shippingCost > 0">
                         <h3>Gratis versand ab 30€</h3>
                     </div>
-                    <div v-if="true">
-                        <div style="margin-top: 5%;" class="paymantBox" v-if="shoppingcartStore.items.length > 0">
-                            <div class="paymantBoxData">
-                                <div id="paypal-button-container"></div>
-                            </div>
-                        </div>
+                    <div v-if="true" class="center" style=" padding-right: 30px">
+
+                        <button class="kasseBtn" @click="handleCheckout">
+                            <p class="kasseTxt">ZUR KASSE</p>
+                        </button>
+
                     </div>
 
                 </div>
             </div>
         </div>
-
         <div style="margin-top: 10px; display: flex; justify-content: center; align-items: center;">
             <form @submit.prevent="applyVoucher()" class="horizontal">
                 <input :maxlength="25" class="inputBtn" placeholder="Gutschein-Code eingeben" v-model="voucherCode" />
@@ -176,6 +163,8 @@ const dropdownStates2 = ref({});
 
 const selectedCounts = ref([]);
 const voucherCode = ref('');
+const voucher = ref(null); // Hier wird das Ergebnis der Gutscheinprüfung gespeichert
+
 
 const addVoucherAmount = async (amount, id) => {
     const newItem = {
@@ -191,50 +180,12 @@ const addVoucherAmount = async (amount, id) => {
     shoppingcartStore.itemCount[itemIndex] = 1;
 };
 
-const checkVoucherCode = async (code) => {
-    // Entfernen Sie den bestehenden Gutscheinartikel
-    const existingVoucherIndex = shoppingcartStore.items.findIndex(item => item.id === 9999999999);
-    if (existingVoucherIndex !== -1) {
-        shoppingcartStore.removeItemAtIndex(shoppingcartStore.items[existingVoucherIndex].key);
-    }
 
-    // Entfernen Sie den bestehenden Prozentgutschein
-    if (shoppingcartStore.voucher.code) {
-        shoppingcartStore.clearVoucher();
-    }
 
-    const vouchersRef = collection($firebaseFirestore, 'vouchers');
-    const q = query(vouchersRef, where("code", "==", code), where("active", "==", true));
 
-    try {
-        const querySnapshot = await getDocs(q);
-        if (querySnapshot.empty) {
-            console.log('Ungültiger oder inaktiver Gutscheincode');
-        } else {
-            const doc = querySnapshot.docs[0];
 
-            if (doc.data().value === 'percent') {
-                shoppingcartStore.setVoucher(doc.data());
-            } else if (shoppingcartStore.voucher.salePercent === 0) {
-                const codeFromDoc = doc.data().code;
-                const saleFromDoc = -doc.data().sale;
-
-                const codeExists = shoppingcartStore.items.some(item => item.closureType === codeFromDoc);
-
-                if (!codeExists) {
-                    addVoucherAmount(saleFromDoc, codeFromDoc);
-                }
-            }
-
-            console.log('Der Gutscheincode wurde erfolgreich angewendet!');
-        }
-    } catch (error) {
-        console.error("Fehler bei der Gutscheincodesuche:", error);
-    }
-};
 
 const applyVoucher = () => {
-    console.log(voucherCode.value);
     if (voucherCode.value.trim() !== '') {
         checkVoucherCode(voucherCode.value);
     } else {
@@ -266,47 +217,6 @@ const updateSize = async (size, index, key) => {
     shoppingcartStore.changeSize(key, size);
 };
 
-const saveOrder = async (paypalDetails, items, sale) => {
-    let user = activeUser.value ? activeUser.value.uid : "noUser";
-
-    // Helper function to remove undefined fields
-    const removeUndefinedFields = (obj) => {
-        Object.keys(obj).forEach(key => {
-            if (obj[key] === undefined) {
-                delete obj[key];
-            } else if (typeof obj[key] === 'object' && !Array.isArray(obj[key])) {
-                removeUndefinedFields(obj[key]);
-            }
-        });
-    };
-
-    const myObject = {
-        processed: "no",
-        Bestellnummer: paypalDetails.id,
-        userId: user,
-        item: items.map(item => {
-            const cleanedItem = { ...item };
-            removeUndefinedFields(cleanedItem);
-            return cleanedItem;
-        }),
-        amount: shoppingcartStore.itemCount,
-        paypalDetails: paypalDetails,
-        timestamp: new Date().toISOString(),
-    };
-
-    removeUndefinedFields(myObject);
-
-    shoppingcartStore.setPurchaseDetails(myObject, sale);
-
-    const collectionRef = collection($firebaseFirestore, 'orders');
-
-    try {
-        const docRef = await addDoc(collectionRef, myObject);
-        await updateDoc(docRef, { id: docRef.id });
-    } catch (error) {
-        console.error('Fehler beim Hinzufügen des Dokuments:', error);
-    }
-};
 
 
 const openEditor = async (index) => {
@@ -318,25 +228,6 @@ const removeCostItemAtIndex = (key) => {
     shoppingcartStore.removeItemAtIndex(key);
 };
 
-const deactivateVoucher = async (code) => {
-    const vouchersRef = collection($firebaseFirestore, 'vouchers');
-    const q = query(vouchersRef, where("code", "==", code), where("reuse", "==", false));
-
-    try {
-        const querySnapshot = await getDocs(q);
-        if (!querySnapshot.empty) {
-            const doc = querySnapshot.docs[0];
-            const voucherRef = doc.ref;
-
-            await updateDoc(voucherRef, { active: false });
-            console.log('Gutschein erfolgreich deaktiviert.');
-        } else {
-            console.log('Gutscheincode nicht gefunden oder bereits deaktiviert.');
-        }
-    } catch (error) {
-        console.error("Fehler beim Deaktivieren des Gutscheins:", error);
-    }
-};
 
 const goToProduct = async (index) => {
     router.push({ path: `/product/` + index });
@@ -353,84 +244,6 @@ const handleClickOutside = (event) => {
     }
 };
 
-const initializePaypalButtons = () => {
-    if (!window.paypal || !shoppingcartStore.items.length) return;
-
-    nextTick(() => {
-        const paypalContainer = document.getElementById('paypal-button-container');
-        paypalContainer.innerHTML = ''; // Clear the container before rendering the new button
-
-        window.paypal.Buttons({
-            createOrder(data, actions) {
-                let itemsPayload = shoppingcartStore.items
-                    .filter(item => item.id !== 9999999999)
-                    .map((item, index) => {
-                        const discountedPrice = item.costItem - (item.costItem * shoppingcartStore.voucher.sale);
-
-                        return {
-                            name: item.description,
-                            unit_amount: {
-                                currency_code: "EUR",
-                                value: discountedPrice.toFixed(2)
-                            },
-                            quantity: item.itemCount,
-                            description: item.length
-                        };
-                    });
-
-                const calculatedItemTotal = itemsPayload.reduce((total, item) => {
-                    return total + (item.unit_amount.value * item.quantity);
-                }, 0);
-
-                return actions.order.create({
-                    purchase_units: [{
-                        amount: {
-                            currency_code: "EUR",
-                            value: shoppingcartStore.allCost.toFixed(2),
-                            breakdown: {
-                                item_total: {
-                                    currency_code: "EUR",
-                                    value: calculatedItemTotal.toFixed(2)
-                                },
-                                shipping: {
-                                    currency_code: "EUR",
-                                    value: shoppingcartStore.shippingCost.toFixed(2)
-                                },
-                                discount: {
-                                    currency_code: "EUR",
-                                    value: shoppingcartStore.discountAmount.toFixed(2)
-                                }
-                            }
-                        },
-                        items: itemsPayload
-                    }]
-                });
-            },
-            onApprove: async (data, actions) => {
-                const details = await actions.order.capture();
-                saveOrder(details, shoppingcartStore.items, shoppingcartStore.voucher.sale);
-                deactivateVoucher(shoppingcartStore.voucher.code);
-                shoppingcartStore.items.forEach((item) => {
-                    if (item.id === 9999999999) {
-                        deactivateVoucher(item.closureType);
-                    }
-                });
-
-                shoppingcartStore.removeAllItems();
-                router.push('/PurchaseSuccesfullPage');
-            },
-            onError: (err) => {
-                console.error("PayPal-Zahlungsfehler", err);
-                alert("Ein Fehler ist aufgetreten: " + err.message);
-            },
-            shipping: {
-                address: {
-                    country_code: 'DE'
-                }
-            },
-        }).render('#paypal-button-container');
-    });
-};
 
 onMounted(() => {
     shoppingcartStore.initializeCart();
@@ -442,8 +255,6 @@ onMounted(() => {
         dropdownStates.value[index] = false;
     });
 
-    initializePaypalButtons();
-
     document.addEventListener('click', handleClickOutside);
 });
 
@@ -451,41 +262,144 @@ onBeforeUnmount(() => {
     document.removeEventListener('click', handleClickOutside);
 });
 
-watch(
-    () => shoppingcartStore.items.length,
-    (newLength) => {
-        if (newLength > 0) {
-            initializePaypalButtons();
+import { loadStripe } from '@stripe/stripe-js';
+
+const stripePromise = loadStripe('pk_test_51QSziuRxbxOapuxiyKdyEUGbMsMR8zxipNu52n3nxj6tiEEmDxII3LeT6TyfHvslTW4pbWQR5k1mafp79J7Mv3Lm00D0pJutIU');
+//const stripePromise = loadStripe('pk_live_51QSziuRxbxOapuxic9gwFjyXEXwaIWZDutXDoWZ6jeVAOZlnEpycJnGDDm5VKs3OlN74Qfmu7kFVqyEIiD3xvPqV005kLXOZSF');
+
+
+
+const handleCheckout = async () => {
+    const shoppingCartStripe = shoppingcartStore.items
+        .filter(item => item.id !== 9999999999) // Entferne Artikel mit id = 9999999999
+        .map(item => ({
+            costItem: item.costItem * 100,
+            itemCount: item.itemCount,
+            description: item.description,
+        }));
+
+    try {
+        const stripe = await stripePromise;
+
+        const response = await fetch("/api/create-checkout-session", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                items: shoppingCartStripe,
+                shippingCost: shoppingcartStore.shippingCost * 100,
+                voucherCode: shoppingcartStore.voucher, // Gutscheincode senden
+            }),
+        });
+
+        if (!response.ok) {
+            throw new Error("Fehler bei der Erstellung der Checkout-Session.");
         }
+
+        const session = await response.json();
+
+        const { error } = await stripe.redirectToCheckout({
+            sessionId: session.id,
+        });
+
+        if (error) {
+            console.error("Stripe-Fehler:", error.message);
+        }
+    } catch (error) {
+        console.error("Fehler beim Checkout:", error);
     }
-);
+};
+
+
+const checkVoucherCode = async (code) => {
+    // Entfernen Sie den bestehenden Gutscheinartikel
+    const existingVoucherIndex = shoppingcartStore.items.findIndex(item => item.id === 9999999999);
+    if (existingVoucherIndex !== -1) {
+        shoppingcartStore.removeItemAtIndex(shoppingcartStore.items[existingVoucherIndex].key);
+    }
+
+    shoppingcartStore.removeVoucher();
+
+
+    try {
+        // Sende die Anfrage an dein Backend oder Stripe-Server
+        const response = await fetch('/api/verify-voucher', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ voucherCode: code }), // Code an das Backend schicken
+        });
+
+        // Überprüfe, ob die Antwort erfolgreich war
+        if (!response.ok) {
+            throw new Error("Fehler bei der Gutscheinprüfung.");
+        }
+
+        // Verarbeite die Antwort (z.B. JSON)
+        const voucherData = await response.json();
+
+        // Wenn der Gutschein erfolgreich ist, speichere ihn
+        if (voucherData.valid) {
+            // Hier kannst du das voucher-Objekt erstellen und speichern
+            const voucher = {
+                code: code,
+                discount_amount: voucherData.amount / 100, // Beispiel: Rabattbetrag
+                discount_percent: voucherData.percent, // Beispiel: Rabattbetrag
+            };
+
+            console.log('Voucher successfully applied:', voucher);
+
+            if (voucher.discount_amount) {
+                addVoucherAmount((-voucher.discount_amount), voucher.code)
+                shoppingcartStore.applyVoucherCode(voucher.code);
+            }
+            else if (voucher.discount_percent) {
+                shoppingcartStore.applyVoucher(voucher);
+            }
+
+
+
+            // Füge den Gutschein in den Warenkorb ein (optional)
+        } else {
+            alert("Ungültiger Gutscheincode.");
+        }
+    } catch (error) {
+        console.error("Fehler bei der Gutscheinanfrage:", error);
+        alert("Es gab einen Fehler bei der Gutscheinprüfung. Bitte versuche es später erneut.");
+    }
+
+};
+
 </script>
 
 <style scoped lang="scss">
 @import '~/style.scss';
 
-.buttonInput {
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
-    border-top-right-radius: 4px;
-    border-bottom-right-radius: 4px;
-    text-align: center;
-    border-top: 2px solid #000;
-    border-right: 2px solid #000;
-    border-left: 2px solid #000;
-    border-bottom: 2px solid #000;
+
+.kasseBtn {
+    width: 100%;
+    margin-right: 300px;
+    background-color: black;
+    min-height: fit-content;
+    font-size: 32px;
+    margin-bottom: 10px;
 }
 
-.inputBtn {
-    text-align: center;
-    border-top: 2px solid #000;
-    border-left: 2px solid #000;
-    border-bottom: 2px solid #000;
-    border-right: none;
-    border-top-left-radius: 4px;
-    border-bottom-left-radius: 4px;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
+.kasseBtn:hover {
+    background-color: white;
+
+}
+
+.kasseTxt {
+    color: white;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.kasseTxt:hover {
+    color: black;
 }
 
 .image-stack {
@@ -583,20 +497,26 @@ button {
 
 .cartItemContainer {
     width: 70%;
+    height: fit-content;
 
     @media (max-width: 768px) {
         // Passt für Tablets und größere Geräte
         width: 100%;
+        height: fit-content;
+
     }
 }
 
 .overviewContainer {
     width: 30%;
     margin-top: 38px;
+    height: fit-content;
 
     @media (max-width: 768px) {
         // Passt für Tablets und größere Geräte
         width: 100%;
+        height: fit-content;
+
     }
 }
 </style>

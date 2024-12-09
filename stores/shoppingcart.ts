@@ -1,13 +1,6 @@
 import { defineStore } from 'pinia';
 import { getCartItems, addItemToCart, updateItemSize, updateItemCount, removeItemFromCart, clearCart, type Item } from '~/services/db';
 
-type Voucher = {
-  code: string;
-  sale: number;
-  active: boolean;
-  salePercent: number;
-};
-
 type Details = any;
 
 export const useShoppingcartStore = defineStore('shoppingcart', {
@@ -15,10 +8,10 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
     items: [] as Item[],
     purchaseDetails: [] as Details[],
     purchaseSale: 0,
-    voucher: { code: '', sale: 0, active: false, salePercent: 0 } as Voucher,
     shippingCost: 4.99,
-    discountAmount: 0,
     allCost: 0,
+    voucher: "",//hier
+    voucherPercent: 0,//hier
     allCostWithoutShipping: 0,
     allCostWithoutShippingSale: 0,
   }),
@@ -41,22 +34,44 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       }
     },
 
-    async clearVoucher() {
-      this.voucher = { code: '', sale: 0, active: false, salePercent: 0 };
-      this.items = this.items.filter(item => item.id !== 9999999999);
-      this.calculateTotalCost();
-    },
 
     async setPurchaseDetails(details: Details, sale: number) {
       this.purchaseSale = sale;
       this.purchaseDetails = details;
     },
 
-    async setVoucher(voucher_: Voucher) {
-      this.voucher = voucher_;
-      this.calculateTotalCost();
+    async applyVoucher(voucher: { code: string; discount_percent: number }) {
+      // Speichere den Gutscheincode und den Rabatt in Prozent
+      this.voucher = voucher.code;
+      this.voucherPercent = voucher.discount_percent;
+      if (voucher.discount_percent) {
+
+        this.calculateTotalCost();
+      }
+
     },
+    async applyVoucherCode(code: string) {
+      // Speichere den Gutscheincode und den Rabatt in Prozent
+      this.voucher = code;
+    },
+
+    async removeVoucher() {
+      // Speichere den Gutscheincode und den Rabatt in Prozent
+      this.voucher = "";
+      this.voucherPercent = 0;
+      // Berechne den neuen Rabatt auf die Gesamtkosten ohne Versand
+      this.allCostWithoutShippingSale = this.allCostWithoutShipping;
+
+      // Berechne die Gesamtkosten erneut mit dem aktualisierten Rabatt
+      this.calculateShippingCost();
+
+
+    },
+
+
+
     async addItemWithValidation(item: Item) {
+
 
 
       let itemType = {
@@ -74,7 +89,10 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
 
       this.items.push(itemType);
 
-      await addItemToCart(itemType);
+
+      if (item.id != 9999999999) {
+        await addItemToCart(itemType);
+      }
 
 
       this.calculateTotalCost();
@@ -109,32 +127,30 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       this.items = [];
       await clearCart();
       this.calculateTotalCost();
-      this.discountAmount = 0;
-      this.voucher = { code: '', sale: 0, active: false, salePercent: 0 };
     },
     calculateTotalCost() {
 
       this.allCost = 0;
       this.allCostWithoutShipping = 0;
       this.allCostWithoutShippingSale = 0;
-      const sale = this.voucher?.sale ?? 0;
-      this.discountAmount = 0;
 
       this.items.forEach((item, index) => {
 
 
-        this.allCostWithoutShipping += (item.costItem - item.costItem * sale) * item.itemCount;
+        this.allCostWithoutShipping += (item.costItem) * item.itemCount;
         this.allCostWithoutShippingSale += item.costItem * item.itemCount;
 
-        if (item.id === 9999999999) {
-          this.discountAmount += Math.abs(item.costItem);
-        }
       });
 
+      if (this.voucherPercent != 0) {
+        this.allCostWithoutShipping = this.allCostWithoutShipping * (1 - (this.voucherPercent / 100))
+      }
+
       this.calculateShippingCost();
+
     },
     calculateShippingCost() {
-      if (this.allCostWithoutShipping < 30) {
+      if (this.allCostWithoutShipping < 30 && this.allCostWithoutShipping > 0) {
         this.shippingCost = 4.99;
       } else {
         this.shippingCost = 0;
