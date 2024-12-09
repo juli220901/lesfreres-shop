@@ -281,7 +281,10 @@ const handleCheckout = async () => {
     try {
         const stripe = await stripePromise;
 
-        const response = await fetch("/api/create-checkout-session", {
+        const apiUrl = 'https://test.d3995srhy0ykxf.amplifyapp.com/api/create-checkout-session';
+
+
+        const response = await fetch(apiUrl, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
