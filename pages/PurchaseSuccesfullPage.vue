@@ -1,17 +1,17 @@
 <template>
-    <div class="purchase-success">
-        <h1>Herzlichen Glückwunsch!</h1>
-        <p>Ihre Zahlung war erfolgreich.</p>
+    <div class="purchase-success center">
+        <h1 style="margin-top: 30px;">Herzlichen Glückwunsch!</h1>
+        <p>Ihre Zahlung war erfolgreich :)</p>
 
-        <div v-if="orderDetails">
+        <div v-if="orderDetails" style="margin-top: 60px;">
             <h2>Bestelldetails</h2>
-            <p><strong>Bestell-ID:</strong> {{ orderDetails.id }}</p>
             <p><strong>Bestell-ID:</strong> {{ orderDetails.id_order }}</p>
 
             <p><strong>Gesamtbetrag:</strong> {{ orderDetails.amount }} EUR</p>
         </div>
 
         <button @click="redirectHome">Zurück zur Startseite</button>
+
     </div>
 </template>
 
@@ -135,30 +135,9 @@ const redirectHome = () => {
 </script>
 
 <style scoped>
-.purchase-success {
+.center {
     text-align: center;
-    padding: 20px;
-}
-
-.purchase-success h1 {
-    font-size: 2rem;
-    color: green;
-}
-
-.purchase-success h2 {
-    margin-top: 20px;
-}
-
-.purchase-success button {
-    margin-top: 20px;
-    padding: 10px 20px;
-    background-color: #4CAF50;
-    color: white;
-    border: none;
-    cursor: pointer;
-}
-
-.purchase-success button:hover {
-    background-color: #45a049;
+    height: 100%;
+    margin-bottom: 25%;
 }
 </style>
