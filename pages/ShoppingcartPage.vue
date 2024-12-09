@@ -318,8 +318,7 @@ const handleCheckout = async () => {
             description: item.description,
         }));
 
-    //const voucherCode = shoppingcartStore.voucherCode; // Annahme: Gutschein wird im Store gespeichert
-
+    console.log(shoppingcartStore.voucher)
     try {
         const stripe = await stripePromise;
 
@@ -396,12 +395,12 @@ const checkVoucherCode = async (code) => {
 
             if (voucher.discount_amount) {
                 addVoucherAmount((-voucher.discount_amount), voucher.code)
+                shoppingcartStore.applyVoucherCode(voucher.code);
             }
             else if (voucher.discount_percent) {
                 shoppingcartStore.applyVoucher(voucher);
             }
-            console.log("hier" + shoppingcartStore.voucher)
-            console.log("hier" + shoppingcartStore.voucherPercent)
+
 
 
             // Füge den Gutschein in den Warenkorb ein (optional)
@@ -412,6 +411,8 @@ const checkVoucherCode = async (code) => {
         console.error("Fehler bei der Gutscheinanfrage:", error);
         alert("Es gab einen Fehler bei der Gutscheinprüfung. Bitte versuche es später erneut.");
     }
+
+    console.log(shoppingcartStore.voucherCode)
 };
 
 </script>

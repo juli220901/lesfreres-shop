@@ -23,16 +23,29 @@ export default defineEventHandler(async (event) => {
             console.log(`Promotion Code gefunden: ${JSON.stringify(promotionCode)}`);
             const coupon = promotionCode.coupon;
 
-            // Überprüfen, ob der Coupon gültig ist
-            if (coupon && coupon.valid) {
-                return {
-                    valid: true,
-                    percent: coupon.percent_off,
-                    amount: coupon.amount_off, // Rabattbetrag oder Prozent
-                    currency: coupon.currency, // Währung des Coupons
-                };
+
+            // Überprüfen, ob der Coupon existiert und aktive ist
+            if (coupon && promotionCode.active) {
+                // Hier kann die Prüfung der Anzahl der Einlösungen in der Logik implementiert werden
+                // Falls deine App eine solche Funktion bietet, könnte es eine eigene Datenbanktabelle sein, die diese Anzahl speichert.
+
+                // Überprüfen, ob der Coupon noch gültig ist (nicht abgelaufen, etc.)
+                if (coupon.valid) {
+                    return {
+                        valid: true,
+                        percent: coupon.percent_off,
+                        amount: coupon.amount_off, // Rabattbetrag oder Prozent
+                        currency: coupon.currency, // Währung des Coupons
+                    };
+                } else {
+                    console.log(`Coupon ist ungültig: ${JSON.stringify(coupon)}`);
+                    return {
+                        valid: false,
+                        message: 'Der Gutscheincode ist ungültig.',
+                    };
+                }
             } else {
-                console.log(`Coupon ist ungültig: ${JSON.stringify(coupon)}`);
+                console.log('Kein Coupon-Objekt gefunden.');
                 return {
                     valid: false,
                     message: 'Der Gutscheincode ist ungültig.',

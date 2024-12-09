@@ -50,6 +50,10 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       }
 
     },
+    async applyVoucherCode(code: string) {
+      // Speichere den Gutscheincode und den Rabatt in Prozent
+      this.voucher = code;
+    },
 
     async removeVoucher() {
       // Speichere den Gutscheincode und den Rabatt in Prozent
@@ -69,6 +73,7 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
     async addItemWithValidation(item: Item) {
 
 
+
       let itemType = {
         costItem: item.costItem,
         allDots: item.allDots ? JSON.parse(JSON.stringify(item.allDots)) : undefined, // Default to an empty array if undefined
@@ -84,7 +89,10 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
 
       this.items.push(itemType);
 
-      await addItemToCart(itemType);
+
+      if (item.id != 9999999999) {
+        await addItemToCart(itemType);
+      }
 
 
       this.calculateTotalCost();
@@ -139,9 +147,10 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       }
 
       this.calculateShippingCost();
+
+      console.log("kosten berechnet")
     },
     calculateShippingCost() {
-      console.log(this.allCost)
       if (this.allCostWithoutShipping < 30 && this.allCostWithoutShipping > 0) {
         this.shippingCost = 4.99;
       } else {

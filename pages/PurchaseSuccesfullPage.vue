@@ -1,100 +1,109 @@
 <template>
-    <div>
-        <title>Erfolgreich bestellt :)</title>
+    <div class="purchase-success">
+        <h1>Herzlichen Glückwunsch!</h1>
+        <p>Ihre Zahlung war erfolgreich.</p>
 
-        <h1 style="text-align: center; margin-bottom: 90px;">Ihr Kauf war erfolgreich!</h1>
-
-        <div class="mainContainerOutside">
-            <div class="mainContainer1">
-                <div v-for="(item, index) in shoppingcartStore.purchaseDetails.item" :key="index"
-                    class="containerOutside" style="display: flex; align-items: center;">
-                    <p class="containerText" style="margin-right: 10px; text-align: center;">{{ item.description }}</p>
-                    <div>
-                        <p class="containerText" style="text-align: center;">{{ (item.costItem.toFixed(2) -
-                            item.costItem.toFixed(2) *
-                            shoppingcartStore.purchaseSale).toFixed(2) }} €</p>
-
-                    </div>
-                    <p v-if="shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].items[index]"
-                        class="containerText" style="text-align: center;">Menge: {{
-                            shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].items[index].quantity
-                        }}</p>
-
-                </div>
-
-                <div class="containerOutside" style="display: flex;">
-                    <p class="containerText" style=" text-align: center;">Versand: </p>
-                    <p style=" text-align: center;" class="containerText">{{
-                        shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.breakdown.shipping.value
-                    }} €</p>
-                </div>
-
-                <div class="containerOutsideGesamt" style="display: flex; text-align: center;">
-                    <p class="containerText" style=" text-align: center;">Gesamtpreis: </p>
-                    <p class="containerText">{{
-                        shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.value
-                    }} €</p>
-                </div>
-            </div>
+        <div v-if="orderDetails">
+            <h2>Bestelldetails</h2>
+            <p><strong>Bestell-ID:</strong> {{ orderDetails.id }}</p>
+            <p><strong>Gesamtbetrag:</strong> {{ orderDetails.amount }} EUR</p>
         </div>
-    </div>
-    <div style="display: flex; margin-top: 25px; width: 100%; justify-content: center;">
-        <button @click="goToStart">Zur Startseite</button>
+
+        <button @click="redirectHome">Zurück zur Startseite</button>
     </div>
 </template>
 
 <script setup>
-import { useRouter } from 'vue-router'; // Importiere useRouter
+import { ref, onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 
-const router = useRouter(); // Erhalte die router-Instanz
 const shoppingcartStore = useShoppingcartStore();
 
+// Reaktive Variablen
+const orderDetails = ref(null)
+const route = useRoute()
+const router = useRouter()
 
-const goToStart = async () => {
-    router.push({ path: `/` });
-};
+const saveOrder = async (data) => {
+    console.log(data)
+
+    deleteCart()
+}
+
+const deleteCart = async () => {
+    shoppingcartStore.removeVoucher()
+    shoppingcartStore.removeAllItems()
+    shoppingcartStore.calculateTotalCost()
+}
 
 
+// Beim Laden der Seite
+onMounted(async () => {
+    const sessionId = route.query.session_id
+
+    if (!sessionId) {
+        // Falls keine session_id in der URL ist, zurück zur Startseite
+        router.push('/')
+        return
+    }
+
+    try {
+        // Anfrage an die API, um die Session-Daten von Stripe zu erhalten
+        const response = await fetch(`/api/verify-checkout-session?session_id=${sessionId}`)
+        const data = await response.json()
+
+        if (data.status === 'paid') {
+            // Wenn der Kauf erfolgreich war, zeige die Bestellinformationen
+            orderDetails.value = {
+                id: data.id,
+                amount: (data.amount_total / 100).toFixed(2), // Betrag in EUR
+            }
+
+            saveOrder(data)
+
+
+        } else {
+            // Andernfalls zur Fehlerseite umleiten oder eine Nachricht anzeigen
+            router.push('/error')
+        }
+    } catch (error) {
+        console.error('Fehler beim Abrufen der Bestellinformationen:', error)
+        router.push('/error')
+    }
+})
+
+// Zurück zur Startseite
+const redirectHome = () => {
+    router.push('/')
+}
 </script>
 
-
-<style scope lang="scss">
-@import '~/style.scss';
-
-.containerText {
-    width: 110px;
-    padding-left: 5px;
+<style scoped>
+.purchase-success {
+    text-align: center;
+    padding: 20px;
 }
 
-.containerOutside {
-    border: 1px solid black;
-    background-color: $primary-color;
-    border-radius: 5px;
-    margin-bottom: 5px;
+.purchase-success h1 {
+    font-size: 2rem;
+    color: green;
 }
 
-.containerOutsideGesamt {
-    margin-top: 10px;
-    border: 2px solid black;
-    background-color: $primary-color;
-    border-radius: 5px;
+.purchase-success h2 {
+    margin-top: 20px;
 }
 
-.mainContainer1 {
-    height: auto;
-    justify-content: center;
-    /* Horizontale Zentrierung */
-    width: 340px;
-    border: 2px solid black;
-    padding: 10px;
-    background-color: $primary-color;
-    border-radius: 5px;
+.purchase-success button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
 }
 
-.mainContainerOutside {
-    width: auto;
-    justify-content: center;
-    display: flex;
+.purchase-success button:hover {
+    background-color: #45a049;
 }
 </style>

@@ -34,7 +34,7 @@ export default defineEventHandler(async (event) => {
       payment_method_types: ["card"],
       line_items: lineItems,
       mode: "payment",
-      success_url: `http://localhost:3000/purchaseSuccesfullPage`,
+      success_url: `http://localhost:3000/purchaseSuccesfullPage?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `http://localhost:3000/shoppingcartPage`,
       shipping_options: [
         {
