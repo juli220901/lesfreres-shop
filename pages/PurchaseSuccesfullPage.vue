@@ -26,14 +26,14 @@
                     <p class="containerText" style=" text-align: center;">Versand: </p>
                     <p style=" text-align: center;" class="containerText">{{
                         shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.breakdown.shipping.value
-                        }} €</p>
+                    }} €</p>
                 </div>
 
                 <div class="containerOutsideGesamt" style="display: flex; text-align: center;">
                     <p class="containerText" style=" text-align: center;">Gesamtpreis: </p>
                     <p class="containerText">{{
                         shoppingcartStore.purchaseDetails.paypalDetails.purchase_units[0].amount.value
-                        }} €</p>
+                    }} €</p>
                 </div>
             </div>
         </div>
@@ -54,6 +54,8 @@ const shoppingcartStore = useShoppingcartStore();
 const goToStart = async () => {
     router.push({ path: `/` });
 };
+
+
 </script>
 
 

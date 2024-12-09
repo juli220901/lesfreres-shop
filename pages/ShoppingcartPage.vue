@@ -92,14 +92,19 @@
                         <p style="width: 20%; text-align: center;">{{ item.itemCount }}</p>
                         <p style="width: 20%;">{{ item.costItem }} €</p>
                     </div>
-                    <div class="horizontal">
+                    <div class="horizontal linieTopGrey" v-if="shoppingcartStore.voucherPercent != 0">
+                        <p style="width: 50%;">Rabatt</p>
+                        <p style="width: 20%; text-align: center;"></p>
+                        <p style="width: 20%;">- {{ shoppingcartStore.voucherPercent }} %</p>
+                    </div>
+                    <div class="horizontal linieTopGrey">
                         <p style="width: 50%;">Versand</p>
                         <p style="width: 20%; text-align: center;"></p>
                         <p style="width: 20%;">{{ shoppingcartStore.shippingCost }} €</p>
                     </div>
 
                     <div>
-                        <div class="horizontal linieTopGrey">
+                        <div v-if="false" class="horizontal linieTopGrey">
                             <p style="width: 50%;">MwSt.</p>
                             <p style="width: 20%;"></p>
                             <p style="width: 20%;">{{ (shoppingcartStore.allCost.toFixed(2) * 0.19).toFixed(2) }}€</p>
@@ -305,15 +310,19 @@ const stripePromise = loadStripe('pk_test_51QSziuRxbxOapuxiyKdyEUGbMsMR8zxipNu52
 
 
 const handleCheckout = async () => {
-    const shoppingCartStripe = shoppingcartStore.items.map(item => ({
-        costItem: item.costItem * 100,
-        itemCount: item.itemCount,
-        description: item.description,
-    }));
+    const shoppingCartStripe = shoppingcartStore.items
+        .filter(item => item.id !== 9999999999) // Entferne Artikel mit id = 9999999999
+        .map(item => ({
+            costItem: item.costItem * 100,
+            itemCount: item.itemCount,
+            description: item.description,
+        }));
+
+    //const voucherCode = shoppingcartStore.voucherCode; // Annahme: Gutschein wird im Store gespeichert
+
     try {
         const stripe = await stripePromise;
 
-        // Anfrage an das Backend senden
         const response = await fetch("/api/create-checkout-session", {
             method: "POST",
             headers: {
@@ -321,10 +330,8 @@ const handleCheckout = async () => {
             },
             body: JSON.stringify({
                 items: shoppingCartStripe,
-                totalCost: shoppingCartStripe.reduce(
-                    (acc, item) => acc + item.costItem * item.itemCount,
-                    0
-                ), // Berechne die Gesamtkosten
+                shippingCost: shoppingcartStore.shippingCost * 100,
+                voucherCode: shoppingcartStore.voucher, // Gutscheincode senden
             }),
         });
 
@@ -335,7 +342,6 @@ const handleCheckout = async () => {
         const session = await response.json();
         console.log("Session ID:", session.id);
 
-        // Weiterleitung zu Stripe Checkout
         const { error } = await stripe.redirectToCheckout({
             sessionId: session.id,
         });
@@ -348,12 +354,16 @@ const handleCheckout = async () => {
     }
 };
 
+
 const checkVoucherCode = async (code) => {
     // Entfernen Sie den bestehenden Gutscheinartikel
     const existingVoucherIndex = shoppingcartStore.items.findIndex(item => item.id === 9999999999);
     if (existingVoucherIndex !== -1) {
         shoppingcartStore.removeItemAtIndex(shoppingcartStore.items[existingVoucherIndex].key);
     }
+
+    shoppingcartStore.removeVoucher();
+
 
     try {
         // Sende die Anfrage an dein Backend oder Stripe-Server
@@ -372,21 +382,29 @@ const checkVoucherCode = async (code) => {
 
         // Verarbeite die Antwort (z.B. JSON)
         const voucherData = await response.json();
-        console.log("test")
-        console.log(voucherData)
 
         // Wenn der Gutschein erfolgreich ist, speichere ihn
         if (voucherData.valid) {
             // Hier kannst du das voucher-Objekt erstellen und speichern
             const voucher = {
                 code: code,
-                discount: voucherData.amount, // Beispiel: Rabattbetrag
+                discount_amount: voucherData.amount / 100, // Beispiel: Rabattbetrag
+                discount_percent: voucherData.percent, // Beispiel: Rabattbetrag
             };
 
             console.log('Voucher successfully applied:', voucher);
 
+            if (voucher.discount_amount) {
+                addVoucherAmount((-voucher.discount_amount), voucher.code)
+            }
+            else if (voucher.discount_percent) {
+                shoppingcartStore.applyVoucher(voucher);
+            }
+            console.log("hier" + shoppingcartStore.voucher)
+            console.log("hier" + shoppingcartStore.voucherPercent)
+
+
             // Füge den Gutschein in den Warenkorb ein (optional)
-            //addVoucherAmount(voucher.discount, 'gutschein');  // Beispiel: Gutschein anwenden
         } else {
             alert("Ungültiger Gutscheincode.");
         }

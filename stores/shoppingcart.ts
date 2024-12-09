@@ -10,6 +10,8 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
     purchaseSale: 0,
     shippingCost: 4.99,
     allCost: 0,
+    voucher: "",//hier
+    voucherPercent: 0,//hier
     allCostWithoutShipping: 0,
     allCostWithoutShippingSale: 0,
   }),
@@ -37,6 +39,31 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       this.purchaseSale = sale;
       this.purchaseDetails = details;
     },
+
+    async applyVoucher(voucher: { code: string; discount_percent: number }) {
+      // Speichere den Gutscheincode und den Rabatt in Prozent
+      this.voucher = voucher.code;
+      this.voucherPercent = voucher.discount_percent;
+      if (voucher.discount_percent) {
+
+        this.calculateTotalCost();
+      }
+
+    },
+
+    async removeVoucher() {
+      // Speichere den Gutscheincode und den Rabatt in Prozent
+      this.voucher = "";
+      this.voucherPercent = 0;
+      // Berechne den neuen Rabatt auf die Gesamtkosten ohne Versand
+      this.allCostWithoutShippingSale = this.allCostWithoutShipping;
+
+      // Berechne die Gesamtkosten erneut mit dem aktualisierten Rabatt
+      this.calculateShippingCost();
+
+
+    },
+
 
 
     async addItemWithValidation(item: Item) {
@@ -107,10 +134,15 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
 
       });
 
+      if (this.voucherPercent != 0) {
+        this.allCostWithoutShipping = this.allCostWithoutShipping * (1 - (this.voucherPercent / 100))
+      }
+
       this.calculateShippingCost();
     },
     calculateShippingCost() {
-      if (this.allCostWithoutShipping < 30) {
+      console.log(this.allCost)
+      if (this.allCostWithoutShipping < 30 && this.allCostWithoutShipping > 0) {
         this.shippingCost = 4.99;
       } else {
         this.shippingCost = 0;

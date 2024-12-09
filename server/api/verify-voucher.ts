@@ -27,7 +27,8 @@ export default defineEventHandler(async (event) => {
             if (coupon && coupon.valid) {
                 return {
                     valid: true,
-                    amount: coupon.amount_off || coupon.percent_off, // Rabattbetrag oder Prozent
+                    percent: coupon.percent_off,
+                    amount: coupon.amount_off, // Rabattbetrag oder Prozent
                     currency: coupon.currency, // Währung des Coupons
                 };
             } else {

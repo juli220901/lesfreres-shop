@@ -10,13 +10,11 @@ const stripe = new Stripe('sk_test_ENTFERNT', {
 
 export default defineEventHandler(async (event) => {
   try {
-    const { items, totalCost } = await readBody(event);
+    const { items, voucherCode, shippingCost } = await readBody(event);
 
     console.log("Empfangene Artikel:", items);
-    console.log("Gesamtkosten:", totalCost);
+    console.log("Gutscheincode:", voucherCode);
 
-    // Versandkosten: 5€, falls der Einkauf unter 30€ liegt
-    const shippingCost = totalCost < 3000 ? 499 : 0; // Betrag in Cent (5€ = 500 Cent)
 
     // Line-Items aus den Artikeln erstellen
     const lineItems = items.map((item: any) => ({
@@ -30,27 +28,48 @@ export default defineEventHandler(async (event) => {
       quantity: item.itemCount,
     }));
 
-    // Versandkosten als eigenes Line-Item hinzufügen (falls erforderlich)
-    if (shippingCost > 0) {
-      lineItems.push({
-        price_data: {
-          currency: "eur",
-          product_data: {
-            name: "Versandkosten",
-          },
-          unit_amount: shippingCost,
-        },
-        quantity: 1,
-      });
-    }
 
-    const session = await stripe.checkout.sessions.create({
+    // Erstelle die Checkout-Session
+    const sessionParams: Stripe.Checkout.SessionCreateParams = {
       payment_method_types: ["card"],
       line_items: lineItems,
       mode: "payment",
       success_url: `http://localhost:3000/purchaseSuccesfullPage`,
       cancel_url: `http://localhost:3000/shoppingcartPage`,
-    });
+      shipping_options: [
+        {
+          shipping_rate_data: {
+            display_name: "Standard Versand",
+            fixed_amount: {
+              amount: shippingCost, // Betrag in Cent
+              currency: "eur",
+            },
+            type: "fixed_amount",
+          },
+        },
+      ],
+    };
+
+    // Gutschein in die Session einfügen, falls vorhanden
+    if (voucherCode) {
+      const promotionCodes = await stripe.promotionCodes.list({ code: voucherCode });
+      if (promotionCodes.data.length > 0) {
+        const promotionCode = promotionCodes.data[0];
+        if (promotionCode.active) {
+          sessionParams.discounts = [
+            {
+              promotion_code: promotionCode.id,
+            },
+          ];
+        } else {
+          console.log("Promotion Code ist inaktiv.");
+        }
+      } else {
+        console.log("Promotion Code wurde nicht gefunden.");
+      }
+    }
+
+    const session = await stripe.checkout.sessions.create(sessionParams);
 
     return { id: session.id };
   } catch (error) {
@@ -58,4 +77,6 @@ export default defineEventHandler(async (event) => {
     return { error: "Fehler bei der Erstellung der Checkout-Session." };
   }
 });
+
+
 
