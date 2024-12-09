@@ -148,7 +148,6 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
 
       this.calculateShippingCost();
 
-      console.log("kosten berechnet")
     },
     calculateShippingCost() {
       if (this.allCostWithoutShipping < 30 && this.allCostWithoutShipping > 0) {
