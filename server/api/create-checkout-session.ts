@@ -31,11 +31,14 @@ export default defineEventHandler(async (event) => {
 
     // Erstelle die Checkout-Session
     const sessionParams: Stripe.Checkout.SessionCreateParams = {
-      payment_method_types: ["card"],
+      payment_method_types: ["card", "paypal"],
       line_items: lineItems,
       mode: "payment",
       success_url: `http://localhost:3000/purchaseSuccesfullPage?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `http://localhost:3000/shoppingcartPage`,
+      shipping_address_collection: {
+        allowed_countries: ['DE'], // Beispiel für erlaubte Länder
+      },
       shipping_options: [
         {
           shipping_rate_data: {
