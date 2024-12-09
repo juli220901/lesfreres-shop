@@ -16,9 +16,6 @@ export default defineEventHandler(async (event) => {
   try {
     const { items, voucherCode, shippingCost } = await readBody(event);
 
-    console.log("Empfangene Artikel:", items);
-    console.log("Gutscheincode:", voucherCode);
-
 
     // Line-Items aus den Artikeln erstellen
     const lineItems = items.map((item: any) => ({

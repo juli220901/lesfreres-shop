@@ -39,7 +39,6 @@ onAuthStateChanged($auth, (user) => {
 
 const saveOrder = async (data) => {
     let user = activeUser.value ? activeUser.value.uid : "noUser";
-    console.log("innnnn")
     const items = shoppingcartStore.items
 
     // Helper function to remove undefined fields
@@ -77,8 +76,7 @@ const saveOrder = async (data) => {
     } catch (error) {
         console.error('Fehler beim Hinzufügen des Dokuments:', error);
     }
-    console.log("hieeeerrr")
-    console.log(data)
+
 
     deleteCart()
 

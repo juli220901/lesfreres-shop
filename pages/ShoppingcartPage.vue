@@ -277,7 +277,6 @@ const handleCheckout = async () => {
             description: item.description,
         }));
 
-    console.log(shoppingcartStore.voucher)
     try {
         const stripe = await stripePromise;
 
@@ -298,7 +297,6 @@ const handleCheckout = async () => {
         }
 
         const session = await response.json();
-        console.log("Session ID:", session.id);
 
         const { error } = await stripe.redirectToCheckout({
             sessionId: session.id,
@@ -371,7 +369,6 @@ const checkVoucherCode = async (code) => {
         alert("Es gab einen Fehler bei der Gutscheinprüfung. Bitte versuche es später erneut.");
     }
 
-    console.log(shoppingcartStore.voucherCode)
 };
 
 </script>
