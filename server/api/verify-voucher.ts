@@ -1,9 +1,11 @@
 import Stripe from 'stripe';
 import { readBody } from 'h3';
 
-// Dein geheimer Stripe API-Schlüssel
-const stripe = new Stripe('sk_test_ENTFERNT', {
-    apiVersion: '2024-11-20.acacia', // Stelle sicher, dass die API-Version aktuell ist
+const stripeKey = process.env.STRIPE_TEST || "";
+
+
+const stripe = new Stripe(stripeKey, {
+    apiVersion: '2024-11-20.acacia',
 });
 
 export default defineEventHandler(async (event) => {

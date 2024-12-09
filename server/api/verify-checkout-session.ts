@@ -1,6 +1,9 @@
 import Stripe from 'stripe';
 
-const stripe = new Stripe('sk_test_ENTFERNT', {
+const stripeKey = process.env.STRIPE_TEST || "";
+
+
+const stripe = new Stripe(stripeKey, {
     apiVersion: '2024-11-20.acacia',
 });
 
