@@ -102,7 +102,7 @@ onMounted(async () => {
 
     try {
         // Anfrage an die API, um die Session-Daten von Stripe zu erhalten
-        const response = await fetch(`/api/verify-checkout-session?session_id=${sessionId}`)
+        const response = await fetch(`https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/verify-checkout?session_id=${sessionId}`)
         const data = await response.json()
 
         if (data.status === 'paid') {

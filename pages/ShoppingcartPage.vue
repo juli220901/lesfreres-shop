@@ -281,7 +281,7 @@ const handleCheckout = async () => {
     try {
         const stripe = await stripePromise;
 
-        const apiUrl = '/api/create-checkout-session';
+        const apiUrl = 'https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/create-checkout';
 
 
         const response = await fetch(apiUrl, {
