@@ -99,7 +99,7 @@
 
                         <h3 @click="goToProduct(item.id - 1)" style="text-align: center; margin-bottom: 0px;">{{
                             item.name
-                        }}</h3>
+                            }}</h3>
 
 
 
@@ -170,7 +170,7 @@ const handleTouchMove = (event) => {
 
 const handleTouchEnd = (product) => {
     const swipeDistance = touchEndX.value - touchStartX.value;
-    const swipeThreshold = 50; // Mindestdistanz für einen Swipe
+    const swipeThreshold = 100; // Mindestdistanz für einen Swipe
 
     if (swipeDistance > swipeThreshold) {
         // Swipe nach rechts
