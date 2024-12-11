@@ -17,7 +17,7 @@
           <div class="headerItem2">
             <p>
               {{
-                shoppingcartStore.allCostWithoutShipping.toFixed(2)
+                shoppingcartStore.allCost.toFixed(2)
               }}€
             </p>
           </div>
@@ -216,7 +216,7 @@
               <span style="margin-left: 10px; text-decoration: none;">
                 <p>
                   {{
-                    shoppingcartStore.allCostWithoutShipping.toFixed(2)
+                    shoppingcartStore.allCost.toFixed(2)
                   }}€
                 </p>
               </span>

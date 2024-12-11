@@ -11,6 +11,10 @@ export default defineNuxtConfig({
       '/documents/returnForm.pdf', // PDF von der Sitemap ausschließen
     ],
   },
+  publicRuntimeConfig: {
+    stripePublicKeyTest: process.env.STRIPE_PUBLIC_KEY_TEST,
+    stripePublicKeyLive: process.env.STRIPE_PUBLIC_KEY_LIVE,
+  },
   devtools: { enabled: true },
   plugins: [
     '~/plugins/firebase.ts',
