@@ -24,7 +24,7 @@
         <a :href="`/product/${carouselProductIds[currentIndex[0]]}`" class="productContainerStart center"
           style="padding-top: 20px;">
           <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[0]]].image[1] ||
-            productStore.products[carouselProductIds[currentIndex[0]]].image[0]}`" :placeholder="[550, 550]"
+            productStore.products[carouselProductIds[currentIndex[0]]].image[0]}`"
             :alt="`Produktbild ${productStore.products[currentIndex[0]].name}`"
             sizes="(max-width: 1000px) 100vw, 550px" />
 
@@ -45,7 +45,7 @@
         <a :href="`/product/${carouselProductIds[currentIndex[1]]
           }`" class="productContainerStart center showBig" style="padding-top: 20px;">
           <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[1]]].image[1] ||
-            productStore.products[carouselProductIds[currentIndex[1]]].image[0]}`" :placeholder="[550, 550]"
+            productStore.products[carouselProductIds[currentIndex[1]]].image[0]}`"
             sizes="(max-width: 1000px) 100vw, 550px"
             :alt="`Produktbild ${productStore.products[currentIndex[1]].name}`" />
           <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[currentIndex[1]]].name }}</h1>
@@ -63,7 +63,7 @@
         <a :href="`/product/${carouselProductIds[currentIndex[2]]}`" class="productContainerStart center showBig"
           style="padding-top: 20px;">
           <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[2]]].image[1] ||
-            productStore.products[carouselProductIds[currentIndex[2]]].image[0]}`" :placeholder="[550, 550]"
+            productStore.products[carouselProductIds[currentIndex[2]]].image[0]}`"
             sizes="(max-width: 1000px) 100vw, 550px"
             :alt="`Produktbild ${productStore.products[carouselProductIds[currentIndex[2]]].name}`" />
           <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[currentIndex[2]]].name }}</h1>
