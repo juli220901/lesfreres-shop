@@ -36,7 +36,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[0]].name
-              }}</h3>
+            }}</h3>
 
             <div class="center2">
 
@@ -58,7 +58,7 @@
 
         </div>
         <div class="item-container" style="width: 44%"
-          @click="goToProduct(productStore.products[carouselProductIds[0]].id - 1)">
+          @click="goToProduct(productStore.products[carouselProductIds[1]].id - 1)">
           <div>
             <div>
 
@@ -74,7 +74,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[1]].name
-              }}</h3>
+            }}</h3>
 
             <div class="center2">
 
