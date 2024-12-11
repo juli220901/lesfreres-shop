@@ -422,6 +422,7 @@ onUnmounted(() => {
 
 .midBased {
   justify-content: center;
+  width: 100%;
 }
 
 .border {
