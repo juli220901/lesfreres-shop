@@ -46,7 +46,7 @@
           }`" class="productContainerStart center showBig" style="padding-top: 20px;">
           <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[1]]].image[1] ||
             productStore.products[carouselProductIds[currentIndex[1]]].image[0]}`" :placeholder="[550, 550]"
-            sizes="(max-width: 1000px) 100vw, 550px"
+            width="550px" height="550px" sizes="(max-width: 1000px) 100vw, 550px"
             :alt="`Produktbild ${productStore.products[currentIndex[1]].name}`" />
           <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[currentIndex[1]]].name }}</h1>
           <div style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
@@ -64,7 +64,7 @@
           style="padding-top: 20px;">
           <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[2]]].image[1] ||
             productStore.products[carouselProductIds[currentIndex[2]]].image[0]}`" :placeholder="[550, 550]"
-            sizes="(max-width: 1000px) 100vw, 550px"
+            sizes="(max-width: 1000px) 100vw, 550px" width="550px" height="550px"
             :alt="`Produktbild ${productStore.products[carouselProductIds[currentIndex[2]]].name}`" />
           <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[currentIndex[2]]].name }}</h1>
           <div style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
@@ -99,7 +99,7 @@
       </div>
       <div style="padding: 50px;">
         <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
-          :placeholder="[600, 500]" width="500" height="600" alt="Ketten Kombinationen"
+          :placeholder="[600, 600]" width="600" height="600" alt="Ketten Kombinationen"
           sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </a>
@@ -113,7 +113,7 @@
           <h1 class="center">Kombiniere mehrere Ketten zur Halsketten!</h1>
           <div style="padding: 50px;">
             <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
-              :placeholder="[600, 500]" width="500" height="600" alt="Ketten Kombinationen"
+              :placeholder="[600, 600]" width="600" height="600" alt="Ketten Kombinationen"
               sizes="(max-width: 1000px) 100vw, 600px" />
           </div>
           <h2 class="center">Verbinde zwei Handketten mit einer Verbindung zu deiner individuellen
@@ -193,6 +193,18 @@
 import { useRouter } from 'vue-router';
 import { useProductStore } from '~/stores/product';
 import { onMounted, onUnmounted, ref } from 'vue';
+
+
+useHead({
+  link: [
+    {
+      rel: "preload",
+      as: "image",
+      href: "/images/produkte/4"
+    }
+  ]
+});
+
 
 const cycleCounter = ref(0); // Initialisiert die Zählvariable mit 0
 
