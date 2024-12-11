@@ -63,7 +63,7 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       this.allCostWithoutShippingSale = this.allCostWithoutShipping;
 
       // Berechne die Gesamtkosten erneut mit dem aktualisierten Rabatt
-      this.calculateShippingCost();
+      this.calculateTotalCost();
 
 
     },
