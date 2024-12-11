@@ -283,7 +283,7 @@ const handleCheckout = async () => {
 
     try {
         const stripe = await stripePromise;
-
+        // !! ändern bei prod !!
         const stage = 'test'; // Setze dies dynamisch je nach Umgebung
         const apiUrl = `https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/create-checkout?stage=${stage}`;
 
