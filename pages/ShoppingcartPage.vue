@@ -85,34 +85,35 @@
                     <div class="horizontal linieBottom">
                         <p style="width: 50%;">Beschreibung</p>
                         <p style="width: 20%;">Anzahl</p>
-                        <p style="width: 20%;">Preis</p>
+                        <p style="width: 25%; text-align: center;">Preis</p>
                     </div>
                     <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="horizontal">
                         <p style="width: 50%;">{{ item.description }}</p>
                         <p style="width: 20%; text-align: center;">{{ item.itemCount }}</p>
-                        <p style="width: 20%;">{{ item.costItem }} €</p>
+                        <p style="width: 25%; text-align: center;">{{ item.costItem }} €</p>
                     </div>
                     <div class="horizontal linieTopGrey" v-if="shoppingcartStore.voucherPercent != 0">
                         <p style="width: 50%;">Rabatt</p>
                         <p style="width: 20%; text-align: center;"></p>
-                        <p style="width: 20%;">- {{ shoppingcartStore.voucherPercent }} %</p>
+                        <p style="width: 25%; text-align: center;">- {{ shoppingcartStore.voucherPercent }} %</p>
                     </div>
                     <div class="horizontal linieTopGrey">
                         <p style="width: 50%;">Versand</p>
                         <p style="width: 20%; text-align: center;"></p>
-                        <p style="width: 20%;">{{ shoppingcartStore.shippingCost }} €</p>
+                        <p style="width: 25%; text-align: center;">{{ shoppingcartStore.shippingCost }} €</p>
                     </div>
 
                     <div>
                         <div v-if="false" class="horizontal linieTopGrey">
                             <p style="width: 50%;">MwSt.</p>
                             <p style="width: 20%;"></p>
-                            <p style="width: 20%;">{{ (shoppingcartStore.allCost.toFixed(2) * 0.19).toFixed(2) }}€</p>
+                            <p style="width: 25%; text-align: center;">{{ (shoppingcartStore.allCost.toFixed(2) *
+                                0.19).toFixed(2) }}€</p>
                         </div>
                         <div class="linieTop horizontal">
                             <p style="width: 50%;">Gesamt</p>
                             <p style="width: 20%;"></p>
-                            <p style="width: 20%;">{{ shoppingcartStore.allCost.toFixed(2) }}€</p>
+                            <p style="width: 25%; text-align: center;">{{ shoppingcartStore.allCost.toFixed(2) }}€</p>
                         </div>
                     </div>
 
