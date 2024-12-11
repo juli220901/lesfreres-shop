@@ -264,6 +264,7 @@ onBeforeUnmount(() => {
 
 import { loadStripe } from '@stripe/stripe-js';
 
+
 const stripePromise = loadStripe('pk_test_51QSziuRxbxOapuxiyKdyEUGbMsMR8zxipNu52n3nxj6tiEEmDxII3LeT6TyfHvslTW4pbWQR5k1mafp79J7Mv3Lm00D0pJutIU');
 //const stripePromise = loadStripe('pk_live_51QSziuRxbxOapuxic9gwFjyXEXwaIWZDutXDoWZ6jeVAOZlnEpycJnGDDm5VKs3OlN74Qfmu7kFVqyEIiD3xvPqV005kLXOZSF');
 
@@ -281,7 +282,8 @@ const handleCheckout = async () => {
     try {
         const stripe = await stripePromise;
 
-        const apiUrl = 'https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/create-checkout';
+        const stage = 'test'; // Setze dies dynamisch je nach Umgebung
+        const apiUrl = `https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/create-checkout?stage=${stage}`;
 
 
         const response = await fetch(apiUrl, {
@@ -328,8 +330,9 @@ const checkVoucherCode = async (code) => {
     try {
 
         // !! ändern bei prod !!
+        const stage = 'test'; // Oder 'prod', je nach Umgebung
         // Sende die Anfrage an dein Backend oder Stripe-Server
-        const response = await fetch('https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/voucher?stage=test', {
+        const response = await fetch('https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/voucher?stage=${stage}', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
