@@ -326,8 +326,10 @@ const checkVoucherCode = async (code) => {
 
 
     try {
+
+        // !! ändern bei prod !!
         // Sende die Anfrage an dein Backend oder Stripe-Server
-        const response = await fetch('https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/voucher', {
+        const response = await fetch('https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/voucher?stage=test', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
