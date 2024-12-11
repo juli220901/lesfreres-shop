@@ -389,7 +389,7 @@ const checkVoucherCode = async (code) => {
 
 .kasseBtn {
     width: 100%;
-    margin-right: 300px;
+    // margin-right: 300px;
     background-color: black;
     min-height: fit-content;
     font-size: 32px;
