@@ -46,7 +46,7 @@
           }`" class="productContainerStart center showBig" style="padding-top: 20px;">
           <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[1]]].image[1] ||
             productStore.products[carouselProductIds[currentIndex[1]]].image[0]}`" :placeholder="[550, 550]"
-            width="550px" height="550px" sizes="(max-width: 1000px) 100vw, 550px"
+            sizes="(max-width: 1000px) 100vw, 550px"
             :alt="`Produktbild ${productStore.products[currentIndex[1]].name}`" />
           <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[currentIndex[1]]].name }}</h1>
           <div style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
@@ -64,7 +64,7 @@
           style="padding-top: 20px;">
           <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[2]]].image[1] ||
             productStore.products[carouselProductIds[currentIndex[2]]].image[0]}`" :placeholder="[550, 550]"
-            sizes="(max-width: 1000px) 100vw, 550px" width="550px" height="550px"
+            sizes="(max-width: 1000px) 100vw, 550px"
             :alt="`Produktbild ${productStore.products[carouselProductIds[currentIndex[2]]].name}`" />
           <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[currentIndex[2]]].name }}</h1>
           <div style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
@@ -249,7 +249,7 @@ const preloadCarouselImages = () => {
 
 const handleTouchEnd = () => {
   const swipeDistance = touchEndX.value - touchStartX.value;
-  const swipeThreshold = 50; // Mindestdistanz für einen Swipe
+  const swipeThreshold = 100; // Mindestdistanz für einen Swipe
 
   if (swipeDistance > swipeThreshold) {
     // Swipe nach rechts
