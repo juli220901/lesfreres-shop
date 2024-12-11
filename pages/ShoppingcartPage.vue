@@ -334,7 +334,7 @@ const checkVoucherCode = async (code) => {
         // !! ändern bei prod !!
         const stage = 'test'; // Oder 'prod', je nach Umgebung
         // Sende die Anfrage an dein Backend oder Stripe-Server
-        const apiUrl = `https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/create-checkout?stage=${stage}`;
+        const apiUrl = `https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/voucher?stage=${stage}`;
 
         const response = await fetch(apiUrl, {
             method: 'POST',
