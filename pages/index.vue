@@ -12,76 +12,147 @@
     </div>
 
 
-
-
     <h1 class="center">Bestseller</h1>
-    <div class="carouselContainer">
-      <div class="arrow-container leftArrow">
-        <button @click="nextImage('left')" class="arrow">◄</button>
-      </div>
-      <div class="vertikalSmall horizontal midBased" @touchstart="handleTouchStart" @touchmove="handleTouchMove"
-        @touchend="handleTouchEnd()">
-        <a :href="`/product/${carouselProductIds[currentIndex[0]]}`" class="productContainerStart center"
-          style="padding-top: 20px;">
-          <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[0]]].image[1] ||
-            productStore.products[carouselProductIds[currentIndex[0]]].image[0]}`" :placeholder="[350, 350]"
-            :alt="`Produktbild ${productStore.products[currentIndex[0]].name}`" width="350" height="350"
-            sizes="(max-width: 1000px) 100vw, 600px" />
 
-          <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[currentIndex[0]]
+
+    <div class="showSmall">
+      <div class="containerProduct showSmall">
+        <div class="item-container" style="width: 44%"
+          @click="goToProduct(productStore.products[carouselProductIds[0]].id - 1)">
+          <div>
+            <div>
+
+              <div>
+
+
+                <img class="imgSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[0]].image[1]}`"
+                  :alt="`Produktbild ${productStore.products[carouselProductIds[0]].name}`" :placeholder="[390, 390]"
+                  width="390" height="390" />
+
+
+              </div>
+
+            </div>
+
+            <h3 style="text-align: center; margin-bottom: 0px;">{{
+              productStore.products[carouselProductIds[0]].name
+            }}</h3>
+
+            <div class="center2">
+
+              <div class="costContainer">
+                <h4 v-show="productStore.products[carouselProductIds[0]].sale"
+                  style="align-items: center; margin: 15px 5px 15px 0;">
+                  {{ productStore.products[carouselProductIds[0]].saleCost }}€
+                </h4>
+
+                <h4 style="text-align: center; "
+                  :class="{ strikethrough: productStore.products[carouselProductIds[0]].sale }">
+                  {{ productStore.products[carouselProductIds[0]].cost }}€
+                </h4>
+              </div>
+
+            </div>
+          </div>
+
+
+        </div>
+        <div class="item-container" style="width: 44%"
+          @click="goToProduct(productStore.products[carouselProductIds[1]].id - 1)">
+          <div>
+            <div>
+
+              <div>
+
+                <img class="imgSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[1]].image[1]}`"
+                  :alt="`Produktbild ${productStore.products[carouselProductIds[1]].name}`" :placeholder="[390, 390]"
+                  width="390" height="390" />
+
+              </div>
+
+            </div>
+
+            <h3 style="text-align: center; margin-bottom: 0px;">{{
+              productStore.products[carouselProductIds[1]].name
+            }}</h3>
+
+            <div class="center2">
+
+              <div class="costContainer">
+                <h4 v-show="productStore.products[carouselProductIds[1]].sale"
+                  style="align-items: center; margin: 15px 5px 15px 0;">
+                  {{ productStore.products[carouselProductIds[1]].saleCost }}€
+                </h4>
+
+                <h4 style="text-align: center; "
+                  :class="{ strikethrough: productStore.products[carouselProductIds[1]].sale }">
+                  {{ productStore.products[carouselProductIds[1]].cost }}€
+                </h4>
+              </div>
+
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+
+    <div class="showBig">
+      <div class="vertikalSmall horizontal midBased">
+        <a :href="`/product/${carouselProductIds[0]}`" class="productContainerStart center" style="padding-top: 20px;">
+          <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[0]].image[1] ||
+            productStore.products[carouselProductIds[0]].image[0]}`"
+            :alt="`Produktbild ${productStore.products[0].name}`" sizes="(max-width: 1000px) 100vw, 550px" />
+
+          <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[0]
           ].name }}</h1>
           <div
             style="display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 0px;">
 
-            <h3 :class="{ strikethrough: productStore.products[carouselProductIds[currentIndex[0]]].sale }">{{
-              productStore.products[carouselProductIds[currentIndex[0]]
+            <h3 :class="{ strikethrough: productStore.products[carouselProductIds[0]].sale }">{{
+              productStore.products[carouselProductIds[0]
               ].cost }} €</h3>
-            <h3 v-show="productStore.products[carouselProductIds[currentIndex[0]]].sale" style="margin-left: 12px;">{{
-              productStore.products[carouselProductIds[currentIndex[0]]
+            <h3 v-show="productStore.products[carouselProductIds[0]].sale" style="margin-left: 12px;">{{
+              productStore.products[carouselProductIds[0]
               ].saleCost }} €</h3>
           </div>
         </a>
 
-        <a :href="`/product/${carouselProductIds[currentIndex[1]]
-          }`" class="productContainerStart center showBig" style="padding-top: 20px;">
-          <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[1]]].image[1] ||
-            productStore.products[carouselProductIds[currentIndex[1]]].image[0]}`" :placeholder="[350, 350]"
-            width="350" height="350" :alt="`Produktbild ${productStore.products[currentIndex[1]].name}`"
-            sizes="(max-width: 1000px) 100vw, 600px" />
-          <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[currentIndex[1]]].name }}</h1>
+        <a :href="`/product/${carouselProductIds[1]
+          }`" class="productContainerStart center" style="padding-top: 20px;">
+          <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[1]].image[1] ||
+            productStore.products[carouselProductIds[1]].image[0]}`" sizes="(max-width: 1000px) 100vw, 550px"
+            :alt="`Produktbild ${productStore.products[1].name}`" />
+          <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[1]].name }}</h1>
           <div style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
 
-            <h3 :class="{ strikethrough: productStore.products[carouselProductIds[currentIndex[1]]].sale }">{{
-              productStore.products[carouselProductIds[currentIndex[1]]
+            <h3 :class="{ strikethrough: productStore.products[carouselProductIds[1]].sale }">{{
+              productStore.products[carouselProductIds[1]
               ].cost }} €</h3>
-            <h3 v-show="productStore.products[carouselProductIds[currentIndex[1]]].sale" style="margin-left: 12px;">{{
-              productStore.products[carouselProductIds[currentIndex[1]]
+            <h3 v-show="productStore.products[carouselProductIds[1]].sale" style="margin-left: 12px;">{{
+              productStore.products[carouselProductIds[1]
               ].saleCost }} €</h3>
           </div>
         </a>
 
-        <a :href="`/product/${carouselProductIds[currentIndex[2]]}`" class="productContainerStart center showBig"
-          style="padding-top: 20px;">
-          <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[2]]].image[1] ||
-            productStore.products[carouselProductIds[currentIndex[2]]].image[0]}`" :placeholder="[350, 350]"
-            width="350" height="350"
-            :alt="`Produktbild ${productStore.products[carouselProductIds[currentIndex[2]]].name}`"
-            sizes="(max-width: 1000px) 100vw, 600px" />
-          <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[currentIndex[2]]].name }}</h1>
+        <a :href="`/product/${carouselProductIds[2]}`" class="productContainerStart center" style="padding-top: 20px;">
+          <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[2]].image[1] ||
+            productStore.products[carouselProductIds[2]].image[0]}`" sizes="(max-width: 1000px) 100vw, 550px"
+            :alt="`Produktbild ${productStore.products[carouselProductIds[2]].name}`" />
+          <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[2]].name }}</h1>
           <div style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
-            <h3 :class="{ strikethrough: productStore.products[carouselProductIds[currentIndex[2]]].sale }">{{
-              productStore.products[carouselProductIds[currentIndex[2]]
+            <h3 :class="{ strikethrough: productStore.products[carouselProductIds[2]].sale }">{{
+              productStore.products[carouselProductIds[2]
               ].cost }} €</h3>
-            <h3 v-show="productStore.products[carouselProductIds[currentIndex[2]]].sale" style="margin-left: 12px;">{{
-              productStore.products[carouselProductIds[currentIndex[2]]
+            <h3 v-show="productStore.products[carouselProductIds[2]].sale" style="margin-left: 12px;">{{
+              productStore.products[carouselProductIds[2]
               ].saleCost }} €</h3>
           </div>
 
         </a>
       </div>
-      <div class="arrow-container rightArrow">
-        <button @click="nextImage('right')" class="arrow">►</button>
-      </div>
+
     </div>
 
 
@@ -100,7 +171,7 @@
       </div>
       <div style="padding: 50px;">
         <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
-          :placeholder="[600, 500]" width="500" height="600" alt="Ketten Kombinationen"
+          :placeholder="[600, 600]" width="600" height="600" alt="Ketten Kombinationen"
           sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </a>
@@ -114,7 +185,7 @@
           <h1 class="center">Kombiniere mehrere Ketten zur Halsketten!</h1>
           <div style="padding: 50px;">
             <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
-              :placeholder="[600, 500]" width="500" height="600" alt="Ketten Kombinationen"
+              :placeholder="[600, 600]" width="600" height="600" alt="Ketten Kombinationen"
               sizes="(max-width: 1000px) 100vw, 600px" />
           </div>
           <h2 class="center">Verbinde zwei Handketten mit einer Verbindung zu deiner individuellen
@@ -195,99 +266,39 @@ import { useRouter } from 'vue-router';
 import { useProductStore } from '~/stores/product';
 import { onMounted, onUnmounted, ref } from 'vue';
 
+const carouselProductIds = ref([20, 2, 9]);
+
 const cycleCounter = ref(0); // Initialisiert die Zählvariable mit 0
 
 const productStore = useProductStore();
 
 const router = useRouter();
 
-const carouselProductIds = ref([20, 9, 2, 4, 3]);
-
-const currentIndex = ref([0, 1, 2]); // Aktueller Index im Array
-
-const touchStartX = ref(0); // Startpunkt des Touches
-const touchEndX = ref(0);   // Endpunkt des Touches
-
-const handleTouchStart = (event) => {
-  touchStartX.value = event.changedTouches[0].clientX;
+const goToProduct = async (index) => {
+  router.push({ path: `/product/` + index });
 };
-
-const handleTouchMove = (event) => {
-  touchEndX.value = event.changedTouches[0].clientX;
-};
-
-const preloadImage = (src) => {
-  const img = new Image();
-  img.src = src;
-};
-
-const preloadCarouselImages = () => {
-  carouselProductIds.value.forEach((id) => {
-    const product = productStore.products[id];
-
-    // Lade beide Bilder vor (image[1] und image[0], falls vorhanden)
-    if (product.image[0]) {
-      preloadImage(`/images/produkte/${product.image[0]}`);
-    }
-    if (product.image[1]) {
-      preloadImage(`/images/produkte/${product.image[1]}`);
-    }
-  });
-};
-
-
-const handleTouchEnd = () => {
-  const swipeDistance = touchEndX.value - touchStartX.value;
-  const swipeThreshold = 50; // Mindestdistanz für einen Swipe
-
-  if (swipeDistance > swipeThreshold) {
-    // Swipe nach rechts
-    nextImage('left');
-  } else if (swipeDistance < -swipeThreshold) {
-    // Swipe nach links
-    nextImage('right');
-  }
-};
-
-const nextImage = (direction) => {
-  if (direction === 'right') {
-    // Für jedes Element im Index-Array berechnen wir den nächsten Index
-    currentIndex.value = currentIndex.value.map((index, i) =>
-      (index + 1) % carouselProductIds.value.length
-    );
-  } else if (direction === 'left') {
-    // Für jedes Element im Index-Array berechnen wir den vorherigen Index
-    currentIndex.value = currentIndex.value.map((index, i) =>
-      (index - 1 + carouselProductIds.value.length) % carouselProductIds.value.length
-    );
-  }
-};
-
-// Funktion, um den Counter zu aktualisieren
-const updateCounter = () => {
-  cycleCounter.value = (cycleCounter.value + 1) % 5;
-
-  // nextImage('right');
-};
-
-let intervalId; // Variable zur Speicherung der Interval-ID
 
 onMounted(() => {
-  preloadCarouselImages();
-  intervalId = setInterval(updateCounter, 2000); // Setzt das Interval, um den Counter alle 3 Sekunden zu aktualisieren
+
 });
 
 onUnmounted(() => {
-  clearInterval(intervalId); // Bereinigt das Interval, wenn die Komponente demontiert wird
 });
-
-
 
 </script>
 
 <style scoped lang="scss">
 @import '~/style.scss';
 
+.showBig {
+  display: none;
+  /* Versteckt das Element standardmäßig auf allen Bildschirmen */
+
+  @media (min-width: 769px) {
+    display: block;
+    /* Zeigt das Element auf größeren Bildschirmen an */
+  }
+}
 
 .block1 {
   display: none; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
@@ -411,6 +422,7 @@ onUnmounted(() => {
 
 .midBased {
   justify-content: center;
+  width: 100%;
 }
 
 .border {
@@ -426,5 +438,46 @@ p {
 
 .center {
   text-align: center;
+}
+
+//mobile bestseller
+
+.costContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: auto;
+}
+
+.containerProduct {
+  width: 100%;
+  margin: 0px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.item-container {
+  @media (max-width: 768px) {
+    width: 49%;
+    /* Feste Breite von 49% */
+    height: auto;
+  }
+
+  position: relative; // Hinzufügen
+  overflow: hidden;
+
+  //background-color: $primary-color;
+  border-radius: 5px;
+  // border: 2px solid black;
+  height: auto;
+
+  img {
+    width: 100%;
+    height: 80%;
+    object-fit: cover;
+    object-position: center;
+  }
 }
 </style>
