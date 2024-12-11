@@ -82,7 +82,12 @@
         <button @click="nextImage('right')" class="arrow">►</button>
       </div>
     </div>
-
+    <div v-show="false">
+      <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[2]]].image[1] ||
+        productStore.products[carouselProductIds[currentIndex[2]]].image[0]}`"
+        sizes="(max-width: 1000px) 100vw, 550px"
+        :alt="`Produktbild ${productStore.products[carouselProductIds[3]].name}`" />
+    </div>
 
 
     <a class="vertikalSmall horizontal block1" href="/editor">
