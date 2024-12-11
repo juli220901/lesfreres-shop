@@ -24,7 +24,7 @@
         <a :href="`/product/${carouselProductIds[currentIndex[0]]}`" class="productContainerStart center"
           style="padding-top: 20px;">
           <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[0]]].image[1] ||
-            productStore.products[carouselProductIds[currentIndex[0]]].image[0]}`"
+            productStore.products[carouselProductIds[currentIndex[0]]].image[0]}`" loading="eager"
             :alt="`Produktbild ${productStore.products[currentIndex[0]].name}`"
             sizes="(max-width: 1000px) 100vw, 550px" />
 
@@ -45,7 +45,7 @@
         <a :href="`/product/${carouselProductIds[currentIndex[1]]
           }`" class="productContainerStart center showBig" style="padding-top: 20px;">
           <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[currentIndex[1]]].image[1] ||
-            productStore.products[carouselProductIds[currentIndex[1]]].image[0]}`"
+            productStore.products[carouselProductIds[currentIndex[1]]].image[0]}`" loading="eager"
             sizes="(max-width: 1000px) 100vw, 550px"
             :alt="`Produktbild ${productStore.products[currentIndex[1]].name}`" />
           <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[currentIndex[1]]].name }}</h1>
@@ -194,17 +194,7 @@ import { useRouter } from 'vue-router';
 import { useProductStore } from '~/stores/product';
 import { onMounted, onUnmounted, ref } from 'vue';
 
-
-useHead({
-  link: [
-    {
-      rel: "preload",
-      as: "image",
-      href: "/images/produkte/RedStarChain.webp"
-    }
-  ]
-});
-
+const carouselProductIds = ref([20, 9, 2, 4, 3]);
 
 const cycleCounter = ref(0); // Initialisiert die Zählvariable mit 0
 
@@ -212,12 +202,19 @@ const productStore = useProductStore();
 
 const router = useRouter();
 
-const carouselProductIds = ref([20, 9, 2, 4, 3]);
 
 const currentIndex = ref([0, 1, 2]); // Aktueller Index im Array
 
 const touchStartX = ref(0); // Startpunkt des Touches
 const touchEndX = ref(0);   // Endpunkt des Touches
+
+useHead({
+  link: carouselProductIds.value.map(id => ({
+    rel: 'preload',
+    as: 'image',
+    href: `/images/produkte/${productStore.products[id].image[1] || productStore.products[id].image[0]}`
+  }))
+});
 
 const handleTouchStart = (event) => {
   touchStartX.value = event.changedTouches[0].clientX;
@@ -227,24 +224,6 @@ const handleTouchMove = (event) => {
   touchEndX.value = event.changedTouches[0].clientX;
 };
 
-const preloadImage = (src) => {
-  const img = new Image();
-  img.src = src;
-};
-
-const preloadCarouselImages = () => {
-  carouselProductIds.value.forEach((id) => {
-    const product = productStore.products[id];
-
-    // Lade beide Bilder vor (image[1] und image[0], falls vorhanden)
-    if (product.image[3]) {
-      preloadImage(`/images/produkte/${product.image[3]}`);
-    }
-    if (product.image[4]) {
-      preloadImage(`/images/produkte/${product.image[4]}`);
-    }
-  });
-};
 
 
 const handleTouchEnd = () => {
@@ -284,7 +263,7 @@ const updateCounter = () => {
 let intervalId; // Variable zur Speicherung der Interval-ID
 
 onMounted(() => {
-  preloadCarouselImages();
+  //preloadCarouselImages();
   intervalId = setInterval(updateCounter, 2000); // Setzt das Interval, um den Counter alle 3 Sekunden zu aktualisieren
 });
 
