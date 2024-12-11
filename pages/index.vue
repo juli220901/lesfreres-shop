@@ -200,7 +200,7 @@ useHead({
     {
       rel: "preload",
       as: "image",
-      href: "/images/produkte/4"
+      href: "/images/produkte/RedStarChain.webp"
     }
   ]
 });
