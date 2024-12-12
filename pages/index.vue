@@ -26,7 +26,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[0]].name
-              }}</h3>
+            }}</h3>
 
             <div class="center2">
 
@@ -64,7 +64,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[1]].name
-              }}</h3>
+            }}</h3>
 
             <div class="center2">
 
@@ -260,7 +260,7 @@
 
     <div class="blockbox">
       <div class="block">
-        <NuxtImg src="/images/galerie/1.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        <NuxtImg src="/images/Galerie/1.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
         <NuxtImg src="/images/galerie/2.webp" alt="Perlenketten Bild" quality="80" class="image" />
