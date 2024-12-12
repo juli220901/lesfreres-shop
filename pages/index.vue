@@ -26,7 +26,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[0]].name
-              }}</h3>
+            }}</h3>
 
             <div class="center2">
 
@@ -64,7 +64,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[1]].name
-              }}</h3>
+            }}</h3>
 
             <div class="center2">
 
@@ -260,70 +260,58 @@
 
     <div class="blockbox">
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[0]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[0]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/1.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[1]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[1]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/2.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[2]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[2]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/3.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[3]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[3]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/4.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[4]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[4]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/5.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
     </div>
+
     <div class="blockbox">
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[5]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[5]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/11.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[6]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[6]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/12.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[7]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[7]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/13.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[8]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[8]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/7.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[9]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[9]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/15.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
     </div>
+
     <div class="blockbox">
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[10]].image[2]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[10]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/6.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[11]].image[2]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[11]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/14.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[12]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[12]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/8.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[13]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[13]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/9.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[14]].image[0]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[14]].name}`" quality="80" class="image" />
+        <NuxtImg src="/images/galerie/10.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
     </div>
+
 
   </div>
 </template>
@@ -333,12 +321,14 @@ import { useRouter } from 'vue-router';
 import { useProductStore } from '~/stores/product';
 import { onMounted, onUnmounted, ref } from 'vue';
 
+const productStore = useProductStore();
+
+
 const carouselProductIds = ref([20, 2, 9]);
 const imageFeed = ref([0, 2, 4, 9, 7, 9, 6, 9, 20, 9, 20, 4, 9, 9, 20]);
 
 const cycleCounter = ref(0); // Initialisiert die Zählvariable mit 0
 
-const productStore = useProductStore();
 
 const router = useRouter();
 
