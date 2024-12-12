@@ -26,11 +26,11 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[0]].name
-            }}</h3>
+              }}</h3>
 
             <div class="center2">
 
-              <div class="costContainer">
+              <div class="costContainer" v-show="false">
                 <h4 v-show="productStore.products[carouselProductIds[0]].sale"
                   style="align-items: center; margin: 15px 5px 15px 0;">
                   {{ productStore.products[carouselProductIds[0]].saleCost }}€
@@ -66,9 +66,9 @@
               productStore.products[carouselProductIds[1]].name
             }}</h3>
 
-            <div class="center2">
+            <div class=" center2">
 
-              <div class="costContainer">
+              <div class="costContainer" v-show="false">
                 <h4 v-show="productStore.products[carouselProductIds[1]].sale"
                   style="align-items: center; margin: 15px 5px 15px 0;">
                   {{ productStore.products[carouselProductIds[1]].saleCost }}€
