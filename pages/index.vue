@@ -2,16 +2,6 @@
   <div class="container">
     <title>Les Freres</title>
 
-    <!-- <div style="width: 100%">
-      <NuxtImg class="img" src="/images/startPage/logoBanner.jpg" alt="BeispielBild1"
-        style="width: 100%; height: auto; object-fit: contain;" />
-    </div>-->
-    <div class="center">
-      <NuxtImg class="img" src="/images/startPage/Logo.png" alt="Les Freres Logo"
-        style="object-fit: contain; max-width: 500px;" />
-    </div>
-
-
     <h1 class="center">Bestseller</h1>
 
 
@@ -36,7 +26,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[0]].name
-            }}</h3>
+              }}</h3>
 
             <div class="center2">
 
@@ -74,7 +64,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[1]].name
-            }}</h3>
+              }}</h3>
 
             <div class="center2">
 
@@ -157,9 +147,13 @@
 
 
 
-    <a class="vertikalSmall horizontal block1" href="/editor">
+    <a class="vertikalSmall horizontal block1">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
+
+          <button style="margin-bottom: 30px;" @click="goToProducts()">
+            <h2>Alle Produkte</h2>
+          </button>
 
           <h1 class="center">Kombiniere mehrere Ketten zur Halskette!</h1>
           <h2 class="center">Verbinde zwei Handketten, mit einer Verbindung, zu deiner individuellen
@@ -169,11 +163,11 @@
 
         </div>
       </div>
-      <div style="padding: 50px;">
+      <a style="padding: 50px;" href="/editor">
         <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
           :placeholder="[600, 600]" width="600" height="600" alt="Ketten Kombinationen"
           sizes="(max-width: 1000px) 100vw, 600px" />
-      </div>
+      </a>
     </a>
 
 
@@ -181,6 +175,10 @@
     <div class="vertikalSmall horizontal block2">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
+
+          <button style="margin-bottom: 30px;" @click="goToProducts()">
+            <h3>Alle Produkte</h3>
+          </button>
 
           <h1 class="center">Kombiniere mehrere Ketten zur Halsketten!</h1>
           <div style="padding: 50px;">
@@ -220,7 +218,7 @@
 
 
 
-    <div class="vertikalSmall horizontal">
+    <div class="vertikalSmall horizontal" v-show="false">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
@@ -240,7 +238,7 @@
       </a>
     </div>
 
-    <div class="horizontal block1">
+    <div v-show="false" class="horizontal block1">
       <div style="padding: 50px;">
 
         <NuxtImg class="img" src="/images/startPage/BlockLogo.webp" :placeholder="[432, 460]" width="460" height="432"
@@ -258,6 +256,63 @@
       </div>
     </div>
 
+    <h1>Galerie</h1>
+
+    <div class="blockbox">
+      <div class="block">
+        <NuxtImg src="/images/galerie/1.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/galerie/2.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/galerie/3.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/galerie/4.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/galerie/5.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+    </div>
+
+    <div class="blockbox">
+      <div class="block">
+        <NuxtImg src="/images/galerie/11.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/galerie/12.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/galerie/13.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/galerie/7.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/galerie/15.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+    </div>
+
+    <div class="blockbox">
+      <div class="block">
+        <NuxtImg src="/images/galerie/6.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/galerie/14.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/galerie/8.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/galerie/9.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/galerie/10.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+    </div>
+
+
   </div>
 </template>
 
@@ -266,16 +321,23 @@ import { useRouter } from 'vue-router';
 import { useProductStore } from '~/stores/product';
 import { onMounted, onUnmounted, ref } from 'vue';
 
+const productStore = useProductStore();
+
+
 const carouselProductIds = ref([20, 2, 9]);
+const imageFeed = ref([0, 2, 4, 9, 7, 9, 6, 9, 20, 9, 20, 4, 9, 9, 20]);
 
 const cycleCounter = ref(0); // Initialisiert die Zählvariable mit 0
 
-const productStore = useProductStore();
 
 const router = useRouter();
 
 const goToProduct = async (index) => {
   router.push({ path: `/product/` + index });
+};
+
+const goToProducts = async (index) => {
+  router.push({ path: `/product` });
 };
 
 onMounted(() => {
@@ -298,6 +360,26 @@ onUnmounted(() => {
     display: block;
     /* Zeigt das Element auf größeren Bildschirmen an */
   }
+}
+
+.image {
+  width: 100%;
+  /* Bild nimmt die gesamte Breite des Containers ein */
+  height: auto;
+  /* Beibehaltung des Seitenverhältnisses */
+  display: block;
+  /* Entfernt mögliche Lücken bei Inline-Elementen */
+}
+
+.blockbox {
+  display: flex;
+  justify-content: center;
+}
+
+.block {
+  height: 300px;
+  width: 19%;
+  height: auto;
 }
 
 .block1 {
@@ -417,6 +499,7 @@ onUnmounted(() => {
   }
 
 }
+
 
 
 
