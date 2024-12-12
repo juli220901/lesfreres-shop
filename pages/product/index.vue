@@ -99,7 +99,7 @@
 
                         <h3 @click="goToProduct(item.id - 1)" style="text-align: center; margin-bottom: 0px;">{{
                             item.name
-                        }}</h3>
+                            }}</h3>
 
 
 
@@ -126,7 +126,7 @@
                                     {{ item.cost }}€
                                 </h4>
                             </div>
-                            <div class="shoppingCartBtnContainer"> <button
+                            <div class="shoppingCartBtnContainer" v-show="false"> <button
                                     style="width: min-content; height: min-content;"
                                     @click="goToWarenkorb(item.id - 1, productStore.products[item.id - 1].size[0])">
                                     Warenkorb
