@@ -2,16 +2,6 @@
   <div class="container">
     <title>Les Freres</title>
 
-    <!-- <div style="width: 100%">
-      <NuxtImg class="img" src="/images/startPage/logoBanner.jpg" alt="BeispielBild1"
-        style="width: 100%; height: auto; object-fit: contain;" />
-    </div>-->
-    <div class="center">
-      <NuxtImg class="img" src="/images/startPage/Logo.png" alt="Les Freres Logo"
-        style="object-fit: contain; max-width: 500px;" />
-    </div>
-
-
     <h1 class="center">Bestseller</h1>
 
 
@@ -36,7 +26,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[0]].name
-            }}</h3>
+              }}</h3>
 
             <div class="center2">
 
@@ -74,7 +64,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[1]].name
-            }}</h3>
+              }}</h3>
 
             <div class="center2">
 

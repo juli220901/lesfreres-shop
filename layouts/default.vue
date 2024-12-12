@@ -24,6 +24,8 @@
           <div class="headerItem3">
             <p style="margin-right: 15px;">Warenkorb</p>
           </div>
+          <NuxtImg class="img" src="/images/startPage/Logo.png" alt="Les Freres Logo"
+            style="object-fit: contain; max-width: 50px;" />
         </router-link>
       </div>
     </div>
@@ -205,6 +207,8 @@
                 </router-link>
               </span>
             </div>
+            <NuxtImg class="img" src="/images/startPage/Logo.png" alt="Les Freres Logo"
+              style="object-fit: contain; max-width: 100px; margin-left: 150px;" />
           </div>
 
 
