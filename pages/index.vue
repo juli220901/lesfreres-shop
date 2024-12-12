@@ -210,7 +210,7 @@
 
 
 
-    <div class="vertikalSmall horizontal">
+    <div class="vertikalSmall horizontal" v-show="false">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
@@ -230,7 +230,7 @@
       </a>
     </div>
 
-    <div class="horizontal block1">
+    <div v-show="false" class="horizontal block1">
       <div style="padding: 50px;">
 
         <NuxtImg class="img" src="/images/startPage/BlockLogo.webp" :placeholder="[432, 460]" width="460" height="432"
@@ -248,6 +248,76 @@
       </div>
     </div>
 
+    <h1>Galerie</h1>
+
+    <div class="blockbox">
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[0]].image[1]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[0]].name[1]}`" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[1]].image[1]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[1]].name[1]}`" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[2]].image[1]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[2]].name[1]}`" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[3]].image[1]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[3]].name[1]}`" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[4]].image[1]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[4]].name[1]}`" quality="80" class="image" />
+      </div>
+    </div>
+    <div class="blockbox">
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[5]].image[1]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[5]].name[1]}`" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[6]].image[1]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[6]].name[1]}`" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[7]].image[1]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[7]].name[1]}`" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[8]].image[1]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[8]].name[1]}`" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[9]].image[1]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[9]].name[1]}`" quality="80" class="image" />
+      </div>
+    </div>
+    <div class="blockbox">
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[10]].image[2]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[10]].name[1]}`" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[11]].image[2]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[11]].name[1]}`" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[12]].image[1]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[12]].name[1]}`" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[13]].image[1]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[13]].name[1]}`" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[14]].image[0]}`"
+          :alt="`Produktbild ${productStore.products[imageFeed[14]].name[1]}`" quality="80" class="image" />
+      </div>
+    </div>
+
+
   </div>
 </template>
 
@@ -257,6 +327,7 @@ import { useProductStore } from '~/stores/product';
 import { onMounted, onUnmounted, ref } from 'vue';
 
 const carouselProductIds = ref([20, 2, 9]);
+const imageFeed = ref([0, 2, 4, 9, 7, 9, 6, 9, 20, 9, 20, 4, 9, 9, 20]);
 
 const cycleCounter = ref(0); // Initialisiert die Zählvariable mit 0
 
@@ -288,6 +359,26 @@ onUnmounted(() => {
     display: block;
     /* Zeigt das Element auf größeren Bildschirmen an */
   }
+}
+
+.image {
+  width: 100%;
+  /* Bild nimmt die gesamte Breite des Containers ein */
+  height: auto;
+  /* Beibehaltung des Seitenverhältnisses */
+  display: block;
+  /* Entfernt mögliche Lücken bei Inline-Elementen */
+}
+
+.blockbox {
+  display: flex;
+  justify-content: center;
+}
+
+.block {
+  height: 300px;
+  width: 20%;
+  height: auto;
 }
 
 .block1 {
@@ -407,6 +498,7 @@ onUnmounted(() => {
   }
 
 }
+
 
 
 
