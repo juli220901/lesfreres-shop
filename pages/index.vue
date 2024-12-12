@@ -258,57 +258,57 @@
 
     <h1>Galerie</h1>
 
-    <div class="blockbox">
+    <div class="blockbox1">
       <div class="block">
         <NuxtImg src="/images/Galerie/1.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg src="/images/galerie/2.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        <NuxtImg src="/images/Galerie/2.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg src="/images/galerie/3.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        <NuxtImg src="/images/Galerie/3.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg src="/images/galerie/4.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        <NuxtImg src="/images/Galerie/4.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg src="/images/galerie/5.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-    </div>
-
-    <div class="blockbox">
-      <div class="block">
-        <NuxtImg src="/images/galerie/11.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/galerie/12.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/galerie/13.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/galerie/7.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/galerie/15.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        <NuxtImg src="/images/Galerie/5.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
     </div>
 
-    <div class="blockbox">
+    <div class="blockbox2">
       <div class="block">
-        <NuxtImg src="/images/galerie/6.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        <NuxtImg src="/images/Galerie/11.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg src="/images/galerie/14.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        <NuxtImg src="/images/Galerie/12.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg src="/images/galerie/8.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        <NuxtImg src="/images/Galerie/13.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg src="/images/galerie/9.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        <NuxtImg src="/images/Galerie/7.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
       <div class="block">
-        <NuxtImg src="/images/galerie/10.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        <NuxtImg src="/images/Galerie/15.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+    </div>
+
+    <div class="blockbox3">
+      <div class="block">
+        <NuxtImg src="/images/Galerie/6.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/Galerie/14.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/Galerie/8.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/Galerie/9.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      </div>
+      <div class="block">
+        <NuxtImg src="/images/Galerie/10.webp" alt="Perlenketten Bild" quality="80" class="image" />
       </div>
     </div>
 
@@ -371,7 +371,9 @@ onUnmounted(() => {
   /* Entfernt mögliche Lücken bei Inline-Elementen */
 }
 
-.blockbox {
+.blockbox1,
+.blockbox2,
+.blockbox3 {
   display: flex;
   justify-content: center;
 }
