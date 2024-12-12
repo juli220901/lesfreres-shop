@@ -147,9 +147,13 @@
 
 
 
-    <a class="vertikalSmall horizontal block1" href="/editor">
+    <a class="vertikalSmall horizontal block1">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
+
+          <button style="margin-bottom: 30px;" @click="goToProducts()">
+            <h2>Alle Produkte</h2>
+          </button>
 
           <h1 class="center">Kombiniere mehrere Ketten zur Halskette!</h1>
           <h2 class="center">Verbinde zwei Handketten, mit einer Verbindung, zu deiner individuellen
@@ -159,11 +163,11 @@
 
         </div>
       </div>
-      <div style="padding: 50px;">
+      <a style="padding: 50px;" href="/editor">
         <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
           :placeholder="[600, 600]" width="600" height="600" alt="Ketten Kombinationen"
           sizes="(max-width: 1000px) 100vw, 600px" />
-      </div>
+      </a>
     </a>
 
 
@@ -171,6 +175,10 @@
     <div class="vertikalSmall horizontal block2">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
+
+          <button style="margin-bottom: 30px;" @click="goToProducts()">
+            <h3>Alle Produkte</h3>
+          </button>
 
           <h1 class="center">Kombiniere mehrere Ketten zur Halsketten!</h1>
           <div style="padding: 50px;">
@@ -337,6 +345,10 @@ const router = useRouter();
 
 const goToProduct = async (index) => {
   router.push({ path: `/product/` + index });
+};
+
+const goToProducts = async (index) => {
+  router.push({ path: `/product` });
 };
 
 onMounted(() => {
