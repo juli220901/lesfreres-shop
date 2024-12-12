@@ -261,70 +261,69 @@
     <div class="blockbox">
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[0]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[0]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[0]].name}`" quality="80" class="image" />
       </div>
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[1]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[1]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[1]].name}`" quality="80" class="image" />
       </div>
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[2]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[2]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[2]].name}`" quality="80" class="image" />
       </div>
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[3]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[3]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[3]].name}`" quality="80" class="image" />
       </div>
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[4]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[4]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[4]].name}`" quality="80" class="image" />
       </div>
     </div>
     <div class="blockbox">
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[5]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[5]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[5]].name}`" quality="80" class="image" />
       </div>
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[6]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[6]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[6]].name}`" quality="80" class="image" />
       </div>
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[7]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[7]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[7]].name}`" quality="80" class="image" />
       </div>
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[8]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[8]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[8]].name}`" quality="80" class="image" />
       </div>
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[9]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[9]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[9]].name}`" quality="80" class="image" />
       </div>
     </div>
     <div class="blockbox">
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[10]].image[2]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[10]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[10]].name}`" quality="80" class="image" />
       </div>
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[11]].image[2]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[11]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[11]].name}`" quality="80" class="image" />
       </div>
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[12]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[12]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[12]].name}`" quality="80" class="image" />
       </div>
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[13]].image[1]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[13]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[13]].name}`" quality="80" class="image" />
       </div>
       <div class="block">
         <NuxtImg :src="`/images/produkte/${productStore.products[imageFeed[14]].image[0]}`"
-          :alt="`Produktbild ${productStore.products[imageFeed[14]].name[1]}`" quality="80" class="image" />
+          :alt="`Produktbild ${productStore.products[imageFeed[14]].name}`" quality="80" class="image" />
       </div>
     </div>
-
 
   </div>
 </template>
