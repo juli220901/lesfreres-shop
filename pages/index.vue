@@ -30,7 +30,7 @@
 
             <div class="center2">
 
-              <div class="costContainer" v-show="false">
+              <div class="costContainer" v-if="false">
                 <h4 v-show="productStore.products[carouselProductIds[0]].sale"
                   style="align-items: center; margin: 15px 5px 15px 0;">
                   {{ productStore.products[carouselProductIds[0]].saleCost }}€
@@ -68,7 +68,7 @@
 
             <div class=" center2">
 
-              <div class="costContainer" v-show="false">
+              <div class="costContainer" v-if="false">
                 <h4 v-show="productStore.products[carouselProductIds[1]].sale"
                   style="align-items: center; margin: 15px 5px 15px 0;">
                   {{ productStore.products[carouselProductIds[1]].saleCost }}€
@@ -146,7 +146,6 @@
     </div>
 
 
-
     <a class="vertikalSmall horizontal block1">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
@@ -169,7 +168,6 @@
           sizes="(max-width: 1000px) 100vw, 600px" />
       </a>
     </a>
-
 
 
     <div class="vertikalSmall horizontal block2">
@@ -218,7 +216,7 @@
 
 
 
-    <div class="vertikalSmall horizontal" v-show="false">
+    <div class="vertikalSmall horizontal" v-if="false">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
@@ -238,7 +236,7 @@
       </a>
     </div>
 
-    <div v-show="false" class="horizontal block1">
+    <div v-if="false" class="horizontal block1">
       <div style="padding: 50px;">
 
         <NuxtImg class="img" src="/images/startPage/BlockLogo.webp" :placeholder="[432, 460]" width="460" height="432"
@@ -257,61 +255,62 @@
     </div>
 
     <h1>Galerie</h1>
+    <client-only>
 
-    <div class="blockbox1">
-      <div class="block">
-        <NuxtImg src="/images/Galerie/1.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      <div class="blockbox1">
+        <div class="block">
+          <NuxtImg src="/images/Galerie/1.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/2.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/3.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/4.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/5.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
       </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/2.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/3.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/4.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/5.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-    </div>
 
-    <div class="blockbox2">
-      <div class="block">
-        <NuxtImg src="/images/Galerie/11.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      <div class="blockbox2">
+        <div class="block">
+          <NuxtImg src="/images/Galerie/11.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/12.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/13.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/7.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/15.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
       </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/12.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/13.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/7.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/15.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-    </div>
 
-    <div class="blockbox3">
-      <div class="block">
-        <NuxtImg src="/images/Galerie/6.webp" alt="Perlenketten Bild" quality="80" class="image" />
+      <div class="blockbox3">
+        <div class="block">
+          <NuxtImg src="/images/Galerie/6.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/14.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/8.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/9.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/10.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
       </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/14.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/8.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/9.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/10.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-    </div>
-
+    </client-only>
 
   </div>
 </template>
