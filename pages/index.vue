@@ -28,11 +28,6 @@
               productStore.products[carouselProductIds[0]].name
             }}</h3>
 
-            <div class="center2">
-
-
-
-            </div>
           </div>
 
 
@@ -54,13 +49,8 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[1]].name
-              }}</h3>
+            }}</h3>
 
-            <div class=" center2">
-
-
-
-            </div>
           </div>
 
 
@@ -126,6 +116,7 @@
     </div>
 
 
+
     <a class="vertikalSmall horizontal block1">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
@@ -150,7 +141,8 @@
     </a>
 
 
-    <div class="vertikalSmall horizontal block2">
+
+    <div class="vertikalSmall horizontal block2" style="margin-top: 15px;">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
@@ -179,8 +171,8 @@
     <div class="vertikalSmall horizontal">
       <div style="display: flex; padding: 50px; justify-content: center; align-items: center;">
         <div>
-          <img class="img imgSmall border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]" width="400"
-            height="400" alt="Blumen Perle" sizes="(max-width: 1000px) 100vw, 600px" />
+          <NuxtImg class="img imgSmall border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]"
+            width="400" height="400" alt="Blumen Perle" sizes="(max-width: 1000px) 100vw, 600px" />
         </div>
 
       </div>
@@ -196,10 +188,8 @@
 
 
 
-
-
-    <h1>Galerie</h1>
-    <client-only>
+    <ClientOnly>
+      <h1>Galerie</h1>
 
       <div class="blockbox1">
         <div class="block">
@@ -254,7 +244,7 @@
           <NuxtImg src="/images/Galerie/10.webp" alt="Perlenketten Bild" quality="80" class="image" />
         </div>
       </div>
-    </client-only>
+    </ClientOnly>
 
   </div>
 </template>
