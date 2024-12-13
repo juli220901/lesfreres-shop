@@ -28,21 +28,6 @@
               productStore.products[carouselProductIds[0]].name
             }}</h3>
 
-            <div class="center2">
-
-              <div class="costContainer">
-                <h4 v-show="productStore.products[carouselProductIds[0]].sale"
-                  style="align-items: center; margin: 15px 5px 15px 0;">
-                  {{ productStore.products[carouselProductIds[0]].saleCost }}€
-                </h4>
-
-                <h4 style="text-align: center; "
-                  :class="{ strikethrough: productStore.products[carouselProductIds[0]].sale }">
-                  {{ productStore.products[carouselProductIds[0]].cost }}€
-                </h4>
-              </div>
-
-            </div>
           </div>
 
 
@@ -66,21 +51,6 @@
               productStore.products[carouselProductIds[1]].name
             }}</h3>
 
-            <div class="center2">
-
-              <div class="costContainer">
-                <h4 v-show="productStore.products[carouselProductIds[1]].sale"
-                  style="align-items: center; margin: 15px 5px 15px 0;">
-                  {{ productStore.products[carouselProductIds[1]].saleCost }}€
-                </h4>
-
-                <h4 style="text-align: center; "
-                  :class="{ strikethrough: productStore.products[carouselProductIds[1]].sale }">
-                  {{ productStore.products[carouselProductIds[1]].cost }}€
-                </h4>
-              </div>
-
-            </div>
           </div>
 
 
@@ -151,9 +121,14 @@
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
-          <button style="margin-bottom: 30px;" @click="goToProducts()">
-            <h2>Alle Produkte</h2>
-          </button>
+          <div>
+            <button style="margin-bottom: 30px;" @click="goToEditor()">
+              <h2>Eigene Kette erstellen</h2>
+            </button>
+            <button style="margin-bottom: 30px; margin-left: 15px;" @click="goToProducts()">
+              <h2>Alle Produkte</h2>
+            </button>
+          </div>
 
           <h1 class="center">Kombiniere mehrere Ketten zur Halskette!</h1>
           <h2 class="center">Verbinde zwei Handketten, mit einer Verbindung, zu deiner individuellen
@@ -172,7 +147,7 @@
 
 
 
-    <div class="vertikalSmall horizontal block2">
+    <div class="vertikalSmall horizontal block2" style="margin-top: 15px;">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
@@ -218,100 +193,63 @@
 
 
 
-    <div class="vertikalSmall horizontal" v-show="false">
-      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
-        <div style="display: flex; flex-direction: column; align-items: center;">
+    <ClientOnly>
+      <h1>Galerie</h1>
 
-          <h1 class="center">Kreativität beginnt damit etwas zu machen.</h1>
-          <h2 class="center">Wir nehmen dir die Arbeit ab, sodass du dich ganz auf den Design-Prozess
-            konzentrieren kannst!</h2>
-          <h1 class="center">Erstelle jetzt deine eigenen Schmuckvariationen</h1>
-          <h3 class="center">um deinem Style die passenden Akzente zu verpassen.</h3>
-
+      <div class="blockbox1">
+        <div class="block">
+          <NuxtImg src="/images/Galerie/1.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/2.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/3.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/4.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/5.webp" alt="Perlenketten Bild" quality="80" class="image" />
         </div>
       </div>
-      <a href="/product/20">
-        <div style="padding: 50px;">
-          <NuxtImg class="img border imgSmall" src="/images/startPage/FinalBlitz.webp" :placeholder="[600, 900]"
-            width="600" max-height="900px" alt="Thunder Motive" sizes="(max-width: 1000px) 100vw, 600px" />
+
+      <div class="blockbox2">
+        <div class="block">
+          <NuxtImg src="/images/Galerie/11.webp" alt="Perlenketten Bild" quality="80" class="image" />
         </div>
-      </a>
-    </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/12.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/13.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/7.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/15.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+      </div>
 
-    <div v-show="false" class="horizontal block1">
-      <div style="padding: 50px;">
-
-        <NuxtImg class="img" src="/images/startPage/BlockLogo.webp" :placeholder="[432, 460]" width="460" height="432"
-          alt="Block-Logo" sizes="(max-width: 1000px) 100vw, 600px" />
+      <div class="blockbox3">
+        <div class="block">
+          <NuxtImg src="/images/Galerie/6.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/14.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/8.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/9.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/10.webp" alt="Perlenketten Bild" quality="80" class="image" />
+        </div>
       </div>
-      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
-        <p class="center">
-          <a href="/editor" style="font-size: 30px">Erstelle deine eigenen Ketten</a> und lasse deiner Fantasie
-          freien Raum. Les
-          Freres steht für den Drang nach
-          Individualismus in einer schnelllebigen Zeit, welche meist durch Fast Fashion dominiert wird. Wir bieten
-          unseren Kunden eine einfache Art und Weiße um sich individuel auszudrücken. In einer gradlinigen Welt steht
-          Les Freres steht für den Drang nach einer einfachen Art und Weise um sich individuell auszudrücken.
-        </p>
-      </div>
-    </div>
-
-    <h1>Galerie</h1>
-
-    <div class="blockbox1">
-      <div class="block">
-        <NuxtImg src="/images/Galerie/1.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/2.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/3.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/4.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/5.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-    </div>
-
-    <div class="blockbox2">
-      <div class="block">
-        <NuxtImg src="/images/Galerie/11.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/12.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/13.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/7.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/15.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-    </div>
-
-    <div class="blockbox3">
-      <div class="block">
-        <NuxtImg src="/images/Galerie/6.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/14.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/8.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/9.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-      <div class="block">
-        <NuxtImg src="/images/Galerie/10.webp" alt="Perlenketten Bild" quality="80" class="image" />
-      </div>
-    </div>
-
+    </ClientOnly>
 
   </div>
 </template>
@@ -338,6 +276,10 @@ const goToProduct = async (index) => {
 
 const goToProducts = async (index) => {
   router.push({ path: `/product` });
+};
+
+const goToEditor = async (index) => {
+  router.push({ path: `/editor` });
 };
 
 onMounted(() => {
