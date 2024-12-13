@@ -26,7 +26,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[0]].name
-              }}</h3>
+            }}</h3>
 
             <div class="center2">
 
@@ -54,7 +54,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[1]].name
-            }}</h3>
+              }}</h3>
 
             <div class=" center2">
 
