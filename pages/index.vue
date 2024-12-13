@@ -121,9 +121,14 @@
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
-          <button style="margin-bottom: 30px;" @click="goToProducts()">
-            <h2>Alle Produkte</h2>
-          </button>
+          <div>
+            <button style="margin-bottom: 30px;" @click="goToEditor()">
+              <h2>Eigene Kette erstellen</h2>
+            </button>
+            <button style="margin-bottom: 30px; margin-left: 15px;" @click="goToProducts()">
+              <h2>Alle Produkte</h2>
+            </button>
+          </div>
 
           <h1 class="center">Kombiniere mehrere Ketten zur Halskette!</h1>
           <h2 class="center">Verbinde zwei Handketten, mit einer Verbindung, zu deiner individuellen
@@ -271,6 +276,10 @@ const goToProduct = async (index) => {
 
 const goToProducts = async (index) => {
   router.push({ path: `/product` });
+};
+
+const goToEditor = async (index) => {
+  router.push({ path: `/editor` });
 };
 
 onMounted(() => {
