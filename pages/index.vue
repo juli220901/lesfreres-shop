@@ -30,17 +30,7 @@
 
             <div class="center2">
 
-              <div class="costContainer" v-if="false">
-                <h4 v-show="productStore.products[carouselProductIds[0]].sale"
-                  style="align-items: center; margin: 15px 5px 15px 0;">
-                  {{ productStore.products[carouselProductIds[0]].saleCost }}€
-                </h4>
 
-                <h4 style="text-align: center; "
-                  :class="{ strikethrough: productStore.products[carouselProductIds[0]].sale }">
-                  {{ productStore.products[carouselProductIds[0]].cost }}€
-                </h4>
-              </div>
 
             </div>
           </div>
@@ -68,17 +58,7 @@
 
             <div class=" center2">
 
-              <div class="costContainer" v-if="false">
-                <h4 v-show="productStore.products[carouselProductIds[1]].sale"
-                  style="align-items: center; margin: 15px 5px 15px 0;">
-                  {{ productStore.products[carouselProductIds[1]].saleCost }}€
-                </h4>
 
-                <h4 style="text-align: center; "
-                  :class="{ strikethrough: productStore.products[carouselProductIds[1]].sale }">
-                  {{ productStore.products[carouselProductIds[1]].cost }}€
-                </h4>
-              </div>
 
             </div>
           </div>
@@ -199,8 +179,8 @@
     <div class="vertikalSmall horizontal">
       <div style="display: flex; padding: 50px; justify-content: center; align-items: center;">
         <div>
-          <NuxtImg class="img imgSmall border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]"
-            width="400" height="400" alt="Blumen Perle" sizes="(max-width: 1000px) 100vw, 600px" />
+          <img class="img imgSmall border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]" width="400"
+            height="400" alt="Blumen Perle" sizes="(max-width: 1000px) 100vw, 600px" />
         </div>
 
       </div>
@@ -216,43 +196,7 @@
 
 
 
-    <div class="vertikalSmall horizontal" v-if="false">
-      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
-        <div style="display: flex; flex-direction: column; align-items: center;">
 
-          <h1 class="center">Kreativität beginnt damit etwas zu machen.</h1>
-          <h2 class="center">Wir nehmen dir die Arbeit ab, sodass du dich ganz auf den Design-Prozess
-            konzentrieren kannst!</h2>
-          <h1 class="center">Erstelle jetzt deine eigenen Schmuckvariationen</h1>
-          <h3 class="center">um deinem Style die passenden Akzente zu verpassen.</h3>
-
-        </div>
-      </div>
-      <a href="/product/20">
-        <div style="padding: 50px;">
-          <NuxtImg class="img border imgSmall" src="/images/startPage/FinalBlitz.webp" :placeholder="[600, 900]"
-            width="600" max-height="900px" alt="Thunder Motive" sizes="(max-width: 1000px) 100vw, 600px" />
-        </div>
-      </a>
-    </div>
-
-    <div v-if="false" class="horizontal block1">
-      <div style="padding: 50px;">
-
-        <NuxtImg class="img" src="/images/startPage/BlockLogo.webp" :placeholder="[432, 460]" width="460" height="432"
-          alt="Block-Logo" sizes="(max-width: 1000px) 100vw, 600px" />
-      </div>
-      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; height: 432px">
-        <p class="center">
-          <a href="/editor" style="font-size: 30px">Erstelle deine eigenen Ketten</a> und lasse deiner Fantasie
-          freien Raum. Les
-          Freres steht für den Drang nach
-          Individualismus in einer schnelllebigen Zeit, welche meist durch Fast Fashion dominiert wird. Wir bieten
-          unseren Kunden eine einfache Art und Weiße um sich individuel auszudrücken. In einer gradlinigen Welt steht
-          Les Freres steht für den Drang nach einer einfachen Art und Weise um sich individuell auszudrücken.
-        </p>
-      </div>
-    </div>
 
     <h1>Galerie</h1>
     <client-only>
