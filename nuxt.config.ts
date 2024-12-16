@@ -32,8 +32,11 @@ export default defineNuxtConfig({
           name: 'p:domain_verify',
           content: '9caa63b49c73cc88d99b3323cc18baa1',
         },
-
-
+        {
+          // @ts-ignore
+          name: 'facebook-domain-verification',
+          content: 'fqu1136qjmst01y6u16vm7achket9x',
+        },
         {
           name: 'viewport',
           content: 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no',
