@@ -91,7 +91,6 @@
 
 
 
-                        <p v-html="description"></p>
                     </div>
                 </div>
             </div>
@@ -116,14 +115,14 @@ const selectedMaxLength = ref(parseInt(productStore.products[id].size[0].value, 
 const selectedMaxSize = ref(productStore.products[id].size[0].value);
 
 const dropdownOpen1 = ref(false);
-const description1 = productStore.products[id].description1;
-const description2 = productStore.products[id].description2;
-const descriptionheader = productStore.products[id].descriptionheader;
-const descriptionul1 = productStore.products[id].descriptionul1;
-const descriptionul2 = productStore.products[id].descriptionul2;
-const descriptionul3 = productStore.products[id].descriptionul3;
-const descriptionul4 = productStore.products[id].descriptionul4;
 
+const description1 = productStore.products[id]?.description1 || '';
+const description2 = productStore.products[id]?.description2 || '';
+const descriptionheader = productStore.products[id]?.descriptionheader || '';
+const descriptionul1 = productStore.products[id]?.descriptionul1 || '';
+const descriptionul2 = productStore.products[id]?.descriptionul2 || '';
+const descriptionul3 = productStore.products[id]?.descriptionul3 || '';
+const descriptionul4 = productStore.products[id]?.descriptionul4 || '';
 
 const imageCount = ref(0);
 const touchStartX = ref(0); // Startpunkt des Touches
@@ -254,7 +253,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped lang="scss">
-@import '~/style.scss';
+@use '~/style.scss' as style;
 
 .container {
     padding: 20px;
@@ -285,7 +284,7 @@ ul {
 }
 
 .containerBotton {
-    background-color: $primary-color;
+    background-color: style.$primary-color;
     border-radius: 5px;
     border: 2px solid black;
     padding: 7px;

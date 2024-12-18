@@ -323,7 +323,6 @@
   </div>
 </template>
 <script setup>
-import '~/style.scss';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onMounted, ref } from 'vue';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
@@ -456,7 +455,7 @@ onMounted(() => {
 
 
 <style lang="scss">
-@import '~/style.scss';
+@use '~/style.scss' as style;
 
 .sticky {
   position: sticky;
@@ -635,7 +634,7 @@ onMounted(() => {
 
 
 .blockerHeader {
-  background-color: $main-background-color;
+  background-color: style.$main-background-color;
   height: 12px;
 }
 
@@ -652,7 +651,7 @@ onMounted(() => {
   margin-right: auto;
   align-items: center;
   width: 100%;
-  background-color: $primary-color;
+  background-color: style.$primary-color;
 }
 
 

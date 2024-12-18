@@ -48,7 +48,7 @@ export const useProductStore = defineStore({
                 "name": "Star Kette Blau",
                 "id": 1.0,
                 "image": [
-                    "BlueStarChain.webp",
+                    "BlueStarChain.jpg",
                     "BlueStarChain2.webp"
                 ],
                 "cost": 12.99,
@@ -7793,58 +7793,6 @@ export const useProductStore = defineStore({
                     },
                     {
                         "value": "L",
-                        "active": true
-                    }
-                ]
-            },
-            {
-                "name": "EM Special Kette",
-                "id": 22.0,
-                "image": [
-                    "germany.webp"
-                ],
-                "cost": 13.99,
-                "saleCost": 0.0,
-                "sale": false,
-                "closure": "gold",
-                "customize": false,
-                "description1": "Supporte unsere Nationalmanschaft!",
-                "description2": NaN,
-                "descriptionheader": NaN,
-                "descriptionul1": NaN,
-                "descriptionul2": NaN,
-                "descriptionul3": NaN,
-                "descriptionul4": NaN,
-                "active": false,
-                "dots": [],
-                "productCategories": [
-                    "gelb",
-                    "schwarz",
-                    "rot"
-                ],
-                "size": [
-                    {
-                        "value": 12,
-                        "active": true
-                    },
-                    {
-                        "value": 13,
-                        "active": true
-                    },
-                    {
-                        "value": 14,
-                        "active": true
-                    },
-                    {
-                        "value": 15,
-                        "active": true
-                    },
-                    {
-                        "value": 16,
-                        "active": true
-                    },
-                    {
-                        "value": 17,
                         "active": true
                     }
                 ]

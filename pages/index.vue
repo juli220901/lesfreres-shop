@@ -117,7 +117,7 @@
 
 
 
-    <a class="vertikalSmall horizontal block1">
+    <div class="vertikalSmall horizontal block1">
       <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
         <div style="display: flex; flex-direction: column; align-items: center;">
 
@@ -139,11 +139,10 @@
         </div>
       </div>
       <a style="padding: 50px;" href="/editor">
-        <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
-          :placeholder="[600, 600]" width="600" height="600" alt="Ketten Kombinationen"
-          sizes="(max-width: 1000px) 100vw, 600px" />
+        <NuxtImg class="img border imgSmall" src="/images/startPage/carousel/0.webp" :placeholder="[600, 600]"
+          width="600" height="600" alt="Ketten Kombinationen" sizes="(max-width: 1000px) 100vw, 600px" />
       </a>
-    </a>
+    </div>
 
 
 
@@ -157,9 +156,8 @@
 
           <h1 class="center">Kombiniere mehrere Ketten zur Halsketten!</h1>
           <div style="padding: 50px;">
-            <NuxtImg class="img border imgSmall" :src="`/images/startPage/carousel/${cycleCounter}.webp`"
-              :placeholder="[600, 600]" width="600" height="600" alt="Ketten Kombinationen"
-              sizes="(max-width: 1000px) 100vw, 600px" />
+            <NuxtImg class="img border imgSmall" src="/images/startPage/carousel/0.webp" :placeholder="[600, 600]"
+              width="600" height="600" alt="Ketten Kombinationen" sizes="(max-width: 1000px) 100vw, 600px" />
           </div>
           <h2 class="center">Verbinde zwei Handketten mit einer Verbindung zu deiner individuellen
             Halskette</h2>
@@ -265,8 +263,6 @@ const productStore = useProductStore();
 const carouselProductIds = ref([20, 2, 9]);
 const imageFeed = ref([0, 2, 4, 9, 7, 9, 6, 9, 20, 9, 20, 4, 9, 9, 20]);
 
-const cycleCounter = ref(0); // Initialisiert die Zählvariable mit 0
-
 
 const router = useRouter();
 
@@ -292,7 +288,7 @@ onUnmounted(() => {
 </script>
 
 <style scoped lang="scss">
-@import '~/style.scss';
+@use '~/style.scss' as style;
 
 .showBig {
   display: none;
@@ -486,11 +482,6 @@ p {
 }
 
 .item-container {
-  @media (max-width: 768px) {
-    width: 49%;
-    /* Feste Breite von 49% */
-    height: auto;
-  }
 
   position: relative; // Hinzufügen
   overflow: hidden;
@@ -505,6 +496,12 @@ p {
     height: 80%;
     object-fit: cover;
     object-position: center;
+  }
+
+  @media (max-width: 768px) {
+    width: 49%;
+    /* Feste Breite von 49% */
+    height: auto;
   }
 }
 </style>

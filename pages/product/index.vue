@@ -99,7 +99,7 @@
 
                         <h3 @click="goToProduct(item.id - 1)" style="text-align: center; margin-bottom: 0px;">{{
                             item.name
-                            }}</h3>
+                        }}</h3>
 
 
 
@@ -159,6 +159,7 @@ const productStatus = ref({});
 const isFeatureActive = ref(false);
 const touchStartX = ref(0); // Startpunkt des Touches
 const touchEndX = ref(0);   // Endpunkt des Touches
+
 
 const handleTouchStart = (event) => {
     touchStartX.value = event.changedTouches[0].clientX;
@@ -333,7 +334,7 @@ const handleOutsideClick = (event) => {
 </script>
 
 <style scoped lang="scss">
-@import '~/style.scss';
+@use '~/style.scss' as style;
 
 .imgSmall {
     @media (max-width: 768px) {
@@ -504,16 +505,12 @@ const handleOutsideClick = (event) => {
 }
 
 .item-container {
-    @media (max-width: 768px) {
-        width: 49%;
-        /* Feste Breite von 49% */
-        height: auto;
-    }
+
 
     position: relative; // Hinzufügen
     overflow: hidden;
 
-    background-color: $primary-color;
+    background-color: style.$primary-color;
     border-radius: 5px;
     border: 2px solid black;
     height: auto;
@@ -523,6 +520,12 @@ const handleOutsideClick = (event) => {
         height: 80%;
         object-fit: cover;
         object-position: center;
+    }
+
+    @media (max-width: 768px) {
+        width: 49%;
+        /* Feste Breite von 49% */
+        height: auto;
     }
 }
 
