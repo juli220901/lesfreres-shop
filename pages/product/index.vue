@@ -211,6 +211,8 @@ const touchEndX = ref(0);   // Endpunkt des Touches
 const mainCategory = ref("Produkte")
 
 
+// Zugriff auf den Query-Parameter
+
 const handleTouchStart = (event) => {
     touchStartX.value = event.changedTouches[0].clientX;
 };
@@ -261,6 +263,10 @@ const updateWidthForSmallScreens = () => {
     }
 };
 
+import { useRoute } from 'vue-router';
+
+const route = useRoute();
+
 onMounted(async () => {
     updateWidthForSmallScreens();
     window.addEventListener('resize', updateWidthForSmallScreens);
@@ -271,6 +277,14 @@ onMounted(async () => {
 
     await shoppingcartStore.initializeCart();
     document.addEventListener('click', handleOutsideClick);
+
+    if (route.query.key === 'Ketten') {
+        mainCategory.value = "Ketten"
+    } else if (route.query.key === 'Klamotten') {
+        mainCategory.value = "Klamotten"
+
+    }
+
 
 });
 
