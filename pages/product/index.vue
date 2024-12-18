@@ -1,28 +1,40 @@
 <template>
     <div @click="handleOutsideClick">
         <title>Produkte Les Freres</title>
-        <h1 class=" center" style="text-align: center;">Produkte</h1>
+
+
+        <h1 class=" center" style="text-align: center;">{{ mainCategory }}</h1>
+
+
         <div class="container">
             <div class="filterContainer" style="flex-direction: column;">
 
-                <div v-if="mainCategory === 'none'">
-                    <button @click="goToMainCat('chain')" style="margin-right: 5px;">
-                        <img src="/images/produkte/black.webp" :placeholder="[390, 390]" width="140" height="140" />
-                    </button>
+                <div v-if="mainCategory === 'Produkte'" style="justify-content: center; width: 100%; display: flex;">
+                    <div class="hover"
+                        style="margin-bottom: 20%; justify-content: center;align-items: center; width: 100%; display: flex;flex-direction: column;">
+                        <img class="imgCategory" src="/images/produkte/2.jpeg" :placeholder="[390, 390]"
+                            @click="goToMainCat('Ketten')" style="margin-right: 7px;" />
+                        <h2>Ketten</h2>
+                    </div>
 
 
-                    <button @click="goToMainCat('T-Shirt')" style="margin-left: 5px; margin-bottom: 80%;"> <img
-                            src="/images/produkte/black.webp" :placeholder="[390, 390]" width="140" height="140" />
-                    </button>
+
+                    <div class="hover"
+                        style="margin-bottom: 20%; justify-content: center; align-items: center; width: 100%; display: flex;flex-direction: column;">
+                        <img class="imgCategory" src="/images/produkte/1.jpeg" :placeholder="[390, 390]"
+                            style="margin-left: 7px;" @click="goToMainCat('Klamotten')" />
+                        <h2>Klamotten</h2>
+                    </div>
+
 
                 </div>
 
 
 
-                <button @click="goToMainCat('none')" v-if="mainCategory !== 'none'"
+                <button @click="goToMainCat('Produkte')" v-if="mainCategory !== 'Produkte'"
                     style="margin-bottom: 5px;">Kategorie Auswahl</button>
 
-                <div v-if="mainCategory === 'T-Shirt'">
+                <div v-if="mainCategory === 'Klamotten'">
                     <div v-show="activeCategorie.length == 0" class="dropdown onlyMobile"
                         style="margin-right: 10px; margin-left: 10px;">
                         <button class="toggle-button" @click="toggleFeature" :class="{ active: isFeatureActive }"
@@ -33,11 +45,11 @@
                 </div>
 
 
-                <div v-if="mainCategory !== 'none'">
+                <div v-if="mainCategory !== 'Produkte'">
 
                     <div class="filterContainerTop">
                         <div style="display: flex; align-items: center; margin-left: 10px;"
-                            v-if="mainCategory === 'chain'">
+                            v-if="mainCategory === 'Ketten'">
 
                             <!-- Farben Dropdown -->
                             <div class="dropdown" style="margin-right: 10px; margin-left: 10px;">
@@ -94,7 +106,7 @@
                     </div>
 
 
-                    <div class="smallMarginTop" v-if="mainCategory === 'chain'">
+                    <div class="smallMarginTop" v-if="mainCategory === 'Ketten'">
                         <div class="horizontal" v-show="activeCategorie.length != 0">
                             <p style="margin-left: 10px; text-align: center">gefiltert nach: </p>
                             <div v-for="(item, index) in activeCategorie" :key="index">
@@ -195,7 +207,7 @@ const isFeatureActive = ref(false);
 const touchStartX = ref(0); // Startpunkt des Touches
 const touchEndX = ref(0);   // Endpunkt des Touches
 
-const mainCategory = ref("none")
+const mainCategory = ref("Produkte")
 
 
 const handleTouchStart = (event) => {
@@ -271,15 +283,15 @@ const goToMainCat = (mainCat) => {
 
 // Filtered Products basierend auf mainCategory
 const filteredProducts = computed(() => {
-    if (mainCategory.value === "none") {
+    if (mainCategory.value === "Produkte") {
         return []; // Keine Produkte anzeigen, wenn keine Kategorie gewählt ist
     }
-    if (mainCategory.value === "chain") {
+    if (mainCategory.value === "Ketten") {
         return productStore.products.filter(item =>
             isActiveProduct(item.productCategories) && item.active !== false && item.productCategories[0] !== "T-Shirt"
         );
     }
-    if (mainCategory.value === "T-Shirt") {
+    if (mainCategory.value === "Klamotten") {
         return productStore.products.filter(item =>
             item.active !== false && item.productCategories[0] === "T-Shirt"
         );
@@ -386,6 +398,20 @@ const handleOutsideClick = (event) => {
 
 <style scoped lang="scss">
 @use '~/style.scss' as style;
+
+.imgCategory {
+    width: 60%;
+
+    @media (max-width: 768px) {
+        width: 92%;
+
+    }
+}
+
+.hover:hover {
+    background-color: rgb(196, 196, 212);
+    /* Farbe beim Hover */
+}
 
 .imgSmall {
     @media (max-width: 768px) {
