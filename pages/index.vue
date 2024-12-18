@@ -2,66 +2,13 @@
   <div class="container">
     <title>Les Freres</title>
 
-    <h1 class="center">Bestseller</h1>
+    <h1 class="center showBig">Bestseller</h1>
 
 
     <div class="showSmall">
-      <div class="containerProduct showSmall">
-        <div class="item-container" style="width: 44%"
-          @click="goToProduct(productStore.products[carouselProductIds[0]].id - 1)">
-          <div>
-            <div>
-
-              <div>
 
 
-                <img class="imgSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[0]].image[1]}`"
-                  :alt="`Produktbild ${productStore.products[carouselProductIds[0]].name}`" :placeholder="[390, 390]"
-                  width="390" height="390" />
-
-
-              </div>
-
-            </div>
-
-            <h3 style="text-align: center; margin-bottom: 0px;">{{
-              productStore.products[carouselProductIds[0]].name
-            }}</h3>
-
-          </div>
-
-
-        </div>
-        <div class="item-container" style="width: 44%"
-          @click="goToProduct(productStore.products[carouselProductIds[1]].id - 1)">
-          <div>
-            <div>
-
-              <div>
-
-                <img class="imgSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[1]].image[1]}`"
-                  :alt="`Produktbild ${productStore.products[carouselProductIds[1]].name}`" :placeholder="[390, 390]"
-                  width="390" height="390" />
-
-              </div>
-
-            </div>
-
-            <h3 style="text-align: center; margin-bottom: 0px;">{{
-              productStore.products[carouselProductIds[1]].name
-            }}</h3>
-
-          </div>
-
-
-        </div>
-      </div>
-    </div>
-
-    <div class="showSmall">
-
-
-      <div class="categories" @click="goToMainCat('Ketten')"
+      <div class="categories" @click="goToProductKette('Ketten')"
         style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
         <img class="imgCategory" src="/images/produkte/2.jpeg" :placeholder="[390, 390]" />
         <h2 class="buttonOnPic"
@@ -69,12 +16,19 @@
           Ketten</h2>
       </div>
 
-      <div class="categories" @click="goToMainCat('Ketten')"
+      <div class="categories" @click="goToProductKette('Klamotten')"
         style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
         <img class="imgCategory" src="/images/produkte/1.jpeg" :placeholder="[390, 390]" />
         <h2 class="buttonOnPic"
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           T-Shirts</h2>
+      </div>
+      <div class="categories" @click="goToEditor()"
+        style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
+        <img class="imgCategory" src="/images/produkte/3.jpeg" :placeholder="[390, 390]" />
+        <h2 class="buttonOnPic"
+          style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
+          Editor</h2>
       </div>
     </div>
     <div class="showBig">
@@ -162,32 +116,6 @@
           width="600" height="600" alt="Ketten Kombinationen" sizes="(max-width: 1000px) 100vw, 600px" />
       </a>
     </div>
-
-
-
-    <div class="vertikalSmall horizontal block2" style="margin-top: 15px;">
-      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
-        <div style="display: flex; flex-direction: column; align-items: center;">
-
-          <button style="margin-bottom: 30px;" @click="goToProducts()">
-            <h3>Alle Produkte</h3>
-          </button>
-
-          <h1 class="center">Kombiniere mehrere Ketten zur Halsketten!</h1>
-          <div style="padding: 50px;">
-            <NuxtImg class="img border imgSmall" src="/images/startPage/carousel/0.webp" :placeholder="[600, 600]"
-              width="600" height="600" alt="Ketten Kombinationen" sizes="(max-width: 1000px) 100vw, 600px" />
-          </div>
-          <h2 class="center">Verbinde zwei Handketten mit einer Verbindung zu deiner individuellen
-            Halskette</h2>
-          <h1 class="center">Wechsel kreativ einzelne Stücke aus</h1>
-          <h3 class="center">für noch mehr Freiheit und neue Kombinationen</h3>
-
-        </div>
-      </div>
-
-    </div>
-
 
 
     <div class="vertikalSmall horizontal">
@@ -284,6 +212,10 @@ const imageFeed = ref([0, 2, 4, 9, 7, 9, 6, 9, 20, 9, 20, 4, 9, 9, 20]);
 
 
 const router = useRouter();
+
+const goToProductKette = async (category) => {
+  await router.push({ path: '/product', query: { key: category } });
+};
 
 const goToProduct = async (index) => {
   router.push({ path: `/product/` + index });
