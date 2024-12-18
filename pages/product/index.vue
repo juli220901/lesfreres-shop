@@ -10,19 +10,19 @@
             <div class="filterContainer" style="flex-direction: column;">
 
                 <div v-if="mainCategory === 'Produkte'" style="justify-content: center; width: 100%; display: flex;">
-                    <div class="hover"
+                    <div class="hover" @click="goToMainCat('Ketten')"
                         style="margin-bottom: 20%; justify-content: center;align-items: center; width: 100%; display: flex;flex-direction: column;">
                         <img class="imgCategory" src="/images/produkte/2.jpeg" :placeholder="[390, 390]"
-                            @click="goToMainCat('Ketten')" style="margin-right: 7px;" />
+                            style="margin-right: 7px;" />
                         <h2>Ketten</h2>
                     </div>
 
 
 
-                    <div class="hover"
+                    <div class="hover" @click="goToMainCat('Klamotten')"
                         style="margin-bottom: 20%; justify-content: center; align-items: center; width: 100%; display: flex;flex-direction: column;">
                         <img class="imgCategory" src="/images/produkte/1.jpeg" :placeholder="[390, 390]"
-                            style="margin-left: 7px;" @click="goToMainCat('Klamotten')" />
+                            style="margin-left: 7px;" />
                         <h2>Klamotten</h2>
                     </div>
 
@@ -144,7 +144,7 @@
 
                                 <h3 @click="goToProduct(item.id - 1)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                    }}</h3>
+                                }}</h3>
 
 
 
@@ -270,6 +270,7 @@ onMounted(async () => {
 
     await shoppingcartStore.initializeCart();
     document.addEventListener('click', handleOutsideClick);
+
 });
 
 onUnmounted(() => {
@@ -408,9 +409,17 @@ const handleOutsideClick = (event) => {
     }
 }
 
+.hover {
+    transition: all 0.3s ease;
+    /* Sanfter Übergang */
+}
+
 .hover:hover {
-    background-color: rgb(196, 196, 212);
-    /* Farbe beim Hover */
+    /* Leicht hellere Farbe */
+    transform: scale(1.05);
+    /* Leichtes Vergrößern */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    /* Subtiler Schatten */
 }
 
 .imgSmall {
