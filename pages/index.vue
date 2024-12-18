@@ -26,7 +26,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[0]].name
-              }}</h3>
+            }}</h3>
 
           </div>
 
@@ -49,7 +49,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[1]].name
-              }}</h3>
+            }}</h3>
 
           </div>
 
@@ -58,6 +58,25 @@
       </div>
     </div>
 
+    <div class="showSmall">
+
+
+      <div class="categories" @click="goToMainCat('Ketten')"
+        style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
+        <img class="imgCategory" src="/images/produkte/2.jpeg" :placeholder="[390, 390]" />
+        <h2 class="buttonOnPic"
+          style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
+          Ketten</h2>
+      </div>
+
+      <div class="categories" @click="goToMainCat('Ketten')"
+        style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
+        <img class="imgCategory" src="/images/produkte/1.jpeg" :placeholder="[390, 390]" />
+        <h2 class="buttonOnPic"
+          style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
+          T-Shirts</h2>
+      </div>
+    </div>
     <div class="showBig">
       <div class="vertikalSmall horizontal midBased">
         <a :href="`/product/${carouselProductIds[0]}`" class="productContainerStart center" style="padding-top: 20px;">
@@ -290,6 +309,14 @@ onUnmounted(() => {
 <style scoped lang="scss">
 @use '~/style.scss' as style;
 
+.buttonOnPic {
+  background-color: blue;
+  padding: 10px;
+  border-radius: 50%;
+  /* Kreisform */
+
+}
+
 .showBig {
   display: none;
   /* Versteckt das Element standardmäßig auf allen Bildschirmen */
@@ -382,6 +409,24 @@ onUnmounted(() => {
 .hover {
   transition: all 0.3s ease;
   /* Sanfter Übergang */
+}
+
+.imgCategory {
+
+
+  width: 100%;
+  height: auto;
+  display: block;
+
+}
+
+.categories {
+  width: 100%;
+  margin-bottom: 20%;
+
+  @media (max-width: 767px) {
+    margin-bottom: 0px
+  }
 }
 
 .hover:hover {
