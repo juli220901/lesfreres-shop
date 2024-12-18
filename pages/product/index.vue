@@ -9,7 +9,8 @@
         <div class="container">
             <div class="filterContainer" style="flex-direction: column;">
 
-                <div v-if="mainCategory === 'Produkte'" style="justify-content: center; width: 100%; display: flex;">
+                <div v-if="mainCategory === 'Produkte'"
+                    style="justify-content: center; width: 100%; display: flex; margin-top: 50px;">
                     <div class="hover" @click="goToMainCat('Ketten')"
                         style="margin-bottom: 20%; justify-content: center;align-items: center; width: 100%; display: flex;flex-direction: column;">
                         <img class="imgCategory" src="/images/produkte/2.jpeg" :placeholder="[390, 390]"
@@ -144,7 +145,7 @@
 
                                 <h3 @click="goToProduct(item.id - 1)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                }}</h3>
+                                    }}</h3>
 
 
 

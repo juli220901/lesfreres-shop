@@ -26,7 +26,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[0]].name
-            }}</h3>
+              }}</h3>
 
           </div>
 
@@ -49,7 +49,7 @@
 
             <h3 style="text-align: center; margin-bottom: 0px;">{{
               productStore.products[carouselProductIds[1]].name
-            }}</h3>
+              }}</h3>
 
           </div>
 
@@ -61,7 +61,7 @@
     <div class="showBig">
       <div class="vertikalSmall horizontal midBased">
         <a :href="`/product/${carouselProductIds[0]}`" class="productContainerStart center" style="padding-top: 20px;">
-          <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[0]].image[1] ||
+          <NuxtImg style="object-fit: contain;" class="img imgProductSmall hover" :src="`/images/produkte/${productStore.products[carouselProductIds[0]].image[1] ||
             productStore.products[carouselProductIds[0]].image[0]}`"
             :alt="`Produktbild ${productStore.products[0].name}`" sizes="(max-width: 1000px) 100vw, 550px" />
 
@@ -81,7 +81,7 @@
 
         <a :href="`/product/${carouselProductIds[1]
           }`" class="productContainerStart center" style="padding-top: 20px;">
-          <NuxtImg style="object-fit: contain;" class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[1]].image[1] ||
+          <NuxtImg style="object-fit: contain;" class="img imgProductSmall hover" :src="`/images/produkte/${productStore.products[carouselProductIds[1]].image[1] ||
             productStore.products[carouselProductIds[1]].image[0]}`" sizes="(max-width: 1000px) 100vw, 550px"
             :alt="`Produktbild ${productStore.products[1].name}`" />
           <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[1]].name }}</h1>
@@ -97,7 +97,7 @@
         </a>
 
         <a :href="`/product/${carouselProductIds[2]}`" class="productContainerStart center" style="padding-top: 20px;">
-          <NuxtImg class="img imgProductSmall" :src="`/images/produkte/${productStore.products[carouselProductIds[2]].image[1] ||
+          <NuxtImg class="img imgProductSmall hover" :src="`/images/produkte/${productStore.products[carouselProductIds[2]].image[1] ||
             productStore.products[carouselProductIds[2]].image[0]}`" sizes="(max-width: 1000px) 100vw, 550px"
             :alt="`Produktbild ${productStore.products[carouselProductIds[2]].name}`" />
           <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[2]].name }}</h1>
@@ -377,6 +377,19 @@ onUnmounted(() => {
     border-radius: 5px;
     border: 2px solid black;
   }
+}
+
+.hover {
+  transition: all 0.3s ease;
+  /* Sanfter Übergang */
+}
+
+.hover:hover {
+  /* Leicht hellere Farbe */
+  transform: scale(1.05);
+  /* Leichtes Vergrößern */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  /* Subtiler Schatten */
 }
 
 .imgProductSmall {
