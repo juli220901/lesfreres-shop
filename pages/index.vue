@@ -2,7 +2,6 @@
   <div class="container">
     <title>Les Freres</title>
 
-    <h1 class="center showBig">Bestseller</h1>
 
 
     <div class="showSmall">
@@ -10,112 +9,55 @@
 
       <div class="categories" @click="goToProductKette('Ketten')"
         style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
-        <img class="imgCategory" src="/images/produkte/2.jpeg" :placeholder="[390, 390]" />
-        <h2 class="buttonOnPic"
+        <img class="imgCategory" src="/images/produkte/2.jpeg" />
+        <h2 class="buttonOnPicMobile"
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           Ketten</h2>
       </div>
 
       <div class="categories" @click="goToProductKette('Klamotten')"
         style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
-        <img class="imgCategory" src="/images/produkte/1.jpeg" :placeholder="[390, 390]" />
-        <h2 class="buttonOnPic"
+        <img class="imgCategory" src="/images/produkte/1.jpeg" />
+        <h2 class="buttonOnPicMobile"
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           T-Shirts</h2>
       </div>
       <div class="categories" @click="goToEditor()"
         style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
-        <img class="imgCategory" src="/images/produkte/3.jpeg" :placeholder="[390, 390]" />
+        <img class="imgCategory" src="/images/produkte/3.jpeg" />
+        <h2 class="buttonOnPicMobile"
+          style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
+          Editor</h2>
+      </div>
+    </div>
+
+    <div class="showBigCategories" style="width: 100%; margin-top: 12px;">
+      <div class="categories" @click="goToProductKette('Ketten')"
+        style="justify-content: center; align-items: center; flex: 1; display: flex; flex-direction: column; position: relative;">
+        <img class="imgCategoryDesktop" src="/images/produkte/2.jpeg" style="width: 100%; height: auto;" />
+        <h2 class="buttonOnPic"
+          style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
+          Ketten</h2>
+      </div>
+      <div class="categories" @click="goToProductKette('Klamotten')"
+        style="justify-content: center; align-items: center; flex: 1; display: flex; flex-direction: column; position: relative;">
+        <img class="imgCategoryDesktop" src="/images/produkte/1.jpeg" style="width: 100%; height: auto;" />
+        <h2 class="buttonOnPic"
+          style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
+          T-Shirts</h2>
+      </div>
+      <div class="categories" @click="goToEditor()"
+        style="justify-content: center; align-items: center; flex: 1; display: flex; flex-direction: column; position: relative;">
+        <img class="imgCategoryDesktop" src="/images/produkte/3.jpeg" style="width: 100%; height: auto;" />
         <h2 class="buttonOnPic"
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           Editor</h2>
       </div>
     </div>
-    <div class="showBig">
-      <div class="vertikalSmall horizontal midBased">
-        <a :href="`/product/${carouselProductIds[0]}`" class="productContainerStart center" style="padding-top: 20px;">
-          <NuxtImg style="object-fit: contain;" class="img imgProductSmall hover" :src="`/images/produkte/${productStore.products[carouselProductIds[0]].image[1] ||
-            productStore.products[carouselProductIds[0]].image[0]}`"
-            :alt="`Produktbild ${productStore.products[0].name}`" sizes="(max-width: 1000px) 100vw, 550px" />
-
-          <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[0]
-          ].name }}</h1>
-          <div
-            style="display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 0px;">
-
-            <h3 :class="{ strikethrough: productStore.products[carouselProductIds[0]].sale }">{{
-              productStore.products[carouselProductIds[0]
-              ].cost }} €</h3>
-            <h3 v-show="productStore.products[carouselProductIds[0]].sale" style="margin-left: 12px;">{{
-              productStore.products[carouselProductIds[0]
-              ].saleCost }} €</h3>
-          </div>
-        </a>
-
-        <a :href="`/product/${carouselProductIds[1]
-          }`" class="productContainerStart center" style="padding-top: 20px;">
-          <NuxtImg style="object-fit: contain;" class="img imgProductSmall hover" :src="`/images/produkte/${productStore.products[carouselProductIds[1]].image[1] ||
-            productStore.products[carouselProductIds[1]].image[0]}`" sizes="(max-width: 1000px) 100vw, 550px"
-            :alt="`Produktbild ${productStore.products[1].name}`" />
-          <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[1]].name }}</h1>
-          <div style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
-
-            <h3 :class="{ strikethrough: productStore.products[carouselProductIds[1]].sale }">{{
-              productStore.products[carouselProductIds[1]
-              ].cost }} €</h3>
-            <h3 v-show="productStore.products[carouselProductIds[1]].sale" style="margin-left: 12px;">{{
-              productStore.products[carouselProductIds[1]
-              ].saleCost }} €</h3>
-          </div>
-        </a>
-
-        <a :href="`/product/${carouselProductIds[2]}`" class="productContainerStart center" style="padding-top: 20px;">
-          <NuxtImg class="img imgProductSmall hover" :src="`/images/produkte/${productStore.products[carouselProductIds[2]].image[1] ||
-            productStore.products[carouselProductIds[2]].image[0]}`" sizes="(max-width: 1000px) 100vw, 550px"
-            :alt="`Produktbild ${productStore.products[carouselProductIds[2]].name}`" />
-          <h1 style="margin-bottom: 0px;">{{ productStore.products[carouselProductIds[2]].name }}</h1>
-          <div style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
-            <h3 :class="{ strikethrough: productStore.products[carouselProductIds[2]].sale }">{{
-              productStore.products[carouselProductIds[2]
-              ].cost }} €</h3>
-            <h3 v-show="productStore.products[carouselProductIds[2]].sale" style="margin-left: 12px;">{{
-              productStore.products[carouselProductIds[2]
-              ].saleCost }} €</h3>
-          </div>
-
-        </a>
-      </div>
-
-    </div>
 
 
 
-    <div class="vertikalSmall horizontal block1">
-      <div style="display: flex; align-items: center; justify-content: center; margin: 30px; max-height: 1000px">
-        <div style="display: flex; flex-direction: column; align-items: center;">
 
-          <div>
-            <button style="margin-bottom: 30px;" @click="goToEditor()">
-              <h2>Eigene Kette erstellen</h2>
-            </button>
-            <button style="margin-bottom: 30px; margin-left: 15px;" @click="goToProducts()">
-              <h2>Alle Produkte</h2>
-            </button>
-          </div>
-
-          <h1 class="center">Kombiniere mehrere Ketten zur Halskette!</h1>
-          <h2 class="center">Verbinde zwei Handketten, mit einer Verbindung, zu deiner individuellen
-            Halskette</h2>
-          <h1 class="center">Wechsel kreativ einzelne Stücke aus</h1>
-          <h3 class="center">für noch mehr Freiheit und neue Kombinationen</h3>
-
-        </div>
-      </div>
-      <a style="padding: 50px;" href="/editor">
-        <NuxtImg class="img border imgSmall" src="/images/startPage/carousel/0.webp" :placeholder="[600, 600]"
-          width="600" height="600" alt="Ketten Kombinationen" sizes="(max-width: 1000px) 100vw, 600px" />
-      </a>
-    </div>
 
 
     <div class="vertikalSmall horizontal">
@@ -241,13 +183,51 @@ onUnmounted(() => {
 <style scoped lang="scss">
 @use '~/style.scss' as style;
 
-.buttonOnPic {
+.buttonOnPicMobile {
   background-color: blue;
   padding: 10px;
   border-radius: 50%;
   /* Kreisform */
 
 }
+
+.showBigCategories {
+  display: none;
+  /* Versteckt das Element standardmäßig auf allen Bildschirmen */
+
+  @media (min-width: 769px) {
+    display: flex;
+    /* Zeigt das Element auf größeren Bildschirmen an */
+  }
+}
+
+
+
+.buttonOnPic {
+  background-color: blue;
+  padding: 10px;
+  border-radius: 50%;
+
+
+  /* Sicherstellen, dass das Element skaliert werden kann */
+}
+
+/* Hover-Effekt */
+.buttonOnPic:hover {
+  background-color: darkblue;
+
+  cursor: pointer;
+  /* Zeigt den Mauszeiger als Pointer an */
+}
+
+
+/* Optional: Verändert die Opazität des Buttons, wenn die Kategorie als Ganzes überfahren wird */
+.categories:hover .buttonOnPic {
+  opacity: 0.9;
+  /* Reduziert die Opazität des Buttons */
+}
+
+
 
 .showBig {
   display: none;
@@ -344,21 +324,21 @@ onUnmounted(() => {
 }
 
 .imgCategory {
-
-
   width: 100%;
   height: auto;
   display: block;
+}
 
+.imgCategoryDesktop {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .categories {
   width: 100%;
-  margin-bottom: 20%;
 
-  @media (max-width: 767px) {
-    margin-bottom: 0px
-  }
+  margin-bottom: 0px;
 }
 
 .hover:hover {

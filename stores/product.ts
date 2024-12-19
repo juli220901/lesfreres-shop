@@ -56,7 +56,7 @@ export const useProductStore = defineStore({
                 "name": "Star Kette Blau",
                 "id": 1.0,
                 "image": [
-                    "BlueStarChain.jpg",
+                    "BlueStarChain.webp",
                     "BlueStarChain2.webp"
                 ],
                 "cost": 12.99,
@@ -64,7 +64,7 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Star Edition",
                 "descriptionul1": "Farbe: Blau",
@@ -515,7 +515,7 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Star Edition",
                 "descriptionul1": "Farbe: Gr\u00fcn",
@@ -967,7 +967,7 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Star Edition",
                 "descriptionul1": "Farbe: Pink",
@@ -1418,7 +1418,7 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Star Edition",
                 "descriptionul1": "Farbe: Rot",
@@ -1871,7 +1871,7 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Star Edition",
                 "descriptionul1": "Farbe: Gelb",
@@ -2322,7 +2322,7 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Smiley Edition",
                 "descriptionul1": "Farbe: Gr\u00fcn",
@@ -2746,7 +2746,7 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Smiley Edition",
                 "descriptionul1": "Farbe: Gelb",
@@ -3170,7 +3170,7 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Smiley Edition",
                 "descriptionul1": "Farbe: Pink",
@@ -3593,7 +3593,7 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Smiley Edition",
                 "descriptionul1": "Farbe: Schwarz",
@@ -4017,7 +4017,7 @@ export const useProductStore = defineStore({
                 "sale": true,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Smiley Edition",
                 "descriptionul1": "Farbe: Blau",
@@ -4510,7 +4510,7 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Classic Edition",
                 "descriptionul1": "Farbe: Wei\u00df & Lila",
@@ -4983,7 +4983,7 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Classic Edition",
                 "descriptionul1": "Farbe: Wei\u00df & Schwarz",
@@ -5456,7 +5456,7 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Classic Edition",
                 "descriptionul1": "Farbe: Wei\u00df & Gelb",
@@ -5929,7 +5929,7 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Classic Edition",
                 "descriptionul1": "Farbe: Wei\u00df & Rot",
@@ -6402,7 +6402,7 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
+                "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Classic Edition",
                 "descriptionul1": "Farbe: Bunt",
@@ -7765,7 +7765,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Thunder Shirt",
+                "name": "Thunder Shirt Wei\u00df",
                 "id": 21.0,
                 "image": [
                     "shirt1.webp",
@@ -7778,9 +7778,9 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Das ikonische ",
+                "description1": "Das ikonische",
                 "description2": null,
-                "descriptionheader": "Thunder T-shirt",
+                "descriptionheader": "Thunder T-Shirt",
                 "descriptionul1": "Farbe: Wei\u00df & Schwarz",
                 "descriptionul2": "printed in Germany",
                 "descriptionul3": "100% Baumwolle",
@@ -7792,15 +7792,54 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
-                        "value": "S",
+                        "value": 'S',
                         "active": true
                     },
                     {
-                        "value": "M",
+                        "value": 'M',
                         "active": true
                     },
                     {
-                        "value": "L",
+                        "value": 'L',
+                        "active": true
+                    }
+                ]
+            },
+            {
+                "name": "Thunder Shirt Schwarz",
+                "id": 22.0,
+                "image": [
+                    "shirtBlack1.jpg",
+                    "shirtBlack2.jpg"
+                ],
+                "cost": 40.0,
+                "saleCost": 0.0,
+                "sale": false,
+                "closure": "silver",
+                "customize": true,
+                "description1": "Das schwarze",
+                "description2": null,
+                "descriptionheader": "Thunder T-Shirt",
+                "descriptionul1": "Farbe: Wei\u00df & Schwarz",
+                "descriptionul2": "printed in Germany",
+                "descriptionul3": "100% Baumwolle",
+                "descriptionul4": "regular fit",
+                "active": true,
+                "dots": [],
+                "productCategories": [
+                    "T-Shirt"
+                ],
+                "size": [
+                    {
+                        "value": 'S',
+                        "active": true
+                    },
+                    {
+                        "value": 'M',
+                        "active": true
+                    },
+                    {
+                        "value": 'L',
                         "active": true
                     }
                 ]
