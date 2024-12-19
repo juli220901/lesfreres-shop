@@ -60,7 +60,7 @@
 
 
 
-    <div class="vertikalSmall horizontal">
+    <div class="vertikalSmall showBig">
       <div style="display: flex; padding: 50px; justify-content: center; align-items: center;">
         <div>
           <NuxtImg class="img imgSmall border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]"
@@ -85,25 +85,22 @@
 
       <div class="blockbox1">
         <div class="block">
-          <NuxtImg src="/images/Galerie/1.webp" alt="Perlenketten Bild" quality="80" class="image" />
+          <NuxtImg src="/images/Galerie/1.webp" alt="Perlenketten Bild" quality="80" class="image" loading="lazy" />
         </div>
         <div class="block">
-          <NuxtImg src="/images/Galerie/2.webp" alt="Perlenketten Bild" quality="80" class="image" />
+          <NuxtImg src="/images/Galerie/2.webp" alt="Perlenketten Bild" quality="80" class="image" loading="lazy" />
         </div>
         <div class="block">
-          <NuxtImg src="/images/Galerie/3.webp" alt="Perlenketten Bild" quality="80" class="image" />
+          <NuxtImg src="/images/Galerie/3.webp" alt="Perlenketten Bild" quality="80" class="image" loading="lazy" />
         </div>
         <div class="block">
-          <NuxtImg src="/images/Galerie/4.webp" alt="Perlenketten Bild" quality="80" class="image" />
+          <NuxtImg src="/images/Galerie/4.webp" alt="Perlenketten Bild" quality="80" class="image" loading="lazy" />
         </div>
         <div class="block">
-          <NuxtImg src="/images/Galerie/5.webp" alt="Perlenketten Bild" quality="80" class="image" />
+          <NuxtImg src="/images/Galerie/5.webp" alt="Perlenketten Bild" quality="80" class="image" loading="lazy" />
         </div>
-      </div>
-
-      <div class="blockbox2">
         <div class="block">
-          <NuxtImg src="/images/Galerie/11.webp" alt="Perlenketten Bild" quality="80" class="image" />
+          <NuxtImg src="/images/Galerie/11.webp" alt="Perlenketten Bild" quality="80" class="image" loading="lazy" />
         </div>
         <div class="block">
           <NuxtImg src="/images/Galerie/12.webp" alt="Perlenketten Bild" quality="80" class="image" />
@@ -117,9 +114,6 @@
         <div class="block">
           <NuxtImg src="/images/Galerie/15.webp" alt="Perlenketten Bild" quality="80" class="image" />
         </div>
-      </div>
-
-      <div class="blockbox3">
         <div class="block">
           <NuxtImg src="/images/Galerie/6.webp" alt="Perlenketten Bild" quality="80" class="image" />
         </div>
@@ -143,14 +137,7 @@
 
 <script setup>
 import { useRouter } from 'vue-router';
-import { useProductStore } from '~/stores/product';
 import { onMounted, onUnmounted, ref } from 'vue';
-
-const productStore = useProductStore();
-
-
-const carouselProductIds = ref([20, 2, 9]);
-const imageFeed = ref([0, 2, 4, 9, 7, 9, 6, 9, 20, 9, 20, 4, 9, 9, 20]);
 
 
 const router = useRouter();
@@ -234,32 +221,47 @@ onUnmounted(() => {
   /* Versteckt das Element standardmäßig auf allen Bildschirmen */
 
   @media (min-width: 769px) {
-    display: block;
+    display: flex;
     /* Zeigt das Element auf größeren Bildschirmen an */
   }
 }
 
-.image {
-  width: 100%;
-  /* Bild nimmt die gesamte Breite des Containers ein */
-  height: auto;
-  /* Beibehaltung des Seitenverhältnisses */
-  display: block;
-  /* Entfernt mögliche Lücken bei Inline-Elementen */
-}
 
-.blockbox1,
-.blockbox2,
-.blockbox3 {
+.blockbox1 {
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
+  /* Bilder gleichmäßig verteilen */
+  padding: 0 10px;
+  /* Gleicher Abstand links und rechts */
+  box-sizing: border-box;
+  /* Padding wird berücksichtigt */
+  /* Padding wird berücksichtigt */
 }
 
 .block {
-  height: 300px;
-  width: 19%;
-  height: auto;
+  flex: 1 1 20%;
+  /* Standard: 5 Bilder pro Reihe */
+  max-width: 20%;
+  /* Maximale Breite für 5 Bilder */
 }
+
+.image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 768px) {
+
+  /* Für mobile Bildschirme */
+  .block {
+    flex: 1 1 33%;
+    /* 3 Bilder pro Reihe */
+    max-width: 33%;
+    /* Maximale Breite für 3 Bilder */
+  }
+}
+
 
 .block1 {
   display: none; // Standardmäßig auf 'block' gesetzt für kleinere Bildschirme
