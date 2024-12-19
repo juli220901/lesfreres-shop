@@ -2,11 +2,11 @@
     <div @click="handleOutsideClick">
         <title>Produkte Les Freres</title>
 
-
-        <h1 class=" center" style="text-align: center;">{{ mainCategory }}</h1>
-
-
         <div class="container">
+
+            <h1 class=" center" style="text-align: center;">{{ mainCategory }}</h1>
+
+
             <div class="filterContainer" style="flex-direction: column;">
 
                 <div v-if="mainCategory === 'Produkte'"
@@ -145,7 +145,7 @@
 
                                 <h3 @click="goToProduct(item.id - 1)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                    }}</h3>
+                                }}</h3>
 
 
 
@@ -491,7 +491,6 @@ const handleOutsideClick = (event) => {
     /* Teilt Platz zwischen Buttons und Slider */
     align-items: center;
     margin-bottom: 10px;
-    margin-left: 30px;
     width: 100%;
 
     @media (max-width: 768px) {
