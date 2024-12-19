@@ -60,7 +60,7 @@
 
 
 
-    <div class="vertikalSmall horizontal showBig">
+    <div class="vertikalSmall showBig" style="display: flex">
       <div style="display: flex; padding: 50px; justify-content: center; align-items: center;">
         <div>
           <NuxtImg class="img imgSmall border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]"
@@ -232,13 +232,18 @@ onUnmounted(() => {
 .blockbox1 {
   display: flex;
   flex-wrap: wrap;
-  /* Abstand zwischen den Bildern */
+  /* Bilder gleichmäßig verteilen */
+  padding: 0 10px;
+  /* Gleicher Abstand links und rechts */
+  box-sizing: border-box;
+  /* Padding wird berücksichtigt */
+  /* Padding wird berücksichtigt */
 }
 
 .block {
-  flex: 1 1 18%;
+  flex: 1 1 20%;
   /* Standard: 5 Bilder pro Reihe */
-  max-width: 18%;
+  max-width: 20%;
   /* Maximale Breite für 5 Bilder */
 }
 
@@ -252,9 +257,9 @@ onUnmounted(() => {
 
   /* Für mobile Bildschirme */
   .block {
-    flex: 1 1 32%;
+    flex: 1 1 33%;
     /* 3 Bilder pro Reihe */
-    max-width: 32%;
+    max-width: 33%;
     /* Maximale Breite für 3 Bilder */
   }
 }
