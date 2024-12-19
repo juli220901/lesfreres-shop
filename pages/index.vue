@@ -60,7 +60,7 @@
 
 
 
-    <div class="vertikalSmall showBig" style="display: flex">
+    <div class="vertikalSmall showBig">
       <div style="display: flex; padding: 50px; justify-content: center; align-items: center;">
         <div>
           <NuxtImg class="img imgSmall border" src="/images/startPage/SpendeLogo.webp" :placeholder="[400, 400]"
@@ -85,17 +85,22 @@
 
       <div class="blockbox1">
         <div class="block">
-          <NuxtImg src="/images/Galerie/1.webp" alt="Perlenketten Bild" quality="80" class="image" />
+          <NuxtImg src="/images/Galerie/1.webp" alt="Perlenketten Bild" quality="80" class="image" loading="lazy" />
         </div>
         <div class="block">
-          <NuxtImg src="/images/Galerie/2.webp" alt="Perlenketten Bild" quality="80" class="image" />
+          <NuxtImg src="/images/Galerie/2.webp" alt="Perlenketten Bild" quality="80" class="image" loading="lazy" />
         </div>
         <div class="block">
-          <NuxtImg src="/images/Galerie/3.webp" alt="Perlenketten Bild" quality="80" class="image" />
+          <NuxtImg src="/images/Galerie/3.webp" alt="Perlenketten Bild" quality="80" class="image" loading="lazy" />
         </div>
-
         <div class="block">
-          <NuxtImg src="/images/Galerie/11.webp" alt="Perlenketten Bild" quality="80" class="image" />
+          <NuxtImg src="/images/Galerie/4.webp" alt="Perlenketten Bild" quality="80" class="image" loading="lazy" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/5.webp" alt="Perlenketten Bild" quality="80" class="image" loading="lazy" />
+        </div>
+        <div class="block">
+          <NuxtImg src="/images/Galerie/11.webp" alt="Perlenketten Bild" quality="80" class="image" loading="lazy" />
         </div>
         <div class="block">
           <NuxtImg src="/images/Galerie/12.webp" alt="Perlenketten Bild" quality="80" class="image" />
@@ -132,14 +137,7 @@
 
 <script setup>
 import { useRouter } from 'vue-router';
-import { useProductStore } from '~/stores/product';
 import { onMounted, onUnmounted, ref } from 'vue';
-
-const productStore = useProductStore();
-
-
-const carouselProductIds = ref([20, 2, 9]);
-const imageFeed = ref([0, 2, 4, 9, 7, 9, 6, 9, 20, 9, 20, 4, 9, 9, 20]);
 
 
 const router = useRouter();
@@ -223,7 +221,7 @@ onUnmounted(() => {
   /* Versteckt das Element standardmäßig auf allen Bildschirmen */
 
   @media (min-width: 769px) {
-    display: block;
+    display: flex;
     /* Zeigt das Element auf größeren Bildschirmen an */
   }
 }
