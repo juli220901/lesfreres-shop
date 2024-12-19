@@ -11,7 +11,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Star Edition",
         "descriptionul1": "Farbe: Blau",
@@ -462,7 +462,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Star Edition",
         "descriptionul1": "Farbe: Gr\u00fcn",
@@ -914,7 +914,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Star Edition",
         "descriptionul1": "Farbe: Pink",
@@ -1365,7 +1365,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Star Edition",
         "descriptionul1": "Farbe: Rot",
@@ -1818,7 +1818,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Star Edition",
         "descriptionul1": "Farbe: Gelb",
@@ -2269,7 +2269,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Smiley Edition",
         "descriptionul1": "Farbe: Gr\u00fcn",
@@ -2693,7 +2693,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Smiley Edition",
         "descriptionul1": "Farbe: Gelb",
@@ -3117,7 +3117,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Smiley Edition",
         "descriptionul1": "Farbe: Pink",
@@ -3540,7 +3540,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Smiley Edition",
         "descriptionul1": "Farbe: Schwarz",
@@ -3964,7 +3964,7 @@
         "sale": true,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Smiley Edition",
         "descriptionul1": "Farbe: Blau",
@@ -4457,7 +4457,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Classic Edition",
         "descriptionul1": "Farbe: Wei\u00df & Lila",
@@ -4930,7 +4930,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Classic Edition",
         "descriptionul1": "Farbe: Wei\u00df & Schwarz",
@@ -5403,7 +5403,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Classic Edition",
         "descriptionul1": "Farbe: Wei\u00df & Gelb",
@@ -5876,7 +5876,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Classic Edition",
         "descriptionul1": "Farbe: Wei\u00df & Rot",
@@ -6349,7 +6349,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Armband aus der ",
+        "description1": "Armband aus der",
         "description2": NaN,
         "descriptionheader": "Classic Edition",
         "descriptionul1": "Farbe: Bunt",
@@ -7712,7 +7712,7 @@
         ]
     },
     {
-        "name": "Thunder Shirt",
+        "name": "Thunder Shirt Wei\u00df",
         "id": 21.0,
         "image": [
             "shirt1.webp",
@@ -7725,7 +7725,7 @@
         "sale": false,
         "closure": "silver",
         "customize": true,
-        "description1": "Das ikonische ",
+        "description1": "Das ikonische",
         "description2": NaN,
         "descriptionheader": "Thunder T-shirt",
         "descriptionul1": "Farbe: Wei\u00df & Schwarz",
@@ -7739,67 +7739,53 @@
         ],
         "size": [
             {
-                "value": S,
+                "value": 100,
                 "active": true
             },
             {
-                "value": M,
+                "value": 200,
                 "active": true
             },
             {
-                "value": L,
+                "value": 300,
                 "active": true
             }
         ]
     },
     {
-        "name": "EM Special Kette",
+        "name": "Thunder Shirt Schwarz",
         "id": 22.0,
         "image": [
-            "germany.webp"
+            "shirtBlack1.webp"
         ],
-        "cost": 13.99,
+        "cost": 40.0,
         "saleCost": 0.0,
         "sale": false,
-        "closure": "gold",
-        "customize": false,
-        "description1": "Supporte unsere Nationalmanschaft!",
+        "closure": "silver",
+        "customize": true,
+        "description1": "Das ikonische",
         "description2": NaN,
-        "descriptionheader": NaN,
-        "descriptionul1": NaN,
-        "descriptionul2": NaN,
-        "descriptionul3": NaN,
-        "descriptionul4": NaN,
-        "active": false,
+        "descriptionheader": "Thunder T-shirt",
+        "descriptionul1": "Farbe: Wei\u00df & Schwarz",
+        "descriptionul2": "printed in Germany",
+        "descriptionul3": "100% Baumwolle",
+        "descriptionul4": "regular fit",
+        "active": true,
         "dots": [],
         "productCategories": [
-            "gelb",
-            "schwarz",
-            "rot"
+            "T-Shirt"
         ],
         "size": [
             {
-                "value": 12,
+                "value": 100,
                 "active": true
             },
             {
-                "value": 13,
+                "value": 200,
                 "active": true
             },
             {
-                "value": 14,
-                "active": true
-            },
-            {
-                "value": 15,
-                "active": true
-            },
-            {
-                "value": 16,
-                "active": true
-            },
-            {
-                "value": 17,
+                "value": 300,
                 "active": true
             }
         ]

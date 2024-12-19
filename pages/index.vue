@@ -31,7 +31,7 @@
       </div>
     </div>
 
-    <div class="showBig" style="display: flex; width: 100%; margin-top: 12px;">
+    <div class="showBigCategories" style="width: 100%; margin-top: 12px;">
       <div class="categories" @click="goToProductKette('Ketten')"
         style="justify-content: center; align-items: center; flex: 1; display: flex; flex-direction: column; position: relative;">
         <img class="imgCategoryDesktop" src="/images/produkte/2.jpeg" style="width: 100%; height: auto;" />
@@ -189,6 +189,16 @@ onUnmounted(() => {
   border-radius: 50%;
   /* Kreisform */
 
+}
+
+.showBigCategories {
+  display: none;
+  /* Versteckt das Element standardmäßig auf allen Bildschirmen */
+
+  @media (min-width: 769px) {
+    display: flex;
+    /* Zeigt das Element auf größeren Bildschirmen an */
+  }
 }
 
 
