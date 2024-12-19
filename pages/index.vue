@@ -15,7 +15,7 @@
           Ketten</h2>
       </div>
 
-      <div class="categories" @click="goToProductKette('Klamotten')"
+      <div class="categories" @click="goToProductKette('T-Shirts')"
         style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
         <img class="imgCategory" src="/images/produkte/1.jpeg" />
         <h2 class="buttonOnPicMobile"
@@ -39,7 +39,7 @@
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           Ketten</h2>
       </div>
-      <div class="categories" @click="goToProductKette('Klamotten')"
+      <div class="categories" @click="goToProductKette('T-Shirts')"
         style="justify-content: center; align-items: center; flex: 1; display: flex; flex-direction: column; position: relative;">
         <img class="imgCategoryDesktop" src="/images/produkte/1.jpeg" style="width: 100%; height: auto;" />
         <h2 class="buttonOnPic"

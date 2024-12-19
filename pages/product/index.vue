@@ -20,11 +20,11 @@
 
 
 
-                    <div class="hover" @click="goToMainCat('Klamotten')"
+                    <div class="hover" @click="goToMainCat('T-Shirts')"
                         style="margin-bottom: 20%; justify-content: center; align-items: center; width: 100%; display: flex;flex-direction: column;">
                         <img class="imgCategory" src="/images/produkte/1.jpeg" :placeholder="[390, 390]"
                             style="margin-left: 7px;" />
-                        <h2>Klamotten</h2>
+                        <h2>T-Shirts</h2>
                     </div>
 
 
@@ -35,7 +35,7 @@
                 <button @click="goToMainCat('Produkte')" v-if="mainCategory !== 'Produkte'"
                     style="margin-bottom: 5px;">Kategorie Auswahl</button>
 
-                <div v-if="mainCategory === 'Klamotten'">
+                <div v-if="mainCategory === 'T-Shirts'">
                     <div v-show="activeCategorie.length == 0" class="dropdown onlyMobile"
                         style="margin-right: 10px; margin-left: 10px;">
                         <button class="toggle-button" @click="toggleFeature" :class="{ active: isFeatureActive }"
@@ -145,7 +145,7 @@
 
                                 <h3 @click="goToProduct(item.id - 1)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                }}</h3>
+                                    }}</h3>
 
 
 
@@ -280,8 +280,8 @@ onMounted(async () => {
 
     if (route.query.key === 'Ketten') {
         mainCategory.value = "Ketten"
-    } else if (route.query.key === 'Klamotten') {
-        mainCategory.value = "Klamotten"
+    } else if (route.query.key === 'T-Shirts') {
+        mainCategory.value = "T-Shirts"
 
     }
 
@@ -307,7 +307,7 @@ const filteredProducts = computed(() => {
             isActiveProduct(item.productCategories) && item.active !== false && item.productCategories[0] !== "T-Shirt"
         );
     }
-    if (mainCategory.value === "Klamotten") {
+    if (mainCategory.value === "T-Shirts") {
         return productStore.products.filter(item =>
             item.active !== false && item.productCategories[0] === "T-Shirt"
         );
