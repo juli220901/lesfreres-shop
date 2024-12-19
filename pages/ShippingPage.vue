@@ -33,7 +33,7 @@
 
 
 <style scoped lang="scss">
-@import '~/style.scss';
+@use '~/style.scss' as style;
 
 .table {
     display: flex;

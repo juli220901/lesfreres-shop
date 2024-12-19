@@ -1,141 +1,189 @@
 <template>
     <div @click="handleOutsideClick">
         <title>Produkte Les Freres</title>
-        <h1 class=" center" style="text-align: center;">Produkte</h1>
+
         <div class="container">
-            <div class="filterContainer" style="flex-direction: column;
-">
-                <div class="filterContainerTop">
-                    <div style="display: flex; align-items: center; margin-left: 10px;">
 
-                        <!-- Farben Dropdown -->
-                        <div class="dropdown" style="margin-right: 10px; margin-left: 10px;">
-                            <button class="dropdown-button" @click.stop="toggleDropdown2"
-                                style="min-width: 90px;">Farbe</button>
-                            <div style="min-width: 80px;" class="dropdown-content" v-if="dropdownOpen2">
-                                <div class="input" v-for="(item, index) in productStore.activeProductColors"
-                                    :key="index">
-                                    <label :for="'checkbox-' + index">{{ item }}</label>
-                                    <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
-                                        :checked="activeCategorie.includes(item)"
-                                        @change="updateCategorie(item, 'close2')">
-                                </div>
-                            </div>
-                        </div>
+            <h1 class=" center" style="text-align: center;">{{ mainCategory }}</h1>
 
-                        <!-- Filter Dropdown -->
-                        <div class="dropdown" style="margin-right: 10px;">
-                            <button class="dropdown-button" @click.stop="toggleDropdown1"
-                                style="min-width: 80px;">Filter</button>
-                            <div :class="{ 'dropdown-content': true, 'dropdown-content-left': dropdownLeftAligned }"
-                                v-if="dropdownOpen1" ref="dropdownContent" style="min-width: 120px;">
-                                <div class="input" v-for="(item, index) in productStore.activeProductCategories"
-                                    :key="index">
-                                    <label :for="'checkbox-' + index">{{ item }}</label>
-                                    <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
-                                        :checked="activeCategorie.includes(item)"
-                                        @change="updateCategorie(item, 'close1')">
-                                </div>
-                            </div>
-                        </div>
 
-                        <div v-show="activeCategorie.length == 0" class="dropdown onlyMobile"
-                            style="margin-right: 10px; margin-left: 10px;">
-                            <button class="toggle-button" @click="toggleFeature" :class="{ active: isFeatureActive }"
-                                style="min-width: 80px;">
-                                Raster {{ isFeatureActive ? '1' : '2' }}
-                            </button>
-                        </div>
+            <div class="filterContainer" style="flex-direction: column;">
 
-                        <!-- Reset Button -->
-                        <div class="dropdown" style="margin-right: 10px; margin-left: 10px;">
-                            <button class="dropdown-button" v-show="activeCategorie.length != 0" @click="setBack()"
-                                style="max-height: 27px; padding-left: 3px; padding-right: 3px;">zurücksetzen</button>
-                        </div>
-
+                <div v-if="mainCategory === 'Produkte'"
+                    style="justify-content: center; width: 100%; display: flex; margin-top: 50px;">
+                    <div class="hover" @click="goToMainCat('Ketten')"
+                        style="margin-bottom: 20%; justify-content: center;align-items: center; width: 100%; display: flex;flex-direction: column;">
+                        <img class="imgCategory" src="/images/produkte/2.jpeg" :placeholder="[390, 390]"
+                            style="margin-right: 7px;" />
+                        <h2>Ketten</h2>
                     </div>
 
-                    <!-- Skalierungs-Slider -->
-                    <div class="slider-container">
-                        <label for="width-slider" style="margin-right: 10px;">Skalierung:</label>
-                        <input id="width-slider" type="range" min="14" max="35" v-model="itemWidthPercentage" />
+
+
+                    <div class="hover" @click="goToMainCat('Klamotten')"
+                        style="margin-bottom: 20%; justify-content: center; align-items: center; width: 100%; display: flex;flex-direction: column;">
+                        <img class="imgCategory" src="/images/produkte/1.jpeg" :placeholder="[390, 390]"
+                            style="margin-left: 7px;" />
+                        <h2>Klamotten</h2>
+                    </div>
+
+
+                </div>
+
+
+
+                <button @click="goToMainCat('Produkte')" v-if="mainCategory !== 'Produkte'"
+                    style="margin-bottom: 5px;">Kategorie Auswahl</button>
+
+                <div v-if="mainCategory === 'Klamotten'">
+                    <div v-show="activeCategorie.length == 0" class="dropdown onlyMobile"
+                        style="margin-right: 10px; margin-left: 10px;">
+                        <button class="toggle-button" @click="toggleFeature" :class="{ active: isFeatureActive }"
+                            style="min-width: 80px;">
+                            Raster {{ isFeatureActive ? '1' : '2' }}
+                        </button>
                     </div>
                 </div>
 
 
-                <div class="smallMarginTop">
-                    <div class="horizontal" v-show="activeCategorie.length != 0">
-                        <p style="margin-left: 10px; text-align: center">gefiltert nach: </p>
-                        <div v-for="(item, index) in activeCategorie" :key="index">
-                            <p @click="updateCategorie(item, 'noclose')" style="margin-left: 10px; text-align: center;">
-                                {{ item }}</p>
+                <div v-if="mainCategory !== 'Produkte'">
+
+                    <div class="filterContainerTop">
+                        <div style="display: flex; align-items: center; margin-left: 10px;"
+                            v-if="mainCategory === 'Ketten'">
+
+                            <!-- Farben Dropdown -->
+                            <div class="dropdown" style="margin-right: 10px; margin-left: 10px;">
+                                <button class="dropdown-button" @click.stop="toggleDropdown2"
+                                    style="min-width: 90px;">Farbe</button>
+                                <div style="min-width: 80px;" class="dropdown-content" v-if="dropdownOpen2">
+                                    <div class="input" v-for="(item, index) in productStore.activeProductColors"
+                                        :key="index">
+                                        <label :for="'checkbox-' + index">{{ item }}</label>
+                                        <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
+                                            :checked="activeCategorie.includes(item)"
+                                            @change="updateCategorie(item, 'close2')">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Filter Dropdown -->
+                            <div class="dropdown" style="margin-right: 10px;">
+                                <button class="dropdown-button" @click.stop="toggleDropdown1"
+                                    style="min-width: 80px;">Filter</button>
+                                <div :class="{ 'dropdown-content': true, 'dropdown-content-left': dropdownLeftAligned }"
+                                    v-if="dropdownOpen1" ref="dropdownContent" style="min-width: 120px;">
+                                    <div class="input" v-for="(item, index) in productStore.activeProductCategories"
+                                        :key="index">
+                                        <label :for="'checkbox-' + index">{{ item }}</label>
+                                        <input style="margin-left: 15px" type="checkbox" :id="'checkbox-' + index"
+                                            :checked="activeCategorie.includes(item)"
+                                            @change="updateCategorie(item, 'close1')">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div v-show="activeCategorie.length == 0" class="dropdown onlyMobile"
+                                style="margin-right: 10px; margin-left: 10px;">
+                                <button class="toggle-button" @click="toggleFeature"
+                                    :class="{ active: isFeatureActive }" style="min-width: 80px;">
+                                    Raster {{ isFeatureActive ? '1' : '2' }}
+                                </button>
+                            </div>
+
+                            <!-- Reset Button -->
+                            <div class="dropdown" style="margin-right: 10px; margin-left: 10px;">
+                                <button class="dropdown-button" v-show="activeCategorie.length != 0" @click="setBack()"
+                                    style="max-height: 27px; padding-left: 3px; padding-right: 3px;">zurücksetzen</button>
+                            </div>
+
+                        </div>
+
+                        <!-- Skalierungs-Slider -->
+                        <div class="slider-container">
+                            <label for="width-slider" style="margin-right: 10px;">Skalierung:</label>
+                            <input id="width-slider" type="range" min="14" max="35" v-model="itemWidthPercentage" />
                         </div>
                     </div>
-                </div>
-            </div>
-            <div class="containerProduct">
-                <div v-for="(item, index) in filteredProducts" :key="index" class="item-container"
-                    :style="{ width: itemWidthPercentage + '%' }">
-                    <div>
-                        <div>
 
+
+                    <div class="smallMarginTop" v-if="mainCategory === 'Ketten'">
+                        <div class="horizontal" v-show="activeCategorie.length != 0">
+                            <p style="margin-left: 10px; text-align: center">gefiltert nach: </p>
+                            <div v-for="(item, index) in activeCategorie" :key="index">
+                                <p @click="updateCategorie(item, 'noclose')"
+                                    style="margin-left: 10px; text-align: center;">
+                                    {{ item }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="containerProduct">
+                        <div v-for="(item, index) in filteredProducts" :key="index" class="item-container"
+                            :style="{ width: itemWidthPercentage + '%' }">
                             <div>
-                                <div v-if="item.image.length > 1" class="arrow-container leftArrow">
-                                    <button @click="nextImage('left', item)" class="arrow">◄</button>
+                                <div>
+
+                                    <div>
+                                        <div v-if="item.image.length > 1" class="arrow-container leftArrow">
+                                            <button @click="nextImage('left', item)" class="arrow">◄</button>
+                                        </div>
+
+                                        <img @touchstart="handleTouchStart" @touchmove="handleTouchMove"
+                                            @touchend="handleTouchEnd(item)" @click="goToProduct(item.id - 1)"
+                                            class="imgSmall"
+                                            :src="`/images/produkte/${item.image[productStatus[item.id]]}`"
+                                            :alt="`Produktbild ${item.name}`" :placeholder="[390, 390]" width="390"
+                                            height="390" />
+
+                                        <div v-if="item.image.length > 1" class="arrow-container rightArrow">
+                                            <button @click="nextImage('right', item)" class="arrow">►</button>
+                                        </div>
+                                    </div>
+
                                 </div>
 
-                                <img @touchstart="handleTouchStart" @touchmove="handleTouchMove"
-                                    @touchend="handleTouchEnd(item)" @click="goToProduct(item.id - 1)" class="imgSmall"
-                                    :src="`/images/produkte/${item.image[productStatus[item.id]]}`"
-                                    :alt="`Produktbild ${item.name}`" :placeholder="[390, 390]" width="390"
-                                    height="390" />
+                                <h3 @click="goToProduct(item.id - 1)" style="text-align: center; margin-bottom: 0px;">{{
+                                    item.name
+                                }}</h3>
 
-                                <div v-if="item.image.length > 1" class="arrow-container rightArrow">
-                                    <button @click="nextImage('right', item)" class="arrow">►</button>
+
+
+
+                                <div v-show="false" class="sizeContainer" @click="goToProduct(item.id - 1)">
+                                    <p>Size</p>
+                                    <div v-for="size in productStore.products[item.id - 1].size" :key="size.value">
+                                        <p :disabled="!size.active"
+                                            :style="size.active ? '' : 'opacity: 0.5; cursor: not-allowed;'"
+                                            class="block center">
+                                            {{ size.value }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="center2">
+
+                                    <div class="costContainer">
+                                        <h4 v-show="item.sale" style="align-items: center; margin: 15px 5px 15px 0;">
+                                            {{ item.saleCost }}€
+                                        </h4>
+
+                                        <h4 style="text-align: center; " :class="{ strikethrough: item.sale }">
+                                            {{ item.cost }}€
+                                        </h4>
+                                    </div>
+                                    <div class="shoppingCartBtnContainer" v-show="false"> <button
+                                            style="width: min-content; height: min-content;"
+                                            @click="goToWarenkorb(item.id - 1, productStore.products[item.id - 1].size[0])">
+                                            Warenkorb
+                                        </button></div>
+
                                 </div>
                             </div>
 
-                        </div>
-
-                        <h3 @click="goToProduct(item.id - 1)" style="text-align: center; margin-bottom: 0px;">{{
-                            item.name
-                            }}</h3>
-
-
-
-
-                        <div v-show="false" class="sizeContainer" @click="goToProduct(item.id - 1)">
-                            <p>Size</p>
-                            <div v-for="size in productStore.products[item.id - 1].size" :key="size.value">
-                                <p :disabled="!size.active"
-                                    :style="size.active ? '' : 'opacity: 0.5; cursor: not-allowed;'"
-                                    class="block center">
-                                    {{ size.value }}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="center2">
-
-                            <div class="costContainer">
-                                <h4 v-show="item.sale" style="align-items: center; margin: 15px 5px 15px 0;">
-                                    {{ item.saleCost }}€
-                                </h4>
-
-                                <h4 style="text-align: center; " :class="{ strikethrough: item.sale }">
-                                    {{ item.cost }}€
-                                </h4>
-                            </div>
-                            <div class="shoppingCartBtnContainer" v-show="false"> <button
-                                    style="width: min-content; height: min-content;"
-                                    @click="goToWarenkorb(item.id - 1, productStore.products[item.id - 1].size[0])">
-                                    Warenkorb
-                                </button></div>
 
                         </div>
                     </div>
-
-
                 </div>
             </div>
         </div>
@@ -159,6 +207,11 @@ const productStatus = ref({});
 const isFeatureActive = ref(false);
 const touchStartX = ref(0); // Startpunkt des Touches
 const touchEndX = ref(0);   // Endpunkt des Touches
+
+const mainCategory = ref("Produkte")
+
+
+// Zugriff auf den Query-Parameter
 
 const handleTouchStart = (event) => {
     touchStartX.value = event.changedTouches[0].clientX;
@@ -210,6 +263,10 @@ const updateWidthForSmallScreens = () => {
     }
 };
 
+import { useRoute } from 'vue-router';
+
+const route = useRoute();
+
 onMounted(async () => {
     updateWidthForSmallScreens();
     window.addEventListener('resize', updateWidthForSmallScreens);
@@ -220,6 +277,15 @@ onMounted(async () => {
 
     await shoppingcartStore.initializeCart();
     document.addEventListener('click', handleOutsideClick);
+
+    if (route.query.key === 'Ketten') {
+        mainCategory.value = "Ketten"
+    } else if (route.query.key === 'Klamotten') {
+        mainCategory.value = "Klamotten"
+
+    }
+
+
 });
 
 onUnmounted(() => {
@@ -227,12 +293,26 @@ onUnmounted(() => {
     window.removeEventListener('resize', updateWidthForSmallScreens);
 });
 
-const filteredProducts = computed(() => {
-    let products = productStore.products.filter(item =>
-        isActiveProduct(item.productCategories) && item.active !== false
-    );
+const goToMainCat = (mainCat) => {
+    mainCategory.value = mainCat;
+};
 
-    return products;
+// Filtered Products basierend auf mainCategory
+const filteredProducts = computed(() => {
+    if (mainCategory.value === "Produkte") {
+        return []; // Keine Produkte anzeigen, wenn keine Kategorie gewählt ist
+    }
+    if (mainCategory.value === "Ketten") {
+        return productStore.products.filter(item =>
+            isActiveProduct(item.productCategories) && item.active !== false && item.productCategories[0] !== "T-Shirt"
+        );
+    }
+    if (mainCategory.value === "Klamotten") {
+        return productStore.products.filter(item =>
+            item.active !== false && item.productCategories[0] === "T-Shirt"
+        );
+    }
+    return [];
 });
 
 
@@ -333,7 +413,29 @@ const handleOutsideClick = (event) => {
 </script>
 
 <style scoped lang="scss">
-@import '~/style.scss';
+@use '~/style.scss' as style;
+
+.imgCategory {
+    width: 60%;
+
+    @media (max-width: 768px) {
+        width: 92%;
+
+    }
+}
+
+.hover {
+    transition: all 0.3s ease;
+    /* Sanfter Übergang */
+}
+
+.hover:hover {
+    /* Leicht hellere Farbe */
+    transform: scale(1.05);
+    /* Leichtes Vergrößern */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    /* Subtiler Schatten */
+}
 
 .imgSmall {
     @media (max-width: 768px) {
@@ -389,7 +491,6 @@ const handleOutsideClick = (event) => {
     /* Teilt Platz zwischen Buttons und Slider */
     align-items: center;
     margin-bottom: 10px;
-    margin-left: 30px;
     width: 100%;
 
     @media (max-width: 768px) {
@@ -403,6 +504,7 @@ const handleOutsideClick = (event) => {
 .filterContainerTop {
     width: 100%;
     margin: 0px;
+    margin-bottom: 5px;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -504,16 +606,12 @@ const handleOutsideClick = (event) => {
 }
 
 .item-container {
-    @media (max-width: 768px) {
-        width: 49%;
-        /* Feste Breite von 49% */
-        height: auto;
-    }
+
 
     position: relative; // Hinzufügen
     overflow: hidden;
 
-    background-color: $primary-color;
+    background-color: style.$primary-color;
     border-radius: 5px;
     border: 2px solid black;
     height: auto;
@@ -523,6 +621,12 @@ const handleOutsideClick = (event) => {
         height: 80%;
         object-fit: cover;
         object-position: center;
+    }
+
+    @media (max-width: 768px) {
+        width: 49%;
+        /* Feste Breite von 49% */
+        height: auto;
     }
 }
 

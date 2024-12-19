@@ -1,6 +1,8 @@
 import { defineNuxtConfig } from 'nuxt/config';
 
 export default defineNuxtConfig({
+  compatibilityDate: '2024-12-17',
+
   sitemap: {
     xslTips: false,
     xslColumns: [

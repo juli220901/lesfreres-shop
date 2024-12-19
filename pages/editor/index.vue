@@ -184,30 +184,38 @@
             </div>
 
             <div class="showBig" style="width: 100%; justify-items: center;">
-                <table style="width: 100%; border-collapse: collapse; text-align: center;">
-                    <tr>
-                        <td style="padding: 10px;">
-                            <h3 v-if="dataLoaded">Preis: {{ cost.toFixed(2) }}€</h3>
-                            <h3 v-else>Preis: 0.00€</h3>
-                        </td>
-                        <td style="padding: 10px;">
-                            <h3 v-if="dataLoaded">Länge: {{ length.toFixed(2) }}cm</h3>
-                            <h3 v-else>Länge: 0cm</h3>
-                        </td>
-
-                        <td style="padding: 10px;padding-right: 100px;"> <button @click="addAllDotsToCart(dots)">In den
-                                Warenkorb</button>
-                        </td>
-                        <td>
-                            <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal"
-                                :disabled="!isValidSaveName">
-                                <input :maxlength="15" class="inputBtn" placeholder="Name der Kette"
-                                    v-model="saveName" />
-                                <button class="buttonInput" type="submit">speichern</button>
-                            </form>
-                        </td>
-                    </tr>
+                <table style="width: 100%; border-collapse: collapse; text-align: center;"
+                    data-v-inspector="pages/editor/index.vue:187:17">
+                    <tbody>
+                        <tr data-v-inspector="pages/editor/index.vue:188:21">
+                            <td style="padding: 10px;" data-v-inspector="pages/editor/index.vue:189:25">
+                                <h3 v-if="dataLoaded" data-v-inspector="pages/editor/index.vue:190:29">Preis: {{
+                                    cost.toFixed(2) }}€</h3>
+                                <h3 v-else data-v-inspector="pages/editor/index.vue:191:29">Preis: 0.00€</h3>
+                            </td>
+                            <td style="padding: 10px;" data-v-inspector="pages/editor/index.vue:193:25">
+                                <h3 v-if="dataLoaded" data-v-inspector="pages/editor/index.vue:194:29">Länge: {{
+                                    length.toFixed(2) }}cm</h3>
+                                <h3 v-else data-v-inspector="pages/editor/index.vue:195:29">Länge: 0cm</h3>
+                            </td>
+                            <td style="padding: 10px;padding-right: 100px;"
+                                data-v-inspector="pages/editor/index.vue:198:25">
+                                <button @click="addAllDotsToCart(dots)"
+                                    data-v-inspector="pages/editor/index.vue:198:74">In den Warenkorb</button>
+                            </td>
+                            <td data-v-inspector="pages/editor/index.vue:201:25">
+                                <form @submit.prevent="saveKetteFirestore(dots)" class="horizontal"
+                                    :disabled="!isValidSaveName" data-v-inspector="pages/editor/index.vue:202:29">
+                                    <input :maxlength="15" class="inputBtn" placeholder="Name der Kette"
+                                        v-model="saveName" data-v-inspector="pages/editor/index.vue:204:33" />
+                                    <button class="buttonInput" type="submit"
+                                        data-v-inspector="pages/editor/index.vue:206:33">speichern</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
                 </table>
+
             </div>
 
         </div>
@@ -317,7 +325,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -364,7 +372,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                    }}cm</p>
+                                        }}cm</p>
 
                                 </div>
                             </div>
@@ -962,7 +970,7 @@ const calculateCirclePosition = (index, totalDots) => {
 
 
 <style scoped lang="scss">
-@import '~/style.scss';
+@use '~/style.scss' as style;
 
 .circle-container {
     position: relative;
@@ -1045,7 +1053,7 @@ button {
 .zoomBtn {
     border: 2px solid black;
     border-radius: 5px;
-    background-color: $primary-color;
+    background-color: style.$primary-color;
 }
 
 
@@ -1057,7 +1065,7 @@ button {
     white-space: nowrap;
     border: 1px solid black;
     border-radius: 5px;
-    background-color: $primary-color;
+    background-color: style.$primary-color;
     display: flex;
     /* Aktiviert Flexbox */
 }
@@ -1191,7 +1199,7 @@ img {
     padding-right: 10px;
     margin-right: 5px;
     margin-left: 5px;
-    background-color: $primary-color;
+    background-color: style.$primary-color;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1213,7 +1221,7 @@ img {
 
     margin-right: 5px;
     margin-left: 5px;
-    background-color: $primary-color;
+    background-color: style.$primary-color;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1251,7 +1259,7 @@ img {
 }
 
 .cat {
-    background-color: $primary-color;
+    background-color: style.$primary-color;
     border: none;
     margin: 5px;
     height: 40px;
@@ -1268,7 +1276,7 @@ img {
 }
 
 .all {
-    background-color: $primary-color;
+    background-color: style.$primary-color;
     border: none;
     margin: 5px;
     height: 40px;
@@ -1280,7 +1288,7 @@ img {
 }
 
 .closure {
-    background-color: $primary-color;
+    background-color: style.$primary-color;
     border: none;
     margin: 5px;
     height: 40px;
@@ -1323,7 +1331,7 @@ img {
     border-radius: 4px;
     text-align: center;
     border: 1px solid black;
-    background-color: $primary-color;
+    background-color: style.$primary-color;
 }
 
 input:focus {

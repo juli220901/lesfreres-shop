@@ -327,7 +327,7 @@ const goToWarenkorb = () => {
 </script>
 
 <style scoped lang="scss">
-@import '~/style.scss';
+@use '~/style.scss' as style;
 
 .halfNotMobile {
     width: 50%;
@@ -379,7 +379,7 @@ p {
 
 .image-stack {
     border: 2px solid black;
-    background-color: $primary-color;
+    background-color: style.$primary-color;
     border-radius: 5px;
     position: relative;
     width: 400px;

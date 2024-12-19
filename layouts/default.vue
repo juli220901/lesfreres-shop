@@ -11,7 +11,7 @@
         </svg>
       </div>
 
-      <div style="align-items: center;width: 100%;">
+      <div style="align-items: center;width: 100%;display: flex;">
         <router-link :to="{ path: '/ShoppingcartPage' }" :class="{ 'active-direction': isActive('/ShoppingcartPage') }"
           style="display: flex; width: 100%;">
           <div class="headerItem2">
@@ -24,9 +24,10 @@
           <div class="headerItem3">
             <p style="margin-right: 15px;">Warenkorb</p>
           </div>
-          <NuxtImg class="img" src="/images/startPage/Logo.png" alt="Les Freres Logo"
-            style="object-fit: contain; max-width: 50px;" />
+
         </router-link>
+        <NuxtImg class="img" src="/images/startPage/Logo.png" alt="Les Freres Logo"
+          style="object-fit: contain; max-width: 50px; margin-right: 10px;" @click="goToEditor()" />
       </div>
     </div>
 
@@ -323,7 +324,6 @@
   </div>
 </template>
 <script setup>
-import '~/style.scss';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onMounted, ref } from 'vue';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
@@ -333,6 +333,8 @@ import { useDotsStore } from '~/stores/dots';
 import { onBeforeMount } from 'vue';
 
 const shoppingcartStore = useShoppingcartStore();
+
+
 
 onBeforeMount(() => {
   shoppingcartStore.initializeCart();
@@ -370,6 +372,10 @@ const toggleServiceMenu = () => {
 
   showAboutMenu.value = false;
   showLegalMenu.value = false;
+};
+
+const goToEditor = () => {
+  router.push({ path: `/` });
 };
 
 const toggleAboutMenu = () => {
@@ -456,7 +462,7 @@ onMounted(() => {
 
 
 <style lang="scss">
-@import '~/style.scss';
+@use '~/style.scss' as style;
 
 .sticky {
   position: sticky;
@@ -635,7 +641,7 @@ onMounted(() => {
 
 
 .blockerHeader {
-  background-color: $main-background-color;
+  background-color: style.$main-background-color;
   height: 12px;
 }
 
@@ -652,7 +658,7 @@ onMounted(() => {
   margin-right: auto;
   align-items: center;
   width: 100%;
-  background-color: $primary-color;
+  background-color: style.$primary-color;
 }
 
 

@@ -18,14 +18,22 @@ type Product = {
     name: string;
     image: string[];
     cost: number;
+    saleCost: number;
     closure: string,
-    description: string;
+    description1: string;
+    description2: string | null;
+    descriptionheader: string;
+    descriptionul1: string;
+    descriptionul2: string;
+    descriptionul3: string;
+    descriptionul4: string | null;
+
     customize: boolean;
     dots: Dots[];
     active: boolean;
     id: number;
+    sale: boolean;
     productCategories: string[];
-
     size: SizeInfo[]; // Verwende jetzt SizeInfo[] statt number[]
 };
 
@@ -56,13 +64,13 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Star Edition",
                 "descriptionul1": "Farbe: Blau",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -507,13 +515,13 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Star Edition",
                 "descriptionul1": "Farbe: Gr\u00fcn",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -959,13 +967,13 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Star Edition",
                 "descriptionul1": "Farbe: Pink",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -1410,13 +1418,13 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Star Edition",
                 "descriptionul1": "Farbe: Rot",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -1863,13 +1871,13 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Star Edition",
                 "descriptionul1": "Farbe: Gelb",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -2314,13 +2322,13 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Smiley Edition",
                 "descriptionul1": "Farbe: Gr\u00fcn",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -2738,13 +2746,13 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Smiley Edition",
                 "descriptionul1": "Farbe: Gelb",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -3162,13 +3170,13 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Smiley Edition",
                 "descriptionul1": "Farbe: Pink",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -3585,13 +3593,13 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Smiley Edition",
                 "descriptionul1": "Farbe: Schwarz",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -4009,13 +4017,13 @@ export const useProductStore = defineStore({
                 "sale": true,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Smiley Edition",
                 "descriptionul1": "Farbe: Blau",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -4502,13 +4510,13 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Classic Edition",
                 "descriptionul1": "Farbe: Wei\u00df & Lila",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -4975,13 +4983,13 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Classic Edition",
                 "descriptionul1": "Farbe: Wei\u00df & Schwarz",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -5448,13 +5456,13 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Classic Edition",
                 "descriptionul1": "Farbe: Wei\u00df & Gelb",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -5921,13 +5929,13 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Classic Edition",
                 "descriptionul1": "Farbe: Wei\u00df & Rot",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -6394,13 +6402,13 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Armband aus der ",
-                "description2": NaN,
+                "description1": "Armband aus der",
+                "description2": null,
                 "descriptionheader": "Classic Edition",
                 "descriptionul1": "Farbe: Bunt",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -6869,11 +6877,11 @@ export const useProductStore = defineStore({
                 "customize": true,
                 "description1": "Erstelle deine pers\u00f6nnliche Halskette",
                 "description2": "Kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
-                "descriptionheader": NaN,
+                "descriptionheader": null,
                 "descriptionul1": "Farbe: Blau",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -7049,11 +7057,11 @@ export const useProductStore = defineStore({
                 "customize": true,
                 "description1": "Erstelle deine pers\u00f6nnliche Halskette",
                 "description2": "Kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
-                "descriptionheader": NaN,
+                "descriptionheader": null,
                 "descriptionul1": "Farbe: Gelb",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -7229,11 +7237,11 @@ export const useProductStore = defineStore({
                 "customize": true,
                 "description1": "Erstelle deine pers\u00f6nnliche Halskette",
                 "description2": "Kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
-                "descriptionheader": NaN,
+                "descriptionheader": null,
                 "descriptionul1": "Farbe: T\u00fcrkis",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -7409,11 +7417,11 @@ export const useProductStore = defineStore({
                 "customize": true,
                 "description1": "Erstelle deine pers\u00f6nnliche Halskette",
                 "description2": "Kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
-                "descriptionheader": NaN,
+                "descriptionheader": null,
                 "descriptionul1": "Farbe: Wei\u00df",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -7589,11 +7597,11 @@ export const useProductStore = defineStore({
                 "customize": true,
                 "description1": "Erstelle deine pers\u00f6nnliche Halskette",
                 "description2": "Kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
-                "descriptionheader": NaN,
+                "descriptionheader": null,
                 "descriptionul1": "Farbe: Pink",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
-                "descriptionul4": NaN,
+                "descriptionul4": null,
                 "active": true,
                 "dots": [
                     {
@@ -7757,7 +7765,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Thunder Shirt",
+                "name": "Thunder Shirt Wei\u00df",
                 "id": 21.0,
                 "image": [
                     "shirt1.webp",
@@ -7770,9 +7778,9 @@ export const useProductStore = defineStore({
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Das ikonische ",
-                "description2": NaN,
-                "descriptionheader": "Thunder T-shirt",
+                "description1": "Das ikonische",
+                "description2": null,
+                "descriptionheader": "Thunder T-Shirt",
                 "descriptionul1": "Farbe: Wei\u00df & Schwarz",
                 "descriptionul2": "printed in Germany",
                 "descriptionul3": "100% Baumwolle",
@@ -7784,67 +7792,54 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
-                        "value": "S",
+                        "value": 'S',
                         "active": true
                     },
                     {
-                        "value": "M",
+                        "value": 'M',
                         "active": true
                     },
                     {
-                        "value": "L",
+                        "value": 'L',
                         "active": true
                     }
                 ]
             },
             {
-                "name": "EM Special Kette",
+                "name": "Thunder Shirt Schwarz",
                 "id": 22.0,
                 "image": [
-                    "germany.webp"
+                    "shirtBlack1.jpg",
+                    "shirtBlack2.jpg"
                 ],
-                "cost": 13.99,
+                "cost": 40.0,
                 "saleCost": 0.0,
                 "sale": false,
-                "closure": "gold",
-                "customize": false,
-                "description1": "Supporte unsere Nationalmanschaft!",
-                "description2": NaN,
-                "descriptionheader": NaN,
-                "descriptionul1": NaN,
-                "descriptionul2": NaN,
-                "descriptionul3": NaN,
-                "descriptionul4": NaN,
-                "active": false,
+                "closure": "silver",
+                "customize": true,
+                "description1": "Das schwarze",
+                "description2": null,
+                "descriptionheader": "Thunder T-Shirt",
+                "descriptionul1": "Farbe: Wei\u00df & Schwarz",
+                "descriptionul2": "printed in Germany",
+                "descriptionul3": "100% Baumwolle",
+                "descriptionul4": "regular fit",
+                "active": true,
                 "dots": [],
                 "productCategories": [
-                    "gelb",
-                    "schwarz",
-                    "rot"
+                    "T-Shirt"
                 ],
                 "size": [
                     {
-                        "value": 12,
+                        "value": 'S',
                         "active": true
                     },
                     {
-                        "value": 13,
+                        "value": 'M',
                         "active": true
                     },
                     {
-                        "value": 14,
-                        "active": true
-                    },
-                    {
-                        "value": 15,
-                        "active": true
-                    },
-                    {
-                        "value": 16,
-                        "active": true
-                    },
-                    {
-                        "value": 17,
+                        "value": 'L',
                         "active": true
                     }
                 ]
