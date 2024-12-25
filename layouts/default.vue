@@ -208,7 +208,7 @@
                 </router-link>
               </span>
             </div>
-            <NuxtImg class="img" src="/images/startPage/Logo.png" alt="Les Freres Logo"
+            <NuxtImg class="img" src="/images/startPage/Logo.png" alt="Les Freres Logo" @click="goToEditor()"
               style="object-fit: contain; max-width: 100px; margin-left: 150px;" />
           </div>
 
