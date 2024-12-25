@@ -57,15 +57,7 @@
                     </div>
 
 
-                    <div v-if="false">
-                        <div v-show="!showShoppingCart" style="margin-top: 50px;">
-                            <h4 style="text-align: center;">Kosten: 5€</h4>
-                            <div class="paymantBoxData">
 
-                                <div id="paypal-button-container"></div>
-                            </div>
-                        </div>
-                    </div>
 
 
 
@@ -187,82 +179,9 @@ const generateRandomNumbers = () => {
 };
 
 
-onMounted(() => {
-    if (window.paypal) {
-        window.paypal.Buttons({
-            createOrder(data, actions) {
-
-                let itemsPayload = [{
-                    name: "Generator Spin",
-                    unit_amount: {
-                        currency_code: "EUR",
-                        value: '5.00'
-                    },
-                    quantity: '1'
-                }];
-
-                return actions.order.create({
-                    purchase_units: [{
-                        amount: {
-                            currency_code: 'EUR',
-                            value: '5.00',
-                            breakdown: {
-                                item_total: {
-                                    currency_code: "EUR",
-                                    value: 5 // Use the calculated total instead of the potentially incorrect stored value
-                                },
-                                shipping: {
-                                    currency_code: "EUR",
-                                    value: 0
-                                },
-                                discount: {
-                                    currency_code: "EUR",
-                                    value: 0
-                                }
-                            }
-                        },
-                        items: itemsPayload
-                    }]
-                });
-            },
-            onApprove: async (data, actions) => {
-                const details = await actions.order.capture();
-                saveOrder(details);
-                showShoppingCart.value = true;
-                freeSpin.value = true;
-                randomNumber1.value = 0;
-                randomNumber2.value = 0;
-                randomNumber3.value = 0;
-                addVoucher(details)
-
-            },
-            onError: (err) => {
-                console.error("PayPal-Zahlungsfehler", err);
-                alert("Ein Fehler ist aufgetreten: " + err.message);
-            }
-        }).render('#paypal-button-container');
-    }
-});
-
-const saveOrder = async (paypalDetails) => {
-    let user = activeUser.value ? activeUser.value.uid : "noUser";
-    const myObject = {
-        processed: "no",
-        userId: user,
-        item: "Spin",
-        paypalDetails: paypalDetails,
-    };
 
 
-    const collectionRef = collection($firebaseFirestore, 'ordersSpin');
 
-    try {
-        const docRef = await addDoc(collectionRef, myObject);
-        await updateDoc(docRef, { id: docRef.id });
-    } catch (error) {
-        console.error('Fehler beim Hinzufügen des Dokuments:', error);
-    }
-};
 
 const addVoucher = async (details) => {
     let code = "";
