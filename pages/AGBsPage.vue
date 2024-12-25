@@ -32,7 +32,7 @@
                 <h2>§ 2 Vertragsschluss</h2>
                 <p>(1) Die Präsentation und Bewerbung von Artikeln in unserem Online-Shop stellen kein bindendes Angebot
                     zum Abschluss eines Kaufvertrags dar.</p>
-                <p>(2) Mit dem Absenden einer Bestellung über den Online-Shop durch Anklicken des Paypal-Buttons
+                <p>(2) Mit dem Absenden einer Bestellung über den Online-Shop durch Anklicken des Kaufens-Buttons
                     geben Sie eine rechtsverbindliche Bestellung ab. Sie sind an die
                     Bestellung für die Dauer von zwei (2) Wochen nach Abgabe der Bestellung gebunden; Ihr gegebenenfalls
                     bestehendes Recht, Ihre Bestellung zu widerrufen, bleibt hiervon unberührt.</p>
