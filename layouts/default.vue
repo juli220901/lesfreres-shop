@@ -103,7 +103,7 @@
           <div @click="toggleLegalMenu" class="dropdown-header">
             <h4>Legal</h4>
             <div v-show="showLegalMenu" class="dropdown-contentMobile">
-              <router-link :to="{ path: '/AGBsPage' }" :class="{ 'active-direction': isActive('/AGBsPage') }">AGBs
+              <router-link :to="{ path: '/AGBsPage' }" :class="{ 'active-direction': isActive('/AGBsPage') }">AGB
               </router-link> <router-link :to="{ path: '/ImprintPage' }"
                 :class="{ 'active-direction': isActive('/ImprintPage') }">Imprint
               </router-link>
@@ -248,7 +248,7 @@
             </router-link>
           </div>
           <div class="linkContainer"> <router-link :to="{ path: '/AGBsPage' }"
-              :class="{ 'active-direction': isActive('/AGBsPage') }">AGBs
+              :class="{ 'active-direction': isActive('/AGBsPage') }">AGB
             </router-link>
           </div>
         </div>
