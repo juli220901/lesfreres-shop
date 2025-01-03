@@ -130,7 +130,7 @@
                                         </div>
 
                                         <img @touchstart="handleTouchStart" @touchmove="handleTouchMove"
-                                            @touchend="handleTouchEnd(item)" @click="goToProduct(item.id - 1)"
+                                            @touchend="handleTouchEnd(item)" @click="goToProduct(item.id)"
                                             class="imgSmall"
                                             :src="`/images/produkte/${item.image[productStatus[item.id]]}`"
                                             :alt="`Produktbild ${item.name}`" :placeholder="[390, 390]" width="390"
@@ -143,23 +143,10 @@
 
                                 </div>
 
-                                <h3 @click="goToProduct(item.id - 1)" style="text-align: center; margin-bottom: 0px;">{{
+                                <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                    }}</h3>
+                                }}</h3>
 
-
-
-
-                                <div v-show="false" class="sizeContainer" @click="goToProduct(item.id - 1)">
-                                    <p>Size</p>
-                                    <div v-for="size in productStore.products[item.id - 1].size" :key="size.value">
-                                        <p :disabled="!size.active"
-                                            :style="size.active ? '' : 'opacity: 0.5; cursor: not-allowed;'"
-                                            class="block center">
-                                            {{ size.value }}
-                                        </p>
-                                    </div>
-                                </div>
 
                                 <div class="center2">
 
@@ -172,11 +159,7 @@
                                             {{ item.cost }}€
                                         </h4>
                                     </div>
-                                    <div class="shoppingCartBtnContainer" v-show="false"> <button
-                                            style="width: min-content; height: min-content;"
-                                            @click="goToWarenkorb(item.id - 1, productStore.products[item.id - 1].size[0])">
-                                            Warenkorb
-                                        </button></div>
+
 
                                 </div>
                             </div>
@@ -328,27 +311,6 @@ const isActiveProduct = (categoriesProduct) => {
     return true;
 };
 
-const goToWarenkorb = async (index, size) => {
-
-    let cost = 0
-    if (productStore.products[index].sale) {
-        cost = productStore.products[index].saleCost
-    } else {
-        cost = productStore.products[index].cost
-    }
-
-    await shoppingcartStore.addItemWithValidation({
-        length: size.value,
-        costItem: parseFloat(cost),
-        allDots: productStore.products[index].dots,
-        description: productStore.products[index].name,
-        customized: false,
-        itemCount: 1,
-        closureType: productStore.products[index].closure,
-        id: productStore.products[index].id - 1, // This is the product ID
-        image: productStore.products[index].image,
-    });
-};
 
 const setBack = async () => {
     activeCategorie.value = [];
