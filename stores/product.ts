@@ -53,7 +53,7 @@ export const useProductStore = defineStore({
         // Direktes Einbetten der Produkt-Daten in den State
         products: [
             {
-                "name": "Star Kette Blau",
+                "name": "Star Armband Blau",
                 "id": 1.0,
                 "image": [
                     "BlueStarChain.webp",
@@ -6392,7 +6392,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Classic Kette Regenbogen",
+                "name": "Classic Armband Regenbogen",
                 "id": 15.0,
                 "image": [
                     "RainbowClassicChain.webp"
