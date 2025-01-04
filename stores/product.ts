@@ -53,7 +53,7 @@ export const useProductStore = defineStore({
         // Direktes Einbetten der Produkt-Daten in den State
         products: [
             {
-                "name": "Star Kette Blau",
+                "name": "Star Armband Blau",
                 "id": 1.0,
                 "image": [
                     "BlueStarChain.webp",
@@ -505,7 +505,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Star Kette Gr\u00fcn",
+                "name": "Star Armband Gr\u00fcn",
                 "id": 2.0,
                 "image": [
                     "GreenStarChain.webp"
@@ -956,7 +956,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Star Kette Pink",
+                "name": "Star Armband Pink",
                 "id": 3.0,
                 "image": [
                     "PinkStarChain.webp",
@@ -1408,7 +1408,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Star Kette Rot",
+                "name": "Star Armband Rot",
                 "id": 4.0,
                 "image": [
                     "RedStarChain.webp"
@@ -1859,7 +1859,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Star Kette Gelb",
+                "name": "Star Armband Gelb",
                 "id": 5.0,
                 "image": [
                     "YellowStarChain.webp",
@@ -2312,7 +2312,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Smiley Kette Gr\u00fcn",
+                "name": "Smiley Armband Gr\u00fcn",
                 "id": 6.0,
                 "image": [
                     "GreenSmileChain.webp"
@@ -2735,7 +2735,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Smiley Kette Gelb",
+                "name": "Smiley Armband Gelb",
                 "id": 7.0,
                 "image": [
                     "YellowSmileChain.webp",
@@ -3159,7 +3159,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Smiley Kette Pink",
+                "name": "Smiley Armband Pink",
                 "id": 8.0,
                 "image": [
                     "PinkSmileChain.webp",
@@ -3583,7 +3583,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Smiley Kette Schwarz",
+                "name": "Smiley Armband Schwarz",
                 "id": 9.0,
                 "image": [
                     "BlackSmileChain.webp"
@@ -4006,7 +4006,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Smiley Kette Blau",
+                "name": "Smiley Armband Blau",
                 "id": 10.0,
                 "image": [
                     "BlueSmileChain.webp",
@@ -4500,7 +4500,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Classic Kette Lila",
+                "name": "Classic Armband Lila",
                 "id": 11.0,
                 "image": [
                     "PurpleClassicChain.webp"
@@ -4973,7 +4973,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Classic Kette Schwarz",
+                "name": "Classic Armband Schwarz",
                 "id": 12.0,
                 "image": [
                     "BlackClassicChain.webp"
@@ -5446,7 +5446,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Classic Kette Gelb",
+                "name": "Classic Armband Gelb",
                 "id": 13.0,
                 "image": [
                     "YellowClassicChain.webp"
@@ -5919,7 +5919,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Classic Kette Rot",
+                "name": "Classic Armband Rot",
                 "id": 14.0,
                 "image": [
                     "RedClassicChain.webp"
@@ -6392,7 +6392,7 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Classic Kette Regenbogen",
+                "name": "Classic Armband Regenbogen",
                 "id": 15.0,
                 "image": [
                     "RainbowClassicChain.webp"

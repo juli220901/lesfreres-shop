@@ -1,94 +1,108 @@
 <template>
     <div @click="handleClickOutside">
-        <title>Produkt</title>
-        <div class="container">
-            <div class="containerTop">
-                <h1 class="showSmall" style="margin-top: 50px; text-align: center;">
-                    {{ selectedProduct.name }}
-                </h1>
-
-                <div class="left horizontal generellContainer">
-                    <div class="arrow-container leftArrow" v-if="selectedProduct.image.length > 1">
-                        <button @click="nextImage('left')" class="arrow">◄</button>
-                    </div>
-                    <div class="center">
-                        <img @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd()"
-                            :src="`/images/produkte/${selectedProduct.image[imageCount]}`" :placeholder="[500, 500]"
-                            :sizes="'(max-width: 500px) 100vw, 500px'" width="500" height="500"
-                            :alt="`Produktbild ${selectedProduct.name}`" class="image-container" />
-                    </div>
-                    <div class="arrow-container rightArrow" v-if="selectedProduct.image.length > 1">
-                        <button @click="nextImage('right')" class="arrow">►</button>
-                    </div>
-                </div>
-                <div class="right generellContainer">
-                    <h1 class="showBig" style="margin-top: 50px;">
+        <div v-if="selectedProduct">
+            <div class="container">
+                <div class="containerTop">
+                    <h1 class="showSmall" style="margin-top: 80px; text-align: center;">
                         {{ selectedProduct.name }}
                     </h1>
-                    <h2 v-show="selectedProduct.sale"> Spezial Preis: {{
-                        selectedProduct.saleCost }} €</h2>
-                    <h2>Preis: <a :class="{ strikethrough: selectedProduct.sale }">
-                            {{
-                                selectedProduct.cost }} €
-                        </a></h2>
 
-                    <button @click="goToWarenkorb()" style="margin-top: 20px; font-size: 30px;">
-                        Warenkorb
-                    </button>
-                    <div style="margin-top: 20px;">
-                        <button v-if="isValidLength" style="margin-right: 10px;"
-                            @click="selectedProduct.customize && goToEditor()" :disabled="!selectedProduct.customize"
-                            :style="selectedProduct.customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
-                            Bearbeiten
-                        </button>
-                        <button v-else style="margin-right: 10px;" @click="goToGenerator()"
-                            :style="selectedProduct.customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
-                            Bearbeiten
-                        </button>
-                        <div class="dropdown" v-if="isValidLength" ref="dropdown1">
-                            <button class="dropdown-button" @click="toggleDropdown1">
-                                Länge: {{ selectedMaxLength }}cm
-                            </button>
-                            <div class="dropdown-content" v-if="dropdownOpen1">
-                                <div v-for="size in selectedProduct.size" :key="size.value">
-                                    <p v-if="size.active" @click="updateLength(size.value)">
-                                        {{ size.value }}cm
-                                    </p>
-                                </div>
-                            </div>
+                    <div class="left horizontal generellContainer">
+                        <div class="arrow-container leftArrow" v-if="selectedProduct.image.length > 1">
+                            <button @click="nextImage('left')" class="arrow">◄</button>
                         </div>
-                        <div class="dropdown" v-else ref="dropdown2">
-                            <button class="dropdown-button" @click="toggleDropdown1">
-                                Größe: {{ selectedMaxSize }}
-                            </button>
-                            <div class="dropdown-content" v-if="dropdownOpen1">
-                                <div v-for="size in selectedProduct.size" :key="size.value">
-                                    <p v-if="size.active" @click="updateSize(size.value)">
-                                        {{ size.value }}
-                                    </p>
-                                </div>
-                            </div>
+                        <div class="center">
+                            <img @touchstart="handleTouchStart" @touchmove="handleTouchMove"
+                                @touchend="handleTouchEnd()"
+                                :src="`/images/produkte/${selectedProduct.image[imageCount]}`" :placeholder="[500, 500]"
+                                :sizes="'(max-width: 500px) 100vw, 500px'" width="500" height="500"
+                                :alt="`Produktbild ${selectedProduct.name}`" class="image-container" />
+                        </div>
+                        <div class="arrow-container rightArrow" v-if="selectedProduct.image.length > 1">
+                            <button @click="nextImage('right')" class="arrow">►</button>
                         </div>
                     </div>
-                    <div style="margin-top: 40px;">
-                        <p v-if="description1">{{ description1 }}</p>
-                        <p v-if="description2">{{ description2 }}</p>
-                        <h3 v-if="descriptionheader"> {{ descriptionheader }}</h3>
-                        <ul v-if="descriptionul1">
-                            <li>{{ descriptionul1 }}</li>
-                        </ul>
-                        <ul v-if="descriptionul2">
-                            <li>{{ descriptionul2 }}</li>
-                        </ul>
-                        <ul v-if="descriptionul3">
-                            <li>{{ descriptionul3 }}</li>
-                        </ul>
-                        <ul v-if="descriptionul4">
-                            <li>{{ descriptionul4 }}</li>
-                        </ul>
+                    <div class="right generellContainer">
+                        <h1 class="showBig" style="margin-top: 50px;">
+                            {{ selectedProduct.name }}
+                        </h1>
+                        <h2 v-show="selectedProduct.sale"> Spezial Preis: {{
+                            selectedProduct.saleCost }} €</h2>
+                        <h2>Preis: <a :class="{ strikethrough: selectedProduct.sale }">
+                                {{
+                                    selectedProduct.cost }} €
+                            </a></h2>
 
+                        <button @click="goToWarenkorb()" style="margin-top: 20px; font-size: 30px;">
+                            Warenkorb
+                        </button>
+                        <div style="margin-top: 20px;">
+                            <button v-if="isValidLength" style="margin-right: 10px;"
+                                @click="selectedProduct.customize && goToEditor()"
+                                :disabled="!selectedProduct.customize"
+                                :style="selectedProduct.customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
+                                Bearbeiten
+                            </button>
+                            <button v-else style="margin-right: 10px;" @click="goToGenerator()"
+                                :style="selectedProduct.customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
+                                Bearbeiten
+                            </button>
+                            <div class="dropdown" v-if="isValidLength" ref="dropdown1">
+                                <button class="dropdown-button" @click="toggleDropdown1">
+                                    Länge: {{ selectedMaxLength }}cm
+                                </button>
+                                <div class="dropdown-content" v-if="dropdownOpen1">
+                                    <div v-for="size in selectedProduct.size" :key="size.value">
+                                        <p v-if="size.active" @click="updateLength(size.value)">
+                                            {{ size.value }}cm
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dropdown" v-else ref="dropdown2">
+                                <button class="dropdown-button" @click="toggleDropdown1">
+                                    Größe: {{ selectedMaxSize }}
+                                </button>
+                                <div class="dropdown-content" v-if="dropdownOpen1">
+                                    <div v-for="size in selectedProduct.size" :key="size.value">
+                                        <p v-if="size.active" @click="updateSize(size.value)">
+                                            {{ size.value }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 40px;">
+                            <p v-if="description1">{{ description1 }}</p>
+                            <p v-if="description2">{{ description2 }}</p>
+                            <h3 v-if="descriptionheader"> {{ descriptionheader }}</h3>
+                            <ul v-if="descriptionul1">
+                                <li>{{ descriptionul1 }}</li>
+                            </ul>
+                            <ul v-if="descriptionul2">
+                                <li>{{ descriptionul2 }}</li>
+                            </ul>
+                            <ul v-if="descriptionul3">
+                                <li>{{ descriptionul3 }}</li>
+                            </ul>
+                            <ul v-if="descriptionul4">
+                                <li>{{ descriptionul4 }}</li>
+                            </ul>
+
+                        </div>
                     </div>
                 </div>
+            </div>
+        </div>
+        <div v-else>
+            <div class="container" style="align-items: center; text-align: center;">
+                <h1>Artikel nicht gefunden</h1>
+                <p>Der von Ihnen gesuchte Artikel konnte nicht geladen werden. Bitte versuchen Sie es erneut oder
+                    suchen Sie nach einem anderen Artikel.</p>
+                <button> <router-link :to="{ path: '/' }">
+                        <p>Startseite</p>
+                    </router-link></button>
+
             </div>
         </div>
     </div>
@@ -315,6 +329,14 @@ ul {
 
 .generellContainer {
     margin: 3%;
+}
+
+.button {
+    font-size: medium;
+    border: 2px solid black;
+    background-color: white;
+    border-radius: 5px;
+    color: black;
 }
 
 .left {
