@@ -4,33 +4,32 @@
         <div class="container">
             <div class="containerTop">
                 <h1 class="showSmall" style="margin-top: 50px; text-align: center;">
-                    {{ productStore.products[id].name }}
+                    {{ selectedProduct.name }}
                 </h1>
 
                 <div class="left horizontal generellContainer">
-                    <div class="arrow-container leftArrow" v-if="productStore.products[id].image.length > 1">
+                    <div class="arrow-container leftArrow" v-if="selectedProduct.image.length > 1">
                         <button @click="nextImage('left')" class="arrow">◄</button>
                     </div>
                     <div class="center">
                         <img @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd()"
-                            :src="`/images/produkte/${productStore.products[id].image[imageCount]}`"
-                            :placeholder="[500, 500]" :sizes="'(max-width: 500px) 100vw, 500px'" width="500"
-                            height="500" :alt="`Produktbild ${productStore.products[id].name}`"
-                            class="image-container" />
+                            :src="`/images/produkte/${selectedProduct.image[imageCount]}`" :placeholder="[500, 500]"
+                            :sizes="'(max-width: 500px) 100vw, 500px'" width="500" height="500"
+                            :alt="`Produktbild ${selectedProduct.name}`" class="image-container" />
                     </div>
-                    <div class="arrow-container rightArrow" v-if="productStore.products[id].image.length > 1">
+                    <div class="arrow-container rightArrow" v-if="selectedProduct.image.length > 1">
                         <button @click="nextImage('right')" class="arrow">►</button>
                     </div>
                 </div>
                 <div class="right generellContainer">
                     <h1 class="showBig" style="margin-top: 50px;">
-                        {{ productStore.products[id].name }}
+                        {{ selectedProduct.name }}
                     </h1>
-                    <h2 v-show="productStore.products[id].sale"> Spezial Preis: {{
-                        productStore.products[id].saleCost }} €</h2>
-                    <h2>Preis: <a :class="{ strikethrough: productStore.products[id].sale }">
+                    <h2 v-show="selectedProduct.sale"> Spezial Preis: {{
+                        selectedProduct.saleCost }} €</h2>
+                    <h2>Preis: <a :class="{ strikethrough: selectedProduct.sale }">
                             {{
-                                productStore.products[id].cost }} €
+                                selectedProduct.cost }} €
                         </a></h2>
 
                     <button @click="goToWarenkorb()" style="margin-top: 20px; font-size: 30px;">
@@ -38,13 +37,12 @@
                     </button>
                     <div style="margin-top: 20px;">
                         <button v-if="isValidLength" style="margin-right: 10px;"
-                            @click="productStore.products[id].customize && goToEditor()"
-                            :disabled="!productStore.products[id].customize"
-                            :style="productStore.products[id].customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
+                            @click="selectedProduct.customize && goToEditor()" :disabled="!selectedProduct.customize"
+                            :style="selectedProduct.customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
                             Bearbeiten
                         </button>
                         <button v-else style="margin-right: 10px;" @click="goToGenerator()"
-                            :style="productStore.products[id].customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
+                            :style="selectedProduct.customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
                             Bearbeiten
                         </button>
                         <div class="dropdown" v-if="isValidLength" ref="dropdown1">
@@ -52,7 +50,7 @@
                                 Länge: {{ selectedMaxLength }}cm
                             </button>
                             <div class="dropdown-content" v-if="dropdownOpen1">
-                                <div v-for="size in productStore.products[id].size" :key="size.value">
+                                <div v-for="size in selectedProduct.size" :key="size.value">
                                     <p v-if="size.active" @click="updateLength(size.value)">
                                         {{ size.value }}cm
                                     </p>
@@ -64,7 +62,7 @@
                                 Größe: {{ selectedMaxSize }}
                             </button>
                             <div class="dropdown-content" v-if="dropdownOpen1">
-                                <div v-for="size in productStore.products[id].size" :key="size.value">
+                                <div v-for="size in selectedProduct.size" :key="size.value">
                                     <p v-if="size.active" @click="updateSize(size.value)">
                                         {{ size.value }}
                                     </p>
@@ -90,11 +88,11 @@
                         </ul>
 
 
+                        <h1>{{ selectedProduct.name }}</h1>
 
                     </div>
                 </div>
             </div>
-            <div class="containerBotton" v-show="false"></div>
         </div>
     </div>
 </template>
@@ -108,21 +106,26 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 
 const router = useRouter();
 const productStore = useProductStore();
+
+const selectedProduct = ref(productStore.products[1]);
+
+
+
 const shoppingcartStore = useShoppingcartStore();
 const { id } = useRoute().params;
 const dotsStore = useDotsStore();
-const selectedMaxLength = ref(parseInt(productStore.products[id].size[0].value, 10));
-const selectedMaxSize = ref(productStore.products[id].size[0].value);
+const selectedMaxLength = ref(parseInt(selectedProduct.value.size[0].value, 10));
+const selectedMaxSize = ref(selectedProduct.value.size[0].value);
 
 const dropdownOpen1 = ref(false);
 
-const description1 = productStore.products[id]?.description1 || '';
-const description2 = productStore.products[id]?.description2 || '';
-const descriptionheader = productStore.products[id]?.descriptionheader || '';
-const descriptionul1 = productStore.products[id]?.descriptionul1 || '';
-const descriptionul2 = productStore.products[id]?.descriptionul2 || '';
-const descriptionul3 = productStore.products[id]?.descriptionul3 || '';
-const descriptionul4 = productStore.products[id]?.descriptionul4 || '';
+const description1 = selectedProduct.value?.description1 || '';
+const description2 = selectedProduct.value?.description2 || '';
+const descriptionheader = selectedProduct.value?.descriptionheader || '';
+const descriptionul1 = selectedProduct.value?.descriptionul1 || '';
+const descriptionul2 = selectedProduct.value?.descriptionul2 || '';
+const descriptionul3 = selectedProduct.value?.descriptionul3 || '';
+const descriptionul4 = selectedProduct.value?.descriptionul4 || '';
 
 const imageCount = ref(0);
 const touchStartX = ref(0); // Startpunkt des Touches
@@ -160,9 +163,9 @@ const nextImage = (direction) => {
     if (direction === "left") {
         imageCount.value = imageCount.value > 0
             ? imageCount.value - 1
-            : productStore.products[id].image.length - 1;
+            : selectedProduct.value.image.length - 1;
     } else {
-        imageCount.value = (imageCount.value + 1) % productStore.products[id].image.length;
+        imageCount.value = (imageCount.value + 1) % selectedProduct.value.image.length;
     }
 
 };
@@ -170,34 +173,34 @@ const nextImage = (direction) => {
 
 const goToWarenkorb = () => {
     let cost = 0
-    if (productStore.products[id].sale) {
-        cost = productStore.products[id].saleCost
+    if (selectedProduct.value.sale) {
+        cost = selectedProduct.value.saleCost
     } else {
-        cost = productStore.products[id].cost
+        cost = selectedProduct.value.cost
     }
     if (isValidLength.value) {
         shoppingcartStore.addItemWithValidation({
             length: selectedMaxLength.value,
             costItem: parseFloat(cost),
-            allDots: productStore.products[id].dots,
-            description: productStore.products[id].name,
-            closureType: productStore.products[id].closure,
+            allDots: selectedProduct.value.dots,
+            description: selectedProduct.value.name,
+            closureType: selectedProduct.value.closure,
             customized: false,
             id: id,
             itemCount: 1,
-            image: productStore.products[id].image,
+            image: selectedProduct.value.image,
         });
     } else {
         shoppingcartStore.addItemWithValidation({
             length: selectedMaxSize.value,
             costItem: parseFloat(cost),
-            allDots: productStore.products[id].dots,
-            description: productStore.products[id].name,
-            closureType: productStore.products[id].closure,
+            allDots: selectedProduct.value.dots,
+            description: selectedProduct.value.name,
+            closureType: selectedProduct.value.closure,
             customized: false,
             id: id,
             itemCount: 1,
-            image: productStore.products[id].image,
+            image: selectedProduct.value.image,
         });
     }
 };
@@ -217,7 +220,7 @@ const updateSize = (size_) => {
 };
 
 const goToEditor = () => {
-    dotsStore.setDots(productStore.products[id].dots, selectedMaxLength.value, productStore.products[id].closure);
+    dotsStore.setDots(selectedProduct.value.dots, selectedMaxLength.value, selectedProduct.value.closure);
     router.push({ path: `/editor` });
 };
 
@@ -233,18 +236,29 @@ const handleClickOutside = (event) => {
 
 onMounted(() => {
     document.addEventListener('click', handleClickOutside);
-    if (productStore.products[id].image.length > 1) {
-        preloadImage(`/images/produkte/${productStore.products[id].image[1]}`);
+    if (selectedProduct.value.image.length > 1) {
+        preloadImage(`/images/produkte/${selectedProduct.value.image[1]}`);
     }
 
-    if (productStore.products[id].image.length > 2) {
-        preloadImage(`/images/produkte/${productStore.products[id].image[2]}`);
+    if (selectedProduct.value.image.length > 2) {
+        preloadImage(`/images/produkte/${selectedProduct.value.image[2]}`);
     }
 
-    if (productStore.products[id].image.length > 3) {
-        preloadImage(`/images/produkte/${productStore.products[id].image[3]}`);
+    if (selectedProduct.value.image.length > 3) {
+        preloadImage(`/images/produkte/${selectedProduct.value.image[3]}`);
     }
 
+
+    watch(
+        () => productStore.products,
+        (products) => {
+            if (products.length > 0) {
+                const numericId = Number(id);
+                selectedProduct.value = productStore.products.find(product => product.id === numericId);
+            }
+        },
+        { immediate: true } // Beobachter direkt auslösen
+    );
 });
 
 onBeforeUnmount(() => {
