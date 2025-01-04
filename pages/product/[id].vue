@@ -87,9 +87,6 @@
                             <li>{{ descriptionul4 }}</li>
                         </ul>
 
-
-                        <h1>{{ selectedProduct.name }}</h1>
-
                     </div>
                 </div>
             </div>

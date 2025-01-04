@@ -7792,15 +7792,15 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
-                        "value": 'S',
+                        "value": "S",
                         "active": true
                     },
                     {
-                        "value": 'M',
+                        "value": "M",
                         "active": true
                     },
                     {
-                        "value": 'L',
+                        "value": "L",
                         "active": true
                     }
                 ]
@@ -7809,15 +7809,14 @@ export const useProductStore = defineStore({
                 "name": "Thunder Shirt Schwarz",
                 "id": 22.0,
                 "image": [
-                    "shirtBlack1.jpg",
-                    "shirtBlack2.jpg"
+                    "shirtBlack1.webp"
                 ],
                 "cost": 40.0,
                 "saleCost": 0.0,
                 "sale": false,
                 "closure": "silver",
                 "customize": true,
-                "description1": "Das schwarze",
+                "description1": "Das ikonische",
                 "description2": null,
                 "descriptionheader": "Thunder T-Shirt",
                 "descriptionul1": "Farbe: Wei\u00df & Schwarz",
@@ -7831,15 +7830,15 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
-                        "value": 'S',
+                        "value": "S",
                         "active": true
                     },
                     {
-                        "value": 'M',
+                        "value": "M",
                         "active": true
                     },
                     {
-                        "value": 'L',
+                        "value": "L",
                         "active": true
                     }
                 ]
