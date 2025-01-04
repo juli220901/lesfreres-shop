@@ -3,7 +3,7 @@
         <title>Produkt</title>
         <div class="container">
             <div class="containerTop">
-                <h1 class="showSmall" style="margin-top: 50px; text-align: center;">
+                <h1 class="showSmall" style="margin-top: 80px; text-align: center;">
                     {{ selectedProduct.name }}
                 </h1>
 
