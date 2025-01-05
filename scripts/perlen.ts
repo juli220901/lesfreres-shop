@@ -8,7 +8,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 3,
@@ -25,7 +24,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 4,
@@ -42,7 +40,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 5,
@@ -59,7 +56,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 6,
@@ -76,7 +72,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 7,
@@ -93,7 +88,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 8,
@@ -110,7 +104,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 9,
@@ -127,7 +120,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 10,
@@ -144,7 +136,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 11,
@@ -161,7 +152,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 12,
@@ -178,7 +168,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 13,
@@ -195,7 +184,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 14,
@@ -212,7 +200,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 15,
@@ -229,7 +216,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 16,
@@ -246,7 +232,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 17,
@@ -263,7 +248,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 18,
@@ -280,7 +264,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 19,
@@ -297,7 +280,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 20,
@@ -314,7 +296,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 21,
@@ -331,7 +312,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 22,
@@ -348,7 +328,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 23,
@@ -365,7 +344,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 24,
@@ -382,7 +360,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 25,
@@ -399,7 +376,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 26,
@@ -416,7 +392,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 27,
@@ -433,7 +408,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 28,
@@ -450,7 +424,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 32,
@@ -467,7 +440,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "green",
     "active": true,
     "gruppe": [
       "Herzen"
@@ -486,7 +458,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "black",
     "active": true,
     "gruppe": [
       "Herzen"
@@ -505,7 +476,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "red",
     "active": true,
     "gruppe": [
       "Herzen"
@@ -524,7 +494,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "yellow",
     "active": true,
     "gruppe": [
       "Herzen"
@@ -543,7 +512,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "blue",
     "active": true,
     "gruppe": [
       "Herzen"
@@ -562,7 +530,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "blue",
     "active": true,
     "gruppe": [
       "Herzen"
@@ -581,7 +548,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "pink",
     "active": true,
     "gruppe": [
       "Herzen"
@@ -600,7 +566,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "purple",
     "active": true,
     "gruppe": [
       "Herzen"
@@ -619,7 +584,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "orange",
     "active": true,
     "gruppe": [
       "Herzen"
@@ -638,7 +602,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "purple",
     "active": true,
     "gruppe": [
       "Herzen"
@@ -657,7 +620,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "white,red",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -676,7 +638,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "white,green",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -695,7 +656,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "white,blue",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -714,7 +674,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "white,blue",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -733,7 +692,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "white,yellow",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -752,7 +710,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "white,pink",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -771,7 +728,6 @@ export const perlenData = [
     "cost": 0.1,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "blue",
     "active": true,
     "gruppe": [
       "Flowers"
@@ -790,7 +746,6 @@ export const perlenData = [
     "cost": 0.1,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "blue",
     "active": true,
     "gruppe": [
       "Flowers"
@@ -809,7 +764,6 @@ export const perlenData = [
     "cost": 0.1,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [
       "Flowers"
@@ -828,7 +782,6 @@ export const perlenData = [
     "cost": 0.1,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [
       "Flowers"
@@ -847,7 +800,6 @@ export const perlenData = [
     "cost": 0.1,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "green",
     "active": true,
     "gruppe": [
       "Flowers"
@@ -866,7 +818,6 @@ export const perlenData = [
     "cost": 0.1,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "red",
     "active": true,
     "gruppe": [
       "Flowers"
@@ -885,7 +836,6 @@ export const perlenData = [
     "cost": 0.1,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "yellow",
     "active": true,
     "gruppe": [
       "Flowers"
@@ -904,7 +854,6 @@ export const perlenData = [
     "cost": 0.1,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "black",
     "active": true,
     "gruppe": [
       "Flowers"
@@ -923,7 +872,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "black",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -942,7 +890,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "blue",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -961,7 +908,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "orange",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -980,7 +926,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "yellow",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -999,7 +944,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "red",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -1018,7 +962,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "green",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -1037,7 +980,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "green",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -1056,7 +998,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "white",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -1075,7 +1016,6 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.9,
     "sizeY": 0.9,
-    "color": "purple",
     "active": true,
     "gruppe": [
       "Smiley"
@@ -1094,7 +1034,6 @@ export const perlenData = [
     "cost": 0.25,
     "sizeX": 0.6,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 85,
@@ -1111,7 +1050,6 @@ export const perlenData = [
     "cost": 0.25,
     "sizeX": 0.5,
     "sizeY": 0.6,
-    "color": "white",
     "active": true,
     "gruppe": [],
     "order": 86,
@@ -1121,14 +1059,13 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Blau",
+    "special": "Dunkelblau",
     "name": "b1",
     "image": "b1.png",
     "imageEditor": "b1Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "blue",
     "active": true,
     "gruppe": [
       "Ocean"
@@ -1140,14 +1077,13 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Babyblau",
+    "special": "Blau",
     "name": "b2",
     "image": "b2.png",
     "imageEditor": "b2Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "blue",
     "active": true,
     "gruppe": [
       "Ocean"
@@ -1159,36 +1095,34 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Dunkelblau",
+    "special": "Babyblau",
     "name": "b3",
     "image": "b3.png",
     "imageEditor": "b3Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "blue",
     "active": true,
     "gruppe": [
       "Ocean"
     ],
     "order": 92,
     "categories": [
-      "Farbig Shiny"
+      "Farbig"
     ]
   },
   {
     "length": 0.2,
-    "special": "Hellblau",
-    "name": "b4",
-    "image": "b4.png",
-    "imageEditor": "b4Editor.png",
+    "special": "Dunkelgr\u00fcn",
+    "name": "g1",
+    "image": "g1.png",
+    "imageEditor": "g1Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "blue",
     "active": true,
     "gruppe": [
-      "Ocean"
+      "Natur"
     ],
     "order": 93,
     "categories": [
@@ -1197,33 +1131,31 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Hellblau",
-    "name": "b5",
-    "image": "b5.png",
-    "imageEditor": "b5Editor.png",
+    "special": "Gr\u00fcn",
+    "name": "g2",
+    "image": "g2.png",
+    "imageEditor": "g2Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "blue",
     "active": true,
     "gruppe": [
-      "Ocean"
+      "Natur"
     ],
     "order": 94,
     "categories": [
-      "Farbig Shiny"
+      "Farbig"
     ]
   },
   {
     "length": 0.2,
-    "special": "Gr\u00fcn",
-    "name": "g1",
-    "image": "g1.png",
-    "imageEditor": "g1Editor.png",
+    "special": "Hellgr\u00fcn",
+    "name": "g4",
+    "image": "g4.png",
+    "imageEditor": "g4Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "green",
     "active": true,
     "gruppe": [
       "Natur"
@@ -1235,17 +1167,16 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Dunkelgr\u00fcn",
-    "name": "g2",
-    "image": "g2.png",
-    "imageEditor": "g2Editor.png",
+    "special": "Pink 1",
+    "name": "l1",
+    "image": "l1.png",
+    "imageEditor": "l1Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "green",
     "active": true,
     "gruppe": [
-      "Natur"
+      "Dream"
     ],
     "order": 96,
     "categories": [
@@ -1254,17 +1185,16 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Hellgr\u00fcn",
-    "name": "g3",
-    "image": "g3.png",
-    "imageEditor": "g3Editor.png",
+    "special": "Pink 2",
+    "name": "l2",
+    "image": "l2.png",
+    "imageEditor": "l2Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "green",
     "active": true,
     "gruppe": [
-      "Natur"
+      "Dream"
     ],
     "order": 97,
     "categories": [
@@ -1273,36 +1203,34 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Gr\u00fcn",
-    "name": "g4",
-    "image": "g4.png",
-    "imageEditor": "g4Editor.png",
+    "special": "Rosa",
+    "name": "l4",
+    "image": "l4.png",
+    "imageEditor": "l4Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "green",
     "active": true,
     "gruppe": [
-      "Natur"
+      "Dream"
     ],
     "order": 98,
     "categories": [
-      "Farbig Shiny"
+      "Farbig"
     ]
   },
   {
     "length": 0.2,
-    "special": "Olivegr\u00fcn",
-    "name": "g5",
-    "image": "g5.png",
-    "imageEditor": "g5Editor.png",
+    "special": "Orange 1",
+    "name": "o1",
+    "image": "o1.png",
+    "imageEditor": "o1Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "green",
     "active": true,
     "gruppe": [
-      "Natur"
+      "Fire"
     ],
     "order": 99,
     "categories": [
@@ -1311,16 +1239,17 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Gold",
-    "name": "go1",
-    "image": "go1.png",
-    "imageEditor": "go1Editor.png",
+    "special": "Orange 2",
+    "name": "o2",
+    "image": "o2.png",
+    "imageEditor": "o2Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "gold",
     "active": true,
-    "gruppe": [],
+    "gruppe": [
+      "Fire"
+    ],
     "order": 100,
     "categories": [
       "Farbig"
@@ -1328,17 +1257,16 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Orange",
-    "name": "o1",
-    "image": "o1.png",
-    "imageEditor": "o1Editor.png",
+    "special": "Lila 1",
+    "name": "p1",
+    "image": "p1.png",
+    "imageEditor": "p1Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "orange",
     "active": true,
     "gruppe": [
-      "Fire"
+      "Dream"
     ],
     "order": 101,
     "categories": [
@@ -1347,14 +1275,13 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Pink",
-    "name": "p1",
-    "image": "p1.png",
-    "imageEditor": "p1Editor.png",
+    "special": "Lila 2",
+    "name": "p2",
+    "image": "p2.png",
+    "imageEditor": "p2Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "purple",
     "active": true,
     "gruppe": [
       "Dream"
@@ -1366,76 +1293,18 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Dunkelpink",
-    "name": "p2",
-    "image": "p2.png",
-    "imageEditor": "p2Editor.png",
-    "cost": 0.0,
-    "sizeX": 0.3,
-    "sizeY": 0.3,
-    "color": "purple",
-    "active": true,
-    "gruppe": [
-      "Dream"
-    ],
-    "order": 103,
-    "categories": [
-      "Farbig"
-    ]
-  },
-  {
-    "length": 0.2,
-    "special": "Lila",
-    "name": "p3",
-    "image": "p3.png",
-    "imageEditor": "p3Editor.png",
-    "cost": 0.0,
-    "sizeX": 0.3,
-    "sizeY": 0.3,
-    "color": "lila",
-    "active": true,
-    "gruppe": [
-      "Dream"
-    ],
-    "order": 104,
-    "categories": [
-      "Farbig"
-    ]
-  },
-  {
-    "length": 0.2,
-    "special": "Magenta",
-    "name": "p4",
-    "image": "p4.png",
-    "imageEditor": "p4Editor.png",
-    "cost": 0.0,
-    "sizeX": 0.3,
-    "sizeY": 0.3,
-    "color": "magenta",
-    "active": true,
-    "gruppe": [
-      "Dream"
-    ],
-    "order": 105,
-    "categories": [
-      "Farbig"
-    ]
-  },
-  {
-    "length": 0.2,
-    "special": "Rot",
+    "special": "Dunkelrot",
     "name": "r1",
     "image": "r1.png",
     "imageEditor": "r1Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "red",
     "active": true,
     "gruppe": [
       "Fire"
     ],
-    "order": 106,
+    "order": 103,
     "categories": [
       "Farbig"
     ]
@@ -1449,29 +1318,82 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "red",
     "active": true,
     "gruppe": [
       "Fire"
     ],
-    "order": 107,
+    "order": 104,
     "categories": [
-      "Farbig Shiny"
+      "Farbig"
     ]
   },
   {
     "length": 0.2,
-    "special": "Dunkelrot",
-    "name": "r3",
-    "image": "r3.png",
-    "imageEditor": "r3Editor.png",
+    "special": "Schwarz",
+    "name": "s1",
+    "image": "s1.png",
+    "imageEditor": "s1Editor.webp",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "red",
+    "active": true,
+    "gruppe": [],
+    "order": 105,
+    "categories": [
+      "Farbig"
+    ]
+  },
+  {
+    "length": 0.2,
+    "special": "T\u00fcrkis 1",
+    "name": "t1",
+    "image": "t1.png",
+    "imageEditor": "t1Editor.png",
+    "cost": 0.0,
+    "sizeX": 0.3,
+    "sizeY": 0.3,
     "active": true,
     "gruppe": [
-      "Fire"
+      "Ocean",
+      "Dream"
+    ],
+    "order": 106,
+    "categories": [
+      "Farbig"
+    ]
+  },
+  {
+    "length": 0.2,
+    "special": "T\u00fcrkis 2",
+    "name": "t2",
+    "image": "t2.png",
+    "imageEditor": "t2Editor.png",
+    "cost": 0.0,
+    "sizeX": 0.3,
+    "sizeY": 0.3,
+    "active": true,
+    "gruppe": [
+      "Ocean",
+      "Dream"
+    ],
+    "order": 107,
+    "categories": [
+      "Farbig"
+    ]
+  },
+  {
+    "length": 0.2,
+    "special": "T\u00fcrkis 3",
+    "name": "t3",
+    "image": "t3.png",
+    "imageEditor": "t3Editor.png",
+    "cost": 0.0,
+    "sizeX": 0.3,
+    "sizeY": 0.3,
+    "active": true,
+    "gruppe": [
+      "Ocean",
+      "Dream"
     ],
     "order": 108,
     "categories": [
@@ -1480,16 +1402,17 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Silber",
-    "name": "s1",
-    "image": "s1.png",
-    "imageEditor": "s1Editor.png",
+    "special": "Wei\u00df",
+    "name": "w1",
+    "image": "w1.png",
+    "imageEditor": "w1Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "silver",
     "active": true,
-    "gruppe": [],
+    "gruppe": [
+      "Dream"
+    ],
     "order": 109,
     "categories": [
       "Farbig"
@@ -1497,77 +1420,56 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "T\u00fcrkis",
-    "name": "t1",
-    "image": "t1.png",
-    "imageEditor": "t1Editor.png",
+    "special": "Dunkelblau",
+    "name": "b3",
+    "image": "b3.png",
+    "imageEditor": "b3Editor.webp",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "turquoise",
     "active": true,
     "gruppe": [
       "Ocean"
     ],
-    "order": 110,
-    "categories": [
-      "Farbig"
-    ]
-  },
-  {
-    "length": 0.2,
-    "special": "Hellt\u00fcrkis",
-    "name": "t2",
-    "image": "t2.png",
-    "imageEditor": "t2Editor.png",
-    "cost": 0.0,
-    "sizeX": 0.3,
-    "sizeY": 0.3,
-    "color": "turquoise",
-    "active": true,
-    "gruppe": [
-      "Ocean",
-      "Dream"
-    ],
     "order": 111,
     "categories": [
-      "Farbig"
+      "Farbig Shiny"
     ]
   },
   {
     "length": 0.2,
-    "special": "Dunkelt\u00fcrkis",
-    "name": "t3",
-    "image": "t3.png",
-    "imageEditor": "t3Editor.png",
+    "special": "Hellblau",
+    "name": "b5",
+    "image": "b5.png",
+    "imageEditor": "b5Editor.webp",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "turquoise",
     "active": true,
     "gruppe": [
       "Ocean"
     ],
     "order": 112,
     "categories": [
-      "Farbig"
+      "Farbig Shiny"
     ]
   },
   {
     "length": 0.2,
-    "special": "Weis gl\u00e4nzend",
-    "name": "w1",
-    "image": "w1.png",
-    "imageEditor": "w1Editor.png",
+    "special": "Rot",
+    "name": "r2",
+    "image": "r2.png",
+    "imageEditor": "r2Editor.webp",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "white",
     "active": true,
-    "gruppe": [],
+    "gruppe": [
+      "Fire"
+    ],
     "order": 113,
     "categories": [
-      "Farbig"
+      "Farbig Shiny"
     ]
   },
   {
@@ -1575,11 +1477,10 @@ export const perlenData = [
     "special": "Wei\u00df",
     "name": "w2",
     "image": "w2.png",
-    "imageEditor": "w2Editor.png",
+    "imageEditor": "w2Editor.webp",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "white",
     "active": true,
     "gruppe": [
       "Dream"
@@ -1591,57 +1492,18 @@ export const perlenData = [
   },
   {
     "length": 0.2,
-    "special": "Wei\u00df",
-    "name": "w3",
-    "image": "w3.png",
-    "imageEditor": "w3Editor.png",
-    "cost": 0.0,
-    "sizeX": 0.3,
-    "sizeY": 0.3,
-    "color": "white",
-    "active": true,
-    "gruppe": [
-      "Ocean"
-    ],
-    "order": 115,
-    "categories": [
-      "Farbig"
-    ]
-  },
-  {
-    "length": 0.2,
-    "special": "Gelb",
-    "name": "y1",
-    "image": "y1.png",
-    "imageEditor": "y1Editor.png",
-    "cost": 0.0,
-    "sizeX": 0.3,
-    "sizeY": 0.3,
-    "color": "yellow",
-    "active": true,
-    "gruppe": [
-      "Fire"
-    ],
-    "order": 116,
-    "categories": [
-      "Farbig"
-    ]
-  },
-  {
-    "length": 0.2,
     "special": "Gelb",
     "name": "y2",
     "image": "y2.png",
-    "imageEditor": "y2Editor.png",
+    "imageEditor": "y2Editor.webp",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "yellow",
     "active": true,
     "gruppe": [
       "Fire"
     ],
-    "order": 117,
+    "order": 115,
     "categories": [
       "Farbig Shiny"
     ]
@@ -1651,129 +1513,34 @@ export const perlenData = [
     "special": "Hellgelb",
     "name": "y3",
     "image": "y3.png",
-    "imageEditor": "y3Editor.png",
+    "imageEditor": "y3Editor.webp",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "yellow",
     "active": true,
     "gruppe": [
       "Natur",
       "Fire"
     ],
-    "order": 118,
+    "order": 116,
     "categories": [
       "Farbig Shiny"
     ]
   },
   {
     "length": 0.2,
-    "special": "Schwarz",
-    "name": "bl1",
-    "image": "bl1.png",
-    "imageEditor": "bl1Editor.png",
+    "special": "Gr\u00fcn",
+    "name": "lg1",
+    "image": "lg1.png",
+    "imageEditor": "g4Editor.webp",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
-    "color": "black",
-    "active": true,
-    "gruppe": [],
-    "order": 119,
-    "categories": [
-      "Farbig"
-    ]
-  },
-  {
-    "length": 0.2,
-    "special": "Pink",
-    "name": "l1",
-    "image": "l1.png",
-    "imageEditor": "l1Editor.png",
-    "cost": 0.0,
-    "sizeX": 0.3,
-    "sizeY": 0.3,
-    "color": "pink",
     "active": true,
     "gruppe": [
-      "Dream"
+      "Natur"
     ],
-    "order": 120,
-    "categories": [
-      "Farbig Shiny"
-    ]
-  },
-  {
-    "length": 0.2,
-    "special": "Lila",
-    "name": "l2",
-    "image": "l2.png",
-    "imageEditor": "l2Editor.png",
-    "cost": 0.0,
-    "sizeX": 0.3,
-    "sizeY": 0.3,
-    "color": "purple",
-    "active": true,
-    "gruppe": [
-      "Dream"
-    ],
-    "order": 121,
-    "categories": [
-      "Farbig Shiny"
-    ]
-  },
-  {
-    "length": 0.2,
-    "special": "Magenta",
-    "name": "l3",
-    "image": "l3.png",
-    "imageEditor": "l3Editor.png",
-    "cost": 0.0,
-    "sizeX": 0.3,
-    "sizeY": 0.3,
-    "color": "magenta",
-    "active": true,
-    "gruppe": [
-      "Dream"
-    ],
-    "order": 122,
-    "categories": [
-      "Farbig Shiny"
-    ]
-  },
-  {
-    "length": 0.2,
-    "special": "Blau",
-    "name": "l4",
-    "image": "l4.png",
-    "imageEditor": "l4Editor.png",
-    "cost": 0.0,
-    "sizeX": 0.3,
-    "sizeY": 0.3,
-    "color": "blue",
-    "active": true,
-    "gruppe": [
-      "Ocean"
-    ],
-    "order": 123,
-    "categories": [
-      "Farbig Shiny"
-    ]
-  },
-  {
-    "length": 0.2,
-    "special": "Orange",
-    "name": "l7",
-    "image": "l7.png",
-    "imageEditor": "l7Editor.png",
-    "cost": 0.0,
-    "sizeX": 0.3,
-    "sizeY": 0.3,
-    "color": "orange",
-    "active": true,
-    "gruppe": [
-      "Fire"
-    ],
-    "order": 124,
+    "order": 117,
     "categories": [
       "Farbig Shiny"
     ]
@@ -1787,10 +1554,9 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
-    "order": 128,
+    "order": 123,
     "categories": [
       "Zahlen"
     ]
@@ -1804,10 +1570,9 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
-    "order": 129,
+    "order": 124,
     "categories": [
       "Zahlen"
     ]
@@ -1821,10 +1586,9 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
-    "order": 130,
+    "order": 125,
     "categories": [
       "Zahlen"
     ]
@@ -1838,10 +1602,9 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
-    "order": 131,
+    "order": 126,
     "categories": [
       "Zahlen"
     ]
@@ -1855,10 +1618,9 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
-    "order": 132,
+    "order": 127,
     "categories": [
       "Zahlen"
     ]
@@ -1872,10 +1634,9 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
-    "order": 133,
+    "order": 128,
     "categories": [
       "Zahlen"
     ]
@@ -1889,10 +1650,9 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
-    "order": 134,
+    "order": 129,
     "categories": [
       "Zahlen"
     ]
@@ -1906,10 +1666,9 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
-    "order": 135,
+    "order": 130,
     "categories": [
       "Zahlen"
     ]
@@ -1923,10 +1682,9 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
-    "order": 136,
+    "order": 131,
     "categories": [
       "Zahlen"
     ]
@@ -1940,10 +1698,9 @@ export const perlenData = [
     "cost": 0.0,
     "sizeX": 0.7,
     "sizeY": 0.7,
-    "color": "white",
     "active": true,
     "gruppe": [],
-    "order": 137,
+    "order": 132,
     "categories": [
       "Zahlen"
     ]
@@ -1952,10 +1709,10 @@ export const perlenData = [
 
 export const categoriesData = [
   "Buchstaben",
+  "Diverses",
   "Farbig",
   "Farbig Shiny",
   "Smileys",
-  "Diverses",
   "Zahlen",
   "Gruppen"
 ];
@@ -1970,14 +1727,13 @@ export const gruppenData = {
     "dotGroup": [
       {
         "length": 0.2,
-        "special": "Blau",
+        "special": "Dunkelblau",
         "name": "b1",
         "image": "b1.png",
         "imageEditor": "b1Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "blue",
         "active": true,
         "gruppe": "Ocean",
         "order": 90,
@@ -1987,14 +1743,13 @@ export const gruppenData = {
       },
       {
         "length": 0.2,
-        "special": "Babyblau",
+        "special": "Blau",
         "name": "b2",
         "image": "b2.png",
         "imageEditor": "b2Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "blue",
         "active": true,
         "gruppe": "Ocean",
         "order": 91,
@@ -2004,36 +1759,82 @@ export const gruppenData = {
       },
       {
         "length": 0.2,
-        "special": "Dunkelblau",
+        "special": "Babyblau",
         "name": "b3",
         "image": "b3.png",
         "imageEditor": "b3Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "blue",
         "active": true,
         "gruppe": "Ocean",
         "order": 92,
         "categories": [
-          "Farbig Shiny"
+          "Farbig"
         ]
       },
       {
         "length": 0.2,
-        "special": "Hellblau",
-        "name": "b4",
-        "image": "b4.png",
-        "imageEditor": "b4Editor.png",
+        "special": "T\u00fcrkis 1",
+        "name": "t1",
+        "image": "t1.png",
+        "imageEditor": "t1Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "blue",
         "active": true,
         "gruppe": "Ocean",
-        "order": 93,
+        "order": 106,
         "categories": [
           "Farbig"
+        ]
+      },
+      {
+        "length": 0.2,
+        "special": "T\u00fcrkis 2",
+        "name": "t2",
+        "image": "t2.png",
+        "imageEditor": "t2Editor.png",
+        "cost": 0.0,
+        "sizeX": 0.3,
+        "sizeY": 0.3,
+        "active": true,
+        "gruppe": "Ocean",
+        "order": 107,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.2,
+        "special": "T\u00fcrkis 3",
+        "name": "t3",
+        "image": "t3.png",
+        "imageEditor": "t3Editor.png",
+        "cost": 0.0,
+        "sizeX": 0.3,
+        "sizeY": 0.3,
+        "active": true,
+        "gruppe": "Ocean",
+        "order": 108,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.2,
+        "special": "Dunkelblau",
+        "name": "b3",
+        "image": "b3.png",
+        "imageEditor": "b3Editor.webp",
+        "cost": 0.0,
+        "sizeX": 0.3,
+        "sizeY": 0.3,
+        "active": true,
+        "gruppe": "Ocean",
+        "order": 111,
+        "categories": [
+          "Farbig Shiny"
         ]
       },
       {
@@ -2041,99 +1842,13 @@ export const gruppenData = {
         "special": "Hellblau",
         "name": "b5",
         "image": "b5.png",
-        "imageEditor": "b5Editor.png",
+        "imageEditor": "b5Editor.webp",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "blue",
-        "active": true,
-        "gruppe": "Ocean",
-        "order": 94,
-        "categories": [
-          "Farbig Shiny"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "T\u00fcrkis",
-        "name": "t1",
-        "image": "t1.png",
-        "imageEditor": "t1Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "turquoise",
-        "active": true,
-        "gruppe": "Ocean",
-        "order": 110,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Hellt\u00fcrkis",
-        "name": "t2",
-        "image": "t2.png",
-        "imageEditor": "t2Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "turquoise",
-        "active": true,
-        "gruppe": "Ocean",
-        "order": 111,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Dunkelt\u00fcrkis",
-        "name": "t3",
-        "image": "t3.png",
-        "imageEditor": "t3Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "turquoise",
         "active": true,
         "gruppe": "Ocean",
         "order": 112,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Wei\u00df",
-        "name": "w3",
-        "image": "w3.png",
-        "imageEditor": "w3Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "white",
-        "active": true,
-        "gruppe": "Ocean",
-        "order": 115,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Blau",
-        "name": "l4",
-        "image": "l4.png",
-        "imageEditor": "l4Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "blue",
-        "active": true,
-        "gruppe": "Ocean",
-        "order": 123,
         "categories": [
           "Farbig Shiny"
         ]
@@ -2150,34 +1865,48 @@ export const gruppenData = {
     "dotGroup": [
       {
         "length": 0.2,
-        "special": "Orange",
+        "special": "Orange 1",
         "name": "o1",
         "image": "o1.png",
         "imageEditor": "o1Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "orange",
         "active": true,
         "gruppe": "Fire",
-        "order": 101,
+        "order": 99,
         "categories": [
           "Farbig"
         ]
       },
       {
         "length": 0.2,
-        "special": "Rot",
+        "special": "Orange 2",
+        "name": "o2",
+        "image": "o2.png",
+        "imageEditor": "o2Editor.png",
+        "cost": 0.0,
+        "sizeX": 0.3,
+        "sizeY": 0.3,
+        "active": true,
+        "gruppe": "Fire",
+        "order": 100,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.2,
+        "special": "Dunkelrot",
         "name": "r1",
         "image": "r1.png",
         "imageEditor": "r1Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "red",
         "active": true,
         "gruppe": "Fire",
-        "order": 106,
+        "order": 103,
         "categories": [
           "Farbig"
         ]
@@ -2191,46 +1920,27 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "red",
         "active": true,
         "gruppe": "Fire",
-        "order": 107,
+        "order": 104,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.2,
+        "special": "Rot",
+        "name": "r2",
+        "image": "r2.png",
+        "imageEditor": "r2Editor.webp",
+        "cost": 0.0,
+        "sizeX": 0.3,
+        "sizeY": 0.3,
+        "active": true,
+        "gruppe": "Fire",
+        "order": 113,
         "categories": [
           "Farbig Shiny"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Dunkelrot",
-        "name": "r3",
-        "image": "r3.png",
-        "imageEditor": "r3Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "red",
-        "active": true,
-        "gruppe": "Fire",
-        "order": 108,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Gelb",
-        "name": "y1",
-        "image": "y1.png",
-        "imageEditor": "y1Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "yellow",
-        "active": true,
-        "gruppe": "Fire",
-        "order": 116,
-        "categories": [
-          "Farbig"
         ]
       },
       {
@@ -2238,14 +1948,13 @@ export const gruppenData = {
         "special": "Gelb",
         "name": "y2",
         "image": "y2.png",
-        "imageEditor": "y2Editor.png",
+        "imageEditor": "y2Editor.webp",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "yellow",
         "active": true,
         "gruppe": "Fire",
-        "order": 117,
+        "order": 115,
         "categories": [
           "Farbig Shiny"
         ]
@@ -2255,31 +1964,13 @@ export const gruppenData = {
         "special": "Hellgelb",
         "name": "y3",
         "image": "y3.png",
-        "imageEditor": "y3Editor.png",
+        "imageEditor": "y3Editor.webp",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "yellow",
         "active": true,
         "gruppe": "Fire",
-        "order": 118,
-        "categories": [
-          "Farbig Shiny"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Orange",
-        "name": "l7",
-        "image": "l7.png",
-        "imageEditor": "l7Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "orange",
-        "active": true,
-        "gruppe": "Fire",
-        "order": 124,
+        "order": 116,
         "categories": [
           "Farbig Shiny"
         ]
@@ -2296,14 +1987,45 @@ export const gruppenData = {
     "dotGroup": [
       {
         "length": 0.2,
-        "special": "Gr\u00fcn",
+        "special": "Dunkelgr\u00fcn",
         "name": "g1",
         "image": "g1.png",
         "imageEditor": "g1Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "green",
+        "active": true,
+        "gruppe": "Natur",
+        "order": 93,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.2,
+        "special": "Gr\u00fcn",
+        "name": "g2",
+        "image": "g2.png",
+        "imageEditor": "g2Editor.png",
+        "cost": 0.0,
+        "sizeX": 0.3,
+        "sizeY": 0.3,
+        "active": true,
+        "gruppe": "Natur",
+        "order": 94,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.2,
+        "special": "Hellgr\u00fcn",
+        "name": "g4",
+        "image": "g4.png",
+        "imageEditor": "g4Editor.png",
+        "cost": 0.0,
+        "sizeX": 0.3,
+        "sizeY": 0.3,
         "active": true,
         "gruppe": "Natur",
         "order": 95,
@@ -2313,85 +2035,32 @@ export const gruppenData = {
       },
       {
         "length": 0.2,
-        "special": "Dunkelgr\u00fcn",
-        "name": "g2",
-        "image": "g2.png",
-        "imageEditor": "g2Editor.png",
+        "special": "Hellgelb",
+        "name": "y3",
+        "image": "y3.png",
+        "imageEditor": "y3Editor.webp",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "green",
         "active": true,
         "gruppe": "Natur",
-        "order": 96,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Hellgr\u00fcn",
-        "name": "g3",
-        "image": "g3.png",
-        "imageEditor": "g3Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "green",
-        "active": true,
-        "gruppe": "Natur",
-        "order": 97,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Gr\u00fcn",
-        "name": "g4",
-        "image": "g4.png",
-        "imageEditor": "g4Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "green",
-        "active": true,
-        "gruppe": "Natur",
-        "order": 98,
+        "order": 116,
         "categories": [
           "Farbig Shiny"
         ]
       },
       {
         "length": 0.2,
-        "special": "Olivegr\u00fcn",
-        "name": "g5",
-        "image": "g5.png",
-        "imageEditor": "g5Editor.png",
+        "special": "Gr\u00fcn",
+        "name": "lg1",
+        "image": "lg1.png",
+        "imageEditor": "g4Editor.webp",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "green",
         "active": true,
         "gruppe": "Natur",
-        "order": 99,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Hellgelb",
-        "name": "y3",
-        "image": "y3.png",
-        "imageEditor": "y3Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "yellow",
-        "active": true,
-        "gruppe": "Natur",
-        "order": 118,
+        "order": 117,
         "categories": [
           "Farbig Shiny"
         ]
@@ -2408,14 +2077,77 @@ export const gruppenData = {
     "dotGroup": [
       {
         "length": 0.2,
-        "special": "Pink",
+        "special": "Pink 1",
+        "name": "l1",
+        "image": "l1.png",
+        "imageEditor": "l1Editor.png",
+        "cost": 0.0,
+        "sizeX": 0.3,
+        "sizeY": 0.3,
+        "active": true,
+        "gruppe": "Dream",
+        "order": 96,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.2,
+        "special": "Pink 2",
+        "name": "l2",
+        "image": "l2.png",
+        "imageEditor": "l2Editor.png",
+        "cost": 0.0,
+        "sizeX": 0.3,
+        "sizeY": 0.3,
+        "active": true,
+        "gruppe": "Dream",
+        "order": 97,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.2,
+        "special": "Rosa",
+        "name": "l4",
+        "image": "l4.png",
+        "imageEditor": "l4Editor.png",
+        "cost": 0.0,
+        "sizeX": 0.3,
+        "sizeY": 0.3,
+        "active": true,
+        "gruppe": "Dream",
+        "order": 98,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.2,
+        "special": "Lila 1",
         "name": "p1",
         "image": "p1.png",
         "imageEditor": "p1Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "purple",
+        "active": true,
+        "gruppe": "Dream",
+        "order": 101,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.2,
+        "special": "Lila 2",
+        "name": "p2",
+        "image": "p2.png",
+        "imageEditor": "p2Editor.png",
+        "cost": 0.0,
+        "sizeX": 0.3,
+        "sizeY": 0.3,
         "active": true,
         "gruppe": "Dream",
         "order": 102,
@@ -2425,68 +2157,64 @@ export const gruppenData = {
       },
       {
         "length": 0.2,
-        "special": "Dunkelpink",
-        "name": "p2",
-        "image": "p2.png",
-        "imageEditor": "p2Editor.png",
+        "special": "T\u00fcrkis 1",
+        "name": "t1",
+        "image": "t1.png",
+        "imageEditor": "t1Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "purple",
         "active": true,
         "gruppe": "Dream",
-        "order": 103,
+        "order": 106,
         "categories": [
           "Farbig"
         ]
       },
       {
         "length": 0.2,
-        "special": "Lila",
-        "name": "p3",
-        "image": "p3.png",
-        "imageEditor": "p3Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "lila",
-        "active": true,
-        "gruppe": "Dream",
-        "order": 104,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Magenta",
-        "name": "p4",
-        "image": "p4.png",
-        "imageEditor": "p4Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "magenta",
-        "active": true,
-        "gruppe": "Dream",
-        "order": 105,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Hellt\u00fcrkis",
+        "special": "T\u00fcrkis 2",
         "name": "t2",
         "image": "t2.png",
         "imageEditor": "t2Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "turquoise",
         "active": true,
         "gruppe": "Dream",
-        "order": 111,
+        "order": 107,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.2,
+        "special": "T\u00fcrkis 3",
+        "name": "t3",
+        "image": "t3.png",
+        "imageEditor": "t3Editor.png",
+        "cost": 0.0,
+        "sizeX": 0.3,
+        "sizeY": 0.3,
+        "active": true,
+        "gruppe": "Dream",
+        "order": 108,
+        "categories": [
+          "Farbig"
+        ]
+      },
+      {
+        "length": 0.2,
+        "special": "Wei\u00df",
+        "name": "w1",
+        "image": "w1.png",
+        "imageEditor": "w1Editor.png",
+        "cost": 0.0,
+        "sizeX": 0.3,
+        "sizeY": 0.3,
+        "active": true,
+        "gruppe": "Dream",
+        "order": 109,
         "categories": [
           "Farbig"
         ]
@@ -2496,65 +2224,13 @@ export const gruppenData = {
         "special": "Wei\u00df",
         "name": "w2",
         "image": "w2.png",
-        "imageEditor": "w2Editor.png",
+        "imageEditor": "w2Editor.webp",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
-        "color": "white",
         "active": true,
         "gruppe": "Dream",
         "order": 114,
-        "categories": [
-          "Farbig Shiny"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Pink",
-        "name": "l1",
-        "image": "l1.png",
-        "imageEditor": "l1Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "pink",
-        "active": true,
-        "gruppe": "Dream",
-        "order": 120,
-        "categories": [
-          "Farbig Shiny"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Lila",
-        "name": "l2",
-        "image": "l2.png",
-        "imageEditor": "l2Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "purple",
-        "active": true,
-        "gruppe": "Dream",
-        "order": 121,
-        "categories": [
-          "Farbig Shiny"
-        ]
-      },
-      {
-        "length": 0.2,
-        "special": "Magenta",
-        "name": "l3",
-        "image": "l3.png",
-        "imageEditor": "l3Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "color": "magenta",
-        "active": true,
-        "gruppe": "Dream",
-        "order": 122,
         "categories": [
           "Farbig Shiny"
         ]
@@ -2578,7 +2254,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "white,red",
         "active": true,
         "gruppe": "Smiley",
         "order": 52,
@@ -2595,7 +2270,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "white,green",
         "active": true,
         "gruppe": "Smiley",
         "order": 53,
@@ -2612,7 +2286,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "white,blue",
         "active": true,
         "gruppe": "Smiley",
         "order": 54,
@@ -2629,7 +2302,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "white,blue",
         "active": true,
         "gruppe": "Smiley",
         "order": 55,
@@ -2646,7 +2318,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "white,yellow",
         "active": true,
         "gruppe": "Smiley",
         "order": 56,
@@ -2663,7 +2334,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "white,pink",
         "active": true,
         "gruppe": "Smiley",
         "order": 57,
@@ -2680,7 +2350,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "black",
         "active": true,
         "gruppe": "Smiley",
         "order": 73,
@@ -2697,7 +2366,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "blue",
         "active": true,
         "gruppe": "Smiley",
         "order": 74,
@@ -2714,7 +2382,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "orange",
         "active": true,
         "gruppe": "Smiley",
         "order": 75,
@@ -2731,7 +2398,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "yellow",
         "active": true,
         "gruppe": "Smiley",
         "order": 76,
@@ -2748,7 +2414,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "red",
         "active": true,
         "gruppe": "Smiley",
         "order": 77,
@@ -2765,7 +2430,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "green",
         "active": true,
         "gruppe": "Smiley",
         "order": 78,
@@ -2782,7 +2446,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "green",
         "active": true,
         "gruppe": "Smiley",
         "order": 79,
@@ -2799,7 +2462,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "white",
         "active": true,
         "gruppe": "Smiley",
         "order": 80,
@@ -2816,7 +2478,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "purple",
         "active": true,
         "gruppe": "Smiley",
         "order": 81,
@@ -2843,7 +2504,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "green",
         "active": true,
         "gruppe": "Herzen",
         "order": 38,
@@ -2860,7 +2520,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "black",
         "active": true,
         "gruppe": "Herzen",
         "order": 39,
@@ -2877,7 +2536,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "red",
         "active": true,
         "gruppe": "Herzen",
         "order": 40,
@@ -2894,7 +2552,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "yellow",
         "active": true,
         "gruppe": "Herzen",
         "order": 41,
@@ -2911,7 +2568,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "blue",
         "active": true,
         "gruppe": "Herzen",
         "order": 42,
@@ -2928,7 +2584,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "blue",
         "active": true,
         "gruppe": "Herzen",
         "order": 43,
@@ -2945,7 +2600,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "pink",
         "active": true,
         "gruppe": "Herzen",
         "order": 44,
@@ -2962,7 +2616,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "purple",
         "active": true,
         "gruppe": "Herzen",
         "order": 45,
@@ -2979,7 +2632,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "orange",
         "active": true,
         "gruppe": "Herzen",
         "order": 46,
@@ -2996,7 +2648,6 @@ export const gruppenData = {
         "cost": 0.0,
         "sizeX": 0.9,
         "sizeY": 0.9,
-        "color": "purple",
         "active": true,
         "gruppe": "Herzen",
         "order": 47,
