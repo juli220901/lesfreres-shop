@@ -1058,7 +1058,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Dunkelblau",
     "name": "b1",
     "image": "b1.png",
@@ -1076,7 +1076,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Blau",
     "name": "b2",
     "image": "b2.png",
@@ -1094,7 +1094,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Babyblau",
     "name": "b3",
     "image": "b3.png",
@@ -1112,7 +1112,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Dunkelgr\u00fcn",
     "name": "g1",
     "image": "g1.png",
@@ -1130,7 +1130,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Gr\u00fcn",
     "name": "g2",
     "image": "g2.png",
@@ -1148,7 +1148,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Hellgr\u00fcn",
     "name": "g4",
     "image": "g4.png",
@@ -1166,7 +1166,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Pink 1",
     "name": "l1",
     "image": "l1.png",
@@ -1184,7 +1184,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Pink 2",
     "name": "l2",
     "image": "l2.png",
@@ -1202,7 +1202,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Rosa",
     "name": "l4",
     "image": "l4.png",
@@ -1220,7 +1220,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Orange 1",
     "name": "o1",
     "image": "o1.png",
@@ -1238,7 +1238,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Orange 2",
     "name": "o2",
     "image": "o2.png",
@@ -1256,7 +1256,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Lila 1",
     "name": "p1",
     "image": "p1.png",
@@ -1274,7 +1274,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Lila 2",
     "name": "p2",
     "image": "p2.png",
@@ -1292,7 +1292,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Dunkelrot",
     "name": "r1",
     "image": "r1.png",
@@ -1310,7 +1310,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Rot",
     "name": "r2",
     "image": "r2.png",
@@ -1328,11 +1328,11 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Schwarz",
     "name": "s1",
     "image": "s1.png",
-    "imageEditor": "s1Editor.webp",
+    "imageEditor": "s1Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
@@ -1344,7 +1344,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "T\u00fcrkis 1",
     "name": "t1",
     "image": "t1.png",
@@ -1363,7 +1363,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "T\u00fcrkis 2",
     "name": "t2",
     "image": "t2.png",
@@ -1382,7 +1382,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "T\u00fcrkis 3",
     "name": "t3",
     "image": "t3.png",
@@ -1401,7 +1401,7 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Wei\u00df",
     "name": "w1",
     "image": "w1.png",
@@ -1419,11 +1419,11 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Dunkelblau",
-    "name": "b3",
-    "image": "b3.png",
-    "imageEditor": "b3Editor.webp",
+    "name": "lb1",
+    "image": "lb1.png",
+    "imageEditor": "lb1Editor.webp",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
@@ -1437,11 +1437,11 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Hellblau",
-    "name": "b5",
-    "image": "b5.png",
-    "imageEditor": "b5Editor.webp",
+    "name": "lb2",
+    "image": "lb2.png",
+    "imageEditor": "lb2Editor.webp",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
@@ -1455,11 +1455,11 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Rot",
-    "name": "r2",
-    "image": "r2.png",
-    "imageEditor": "r2Editor.webp",
+    "name": "lr1",
+    "image": "lr1.png",
+    "imageEditor": "lr1Editor.webp",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
@@ -1473,11 +1473,11 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Wei\u00df",
-    "name": "w2",
-    "image": "w2.png",
-    "imageEditor": "w2Editor.webp",
+    "name": "lw2",
+    "image": "lw2.png",
+    "imageEditor": "lw2Editor.webp",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
@@ -1491,11 +1491,11 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Gelb",
-    "name": "y2",
-    "image": "y2.png",
-    "imageEditor": "y2Editor.webp",
+    "name": "lge1",
+    "image": "lge1.png",
+    "imageEditor": "lge1Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
@@ -1509,11 +1509,11 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Hellgelb",
-    "name": "y3",
-    "image": "y3.png",
-    "imageEditor": "y3Editor.webp",
+    "name": "lge2",
+    "image": "lge2.png",
+    "imageEditor": "lge2Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
@@ -1528,11 +1528,11 @@ export const perlenData = [
     ]
   },
   {
-    "length": 0.2,
+    "length": 0.3,
     "special": "Gr\u00fcn",
     "name": "lg1",
     "image": "lg1.png",
-    "imageEditor": "g4Editor.webp",
+    "imageEditor": "lg1Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
@@ -1726,7 +1726,7 @@ export const gruppenData = {
     ],
     "dotGroup": [
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Dunkelblau",
         "name": "b1",
         "image": "b1.png",
@@ -1742,7 +1742,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Blau",
         "name": "b2",
         "image": "b2.png",
@@ -1758,7 +1758,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Babyblau",
         "name": "b3",
         "image": "b3.png",
@@ -1774,7 +1774,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "T\u00fcrkis 1",
         "name": "t1",
         "image": "t1.png",
@@ -1790,7 +1790,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "T\u00fcrkis 2",
         "name": "t2",
         "image": "t2.png",
@@ -1806,7 +1806,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "T\u00fcrkis 3",
         "name": "t3",
         "image": "t3.png",
@@ -1822,11 +1822,11 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Dunkelblau",
-        "name": "b3",
-        "image": "b3.png",
-        "imageEditor": "b3Editor.webp",
+        "name": "lb1",
+        "image": "lb1.png",
+        "imageEditor": "lb1Editor.webp",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
@@ -1838,11 +1838,11 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Hellblau",
-        "name": "b5",
-        "image": "b5.png",
-        "imageEditor": "b5Editor.webp",
+        "name": "lb2",
+        "image": "lb2.png",
+        "imageEditor": "lb2Editor.webp",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
@@ -1864,7 +1864,7 @@ export const gruppenData = {
     ],
     "dotGroup": [
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Orange 1",
         "name": "o1",
         "image": "o1.png",
@@ -1880,7 +1880,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Orange 2",
         "name": "o2",
         "image": "o2.png",
@@ -1896,7 +1896,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Dunkelrot",
         "name": "r1",
         "image": "r1.png",
@@ -1912,7 +1912,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Rot",
         "name": "r2",
         "image": "r2.png",
@@ -1928,11 +1928,11 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Rot",
-        "name": "r2",
-        "image": "r2.png",
-        "imageEditor": "r2Editor.webp",
+        "name": "lr1",
+        "image": "lr1.png",
+        "imageEditor": "lr1Editor.webp",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
@@ -1944,11 +1944,11 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Gelb",
-        "name": "y2",
-        "image": "y2.png",
-        "imageEditor": "y2Editor.webp",
+        "name": "lge1",
+        "image": "lge1.png",
+        "imageEditor": "lge1Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
@@ -1960,11 +1960,11 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Hellgelb",
-        "name": "y3",
-        "image": "y3.png",
-        "imageEditor": "y3Editor.webp",
+        "name": "lge2",
+        "image": "lge2.png",
+        "imageEditor": "lge2Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
@@ -1986,7 +1986,7 @@ export const gruppenData = {
     ],
     "dotGroup": [
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Dunkelgr\u00fcn",
         "name": "g1",
         "image": "g1.png",
@@ -2002,7 +2002,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Gr\u00fcn",
         "name": "g2",
         "image": "g2.png",
@@ -2018,7 +2018,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Hellgr\u00fcn",
         "name": "g4",
         "image": "g4.png",
@@ -2034,11 +2034,11 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Hellgelb",
-        "name": "y3",
-        "image": "y3.png",
-        "imageEditor": "y3Editor.webp",
+        "name": "lge2",
+        "image": "lge2.png",
+        "imageEditor": "lge2Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
@@ -2050,11 +2050,11 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Gr\u00fcn",
         "name": "lg1",
         "image": "lg1.png",
-        "imageEditor": "g4Editor.webp",
+        "imageEditor": "lg1Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
@@ -2076,7 +2076,7 @@ export const gruppenData = {
     ],
     "dotGroup": [
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Pink 1",
         "name": "l1",
         "image": "l1.png",
@@ -2092,7 +2092,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Pink 2",
         "name": "l2",
         "image": "l2.png",
@@ -2108,7 +2108,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Rosa",
         "name": "l4",
         "image": "l4.png",
@@ -2124,7 +2124,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Lila 1",
         "name": "p1",
         "image": "p1.png",
@@ -2140,7 +2140,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Lila 2",
         "name": "p2",
         "image": "p2.png",
@@ -2156,7 +2156,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "T\u00fcrkis 1",
         "name": "t1",
         "image": "t1.png",
@@ -2172,7 +2172,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "T\u00fcrkis 2",
         "name": "t2",
         "image": "t2.png",
@@ -2188,7 +2188,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "T\u00fcrkis 3",
         "name": "t3",
         "image": "t3.png",
@@ -2204,7 +2204,7 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Wei\u00df",
         "name": "w1",
         "image": "w1.png",
@@ -2220,11 +2220,11 @@ export const gruppenData = {
         ]
       },
       {
-        "length": 0.2,
+        "length": 0.3,
         "special": "Wei\u00df",
-        "name": "w2",
-        "image": "w2.png",
-        "imageEditor": "w2Editor.webp",
+        "name": "lw2",
+        "image": "lw2.png",
+        "imageEditor": "lw2Editor.webp",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
