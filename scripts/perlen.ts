@@ -1354,7 +1354,6 @@ export const perlenData = [
     "sizeY": 0.3,
     "active": true,
     "gruppe": [
-      "Ocean",
       "Dream"
     ],
     "order": 106,
@@ -1373,8 +1372,7 @@ export const perlenData = [
     "sizeY": 0.3,
     "active": true,
     "gruppe": [
-      "Ocean",
-      "Dream"
+      "Ocean"
     ],
     "order": 107,
     "categories": [
@@ -1391,10 +1389,7 @@ export const perlenData = [
     "sizeX": 0.3,
     "sizeY": 0.3,
     "active": true,
-    "gruppe": [
-      "Ocean",
-      "Dream"
-    ],
+    "gruppe": [],
     "order": 108,
     "categories": [
       "Farbig"
@@ -1775,22 +1770,6 @@ export const gruppenData = {
       },
       {
         "length": 0.3,
-        "special": "T\u00fcrkis 1",
-        "name": "t1",
-        "image": "t1.png",
-        "imageEditor": "t1Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "active": true,
-        "gruppe": "Ocean",
-        "order": 106,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.3,
         "special": "T\u00fcrkis 2",
         "name": "t2",
         "image": "t2.png",
@@ -1801,22 +1780,6 @@ export const gruppenData = {
         "active": true,
         "gruppe": "Ocean",
         "order": 107,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.3,
-        "special": "T\u00fcrkis 3",
-        "name": "t3",
-        "image": "t3.png",
-        "imageEditor": "t3Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "active": true,
-        "gruppe": "Ocean",
-        "order": 108,
         "categories": [
           "Farbig"
         ]
@@ -2167,38 +2130,6 @@ export const gruppenData = {
         "active": true,
         "gruppe": "Dream",
         "order": 106,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.3,
-        "special": "T\u00fcrkis 2",
-        "name": "t2",
-        "image": "t2.png",
-        "imageEditor": "t2Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "active": true,
-        "gruppe": "Dream",
-        "order": 107,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.3,
-        "special": "T\u00fcrkis 3",
-        "name": "t3",
-        "image": "t3.png",
-        "imageEditor": "t3Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "active": true,
-        "gruppe": "Dream",
-        "order": 108,
         "categories": [
           "Farbig"
         ]
