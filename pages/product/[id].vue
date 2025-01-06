@@ -130,13 +130,25 @@ const selectedMaxSize = ref(selectedProduct.value.size[0].value);
 
 const dropdownOpen1 = ref(false);
 
-const description1 = selectedProduct.value?.description1 || '';
-const description2 = selectedProduct.value?.description2 || '';
-const descriptionheader = selectedProduct.value?.descriptionheader || '';
-const descriptionul1 = selectedProduct.value?.descriptionul1 || '';
-const descriptionul2 = selectedProduct.value?.descriptionul2 || '';
-const descriptionul3 = selectedProduct.value?.descriptionul3 || '';
-const descriptionul4 = selectedProduct.value?.descriptionul4 || '';
+// Beschreibung als reaktive Werte initialisieren
+const description1 = ref('');
+const description2 = ref('');
+const descriptionheader = ref('');
+const descriptionul1 = ref('');
+const descriptionul2 = ref('');
+const descriptionul3 = ref('');
+const descriptionul4 = ref('');
+
+// Funktion zum Aktualisieren der Beschreibungen
+const updateDescriptions = () => {
+    description1.value = selectedProduct.value?.description1 || '';
+    description2.value = selectedProduct.value?.description2 || '';
+    descriptionheader.value = selectedProduct.value?.descriptionheader || '';
+    descriptionul1.value = selectedProduct.value?.descriptionul1 || '';
+    descriptionul2.value = selectedProduct.value?.descriptionul2 || '';
+    descriptionul3.value = selectedProduct.value?.descriptionul3 || '';
+    descriptionul4.value = selectedProduct.value?.descriptionul4 || '';
+};
 
 const imageCount = ref(0);
 const touchStartX = ref(0); // Startpunkt des Touches
@@ -266,6 +278,7 @@ onMounted(() => {
             if (products.length > 0) {
                 const numericId = Number(id);
                 selectedProduct.value = productStore.products.find(product => product.id === numericId);
+                updateDescriptions();
             }
         },
         { immediate: true } // Beobachter direkt auslösen

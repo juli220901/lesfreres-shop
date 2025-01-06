@@ -1353,9 +1353,7 @@ export const perlenData = [
     "sizeX": 0.3,
     "sizeY": 0.3,
     "active": true,
-    "gruppe": [
-      "Dream"
-    ],
+    "gruppe": [],
     "order": 106,
     "categories": [
       "Farbig"
@@ -1469,10 +1467,10 @@ export const perlenData = [
   },
   {
     "length": 0.3,
-    "special": "Wei\u00df",
-    "name": "lw2",
-    "image": "lw2.png",
-    "imageEditor": "lw2Editor.webp",
+    "special": "Kristallklar",
+    "name": "lw1",
+    "image": "lw1.png",
+    "imageEditor": "lw1Editor.png",
     "cost": 0.0,
     "sizeX": 0.3,
     "sizeY": 0.3,
@@ -1481,6 +1479,24 @@ export const perlenData = [
       "Dream"
     ],
     "order": 114,
+    "categories": [
+      "Farbig Shiny"
+    ]
+  },
+  {
+    "length": 0.3,
+    "special": "Wei\u00df",
+    "name": "lw2",
+    "image": "lw2.png",
+    "imageEditor": "lw2Editor.png",
+    "cost": 0.0,
+    "sizeX": 0.3,
+    "sizeY": 0.3,
+    "active": true,
+    "gruppe": [
+      "Dream"
+    ],
+    "order": 115,
     "categories": [
       "Farbig Shiny"
     ]
@@ -1498,7 +1514,7 @@ export const perlenData = [
     "gruppe": [
       "Fire"
     ],
-    "order": 115,
+    "order": 116,
     "categories": [
       "Farbig Shiny"
     ]
@@ -1517,7 +1533,7 @@ export const perlenData = [
       "Natur",
       "Fire"
     ],
-    "order": 116,
+    "order": 117,
     "categories": [
       "Farbig Shiny"
     ]
@@ -1535,7 +1551,39 @@ export const perlenData = [
     "gruppe": [
       "Natur"
     ],
-    "order": 117,
+    "order": 118,
+    "categories": [
+      "Farbig Shiny"
+    ]
+  },
+  {
+    "length": 0.3,
+    "special": "Grau",
+    "name": "lgrau1",
+    "image": "lgrau1.png",
+    "imageEditor": "lgrau1Editor.png",
+    "cost": 0.0,
+    "sizeX": 0.3,
+    "sizeY": 0.3,
+    "active": true,
+    "gruppe": [],
+    "order": 119,
+    "categories": [
+      "Farbig Shiny"
+    ]
+  },
+  {
+    "length": 0.3,
+    "special": "Silber",
+    "name": "lsilber1",
+    "image": "lsilber1.png",
+    "imageEditor": "lsilber1Editor.png",
+    "cost": 0.0,
+    "sizeX": 0.3,
+    "sizeY": 0.3,
+    "active": true,
+    "gruppe": [],
+    "order": 120,
     "categories": [
       "Farbig Shiny"
     ]
@@ -1551,7 +1599,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 123,
+    "order": 124,
     "categories": [
       "Zahlen"
     ]
@@ -1567,7 +1615,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 124,
+    "order": 125,
     "categories": [
       "Zahlen"
     ]
@@ -1583,7 +1631,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 125,
+    "order": 126,
     "categories": [
       "Zahlen"
     ]
@@ -1599,7 +1647,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 126,
+    "order": 127,
     "categories": [
       "Zahlen"
     ]
@@ -1615,7 +1663,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 127,
+    "order": 128,
     "categories": [
       "Zahlen"
     ]
@@ -1631,7 +1679,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 128,
+    "order": 129,
     "categories": [
       "Zahlen"
     ]
@@ -1647,7 +1695,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 129,
+    "order": 130,
     "categories": [
       "Zahlen"
     ]
@@ -1663,7 +1711,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 130,
+    "order": 131,
     "categories": [
       "Zahlen"
     ]
@@ -1679,7 +1727,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 131,
+    "order": 132,
     "categories": [
       "Zahlen"
     ]
@@ -1695,7 +1743,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 132,
+    "order": 133,
     "categories": [
       "Zahlen"
     ]
@@ -1917,7 +1965,7 @@ export const gruppenData = {
         "sizeY": 0.3,
         "active": true,
         "gruppe": "Fire",
-        "order": 115,
+        "order": 116,
         "categories": [
           "Farbig Shiny"
         ]
@@ -1933,7 +1981,7 @@ export const gruppenData = {
         "sizeY": 0.3,
         "active": true,
         "gruppe": "Fire",
-        "order": 116,
+        "order": 117,
         "categories": [
           "Farbig Shiny"
         ]
@@ -2007,7 +2055,7 @@ export const gruppenData = {
         "sizeY": 0.3,
         "active": true,
         "gruppe": "Natur",
-        "order": 116,
+        "order": 117,
         "categories": [
           "Farbig Shiny"
         ]
@@ -2023,7 +2071,7 @@ export const gruppenData = {
         "sizeY": 0.3,
         "active": true,
         "gruppe": "Natur",
-        "order": 117,
+        "order": 118,
         "categories": [
           "Farbig Shiny"
         ]
@@ -2120,22 +2168,6 @@ export const gruppenData = {
       },
       {
         "length": 0.3,
-        "special": "T\u00fcrkis 1",
-        "name": "t1",
-        "image": "t1.png",
-        "imageEditor": "t1Editor.png",
-        "cost": 0.0,
-        "sizeX": 0.3,
-        "sizeY": 0.3,
-        "active": true,
-        "gruppe": "Dream",
-        "order": 106,
-        "categories": [
-          "Farbig"
-        ]
-      },
-      {
-        "length": 0.3,
         "special": "Wei\u00df",
         "name": "w1",
         "image": "w1.png",
@@ -2152,16 +2184,32 @@ export const gruppenData = {
       },
       {
         "length": 0.3,
-        "special": "Wei\u00df",
-        "name": "lw2",
-        "image": "lw2.png",
-        "imageEditor": "lw2Editor.webp",
+        "special": "Kristallklar",
+        "name": "lw1",
+        "image": "lw1.png",
+        "imageEditor": "lw1Editor.png",
         "cost": 0.0,
         "sizeX": 0.3,
         "sizeY": 0.3,
         "active": true,
         "gruppe": "Dream",
         "order": 114,
+        "categories": [
+          "Farbig Shiny"
+        ]
+      },
+      {
+        "length": 0.3,
+        "special": "Wei\u00df",
+        "name": "lw2",
+        "image": "lw2.png",
+        "imageEditor": "lw2Editor.png",
+        "cost": 0.0,
+        "sizeX": 0.3,
+        "sizeY": 0.3,
+        "active": true,
+        "gruppe": "Dream",
+        "order": 115,
         "categories": [
           "Farbig Shiny"
         ]
