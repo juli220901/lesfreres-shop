@@ -53,11 +53,11 @@ export const useProductStore = defineStore({
         // Direktes Einbetten der Produkt-Daten in den State
         products: [
             {
-                "name": "Star Armband Blau",
-                "id": 101.0,
+                "name": "Star Armband Grau",
+                "id": 105.0,
                 "image": [
-                    "StarBlau.jpg",
-                    "StarBlau1.jpg"
+                    "StarGrau.jpg",
+                    "StarGrau1.jpg"
                 ],
                 "cost": 12.99,
                 "saleCost": 0.0,
@@ -67,7 +67,7 @@ export const useProductStore = defineStore({
                 "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Star Edition",
-                "descriptionul1": "Blau",
+                "descriptionul1": "Grau",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
                 "descriptionul4": null,
@@ -75,7 +75,7 @@ export const useProductStore = defineStore({
                 "dots": [],
                 "productCategories": [
                     "StarEdition",
-                    "blau"
+                    "grau"
                 ],
                 "size": [
                     {
@@ -261,11 +261,11 @@ export const useProductStore = defineStore({
                 ]
             },
             {
-                "name": "Star Armband Grau",
-                "id": 105.0,
+                "name": "Star Armband Blau",
+                "id": 101.0,
                 "image": [
-                    "StarGrau.jpg",
-                    "StarGrau1.jpg"
+                    "StarBlau.jpg",
+                    "StarBlau1.jpg"
                 ],
                 "cost": 12.99,
                 "saleCost": 0.0,
@@ -275,7 +275,7 @@ export const useProductStore = defineStore({
                 "description1": "Armband aus der",
                 "description2": null,
                 "descriptionheader": "Star Edition",
-                "descriptionul1": "Grau",
+                "descriptionul1": "Blau",
                 "descriptionul2": "made in Germany",
                 "descriptionul3": "Verschluss: Silber",
                 "descriptionul4": null,
@@ -283,7 +283,7 @@ export const useProductStore = defineStore({
                 "dots": [],
                 "productCategories": [
                     "StarEdition",
-                    "grau"
+                    "blau"
                 ],
                 "size": [
                     {
@@ -1261,15 +1261,15 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
-                        "value": "S",
+                        "value": 100,
                         "active": true
                     },
                     {
-                        "value": "M",
+                        "value": 200,
                         "active": true
                     },
                     {
-                        "value": "L",
+                        "value": 300,
                         "active": true
                     }
                 ]
@@ -1278,7 +1278,8 @@ export const useProductStore = defineStore({
                 "name": "Thunder Shirt Schwarz",
                 "id": 22.0,
                 "image": [
-                    "shirtBlack1.webp"
+                    "shirtBlack1.jpg",
+                    "shirtBlack2.jpg"
                 ],
                 "cost": 40.0,
                 "saleCost": 0.0,
@@ -1299,15 +1300,15 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
-                        "value": "S",
+                        "value": 100,
                         "active": true
                     },
                     {
-                        "value": "M",
+                        "value": 200,
                         "active": true
                     },
                     {
-                        "value": "L",
+                        "value": 300,
                         "active": true
                     }
                 ]
