@@ -64,7 +64,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                }}</h3>
+                                    }}</h3>
 
 
                                 <div class="center2">
@@ -180,6 +180,41 @@ onMounted(async () => {
     document.addEventListener('click', handleOutsideClick);
 
 
+});
+
+onMounted(() => {
+    if (filteredProducts.value.length > 0) {
+        const jsonLdData = filteredProducts.value
+            .filter(product => product.active)
+            .map(product => ({
+                "@context": "https://schema.org/",
+                "@type": "Product",
+                "name": product.name,
+                "image": product.image.map(img => `https://www.lesfreres.com/images/produkte/${img}`),
+                "description": `${product.description1 || ""} ${product.descriptionheader || ""}`,
+                "sku": product.id,
+                "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "EUR",
+                    "price": product.sale ? product.saleCost : product.cost,
+                    "availability": product.active ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+                },
+                "brand": {
+                    "@type": "Brand",
+                    "name": "Les Freres"
+                }
+            }));
+
+        // JSON-LD in den <head>-Bereich einfügen
+        useHead({
+            script: [
+                {
+                    type: 'application/ld+json',
+                    children: JSON.stringify(jsonLdData)
+                }
+            ]
+        });
+    }
 });
 
 onUnmounted(() => {

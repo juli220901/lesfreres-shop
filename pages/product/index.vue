@@ -47,6 +47,7 @@ const goToMainCat = (mainCat) => {
 };
 
 
+
 </script>
 
 <style scoped lang="scss">
