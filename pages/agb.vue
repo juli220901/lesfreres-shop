@@ -1,6 +1,5 @@
 <template>
     <div>
-        <title>Les Freres - AGB | Individuelle Ketten selbst gestalten</title>
         <div style="height: 20px;"></div>
         <div class="container background-color">
             <div class="agb-section">
@@ -9,45 +8,64 @@
 
             <div class="agb-section">
                 <h2>§ 1 Geltungsbereich</h2>
-                <p>(1) Diese Allgemeinen Verkaufsbedingungen (im Folgenden: AGB) gelten für alle über unseren
+                <p>
+                    (1) Diese Allgemeinen Verkaufsbedingungen (im Folgenden: AGB) gelten für alle über unseren
                     Online-Shop geschlossenen Verträge zwischen uns, Les Freres, [Straße und Hausnummer], [PLZ] [Ort],
-                    vertreten durch
-                    Julius Großmann, und Ihnen als unseren Kunden. Die AGB gelten unabhängig davon,
+                    vertreten durch Julius Großmann, und Ihnen als unseren Kunden. Die AGB gelten unabhängig davon,
                     ob Sie Verbraucher, Unternehmer oder Kaufmann sind. Die Lieferung erfolgt ausschließlich nach
-                    Deutschland, Österreich und in die Schweiz.</p>
-                <p>(2) Alle zwischen Ihnen und uns im Zusammenhang mit dem Vertrag getroffenen Vereinbarungen ergeben
+                    Deutschland, Österreich und in die Schweiz.
+                </p>
+                <p>
+                    (2) Alle zwischen Ihnen und uns im Zusammenhang mit dem Vertrag getroffenen Vereinbarungen ergeben
                     sich insbesondere aus diesen Verkaufsbedingungen, unserer schriftlichen Auftragsbestätigung und
-                    unserer Annahmeerklärung.</p>
+                    unserer Annahmeerklärung.
+                </p>
                 <p>(3) Maßgebend ist die jeweils bei Abschluss des Vertrags gültige Fassung der AGB.</p>
-                <p>(4) Abweichende Bedingungen des Kunden akzeptieren wir nicht. Dies gilt auch, wenn wir der
-                    Einbeziehung nicht ausdrücklich widersprechen.</p>
-                <p>(5) Der Kunde ist Verbraucher, soweit der Zweck der georderten Lieferungen und Leistungen nicht
+                <p>
+                    (4) Abweichende Bedingungen des Kunden akzeptieren wir nicht. Dies gilt auch, wenn wir der
+                    Einbeziehung nicht ausdrücklich widersprechen.
+                </p>
+                <p>
+                    (5) Der Kunde ist Verbraucher, soweit der Zweck der georderten Lieferungen und Leistungen nicht
                     überwiegend seiner gewerblichen oder selbständigen beruflichen Tätigkeit zugerechnet werden kann.
                     Dagegen ist Unternehmer jede natürliche oder juristische Person oder rechtsfähige
                     Personengesellschaft, die beim Abschluss des Vertrags in Ausübung ihrer gewerblichen oder
-                    selbständigen beruflichen Tätigkeit handelt.</p>
+                    selbständigen beruflichen Tätigkeit handelt.
+                </p>
             </div>
 
             <div class="agb-section">
                 <h2>§ 2 Vertragsschluss</h2>
-                <p>(1) Die Präsentation und Bewerbung von Artikeln in unserem Online-Shop stellen kein bindendes Angebot
-                    zum Abschluss eines Kaufvertrags dar.</p>
-                <p>(2) Mit dem Absenden einer Bestellung über den Online-Shop durch Anklicken des Kaufens-Buttons
-                    geben Sie eine rechtsverbindliche Bestellung ab. Sie sind an die
-                    Bestellung für die Dauer von zwei (2) Wochen nach Abgabe der Bestellung gebunden; Ihr gegebenenfalls
-                    bestehendes Recht, Ihre Bestellung zu widerrufen, bleibt hiervon unberührt.</p>
-                <p>(3) Wir werden den Zugang Ihrer über unseren Online-Shop abgegebenen Bestellung unverzüglich per
+                <p>
+                    (1) Die Präsentation und Bewerbung von Artikeln in unserem Online-Shop stellen kein bindendes
+                    Angebot
+                    zum Abschluss eines Kaufvertrags dar.
+                </p>
+                <p>
+                    (2) Mit dem Absenden einer Bestellung über den Online-Shop durch Anklicken des Kaufens-Buttons
+                    geben Sie eine rechtsverbindliche Bestellung ab. Sie sind an die Bestellung für die Dauer von zwei
+                    (2) Wochen nach Abgabe der Bestellung gebunden; Ihr gegebenenfalls bestehendes Recht, Ihre
+                    Bestellung
+                    zu widerrufen, bleibt hiervon unberührt.
+                </p>
+                <p>
+                    (3) Wir werden den Zugang Ihrer über unseren Online-Shop abgegebenen Bestellung unverzüglich per
                     E-Mail bestätigen. In einer solchen E-Mail liegt noch keine verbindliche Annahme der Bestellung, es
-                    sei denn, darin wird neben der Bestätigung des Zugangs zugleich die Annahme erklärt.</p>
-                <p>(4) Ein Vertrag kommt erst zustande, wenn wir Ihre Bestellung durch eine Annahmeerklärung oder durch
+                    sei denn, darin wird neben der Bestätigung des Zugangs zugleich die Annahme erklärt.
+                </p>
+                <p>
+                    (4) Ein Vertrag kommt erst zustande, wenn wir Ihre Bestellung durch eine Annahmeerklärung oder durch
                     die Lieferung der bestellten Artikel annehmen. Mit der Auftragsbestätigung oder in einer separaten
                     E-Mail, jedoch spätestens bei Lieferung der Ware, wird Ihnen der Vertragstext bestehend aus
-                    Bestellung, AGB und Auftragsbestätigung von uns auf einem dauerhaften Datenträger zugesandt.</p>
+                    Bestellung, AGB und Auftragsbestätigung von uns auf einem dauerhaften Datenträger zugesandt.
+                </p>
                 <p>(5) Bestellungen von Lieferungen ins Ausland sind nur innerhalb der DACH-Region möglich.</p>
-                <p>(6) Sollte die Lieferung der von Ihnen bestellten Ware nicht möglich sein, etwa weil die
+                <p>
+                    (6) Sollte die Lieferung der von Ihnen bestellten Ware nicht möglich sein, etwa weil die
                     entsprechende Ware nicht auf Lager ist, sehen wir von einer Annahmeerklärung ab. In diesem Fall
                     kommt ein Vertrag nicht zustande. Wir werden Sie darüber unverzüglich informieren und bereits
-                    erhaltene Gegenleistungen unverzüglich zurückerstatten.</p>
+                    erhaltene Gegenleistungen unverzüglich zurückerstatten.
+                </p>
                 <p>(7) Der Vertragsschluss erfolgt in deutscher Sprache.</p>
             </div>
             <div class="agb-section">
@@ -75,9 +93,9 @@
                 <p>(1) Verbrauchern steht grundsätzlich ein Widerrufsrecht zu.</p>
                 <p>(2) Nähere Informationen zum Widerrufsrecht, einschließlich der Bedingungen, Fristen und Verfahren
                     für die Ausübung des Widerrufsrechts, finden Sie auf unserer speziellen <a
-                        href="/ReturnsPage">Unterseite</a> für Retouren.</p>
+                        href="/retouren">Unterseite</a> für Retouren.</p>
                 <p>(3) Ein Muster-Widerrufsformular sowie die vollständige Widerrufsbelehrung sind über unsere
-                    <a href="/ReturnsPage">Unterseite</a> für Retouren zugänglich.
+                    <a href="/retouren">Unterseite</a> für Retouren zugänglich.
                 </p>
             </div>
 
@@ -176,6 +194,27 @@
     </div>
 </template>
 
+<script setup>
+// Verwenden von useHead für SEO-Optimierung in Nuxt3
+import { useHead } from 'nuxt/app';
+
+useHead({
+    title: 'AGB | Les Freres - Individuelle Ketten selbst gestalten',
+    meta: [
+        {
+            name: 'description',
+            content:
+                'Lesen Sie die Allgemeinen Geschäftsbedingungen von Les Freres, Ihrem Shop für individuell gestaltbaren Schmuck. Informieren Sie sich über Vertragsbedingungen, Versand und Widerrufsrecht.',
+        },
+        {
+            name: 'keywords',
+            content:
+                'Les Freres, AGB, Allgemeine Geschäftsbedingungen, individueller Schmuck, Widerrufsrecht, Versandbedingungen',
+        },
+    ],
+});
+</script>
+
 <style scoped lang="scss">
 @use '~/style.scss' as style;
 
@@ -183,27 +222,39 @@
     width: 80%;
     margin: auto;
     padding: 20px;
+    font-family: 'Helvetica, Arial, sans-serif';
 }
 
 h1 {
     text-align: center;
+    color: #333;
 }
 
 h2 {
-    color: black;
+    color: #000;
+    margin-top: 20px;
 }
 
 p {
     text-align: justify;
+    line-height: 1.6;
+    color: #555;
 }
 
 a {
     font-weight: bold;
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
 }
 
 .footer {
     text-align: center;
     margin-top: 40px;
     font-size: 0.8em;
+    color: #888;
 }
 </style>

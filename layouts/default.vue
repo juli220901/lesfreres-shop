@@ -47,17 +47,17 @@
           <p>Kette gestalten</p>
         </router-link>
       </span>
-      <router-link :to="{ path: '/SavedPage' }" :class="{ 'active-direction': isActive('/SavedPage') }"
-        style="width: 100%; text-align: center;">
+      <router-link :to="{ path: '/gespeicherte-ketten' }"
+        :class="{ 'active-direction': isActive('/gespeicherte-ketten') }" style="width: 100%; text-align: center;">
         <p>Gespeicherte Ketten</p>
       </router-link>
       <span v-if="!!activeUser" class="breadcrumb-item" @click="handleSignOut">
-        <p :class="{ 'active-direction': isActive('/LogInPage') }">
+        <p :class="{ 'active-direction': isActive('/anmelden') }">
           Log out
         </p>
       </span>
       <span v-else>
-        <router-link :to="{ path: '/LogInPage' }" :class="{ 'active-direction': isActive('/LogInPage') }"
+        <router-link :to="{ path: '/anmelden' }" :class="{ 'active-direction': isActive('/anmelden') }"
           style="width: 100%; text-align: center;">
           <p>Log in</p>
         </router-link>
@@ -76,7 +76,7 @@
           <div @click="toggleAboutMenu" class="dropdown-header">
             <h4>About</h4>
             <div v-show="showAboutMenu" class="dropdown-contentMobile">
-              <router-link :to="{ path: '/AboutUsPage' }" :class="{ 'active-direction': isActive('/AboutUsPage') }"
+              <router-link :to="{ path: '/ueber-uns' }" :class="{ 'active-direction': isActive('/ueber-uns') }"
                 class="nospace">
                 Über uns
               </router-link>
@@ -92,23 +92,21 @@
               <router-link :to="{ path: '/SupportPage' }"
                 :class="{ 'active-direction': isActive('/SupportPage') }">Support
               </router-link>
-              <router-link :to="{ path: '/ReturnsPage' }"
-                :class="{ 'active-direction': isActive('/ReturnsPage') }">Returns
+              <router-link :to="{ path: '/retouren' }" :class="{ 'active-direction': isActive('/retouren') }">Returns
               </router-link>
-              <router-link :to="{ path: '/ShippingPage' }"
-                :class="{ 'active-direction': isActive('/ShippingPage') }">Shipping
+              <router-link :to="{ path: '/versand' }" :class="{ 'active-direction': isActive('/versand') }">Shipping
               </router-link>
             </div>
           </div>
           <div @click="toggleLegalMenu" class="dropdown-header">
             <h4>Legal</h4>
             <div v-show="showLegalMenu" class="dropdown-contentMobile">
-              <router-link :to="{ path: '/AGBsPage' }" :class="{ 'active-direction': isActive('/AGBsPage') }">AGB
-              </router-link> <router-link :to="{ path: '/ImprintPage' }"
-                :class="{ 'active-direction': isActive('/ImprintPage') }">Imprint
+              <router-link :to="{ path: '/agb' }" :class="{ 'active-direction': isActive('/agb') }">AGB
+              </router-link> <router-link :to="{ path: '/impressum' }"
+                :class="{ 'active-direction': isActive('/impressum') }">Impressum
               </router-link>
-              <router-link :to="{ path: '/DSGVOPage' }"
-                :class="{ 'active-direction': isActive('/DSGVOPage') }">Datenschutzerklärung
+              <router-link :to="{ path: '/datenschutz' }"
+                :class="{ 'active-direction': isActive('/datenschutz') }">Datenschutzerklärung
               </router-link>
             </div>
           </div>
@@ -187,7 +185,8 @@
             </div>
 
             <div class="directionContainer">
-              <router-link :to="{ path: '/SavedPage' }" :class="{ 'active-direction': isActive('/SavedPage') }">
+              <router-link :to="{ path: '/gespeicherte-ketten' }"
+                :class="{ 'active-direction': isActive('/gespeicherte-ketten') }">
                 <p>Gespeicherte Ketten</p>
               </router-link>
             </div>
@@ -198,12 +197,12 @@
 
             <div class="directionContainer">
               <span v-if="!!activeUser" class="breadcrumb-item" @click="handleSignOut">
-                <p :class="{ 'active-direction': isActive('/LogInPage') }">
+                <p :class="{ 'active-direction': isActive('/anmelden') }">
                   Log out
                 </p>
               </span>
               <span v-else>
-                <router-link :to="{ path: '/LogInPage' }" :class="{ 'active-direction': isActive('/LogInPage') }">
+                <router-link :to="{ path: '/anmelden' }" :class="{ 'active-direction': isActive('/anmelden') }">
                   <p>Log in</p>
                 </router-link>
               </span>
@@ -243,17 +242,17 @@
       <div class="footerContainer2">
         <div class="footerContent">
           <h3>Legal</h3>
-          <div class="linkContainer"> <router-link :to="{ path: '/DSGVOPage' }"
-              :class="{ 'active-direction': isActive('/DSGVOPage') }">Datenschutzerklärung
+          <div class="linkContainer"> <router-link :to="{ path: '/datenschutz' }"
+              :class="{ 'active-direction': isActive('/datenschutz') }">Datenschutzerklärung
             </router-link>
           </div>
-          <div class="linkContainer"> <router-link :to="{ path: '/AGBsPage' }"
-              :class="{ 'active-direction': isActive('/AGBsPage') }">AGB
+          <div class="linkContainer"> <router-link :to="{ path: '/agb' }"
+              :class="{ 'active-direction': isActive('/agb') }">AGB
             </router-link>
           </div>
         </div>
-        <div class="linkContainer"> <router-link :to="{ path: '/ImprintPage' }"
-            :class="{ 'active-direction': isActive('/ImprintPage') }">Imprint
+        <div class="linkContainer"> <router-link :to="{ path: '/impressum' }"
+            :class="{ 'active-direction': isActive('/impressum') }">Impressum
           </router-link>
         </div>
       </div>
@@ -264,12 +263,12 @@
               :class="{ 'active-direction': isActive('/SupportPage') }">Support
             </router-link>
           </div>
-          <div class="linkContainer"> <router-link :to="{ path: '/ReturnsPage' }"
-              :class="{ 'active-direction': isActive('/ReturnsPage') }">Returns
+          <div class="linkContainer"> <router-link :to="{ path: '/retouren' }"
+              :class="{ 'active-direction': isActive('/retouren') }">Returns
             </router-link>
           </div>
-          <div class="linkContainer"> <router-link :to="{ path: '/ShippingPage' }"
-              :class="{ 'active-direction': isActive('/ShippingPage') }">Shipping
+          <div class="linkContainer"> <router-link :to="{ path: '/versand' }"
+              :class="{ 'active-direction': isActive('/versand') }">Shipping
             </router-link>
           </div>
         </div>
@@ -277,8 +276,8 @@
       <div class="footerContainer2">
         <div class="footerContent">
           <h3>About</h3>
-          <div class="linkContainer"> <router-link :to="{ path: '/AboutUsPage' }"
-              :class="{ 'active-direction': isActive('/AboutUsPage') }" class="nospace">
+          <div class="linkContainer"> <router-link :to="{ path: '/ueber-uns' }"
+              :class="{ 'active-direction': isActive('/ueber-uns') }" class="nospace">
               Über uns
             </router-link>
           </div>
