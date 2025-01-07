@@ -239,6 +239,56 @@ const handleClickOutside = (event) => {
         dropdownOpen1.value = false;
     }
 };
+
+onMounted(() => {
+    const numericId = Number(id);
+    const product = productStore.products.find(product => product.id === numericId);
+
+    if (product) {
+        selectedProduct.value = product;
+        selectedMaxLength.value = parseInt(product.size[0].value, 10);
+        selectedMaxSize.value = product.size[0].value;
+        updateDescriptions();
+        preloadImages();
+
+        // JSON-LD generieren
+        const jsonLdData = {
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": product.name,
+            "image": product.image.map(img => `https://www.lesfreres.com/images/produkte/${img}`),
+            "description": product.description1 || product.description2 || '',
+            "sku": product.id,
+            "offers": {
+                "@type": "Offer",
+                "priceCurrency": "EUR",
+                "price": product.sale ? product.saleCost : product.cost,
+                "availability": product.active
+                    ? "https://schema.org/InStock"
+                    : "https://schema.org/OutOfStock"
+            },
+            "brand": {
+                "@type": "Brand",
+                "name": "Les Freres"
+            }
+        };
+
+        // JSON-LD in den Head-Bereich einfügen
+        useHead({
+            script: [
+                {
+                    type: 'application/ld+json',
+                    children: JSON.stringify(jsonLdData)
+                }
+            ]
+        });
+    } else {
+        console.error(`Produkt mit ID ${id} nicht gefunden`);
+    }
+    loading.value = false; // Ladezustand abschließen
+    document.addEventListener('click', handleClickOutside);
+});
+
 </script>
 
 <style scoped lang="scss">
