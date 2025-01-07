@@ -1,4 +1,6 @@
 <template>
+    <title>Les Freres - Individuelle Perlenarmbänder & Schmuck</title>
+
     <div @click="handleClickOutside">
         <div v-if="selectedProduct">
             <div class="container">

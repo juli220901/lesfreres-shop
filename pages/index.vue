@@ -3,7 +3,7 @@
     <meta name="description"
       content="Gestalte einzigartige Perlenarmbänder und Schmuckstücke bei Les Freres. Handgefertigt in Deutschland mit höchster Qualität und Liebe zum Detail.">
 
-    <title>Les Freres - Individuelle Perlenarmbänder & Schmuck online gestalten</title>
+    <title>Les Freres - Individuelle Perlenarmbänder & Schmuck gestalten</title>
 
 
 
