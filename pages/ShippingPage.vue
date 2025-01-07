@@ -1,6 +1,6 @@
 <template>
     <div>
-        <title>Versand</title>
+        <title>Les Freres - Versand | Individuelle Ketten selbst gestalten</title>
         <div class="container">
             <h1>Versand</h1>
             <p style="margin-top: 10%;">Alle Pakete werden aus Baden-Württemberg, Deutschland verschickt. Die

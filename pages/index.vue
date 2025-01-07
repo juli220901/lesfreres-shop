@@ -1,8 +1,9 @@
 <template>
   <div class="container">
-    <title>Les Freres</title>
+    <meta name="description"
+      content="Gestalte einzigartige Perlenarmbänder und Schmuckstücke bei Les Freres. Handgefertigt in Deutschland mit höchster Qualität und Liebe zum Detail.">
 
-
+    <title>Les Freres - Individuelle Perlenarmbänder & Schmuck gestalten</title>
 
     <div class="showSmall">
 
@@ -55,6 +56,7 @@
       </div>
     </div>
 
+    <h1 style="text-align: center;"> by Les Freres</h1>
 
 
 
@@ -81,7 +83,7 @@
 
 
     <ClientOnly>
-      <h1>Galerie</h1>
+      <h2>Galerie</h2>
 
       <div class="blockbox1">
         <div class="block">

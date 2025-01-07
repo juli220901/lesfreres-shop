@@ -1,6 +1,6 @@
 <template>
     <div>
-        <title>Generator</title>
+        <title>Les Freres - Generator | Individuelle Ketten selbst gestalten</title>
         <div class="container">
             <h1>Generator</h1>
             <div class="imageContainerTop" v-if="true">

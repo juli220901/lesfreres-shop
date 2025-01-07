@@ -1,6 +1,6 @@
 <template>
     <div>
-        <title>AGB</title>
+        <title>Les Freres - AGB | Individuelle Ketten selbst gestalten</title>
         <div style="height: 20px;"></div>
         <div class="container background-color">
             <div class="agb-section">

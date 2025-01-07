@@ -1,4 +1,6 @@
 <template>
+    <title>Les Freres - Erstelle deine individuelle Kette</title>
+
     <div class="editor" @click="handleOutsideClick">
         <title>Gestalte deine persönliche Kette</title>
         <h1 style="text-align: center;">Gestalte deine persönliche Kette</h1>
@@ -325,7 +327,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -372,7 +374,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
 
                                 </div>
                             </div>
