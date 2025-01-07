@@ -7,7 +7,8 @@
 
       <div class="categories" @click="goToProductKette('Armband')"
         style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
-        <img class="imgCategory" src="/images/produkte/2.jpg" />
+        <img class="imgCategory" src="/images/produkte/2.jpg"
+          alt="Wähle zwischen vielen verschiedenen personalisierbaren Ketten und Armbändern" />
         <h2 class="buttonOnPicMobile"
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           Ketten</h2>
@@ -16,14 +17,16 @@
 
       <div class="categories" @click="goToEditor()"
         style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
-        <img class="imgCategory" src="/images/produkte/3.jpeg" />
+        <img class="imgCategory" src="/images/produkte/3.jpeg"
+          alt="Erstelle deine eigene personalisierte Kette/Armband" />
         <h2 class="buttonOnPicMobile"
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           Personalisiere deine Kette</h2>
       </div>
       <div class="categories" @click="goToProductKette('TShirt')"
         style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
-        <img class="imgCategory" src="/images/produkte/1.jpeg" />
+        <img class="imgCategory" src="/images/produkte/1.jpeg"
+          alt="Holle dir ein Les Freres T-Shirt in verschiedenen Farben" />
         <h2 class="buttonOnPicMobile"
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           T-Shirts</h2>
@@ -33,7 +36,8 @@
     <div class="showBigCategories" style="width: 100%; margin-top: 12px;">
       <div class="categories" @click="goToProductKette('Armband')"
         style="justify-content: center; align-items: center; flex: 1; display: flex; flex-direction: column; position: relative;">
-        <img class="imgCategoryDesktop" src="/images/produkte/2.jpg" style="width: 100%; height: auto;" />
+        <img class="imgCategoryDesktop" src="/images/produkte/2.jpg" style="width: 100%; height: auto;"
+          alt="Wähle zwischen vielen verschiedenen personalisierbaren Ketten und Armbändern" />
         <h2 class="buttonOnPic"
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           Ketten</h2>
@@ -41,14 +45,16 @@
 
       <div class="categories" @click="goToEditor()"
         style="justify-content: center; align-items: center; flex: 1; display: flex; flex-direction: column; position: relative;">
-        <img class="imgCategoryDesktop" src="/images/produkte/3.jpeg" style="width: 100%; height: auto;" />
+        <img class="imgCategoryDesktop" src="/images/produkte/3.jpeg" style="width: 100%; height: auto;"
+          alt="Erstelle deine eigene personalisierte Kette/Armband" />
         <h2 class="buttonOnPic"
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           Personalisiere deine Kette</h2>
       </div>
       <div class="categories" @click="goToProductKette('TShirt')"
         style="justify-content: center; align-items: center; flex: 1; display: flex; flex-direction: column; position: relative;">
-        <img class="imgCategoryDesktop" src="/images/produkte/1.jpeg" style="width: 100%; height: auto;" />
+        <img class="imgCategoryDesktop" src="/images/produkte/1.jpeg" style="width: 100%; height: auto;"
+          alt="Holle dir ein Les Freres T-Shirt in verschiedenen Farben" />
         <h2 class="buttonOnPic"
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           T-Shirts</h2>
