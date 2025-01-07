@@ -19,7 +19,7 @@
                         <div v-if="item.id != 9999999999" class="horizontal"
                             style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between;">
                             <p style="margin-left: 20px;">Preis: {{ item.costItem.toFixed(2) }}€</p>
-                            <p v-if="item.id != 9999998 && item.id != 20" style="margin-right: 20px;"> Länge: {{
+                            <p v-if="item.id != 9999998 && item.id != 20" style="margin-right: 20px;"> Size: {{
                                 item.length }}</p>
                             <div v-if="item.id == 9999998 || item.id == 20" class="dropdown">
                                 <button class="dropdown-button" @click="toggleDropdown2(index)">

@@ -2,7 +2,11 @@
     <title>Les Freres - Individuelle Perlenarmbänder & Schmuck</title>
 
     <div @click="handleClickOutside">
-        <div v-if="selectedProduct">
+        <div v-if="loading" class="loading-container">
+            <div class="spinner"></div>
+            <p>Lade Produktdaten...</p>
+        </div>
+        <div v-else-if="selectedProduct">
             <div class="container">
                 <div class="containerTop">
                     <h1 class="showSmall" style="margin-top: 80px; text-align: center;">
@@ -14,10 +18,8 @@
                             <button @click="nextImage('left')" class="arrow">◄</button>
                         </div>
                         <div class="center">
-                            <img @touchstart="handleTouchStart" @touchmove="handleTouchMove"
-                                @touchend="handleTouchEnd()"
-                                :src="`/images/produkte/${selectedProduct.image[imageCount]}`" :placeholder="[500, 500]"
-                                :sizes="'(max-width: 500px) 100vw, 500px'" width="500" height="500"
+                            <img @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd"
+                                :src="`/images/produkte/${selectedProduct.image[imageCount]}`" width="500" height="500"
                                 :alt="`Produktbild ${selectedProduct.name}`" class="image-container" />
                         </div>
                         <div class="arrow-container rightArrow" v-if="selectedProduct.image.length > 1">
@@ -28,11 +30,9 @@
                         <h1 class="showBig" style="margin-top: 50px;">
                             {{ selectedProduct.name }}
                         </h1>
-                        <h2 v-show="selectedProduct.sale"> Spezial Preis: {{
-                            selectedProduct.saleCost }} €</h2>
+                        <h2 v-show="selectedProduct.sale"> Spezial Preis: {{ selectedProduct.saleCost }} €</h2>
                         <h2>Preis: <a :class="{ strikethrough: selectedProduct.sale }">
-                                {{
-                                    selectedProduct.cost }} €
+                                {{ selectedProduct.cost }} €
                             </a></h2>
 
                         <button @click="goToWarenkorb()" style="margin-top: 20px; font-size: 30px;">
@@ -50,24 +50,24 @@
                                 Bearbeiten
                             </button>
                             <div class="dropdown" v-if="isValidLength" ref="dropdown1">
-                                <button class="dropdown-button" @click="toggleDropdown1">
+                                <button class="dropdown-button" @click="toggleDropdown">
                                     Länge: {{ selectedMaxLength }}cm
                                 </button>
                                 <div class="dropdown-content" v-if="dropdownOpen1">
                                     <div v-for="size in selectedProduct.size" :key="size.value">
-                                        <p v-if="size.active" @click="updateLength(size.value)">
+                                        <p v-if="size.active" @click="updateSelection(size.value, 'length')">
                                             {{ size.value }}cm
                                         </p>
                                     </div>
                                 </div>
                             </div>
                             <div class="dropdown" v-else ref="dropdown2">
-                                <button class="dropdown-button" @click="toggleDropdown1">
+                                <button class="dropdown-button" @click="toggleDropdown">
                                     Größe: {{ selectedMaxSize }}
                                 </button>
                                 <div class="dropdown-content" v-if="dropdownOpen1">
                                     <div v-for="size in selectedProduct.size" :key="size.value">
-                                        <p v-if="size.active" @click="updateSize(size.value)">
+                                        <p v-if="size.active" @click="updateSelection(size.value, 'size')">
                                             {{ size.value }}
                                         </p>
                                     </div>
@@ -90,7 +90,6 @@
                             <ul v-if="descriptionul4">
                                 <li>{{ descriptionul4 }}</li>
                             </ul>
-
                         </div>
                     </div>
                 </div>
@@ -101,17 +100,16 @@
                 <h1>Artikel nicht gefunden</h1>
                 <p>Der von Ihnen gesuchte Artikel konnte nicht geladen werden. Bitte versuchen Sie es erneut oder
                     suchen Sie nach einem anderen Artikel.</p>
-                <button> <router-link :to="{ path: '/' }">
-                        <p>Startseite</p>
-                    </router-link></button>
-
+                <router-link :to="{ path: '/' }" class="button">
+                    <p>Zur Startseite</p>
+                </router-link>
             </div>
         </div>
     </div>
 </template>
 
 <script setup>
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useProductStore } from '~/stores/product';
 import { useDotsStore } from '~/stores/dots';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
@@ -119,20 +117,14 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 
 const router = useRouter();
 const productStore = useProductStore();
-
-const selectedProduct = ref(productStore.products[1]);
-
-
-
 const shoppingcartStore = useShoppingcartStore();
-const { id } = useRoute().params;
 const dotsStore = useDotsStore();
-const selectedMaxLength = ref(parseInt(selectedProduct.value.size[0].value, 10));
-const selectedMaxSize = ref(selectedProduct.value.size[0].value);
 
+const { id } = useRoute().params;
+const selectedProduct = ref(null);
+const selectedMaxLength = ref(null);
+const selectedMaxSize = ref(null);
 const dropdownOpen1 = ref(false);
-
-// Beschreibung als reaktive Werte initialisieren
 const description1 = ref('');
 const description2 = ref('');
 const descriptionheader = ref('');
@@ -140,21 +132,46 @@ const descriptionul1 = ref('');
 const descriptionul2 = ref('');
 const descriptionul3 = ref('');
 const descriptionul4 = ref('');
+const imageCount = ref(0);
+const touchStartX = ref(0);
+const touchEndX = ref(0);
+const loading = ref(true);
 
-// Funktion zum Aktualisieren der Beschreibungen
+onMounted(() => {
+    const numericId = Number(id);
+    const product = productStore.products.find(product => product.id === numericId);
+    if (product) {
+        selectedProduct.value = product;
+        selectedMaxLength.value = parseInt(product.size[0].value, 10);
+        selectedMaxSize.value = product.size[0].value;
+        updateDescriptions();
+        preloadImages();
+    } else {
+        console.error(`Produkt mit ID ${id} nicht gefunden`);
+    }
+    loading.value = false; // Ladezustand abschließen
+    document.addEventListener('click', handleClickOutside);
+});
+
+onBeforeUnmount(() => {
+    document.removeEventListener('click', handleClickOutside);
+});
+
+const isValidLength = computed(() => !isNaN(selectedMaxLength.value));
+
 const updateDescriptions = () => {
-    description1.value = selectedProduct.value?.description1 || '';
-    description2.value = selectedProduct.value?.description2 || '';
-    descriptionheader.value = selectedProduct.value?.descriptionheader || '';
-    descriptionul1.value = selectedProduct.value?.descriptionul1 || '';
-    descriptionul2.value = selectedProduct.value?.descriptionul2 || '';
-    descriptionul3.value = selectedProduct.value?.descriptionul3 || '';
-    descriptionul4.value = selectedProduct.value?.descriptionul4 || '';
+    ['description1', 'description2', 'descriptionheader', 'descriptionul1', 'descriptionul2', 'descriptionul3', 'descriptionul4']
+        .forEach(key => {
+            eval(`${key}.value = selectedProduct.value[key] || ''`);
+        });
 };
 
-const imageCount = ref(0);
-const touchStartX = ref(0); // Startpunkt des Touches
-const touchEndX = ref(0);   // Endpunkt des Touches
+const preloadImages = () => {
+    selectedProduct.value.image.forEach(img => {
+        const image = new Image();
+        image.src = `/images/produkte/${img}`;
+    });
+};
 
 const handleTouchStart = (event) => {
     touchStartX.value = event.changedTouches[0].clientX;
@@ -166,82 +183,33 @@ const handleTouchMove = (event) => {
 
 const handleTouchEnd = () => {
     const swipeDistance = touchEndX.value - touchStartX.value;
-    const swipeThreshold = 50; // Mindestdistanz für einen Swipe
-
-    if (swipeDistance > swipeThreshold) {
-        // Swipe nach rechts
-        nextImage('left');
-    } else if (swipeDistance < -swipeThreshold) {
-        // Swipe nach links
-        nextImage('right');
+    const swipeThreshold = 50;
+    if (Math.abs(swipeDistance) > swipeThreshold) {
+        nextImage(swipeDistance > 0 ? 'left' : 'right');
     }
-};
-
-const isValidLength = computed(() => !isNaN(selectedMaxLength.value));
-
-const preloadImage = (src) => {
-    const img = new Image();
-    img.src = src;
 };
 
 const nextImage = (direction) => {
-    if (direction === "left") {
-        imageCount.value = imageCount.value > 0
-            ? imageCount.value - 1
-            : selectedProduct.value.image.length - 1;
-    } else {
-        imageCount.value = (imageCount.value + 1) % selectedProduct.value.image.length;
-    }
-
+    const imageCountLength = selectedProduct.value.image.length;
+    imageCount.value = direction === "left"
+        ? (imageCount.value - 1 + imageCountLength) % imageCountLength
+        : (imageCount.value + 1) % imageCountLength;
 };
-
 
 const goToWarenkorb = () => {
-    let cost = 0
-    if (selectedProduct.value.sale) {
-        cost = selectedProduct.value.saleCost
-    } else {
-        cost = selectedProduct.value.cost
-    }
-    if (isValidLength.value) {
-        shoppingcartStore.addItemWithValidation({
-            length: selectedMaxLength.value,
-            costItem: parseFloat(cost),
-            allDots: selectedProduct.value.dots,
-            description: selectedProduct.value.name,
-            closureType: selectedProduct.value.closure,
-            customized: false,
-            id: id,
-            itemCount: 1,
-            image: selectedProduct.value.image,
-        });
-    } else {
-        shoppingcartStore.addItemWithValidation({
-            length: selectedMaxSize.value,
-            costItem: parseFloat(cost),
-            allDots: selectedProduct.value.dots,
-            description: selectedProduct.value.name,
-            closureType: selectedProduct.value.closure,
-            customized: false,
-            id: id,
-            itemCount: 1,
-            image: selectedProduct.value.image,
-        });
-    }
-};
-
-const toggleDropdown1 = () => {
-    dropdownOpen1.value = !dropdownOpen1.value;
-};
-
-const updateLength = (length_) => {
-    dropdownOpen1.value = false;
-    selectedMaxLength.value = length_;
-};
-
-const updateSize = (size_) => {
-    dropdownOpen1.value = false;
-    selectedMaxSize.value = size_;
+    const cost = selectedProduct.value.sale ? selectedProduct.value.saleCost : selectedProduct.value.cost;
+    const item = {
+        length: isValidLength.value ? selectedMaxLength.value : selectedMaxSize.value,
+        costItem: parseFloat(cost),
+        allDots: selectedProduct.value.dots,
+        description: selectedProduct.value.name,
+        closureType: selectedProduct.value.closure,
+        customized: false,
+        id: id,
+        itemCount: 1,
+        image: selectedProduct.value.image,
+    };
+    shoppingcartStore.addItemWithValidation(item);
 };
 
 const goToEditor = () => {
@@ -253,85 +221,64 @@ const goToGenerator = () => {
     router.push({ path: `/GeneratorPage` });
 };
 
-const handleClickOutside = (event) => {
-    if (!event.target.closest('.dropdown-button') && !event.target.closest('.dropdown-content')) {
-        dropdownOpen1.value = false;
+const toggleDropdown = () => {
+    dropdownOpen1.value = !dropdownOpen1.value;
+};
+
+const updateSelection = (value, type) => {
+    dropdownOpen1.value = false;
+    if (type === 'length') {
+        selectedMaxLength.value = value;
+    } else if (type === 'size') {
+        selectedMaxSize.value = value;
     }
 };
 
-onMounted(() => {
-    document.addEventListener('click', handleClickOutside);
-    if (selectedProduct.value.image.length > 1) {
-        preloadImage(`/images/produkte/${selectedProduct.value.image[1]}`);
+const handleClickOutside = (event) => {
+    if (!event.target.closest('.dropdown') && dropdownOpen1.value) {
+        dropdownOpen1.value = false;
     }
-
-    if (selectedProduct.value.image.length > 2) {
-        preloadImage(`/images/produkte/${selectedProduct.value.image[2]}`);
-    }
-
-    if (selectedProduct.value.image.length > 3) {
-        preloadImage(`/images/produkte/${selectedProduct.value.image[3]}`);
-    }
-
-
-    watch(
-        () => productStore.products,
-        (products) => {
-            if (products.length > 0) {
-                const numericId = Number(id);
-                selectedProduct.value = productStore.products.find(product => product.id === numericId);
-                updateDescriptions();
-            }
-        },
-        { immediate: true } // Beobachter direkt auslösen
-    );
-});
-
-onBeforeUnmount(() => {
-    document.removeEventListener('click', handleClickOutside);
-});
-
-import { useHead } from 'unhead';
-
-const productTitle = computed(() => {
-    return selectedProduct.value
-        ? `Les Freres - ${selectedProduct.value.name}`
-        : 'Les Freres - Produkt wird geladen...';
-});
-
-useHead(() => ({
-    title: productTitle.value,
-    meta: [
-        {
-            hid: 'description',
-            name: 'description',
-            content: selectedProduct.value
-                ? `Das ${selectedProduct.value.name} von Les Freres. Handgemachte Designs, perfekt für dich.`
-                : 'Produktbeschreibung wird geladen...'
-        }
-    ]
-}));
-
+};
 </script>
 
 <style scoped lang="scss">
-@use '~/style.scss' as style;
-
 .container {
     padding: 20px;
 }
 
-ul {
-    list-style-type: disc;
-    /* Punkt als Aufzählungszeichen */
-    margin-left: 0;
-    /* Kein zusätzlicher Abstand */
-    padding-left: 20px;
-    /* Einrückung, um Platz für die Punkte zu schaffen */
-    text-align: left;
-    /* Links ausrichten */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
 }
 
+.spinner {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3498db;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+ul {
+    list-style-type: disc;
+    margin-left: 0;
+    padding-left: 20px;
+    text-align: left;
+}
 
 .containerTop {
     margin-bottom: 20px;
@@ -343,13 +290,6 @@ ul {
     @media (max-width: 768px) {
         flex-direction: column;
     }
-}
-
-.containerBotton {
-    background-color: style.$primary-color;
-    border-radius: 5px;
-    border: 2px solid black;
-    padding: 7px;
 }
 
 .center {
@@ -422,15 +362,12 @@ ul {
 
         @media (max-width: 1024px) {
             width: 400px;
-            /* Größe für iPads */
         }
 
         @media (max-width: 768px) {
             width: 320px;
         }
     }
-
-
 
     .leftArrow {
         left: 0;
