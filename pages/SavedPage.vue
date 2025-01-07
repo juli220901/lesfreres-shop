@@ -1,6 +1,6 @@
 <template>
   <div>
-    <title>Gespeicherte Ketten</title>
+    <title>Les Freres - Gespeicherte Ketten | Individuelle Ketten selbst gestalten</title>
 
     <h1 style="text-align: center;">Gespeicherte Ketten</h1>
 

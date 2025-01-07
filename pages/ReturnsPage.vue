@@ -1,6 +1,6 @@
 <template>
     <div>
-        <title>Returns</title>
+        <title>Les Freres - Rückgabe | Individuelle Ketten selbst gestalten</title>
         <div class="container">
 
             <h1>Rücksendungen</h1>

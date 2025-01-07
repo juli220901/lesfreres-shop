@@ -1,4 +1,6 @@
 <template>
+  <title>Les Freres - Register | Individuelle Ketten selbst gestalten</title>
+
   <div class="containerReg" style="margin-bottom: 24%;">
     <div class="content">
       <h1>Account erstellen</h1>

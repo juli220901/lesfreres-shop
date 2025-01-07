@@ -1,6 +1,6 @@
 <template>
     <div>
-        <title>Support</title>
+        <title>Les Freres - Support | Individuelle Ketten selbst gestalten</title>
         <h1 class="center">Support</h1>
         <div class="container">
             <p class="background-color">Wenn Sie ein anliegen oder Fragen zu Ihrere Bestellung haben verwenden Sie

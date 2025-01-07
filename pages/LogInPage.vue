@@ -1,4 +1,6 @@
 <template>
+  <title>Les Freres - Log in | Individuelle Ketten selbst gestalten</title>
+
   <div class="containerLogIn">
     <title>Log In</title>
     <div class="content" v-if="isLoggedIn">

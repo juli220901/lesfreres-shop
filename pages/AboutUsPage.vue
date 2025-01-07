@@ -1,6 +1,6 @@
 <template>
     <div>
-        <title>Über Uns - Les Freres erstelle deine eigen Kette</title>
+        <title>Les Freres - Über Uns | Individuelle Ketten selbst gestalten</title>
         <div class="container">
             <h1>Willkommen bei Les Freres</h1>
 

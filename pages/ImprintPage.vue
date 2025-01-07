@@ -1,5 +1,7 @@
 <template>
     <div class="container">
+        <title>Les Freres - Imprint | Individuelle Ketten selbst gestalten</title>
+
         <h1>Imprint</h1>
         <p style="margin-top: 100px;">Angaben gemäß § 5 TMG</p>
         <p><a href="mailto:support@lesfreres.de">support@lesfreres.de</a></p>

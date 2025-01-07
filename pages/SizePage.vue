@@ -1,6 +1,6 @@
 <template>
     <div>
-        <title>Maße</title>
+        <title>Les Freres - Maße | Individuelle Ketten selbst gestalten</title>
         <div class="container">
             <h1>Maße</h1>
 
