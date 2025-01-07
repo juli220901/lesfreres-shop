@@ -288,6 +288,28 @@ onMounted(() => {
 onBeforeUnmount(() => {
     document.removeEventListener('click', handleClickOutside);
 });
+
+import { useHead } from 'unhead';
+
+const productTitle = computed(() => {
+    return selectedProduct.value
+        ? `Les Freres - ${selectedProduct.value.name}`
+        : 'Les Freres - Produkt wird geladen...';
+});
+
+useHead(() => ({
+    title: productTitle.value,
+    meta: [
+        {
+            hid: 'description',
+            name: 'description',
+            content: selectedProduct.value
+                ? `Das ${selectedProduct.value.name} von Les Freres. Handgemachte Designs, perfekt für dich.`
+                : 'Produktbeschreibung wird geladen...'
+        }
+    ]
+}));
+
 </script>
 
 <style scoped lang="scss">

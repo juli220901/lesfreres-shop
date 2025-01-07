@@ -1,6 +1,6 @@
 <template>
     <div>
-        <title>Über Uns</title>
+        <title>Über Uns - Les Freres erstelle deine eigen Kette</title>
         <div class="container">
             <h1>Willkommen bei Les Freres</h1>
 
