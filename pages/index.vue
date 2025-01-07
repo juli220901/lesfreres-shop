@@ -7,12 +7,20 @@
 
       <div class="categories" @click="goToProductKette('Armband')"
         style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
-        <img class="imgCategory" src="/images/produkte/2.jpeg" />
+        <img class="imgCategory" src="/images/produkte/2.jpg" />
         <h2 class="buttonOnPicMobile"
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           Ketten</h2>
       </div>
 
+
+      <div class="categories" @click="goToEditor()"
+        style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
+        <img class="imgCategory" src="/images/produkte/3.jpeg" />
+        <h2 class="buttonOnPicMobile"
+          style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
+          Personalisiere deine Kette</h2>
+      </div>
       <div class="categories" @click="goToProductKette('TShirt')"
         style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
         <img class="imgCategory" src="/images/produkte/1.jpeg" />
@@ -20,22 +28,23 @@
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           T-Shirts</h2>
       </div>
-      <div class="categories" @click="goToEditor()"
-        style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
-        <img class="imgCategory" src="/images/produkte/3.jpeg" />
-        <h2 class="buttonOnPicMobile"
-          style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
-          Editor</h2>
-      </div>
     </div>
 
     <div class="showBigCategories" style="width: 100%; margin-top: 12px;">
       <div class="categories" @click="goToProductKette('Armband')"
         style="justify-content: center; align-items: center; flex: 1; display: flex; flex-direction: column; position: relative;">
-        <img class="imgCategoryDesktop" src="/images/produkte/2.jpeg" style="width: 100%; height: auto;" />
+        <img class="imgCategoryDesktop" src="/images/produkte/2.jpg" style="width: 100%; height: auto;" />
         <h2 class="buttonOnPic"
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           Ketten</h2>
+      </div>
+
+      <div class="categories" @click="goToEditor()"
+        style="justify-content: center; align-items: center; flex: 1; display: flex; flex-direction: column; position: relative;">
+        <img class="imgCategoryDesktop" src="/images/produkte/3.jpeg" style="width: 100%; height: auto;" />
+        <h2 class="buttonOnPic"
+          style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
+          Personalisiere deine Kette</h2>
       </div>
       <div class="categories" @click="goToProductKette('TShirt')"
         style="justify-content: center; align-items: center; flex: 1; display: flex; flex-direction: column; position: relative;">
@@ -43,13 +52,6 @@
         <h2 class="buttonOnPic"
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           T-Shirts</h2>
-      </div>
-      <div class="categories" @click="goToEditor()"
-        style="justify-content: center; align-items: center; flex: 1; display: flex; flex-direction: column; position: relative;">
-        <img class="imgCategoryDesktop" src="/images/produkte/3.jpeg" style="width: 100%; height: auto;" />
-        <h2 class="buttonOnPic"
-          style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
-          Editor</h2>
       </div>
     </div>
 
@@ -171,7 +173,7 @@ onUnmounted(() => {
 
 .buttonOnPicMobile {
   background-color: blue;
-  padding: 10px;
+  padding: 17px;
   border-radius: 50%;
   /* Kreisform */
 
@@ -191,10 +193,8 @@ onUnmounted(() => {
 
 .buttonOnPic {
   background-color: blue;
-  padding: 10px;
-  border-radius: 50%;
-
-
+  padding: 15px;
+  border-radius: 80%;
   /* Sicherstellen, dass das Element skaliert werden kann */
 }
 
