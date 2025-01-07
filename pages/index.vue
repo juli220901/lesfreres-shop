@@ -1,14 +1,11 @@
 <template>
   <div class="container">
-    <meta name="description"
-      content="Gestalte einzigartige Perlenarmbänder und Schmuckstücke bei Les Freres. Handgefertigt in Deutschland mit höchster Qualität und Liebe zum Detail.">
-
     <title>Les Freres - Individuelle Perlenarmbänder & Schmuck gestalten</title>
 
     <div class="showSmall">
 
 
-      <div class="categories" @click="goToProductKette('Ketten')"
+      <div class="categories" @click="goToProductKette('Armband')"
         style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
         <img class="imgCategory" src="/images/produkte/2.jpeg" />
         <h2 class="buttonOnPicMobile"
@@ -16,7 +13,7 @@
           Ketten</h2>
       </div>
 
-      <div class="categories" @click="goToProductKette('T-Shirts')"
+      <div class="categories" @click="goToProductKette('TShirt')"
         style="justify-content: center; align-items: center; width: 100%; display: flex; flex-direction: column; position: relative;">
         <img class="imgCategory" src="/images/produkte/1.jpeg" />
         <h2 class="buttonOnPicMobile"
@@ -33,14 +30,14 @@
     </div>
 
     <div class="showBigCategories" style="width: 100%; margin-top: 12px;">
-      <div class="categories" @click="goToProductKette('Ketten')"
+      <div class="categories" @click="goToProductKette('Armband')"
         style="justify-content: center; align-items: center; flex: 1; display: flex; flex-direction: column; position: relative;">
         <img class="imgCategoryDesktop" src="/images/produkte/2.jpeg" style="width: 100%; height: auto;" />
         <h2 class="buttonOnPic"
           style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.5rem; text-align: center;">
           Ketten</h2>
       </div>
-      <div class="categories" @click="goToProductKette('T-Shirts')"
+      <div class="categories" @click="goToProductKette('TShirt')"
         style="justify-content: center; align-items: center; flex: 1; display: flex; flex-direction: column; position: relative;">
         <img class="imgCategoryDesktop" src="/images/produkte/1.jpeg" style="width: 100%; height: auto;" />
         <h2 class="buttonOnPic"
@@ -145,7 +142,7 @@ import { onMounted, onUnmounted, ref } from 'vue';
 const router = useRouter();
 
 const goToProductKette = async (category) => {
-  await router.push({ path: '/product', query: { key: category } });
+  await router.push({ path: `/product/` + category });
 };
 
 const goToProduct = async (index) => {
