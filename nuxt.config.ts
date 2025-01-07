@@ -27,7 +27,7 @@ export default defineNuxtConfig({
         {
           hid: 'description', // `hid` sorgt dafür, dass es überschreibbar ist
           name: 'description',
-          content: 'Gestalte einzigartige Perlenarmbänder und Schmuckstücke bei Les Freres. Handgefertigt in Deutschland mit höchster Qualität und Liebe zum Detail.',
+          content: 'Gestalte einzigartige Perlenarmbänder und Schmuckstücke bei Les Freres. Personalisiere deine individuelle Ketten/Armnbänder.',
         },
         {
           hid: 'google-site-verification',

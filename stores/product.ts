@@ -1261,15 +1261,15 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
-                        "value": 100,
+                        "value": "S",
                         "active": true
                     },
                     {
-                        "value": 200,
+                        "value": "M",
                         "active": true
                     },
                     {
-                        "value": 300,
+                        "value": "L",
                         "active": true
                     }
                 ]
@@ -1300,15 +1300,15 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
-                        "value": 100,
+                        "value": "S",
                         "active": true
                     },
                     {
-                        "value": 200,
+                        "value": "M",
                         "active": true
                     },
                     {
-                        "value": 300,
+                        "value": "L",
                         "active": true
                     }
                 ]
