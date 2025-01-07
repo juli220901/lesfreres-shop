@@ -5,8 +5,6 @@
 
     <title>Les Freres - Individuelle Perlenarmbänder & Schmuck gestalten</title>
 
-
-
     <div class="showSmall">
 
 
@@ -58,6 +56,7 @@
       </div>
     </div>
 
+    <h1 style="text-align: center;"> by Les Freres</h1>
 
 
 
@@ -84,7 +83,7 @@
 
 
     <ClientOnly>
-      <h1>Galerie</h1>
+      <h2>Galerie</h2>
 
       <div class="blockbox1">
         <div class="block">
