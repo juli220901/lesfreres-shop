@@ -1,6 +1,6 @@
 <template>
     <div @click="handleOutsideClick">
-        <title>Les Freres - Individuelle Perlenarmbänder & Schmuck</title>
+        <title>Les Freres - T-Shirt Produktseite</title>
 
         <div class="container">
 
@@ -64,7 +64,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                    }}</h3>
+                                }}</h3>
 
 
                                 <div class="center2">
