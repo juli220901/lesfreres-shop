@@ -1,20 +1,22 @@
 <template>
     <div>
-        <title>Les Freres - Support | Individuelle Ketten selbst gestalten</title>
         <h1 class="center">Support</h1>
         <div class="container">
-            <p class="background-color">Wenn Sie ein anliegen oder Fragen zu Ihrere Bestellung haben verwenden Sie
-                gerne diese Formular. Wir
-                werden uns schnellstmöglich um die Bearbeitung Ihrer Anfrage kümmern. </p>
-            <p class="background-color">Oder schreiben sie direkt eine E-Mail an <a href=" mailto:support@lesfreres.de">
-                    support@lesfreres.de</a>
+            <p class="background-color">
+                Wenn Sie ein Anliegen oder Fragen zu Ihrer Bestellung haben, verwenden Sie gerne dieses Formular. Wir
+                werden uns schnellstmöglich um die Bearbeitung Ihrer Anfrage kümmern.
+            </p>
+            <p class="background-color">
+                Oder schreiben Sie direkt eine E-Mail an <a href="mailto:support@lesfreres.de">support@lesfreres.de</a>
             </p>
             <form @submit.prevent="submitForm">
                 <div>
-                    <input class="mailInput" type="email" v-model="email" placeholder="Deine E-Mail-Adresse" />
+                    <input class="mailInput" type="email" v-model="email" placeholder="Deine E-Mail-Adresse"
+                        aria-label="Deine E-Mail-Adresse" />
                 </div>
                 <div>
-                    <textarea class="messageInput" v-model="message" placeholder="Deine Nachricht"></textarea>
+                    <textarea class="messageInput" v-model="message" placeholder="Deine Nachricht"
+                        aria-label="Deine Nachricht"></textarea>
                 </div>
                 <div>
                     <button class="btn" type="submit">Absenden</button>
@@ -28,31 +30,42 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
-import { collection, addDoc, updateDoc } from 'firebase/firestore';
-import { useNuxtApp } from '#imports';
+import { ref } from "vue";
+import { collection, addDoc, updateDoc } from "firebase/firestore";
+import { useNuxtApp, useHead } from "#imports";
+import { onAuthStateChanged } from "firebase/auth";
 
-// Firebase Firestore injizieren
+// SEO Optimierung mit useHead
+useHead({
+    title: "Support | Les Freres - Individuelle Ketten selbst gestalten",
+    meta: [
+        { name: "description", content: "Kontaktieren Sie unser Support-Team für Fragen oder Anliegen zu Ihrer Bestellung. Schnelle und zuverlässige Unterstützung!" },
+        { name: "keywords", content: "Support, Les Freres, Kundenservice, Ketten gestalten, Hilfe, Bestellung, Kontakt" },
+        { name: "author", content: "Les Freres" },
+        { property: "og:title", content: "Support | Les Freres - Individuelle Ketten selbst gestalten" },
+        { property: "og:description", content: "Kontaktieren Sie unser Support-Team für Fragen oder Anliegen zu Ihrer Bestellung. Schnelle und zuverlässige Unterstützung!" },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: "https://www.lesfreres.de/hilfe" },
+    ],
+    link: [
+        { rel: "canonical", href: "https://www.lesfreres.de/hilfe" },
+    ],
+});
 
 // Refs für Formulardaten und Banner-Anzeigestatus
-const email = ref('');
-const message = ref('');
-const showBanner = ref(false); // Steuert die Anzeige des Banners
+const email = ref("");
+const message = ref("");
+const showBanner = ref(false);
 const activeUser = ref(false);
 const { $auth, $firebaseFirestore } = useNuxtApp();
-import { onAuthStateChanged } from 'firebase/auth';
-
 
 onAuthStateChanged($auth, (user) => {
     activeUser.value = user;
 });
 
-
 // Funktion zum Absenden des Formulars
 const submitForm = async () => {
-
     let user = activeUser.value ? activeUser.value.uid : "noUser";
-
 
     const msg = {
         email: email.value,
@@ -61,7 +74,7 @@ const submitForm = async () => {
         userId: user,
     };
 
-    const collectionRef = collection($firebaseFirestore, 'messages');
+    const collectionRef = collection($firebaseFirestore, "messages");
 
     try {
         const docRef = await addDoc(collectionRef, msg);
@@ -73,24 +86,19 @@ const submitForm = async () => {
         showBanner.value = true;
         setTimeout(() => {
             showBanner.value = false;
-        }, 5000); // Nach 5 Sekunden ausblenden
+        }, 5000);
 
         // Formulardaten zurücksetzen
-        email.value = '';
-        message.value = '';
+        email.value = "";
+        message.value = "";
     } catch (error) {
         console.error("Fehler beim Hinzufügen des Dokuments: ", error);
     }
 };
-
 </script>
 
 <style scoped lang="scss">
-@use '~/style.scss' as style;
-
-
-
-
+@use "~/style.scss" as style;
 
 .container {
     width: 80%;
@@ -106,21 +114,14 @@ const submitForm = async () => {
 .messageInput,
 .mailInput {
     font-size: 18px;
-    /* Beispiel für eine größere Schriftgröße */
     border: 2px solid black;
     border-radius: 5px;
     width: 80%;
     margin-bottom: 20px;
-    // font-family: Times New Roman, serif;
-
 }
 
 .messageInput {
     min-height: 200px;
-    font-size: 18px;
-    //   font-family: Times New Roman, serif;
-
-
 }
 
 .mailInput {
