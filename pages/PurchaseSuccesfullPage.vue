@@ -1,7 +1,7 @@
 <template>
     <div class="purchase-success center">
         <h1 style="margin-top: 30px;">Herzlichen Glückwunsch!</h1>
-        <p>Ihre Zahlung war erfolgreich :)</p>
+        <p>Ihre Zahlung war erfolgreich!</p>
 
         <div v-if="orderDetails" style="margin-top: 60px;">
             <h2>Bestelldetails</h2>
