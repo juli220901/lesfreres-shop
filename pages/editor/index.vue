@@ -627,7 +627,7 @@ const buttonText = computed(() => {
 });
 
 const buttonTextView = computed(() => {
-    return isToggledView.value ? 'Gerade Ansicht' : 'Runde Ansicht';
+    return isToggledView.value ? 'Gerade Ansicht' : 'Vorschau';
 });
 
 const totalCost = async () => {  //
