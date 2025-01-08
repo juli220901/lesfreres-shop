@@ -432,6 +432,22 @@ export const perlenData = [
     ]
   },
   {
+    "length": 0.7,
+    "special": "",
+    "name": "heartWhite",
+    "image": "heartWhite.png",
+    "imageEditor": "heartWhite.png",
+    "cost": 0.0,
+    "sizeX": 0.7,
+    "sizeY": 0.7,
+    "active": true,
+    "gruppe": [],
+    "order": 33,
+    "categories": [
+      "Diverses"
+    ]
+  },
+  {
     "length": 0.9,
     "special": "",
     "name": "heartGreen",
@@ -1661,6 +1677,54 @@ export const perlenData = [
     ]
   },
   {
+    "length": 0.5,
+    "special": "Klar",
+    "name": "lklarBig",
+    "image": "lklarBig.png",
+    "imageEditor": "lklarEditorBig.png",
+    "cost": 0.0,
+    "sizeX": 0.5,
+    "sizeY": 0.5,
+    "active": true,
+    "gruppe": [],
+    "order": 126,
+    "categories": [
+      "Farbig Shiny"
+    ]
+  },
+  {
+    "length": 0.5,
+    "special": "Rosa",
+    "name": "lrosaBig",
+    "image": "lrosaBig.png",
+    "imageEditor": "lrosaEditorBig.png",
+    "cost": 0.0,
+    "sizeX": 0.5,
+    "sizeY": 0.5,
+    "active": true,
+    "gruppe": [],
+    "order": 127,
+    "categories": [
+      "Farbig Shiny"
+    ]
+  },
+  {
+    "length": 0.5,
+    "special": "Hellblau",
+    "name": "lhellblauBig",
+    "image": "lhellblauBig.png",
+    "imageEditor": "lhellblauEditorBig.png",
+    "cost": 0.0,
+    "sizeX": 0.5,
+    "sizeY": 0.5,
+    "active": true,
+    "gruppe": [],
+    "order": 128,
+    "categories": [
+      "Farbig Shiny"
+    ]
+  },
+  {
     "length": 0.7,
     "special": "",
     "name": "1",
@@ -1671,7 +1735,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 129,
+    "order": 132,
     "categories": [
       "Zahlen"
     ]
@@ -1687,7 +1751,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 130,
+    "order": 133,
     "categories": [
       "Zahlen"
     ]
@@ -1703,7 +1767,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 131,
+    "order": 134,
     "categories": [
       "Zahlen"
     ]
@@ -1719,7 +1783,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 132,
+    "order": 135,
     "categories": [
       "Zahlen"
     ]
@@ -1735,7 +1799,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 133,
+    "order": 136,
     "categories": [
       "Zahlen"
     ]
@@ -1751,7 +1815,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 134,
+    "order": 137,
     "categories": [
       "Zahlen"
     ]
@@ -1767,7 +1831,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 135,
+    "order": 138,
     "categories": [
       "Zahlen"
     ]
@@ -1783,7 +1847,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 136,
+    "order": 139,
     "categories": [
       "Zahlen"
     ]
@@ -1799,7 +1863,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 137,
+    "order": 140,
     "categories": [
       "Zahlen"
     ]
@@ -1815,7 +1879,7 @@ export const perlenData = [
     "sizeY": 0.7,
     "active": true,
     "gruppe": [],
-    "order": 138,
+    "order": 141,
     "categories": [
       "Zahlen"
     ]
