@@ -32,7 +32,7 @@
           </div>
         </div>
 
-        <!--<button @click="exportChainsToFile">Export Chains to File</button>-->
+        <button @click="exportChainsToFile">Export Chains to File</button>
 
       </div>
     </div>

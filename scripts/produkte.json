@@ -70,7 +70,295 @@
         "descriptionul3": "Verschluss: Silber",
         "descriptionul4": null,
         "active": true,
-        "dots": [],
+        "dots": [
+            {
+                "cost": 0,
+                "image": "w1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "lgrau1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lsilber1.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "lsilber1.png"
+            },
+            {
+                "image": "lw1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "lgrau1.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "lw2.png",
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "lsilber1.png"
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "lgrau1.png",
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "lsilber1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "lw1.png",
+                "cost": 0
+            },
+            {
+                "image": "lgrau1.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "lsilber1.png",
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lsilber1.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "lsilber1.png"
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "lw1.png",
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "lgrau1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lsilber1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "w1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.7,
+                "sizeX": 0.7,
+                "cost": 0,
+                "image": "starWhite.png",
+                "sizeY": 0.7
+            },
+            {
+                "image": "lgrau1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "lgrau1.png"
+            },
+            {
+                "image": "lw2.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "image": "lsilber1.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "image": "lgrau1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "lsilber1.png"
+            },
+            {
+                "image": "lgrau1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "w1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "lsilber1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "lgrau1.png"
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "lsilber1.png",
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lgrau1.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "lgrau1.png"
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "lw2.png",
+                "sizeX": 0.3
+            },
+            {
+                "image": "lsilber1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "lsilber1.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "w1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "lsilber1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "lsilber1.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "image": "lgrau1.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "lgrau1.png",
+                "sizeX": 0.3,
+                "length": 0.3
+            }
+        ],
         "productCategories": [
             "StarEdition",
             "grau"
@@ -122,7 +410,295 @@
         "descriptionul3": "Verschluss: Silber",
         "descriptionul4": null,
         "active": true,
-        "dots": [],
+        "dots": [
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "lslime1.png"
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "g4.png",
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "g2.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "g1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lge2.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "g1.png",
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lslime1.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "g2.png"
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "g4.png",
+                "cost": 0
+            },
+            {
+                "image": "g1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "g4.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "g1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "lg1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "g1.png",
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "g4.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "g4.png",
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "lg1.png",
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "image": "g2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "image": "lge2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "image": "lge2.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.7,
+                "sizeX": 0.7,
+                "length": 0.7,
+                "cost": 0,
+                "image": "starWhite.png"
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "g4.png",
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "lge2.png"
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "g4.png"
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lg1.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "g4.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "g2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "lg1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "lge2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "lg1.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "lslime1.png"
+            },
+            {
+                "image": "g1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "image": "lg1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lge2.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "g4.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "lg1.png"
+            },
+            {
+                "sizeX": 0.3,
+                "image": "g2.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "g2.png",
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "lge2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "lslime1.png",
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "lslime1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3
+            }
+        ],
         "productCategories": [
             "StarEdition",
             "gr\u00fcn"
@@ -174,7 +750,302 @@
         "descriptionul3": "Verschluss: Silber",
         "descriptionul4": null,
         "active": true,
-        "dots": [],
+        "dots": [
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "image": "p2.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "p1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lw2.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "lw2.png"
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "l4.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "lrosa1.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lrosa1.png"
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "image": "p2.png"
+            },
+            {
+                "image": "p1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "lw1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "l1.png",
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "image": "l4.png",
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "p2.png",
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "image": "p2.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "l2.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "image": "l1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "w1.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "l1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "l1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "image": "p2.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "starWhite.png",
+                "cost": 0,
+                "sizeX": 0.7,
+                "length": 0.7,
+                "sizeY": 0.7
+            },
+            {
+                "sizeX": 0.3,
+                "image": "l1.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "p2.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "p1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "image": "w1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "p1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "lpink1.png",
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "p2.png"
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "p2.png"
+            },
+            {
+                "length": 0.3,
+                "image": "p2.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "image": "l1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lrosa1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "lw2.png",
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "lrosa1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "image": "p1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "lrosa1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "l4.png",
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "l1.png",
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "l1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "p2.png",
+                "length": 0.3
+            },
+            {
+                "image": "p1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "p1.png"
+            }
+        ],
         "productCategories": [
             "StarEdition",
             "pink"
@@ -226,7 +1097,295 @@
         "descriptionul3": "Verschluss: Silber",
         "descriptionul4": null,
         "active": true,
-        "dots": [],
+        "dots": [
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "r1.png"
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lr1.png",
+                "length": 0.3
+            },
+            {
+                "image": "r1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "r1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "lr1.png"
+            },
+            {
+                "image": "r2.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "lr1.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "image": "r2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "r1.png",
+                "sizeX": 0.3
+            },
+            {
+                "image": "lr1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "r2.png"
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "r1.png",
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "r2.png",
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "r1.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "image": "r2.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lr1.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lr1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "r1.png",
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "image": "r2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "image": "lr1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "image": "starWhite.png",
+                "sizeY": 0.7,
+                "sizeX": 0.7,
+                "length": 0.7,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "r1.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "r2.png"
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "r2.png"
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "r1.png",
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "lr1.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "r2.png",
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "r2.png"
+            },
+            {
+                "length": 0.3,
+                "image": "lr1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "r2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "r2.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "image": "lr1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "lr1.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lr1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "r1.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "r2.png"
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "r1.png"
+            },
+            {
+                "image": "r2.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "r1.png",
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "image": "r2.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "lr1.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            }
+        ],
         "productCategories": [
             "StarEdition",
             "rot"
@@ -278,7 +1437,309 @@
         "descriptionul3": "Verschluss: Silber",
         "descriptionul4": null,
         "active": true,
-        "dots": [],
+        "dots": [
+            {
+                "length": 0.3,
+                "image": "b1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "t2.png"
+            },
+            {
+                "sizeY": 0.3,
+                "image": "b2.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "b2.png"
+            },
+            {
+                "image": "lb2.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "t2.png",
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "t2.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "b3.png",
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "lb4.png"
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "lb4.png"
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "b1.png"
+            },
+            {
+                "image": "lb1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "image": "t2.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "b1.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "b2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "image": "b1.png"
+            },
+            {
+                "length": 0.3,
+                "image": "b3.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "lb2.png",
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "b2.png",
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lb1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "b1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.7,
+                "image": "starWhite.png",
+                "sizeY": 0.7,
+                "length": 0.7
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "b1.png"
+            },
+            {
+                "length": 0.3,
+                "image": "t2.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "image": "lb1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "b1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "b3.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "b2.png",
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "lb4.png"
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "b2.png",
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "b1.png",
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "b1.png",
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "b2.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lb4.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "b1.png",
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "t2.png",
+                "sizeX": 0.3
+            },
+            {
+                "image": "t2.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "image": "t2.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "b2.png"
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "b2.png",
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lb1.png"
+            },
+            {
+                "cost": 0,
+                "image": "lb2.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "t2.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            }
+        ],
         "productCategories": [
             "StarEdition",
             "blau"
@@ -330,7 +1791,295 @@
         "descriptionul3": "Verschluss: Silber",
         "descriptionul4": null,
         "active": true,
-        "dots": [],
+        "dots": [
+            {
+                "length": 0.3,
+                "image": "s1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "s1.png"
+            },
+            {
+                "image": "s1.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "s1.png",
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "s1.png",
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "image": "s1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "image": "s1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "s1.png",
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "s1.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "s1.png",
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "s1.png",
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "s1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.7,
+                "sizeY": 0.7,
+                "image": "starWhite.png",
+                "length": 0.7
+            },
+            {
+                "image": "s1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "s1.png",
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "image": "s1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "s1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "s1.png",
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "s1.png",
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "image": "s1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "image": "s1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "s1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "s1.png",
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "s1.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "s1.png",
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "s1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "s1.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "image": "s1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "image": "s1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "s1.png"
+            }
+        ],
         "productCategories": [
             "StarEdition",
             "schwarz"
@@ -382,7 +2131,288 @@
         "descriptionul3": "Verschluss: Silber",
         "descriptionul4": null,
         "active": true,
-        "dots": [],
+        "dots": [
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "w1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lw1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "lw2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lw1.png",
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "w1.png",
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "lw1.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "w1.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "lw2.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "lw1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "lw1.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "w1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "image": "lw1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lw2.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "w1.png"
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "lw2.png",
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "image": "lw1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "w1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "lw1.png"
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "lw1.png",
+                "length": 0.3
+            },
+            {
+                "image": "w1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.7,
+                "cost": 0,
+                "length": 0.7,
+                "sizeY": 0.7,
+                "image": "starWhite.png"
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "lw1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lw2.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "w1.png",
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "w1.png"
+            },
+            {
+                "cost": 0,
+                "image": "lw2.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "lw1.png"
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "lw1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "w1.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "image": "lw1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "w1.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "lw2.png",
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "w1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "lw2.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "w1.png",
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "image": "lw2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "lw1.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lw2.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "image": "w1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "w1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            }
+        ],
         "productCategories": [
             "StarEdition",
             "wei\u00df"
@@ -434,7 +2464,274 @@
         "descriptionul3": "Verschluss: Silber",
         "descriptionul4": null,
         "active": true,
-        "dots": [],
+        "dots": [
+            {
+                "cost": 0,
+                "image": "lge2.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "o1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "o2.png"
+            },
+            {
+                "image": "r2.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "o1.png"
+            },
+            {
+                "image": "o2.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "o1.png",
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "o2.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "lr1.png",
+                "sizeY": 0.3
+            },
+            {
+                "image": "o1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "o1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "o2.png",
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "o1.png",
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lge1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "o1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "lge1.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "o1.png",
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "o2.png"
+            },
+            {
+                "image": "o2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.7,
+                "image": "starWhite.png",
+                "sizeY": 0.7,
+                "length": 0.7,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "lge2.png"
+            },
+            {
+                "sizeX": 0.3,
+                "image": "o2.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "o1.png",
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "o1.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "o2.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "o1.png",
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "o1.png"
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "o2.png",
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "o2.png",
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "o1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "o2.png",
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "o1.png",
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "o2.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "image": "o1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "o2.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "o1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "image": "o2.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "o2.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3
+            }
+        ],
         "productCategories": [
             "StarEdition",
             "orange"
@@ -486,7 +2783,295 @@
         "descriptionul3": "Verschluss: Silber",
         "descriptionul4": null,
         "active": true,
-        "dots": [],
+        "dots": [
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "t3.png",
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "t1.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "t1.png"
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "t2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "image": "t3.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "t3.png"
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "t1.png"
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "t2.png",
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "t1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "t3.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "t3.png",
+                "length": 0.3
+            },
+            {
+                "image": "t3.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "t1.png",
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "t2.png"
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "t2.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "t2.png",
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "image": "t1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "t1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "t3.png"
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "t1.png",
+                "cost": 0
+            },
+            {
+                "image": "starWhite.png",
+                "sizeY": 0.7,
+                "sizeX": 0.7,
+                "length": 0.7,
+                "cost": 0
+            },
+            {
+                "image": "t2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "image": "t2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "t2.png"
+            },
+            {
+                "cost": 0,
+                "image": "t1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "t1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "t3.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "image": "t1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "t2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "t1.png"
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "image": "t3.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "t3.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "t1.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "t1.png",
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "t2.png",
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "t2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "t2.png",
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "image": "t1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "t2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "t3.png"
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "t3.png"
+            }
+        ],
         "productCategories": [
             "StarEdition",
             "t\u00fcrkis"
