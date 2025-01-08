@@ -36,7 +36,7 @@ export default defineEventHandler(async (event) => {
       line_items: lineItems,
       mode: "payment",
       success_url: `http://localhost:3000/purchaseSuccesfullPage?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `http://localhost:3000/shoppingcartPage`,
+      cancel_url: `http://localhost:3000/einkaufswagen`,
       shipping_address_collection: {
         allowed_countries: ['DE'], // Beispiel für erlaubte Länder
       },

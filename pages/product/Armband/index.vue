@@ -111,7 +111,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                }}</h3>
+                                    }}</h3>
 
 
                                 <div class="center2">
@@ -217,7 +217,7 @@ const nextImage = (direction, product) => {
 
 const updateWidthForSmallScreens = () => {
     if (window.innerWidth <= 768) {
-        itemWidthPercentage.value = isFeatureActive.value ? 95 : 40; // Wechsel zwischen 1 Spalte und 2 Spalten
+        itemWidthPercentage.value = isFeatureActive.value ? 95 : 48; // Wechsel zwischen 1 Spalte und 2 Spalten
 
     }
 };
@@ -564,8 +564,6 @@ const handleOutsideClick = (event) => {
 }
 
 .item-container {
-
-
     position: relative; // Hinzufügen
     overflow: hidden;
 
