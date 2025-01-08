@@ -64,7 +64,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                }}</h3>
+                                    }}</h3>
 
 
                                 <div class="center2">
@@ -110,7 +110,21 @@ const isFeatureActive = ref(false);
 const touchStartX = ref(0); // Startpunkt des Touches
 const touchEndX = ref(0);   // Endpunkt des Touches
 
-
+useHead({
+    title: 'T-Shirts | Les Freres - Individuelle T-Shirts und Ketten gestalten',
+    meta: [
+        {
+            name: 'description',
+            content:
+                'Entdecken Sie unsere exklusiven T-Shirts von Les Freres. Gestalten Sie individuelle Designs oder wählen Sie aus unserer hochwertigen Kollektion.',
+        },
+        {
+            name: 'keywords',
+            content:
+                'Les Freres, T-Shirts, individuelle T-Shirts, hochwertige Kleidung, Mode, Design, T-Shirts kaufen',
+        },
+    ],
+});
 
 // Zugriff auf den Query-Parameter
 

@@ -111,7 +111,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                    }}</h3>
+                                }}</h3>
 
 
                                 <div class="center2">
@@ -159,7 +159,21 @@ const touchEndX = ref(0);   // Endpunkt des Touches
 
 const mainCategory = ref("Produkte")
 
-
+useHead({
+    title: 'Armbänder | Les Freres - Individuelle T-Shirts und Ketten gestalten',
+    meta: [
+        {
+            name: 'description',
+            content:
+                'Entdecken Sie unsere exklusiven Armbänder von Les Freres. Gestalten Sie individuelle Designs oder wählen Sie aus unserer hochwertigen Kollektion.',
+        },
+        {
+            name: 'keywords',
+            content:
+                'Les Freres, Armbänder, individuelle Armbänder, hochwertige Kleidung, Mode, Design, Armbänder kaufen',
+        },
+    ],
+});
 // Zugriff auf den Query-Parameter
 
 const handleTouchStart = (event) => {
@@ -203,12 +217,8 @@ const nextImage = (direction, product) => {
 
 const updateWidthForSmallScreens = () => {
     if (window.innerWidth <= 768) {
-        if (!isFeatureActive.value) {
-            itemWidthPercentage.value = 46; // Feste Breite bei kleinen Bildschirmen
-        }
-        else {
-            itemWidthPercentage.value = 95; // Feste Breite bei kleinen Bildschirmen
-        }
+        itemWidthPercentage.value = isFeatureActive.value ? 95 : 40; // Wechsel zwischen 1 Spalte und 2 Spalten
+
     }
 };
 
