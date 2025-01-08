@@ -1,0 +1,3899 @@
+[
+    {
+        "name": "Chaos Armband",
+        "id": 201.0,
+        "image": [
+            "chaosBlack.jpg",
+            "chaosBlack1.jpg"
+        ],
+        "cost": 14.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Das neue",
+        "description2": null,
+        "descriptionheader": "Chaos Armband",
+        "descriptionul1": "Schwarz",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "schwarz"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Star Armband Grau",
+        "id": 105.0,
+        "image": [
+            "StarGrau.jpg",
+            "StarGrau1.jpg"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Star Edition",
+        "descriptionul1": "Grau",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [
+            {
+                "cost": 0,
+                "image": "w1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "lgrau1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lsilber1.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "lsilber1.png"
+            },
+            {
+                "image": "lw1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "lgrau1.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "lw2.png",
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "lsilber1.png"
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "lgrau1.png",
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "lsilber1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "lw1.png",
+                "cost": 0
+            },
+            {
+                "image": "lgrau1.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "lsilber1.png",
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lsilber1.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "lsilber1.png"
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "lw1.png",
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "lgrau1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lsilber1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "w1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.7,
+                "sizeX": 0.7,
+                "cost": 0,
+                "image": "starWhite.png",
+                "sizeY": 0.7
+            },
+            {
+                "image": "lgrau1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "lgrau1.png"
+            },
+            {
+                "image": "lw2.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "image": "lsilber1.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "image": "lgrau1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "lsilber1.png"
+            },
+            {
+                "image": "lgrau1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "w1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "lsilber1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "lgrau1.png"
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "lsilber1.png",
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lgrau1.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "lgrau1.png"
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "lw2.png",
+                "sizeX": 0.3
+            },
+            {
+                "image": "lsilber1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "lsilber1.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "w1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "lsilber1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "lsilber1.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "image": "lgrau1.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "lgrau1.png",
+                "sizeX": 0.3,
+                "length": 0.3
+            }
+        ],
+        "productCategories": [
+            "StarEdition",
+            "grau"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Star Armband Gr\u00fcn",
+        "id": 102.0,
+        "image": [
+            "StarGruen.jpg",
+            "StarGruen1.jpg"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Star Edition",
+        "descriptionul1": "Gr\u00fcn",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "lslime1.png"
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "g4.png",
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "g2.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "g1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lge2.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "g1.png",
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lslime1.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "g2.png"
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "g4.png",
+                "cost": 0
+            },
+            {
+                "image": "g1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "g4.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "g1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "lg1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "g1.png",
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "g4.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "g4.png",
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "lg1.png",
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "image": "g2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "image": "lge2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "image": "lge2.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.7,
+                "sizeX": 0.7,
+                "length": 0.7,
+                "cost": 0,
+                "image": "starWhite.png"
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "g4.png",
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "lge2.png"
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "g4.png"
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lg1.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "g4.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "g2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "lg1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "lge2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "lg1.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "lslime1.png"
+            },
+            {
+                "image": "g1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "image": "lg1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lge2.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "g4.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "lg1.png"
+            },
+            {
+                "sizeX": 0.3,
+                "image": "g2.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "g2.png",
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "lge2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "lslime1.png",
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "lslime1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3
+            }
+        ],
+        "productCategories": [
+            "StarEdition",
+            "gr\u00fcn"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Star Armband Pink",
+        "id": 103.0,
+        "image": [
+            "StarPink.jpg",
+            "StarPink1.jpg"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Star Edition",
+        "descriptionul1": "Pink",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "image": "p2.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "p1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lw2.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "lw2.png"
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "l4.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "lrosa1.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lrosa1.png"
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "image": "p2.png"
+            },
+            {
+                "image": "p1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "lw1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "l1.png",
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "image": "l4.png",
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "p2.png",
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "image": "p2.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "l2.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "image": "l1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "w1.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "l1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "l1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "image": "p2.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "starWhite.png",
+                "cost": 0,
+                "sizeX": 0.7,
+                "length": 0.7,
+                "sizeY": 0.7
+            },
+            {
+                "sizeX": 0.3,
+                "image": "l1.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "p2.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "p1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "image": "w1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "p1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "lpink1.png",
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "p2.png"
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "p2.png"
+            },
+            {
+                "length": 0.3,
+                "image": "p2.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "image": "l1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lrosa1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "lw2.png",
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "lrosa1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "image": "p1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "lrosa1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "l4.png",
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "l1.png",
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "l1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "p2.png",
+                "length": 0.3
+            },
+            {
+                "image": "p1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "p1.png"
+            }
+        ],
+        "productCategories": [
+            "StarEdition",
+            "pink"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Star Armband Rot",
+        "id": 104.0,
+        "image": [
+            "StarRot.jpg",
+            "StarRot1.jpg"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Star Edition",
+        "descriptionul1": "Rot",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "r1.png"
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lr1.png",
+                "length": 0.3
+            },
+            {
+                "image": "r1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "r1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "lr1.png"
+            },
+            {
+                "image": "r2.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "lr1.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "image": "r2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "r1.png",
+                "sizeX": 0.3
+            },
+            {
+                "image": "lr1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "r2.png"
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "r1.png",
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "r2.png",
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "r1.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "image": "r2.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lr1.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lr1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "r1.png",
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "image": "r2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "image": "lr1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "image": "starWhite.png",
+                "sizeY": 0.7,
+                "sizeX": 0.7,
+                "length": 0.7,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "r1.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "r2.png"
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "r2.png"
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "r1.png",
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "lr1.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "r2.png",
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "r2.png"
+            },
+            {
+                "length": 0.3,
+                "image": "lr1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "r2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "r2.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "image": "lr1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "lr1.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lr1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "r1.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "r2.png"
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "r1.png"
+            },
+            {
+                "image": "r2.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "r1.png",
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "image": "r2.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "lr1.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            }
+        ],
+        "productCategories": [
+            "StarEdition",
+            "rot"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Star Armband Blau",
+        "id": 101.0,
+        "image": [
+            "StarBlau.jpg",
+            "StarBlau1.jpg"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Star Edition",
+        "descriptionul1": "Blau",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [
+            {
+                "length": 0.3,
+                "image": "b1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "t2.png"
+            },
+            {
+                "sizeY": 0.3,
+                "image": "b2.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "b2.png"
+            },
+            {
+                "image": "lb2.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "t2.png",
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "t2.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "b3.png",
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "lb4.png"
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "lb4.png"
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "b1.png"
+            },
+            {
+                "image": "lb1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "image": "t2.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "b1.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "b2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "image": "b1.png"
+            },
+            {
+                "length": 0.3,
+                "image": "b3.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "lb2.png",
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "b2.png",
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lb1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "b1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.7,
+                "image": "starWhite.png",
+                "sizeY": 0.7,
+                "length": 0.7
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "b1.png"
+            },
+            {
+                "length": 0.3,
+                "image": "t2.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "image": "lb1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "b1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "b3.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "b2.png",
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "lb4.png"
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "b2.png",
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "b1.png",
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "b1.png",
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "b2.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lb4.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "b1.png",
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "t2.png",
+                "sizeX": 0.3
+            },
+            {
+                "image": "t2.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "image": "t2.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "b2.png"
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "b2.png",
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lb1.png"
+            },
+            {
+                "cost": 0,
+                "image": "lb2.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "t2.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            }
+        ],
+        "productCategories": [
+            "StarEdition",
+            "blau"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Star Armband Schwarz",
+        "id": 106.0,
+        "image": [
+            "StarSchwarz.jpg",
+            "StarSchwarz1.jpg"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Star Edition",
+        "descriptionul1": "Schwarz",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [
+            {
+                "length": 0.3,
+                "image": "s1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "s1.png"
+            },
+            {
+                "image": "s1.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "s1.png",
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "s1.png",
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "image": "s1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "image": "s1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "s1.png",
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "s1.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "s1.png",
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "s1.png",
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "s1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.7,
+                "sizeY": 0.7,
+                "image": "starWhite.png",
+                "length": 0.7
+            },
+            {
+                "image": "s1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "s1.png",
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "image": "s1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "s1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "s1.png",
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "s1.png",
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "image": "s1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "image": "s1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "s1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "s1.png",
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "s1.png"
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "s1.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "s1.png",
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "s1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "s1.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "image": "s1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "image": "s1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "s1.png"
+            }
+        ],
+        "productCategories": [
+            "StarEdition",
+            "schwarz"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Star Armband Wei\u00df",
+        "id": 107.0,
+        "image": [
+            "StarWei\u00df.jpg",
+            "StarWei\u00df1.jpg"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Star Edition",
+        "descriptionul1": "Wei\u00df",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "w1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lw1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "lw2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lw1.png",
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "w1.png",
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "lw1.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "w1.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "lw2.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "lw1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "lw1.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "w1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "image": "lw1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lw2.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "w1.png"
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "lw2.png",
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "image": "lw1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "w1.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "lw1.png"
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "lw1.png",
+                "length": 0.3
+            },
+            {
+                "image": "w1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.7,
+                "cost": 0,
+                "length": 0.7,
+                "sizeY": 0.7,
+                "image": "starWhite.png"
+            },
+            {
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "lw1.png"
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lw2.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "w1.png",
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "w1.png"
+            },
+            {
+                "cost": 0,
+                "image": "lw2.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "lw1.png"
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "lw1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "w1.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "image": "lw1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "w1.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "lw2.png",
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "w1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "lw2.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "w1.png",
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "image": "lw2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "lw1.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "lw2.png",
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "image": "w1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "w1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            }
+        ],
+        "productCategories": [
+            "StarEdition",
+            "wei\u00df"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Star Armband Orange",
+        "id": 108.0,
+        "image": [
+            "StarOrange.jpg",
+            "StarOrange1.jpg"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Star Edition",
+        "descriptionul1": "Orange",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [
+            {
+                "cost": 0,
+                "image": "lge2.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "o1.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "o2.png"
+            },
+            {
+                "image": "r2.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "o1.png"
+            },
+            {
+                "image": "o2.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "o1.png",
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "o2.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "lr1.png",
+                "sizeY": 0.3
+            },
+            {
+                "image": "o1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "o1.png",
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "o2.png",
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "o1.png",
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "lge1.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "o1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "lge1.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "o1.png",
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "o2.png"
+            },
+            {
+                "image": "o2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.7,
+                "image": "starWhite.png",
+                "sizeY": 0.7,
+                "length": 0.7,
+                "cost": 0
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "lge2.png"
+            },
+            {
+                "sizeX": 0.3,
+                "image": "o2.png",
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "o1.png",
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "o1.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "o2.png",
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "o1.png",
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "o1.png"
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "o2.png",
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "o2.png",
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "o1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "o2.png",
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "o1.png",
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "o2.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "image": "o1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "o2.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "o1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "image": "o2.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "o2.png",
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3
+            }
+        ],
+        "productCategories": [
+            "StarEdition",
+            "orange"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Star Armband T\u00fcrkis",
+        "id": 109.0,
+        "image": [
+            "StarTuerkis.jpg",
+            "StarTuerkis1.jpg"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Star Edition",
+        "descriptionul1": "T\u00fcrkis",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "t3.png",
+                "sizeY": 0.3
+            },
+            {
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "t1.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "t1.png"
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "image": "t2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "image": "t3.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "t3.png"
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "image": "t1.png"
+            },
+            {
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "t2.png",
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "length": 0.3,
+                "image": "t1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "image": "t3.png",
+                "length": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "image": "t3.png",
+                "length": 0.3
+            },
+            {
+                "image": "t3.png",
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "image": "t1.png",
+                "length": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "t2.png"
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "t2.png",
+                "sizeY": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "t2.png",
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "length": 0.3,
+                "image": "t1.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "t1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "sizeX": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "t3.png"
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "image": "t1.png",
+                "cost": 0
+            },
+            {
+                "image": "starWhite.png",
+                "sizeY": 0.7,
+                "sizeX": 0.7,
+                "length": 0.7,
+                "cost": 0
+            },
+            {
+                "image": "t2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "image": "t2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "cost": 0,
+                "image": "t2.png"
+            },
+            {
+                "cost": 0,
+                "image": "t1.png",
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "t1.png",
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "t3.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "image": "t1.png",
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "image": "t2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0,
+                "image": "t1.png"
+            },
+            {
+                "length": 0.3,
+                "cost": 0,
+                "image": "t3.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "image": "t3.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "cost": 0
+            },
+            {
+                "image": "t1.png",
+                "length": 0.3,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "cost": 0
+            },
+            {
+                "sizeX": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "image": "t1.png",
+                "length": 0.3
+            },
+            {
+                "sizeY": 0.3,
+                "cost": 0,
+                "image": "t2.png",
+                "sizeX": 0.3,
+                "length": 0.3
+            },
+            {
+                "cost": 0,
+                "image": "t2.png",
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3
+            },
+            {
+                "sizeX": 0.3,
+                "length": 0.3,
+                "image": "t2.png",
+                "cost": 0,
+                "sizeY": 0.3
+            },
+            {
+                "image": "t1.png",
+                "length": 0.3,
+                "cost": 0,
+                "sizeY": 0.3,
+                "sizeX": 0.3
+            },
+            {
+                "image": "t2.png",
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "length": 0.3,
+                "cost": 0
+            },
+            {
+                "cost": 0,
+                "sizeX": 0.3,
+                "sizeY": 0.3,
+                "length": 0.3,
+                "image": "t3.png"
+            },
+            {
+                "cost": 0,
+                "length": 0.3,
+                "sizeY": 0.3,
+                "sizeX": 0.3,
+                "image": "t3.png"
+            }
+        ],
+        "productCategories": [
+            "StarEdition",
+            "t\u00fcrkis"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Smiley Armband Gr\u00fcn",
+        "id": 6.0,
+        "image": [
+            "GreenSmileChain.webp"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Smiley Edition",
+        "descriptionul1": "Gr\u00fcn",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "SmileyEdition",
+            "gr\u00fcn"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Smiley Armband Gelb",
+        "id": 7.0,
+        "image": [
+            "YellowSmileChain.webp",
+            "YellowSmileChain2.webp"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Smiley Edition",
+        "descriptionul1": "Gelb",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "SmileyEdition",
+            "gelb"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Smiley Armband Pink",
+        "id": 8.0,
+        "image": [
+            "PinkSmileChain.webp",
+            "PinkSmileChain2.webp"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Smiley Edition",
+        "descriptionul1": "Pink",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "SmileyEdition",
+            "pink"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Smiley Armband Schwarz",
+        "id": 9.0,
+        "image": [
+            "BlackSmileChain.webp"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Smiley Edition",
+        "descriptionul1": "Schwarz",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "SmileyEdition",
+            "schwarz"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Smiley Armband Blau",
+        "id": 10.0,
+        "image": [
+            "BlueSmileChain.webp",
+            "BlueSmileChain2.webp"
+        ],
+        "cost": 12.99,
+        "saleCost": 9.99,
+        "sale": true,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Smiley Edition",
+        "descriptionul1": "Blau",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "SmileyEdition",
+            "blau"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Classic Armband Lila",
+        "id": 11.0,
+        "image": [
+            "PurpleClassicChain.webp"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Classic Edition",
+        "descriptionul1": "Wei\u00df & Lila",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "Classic",
+            "wei\u00df",
+            "lila"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Classic Armband Schwarz",
+        "id": 12.0,
+        "image": [
+            "BlackClassicChain.webp"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Classic Edition",
+        "descriptionul1": "Wei\u00df & Schwarz",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "Classic",
+            "wei\u00df",
+            "schwarz"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Classic Armband Gelb",
+        "id": 13.0,
+        "image": [
+            "YellowClassicChain.webp"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Classic Edition",
+        "descriptionul1": "Wei\u00df & Gelb",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "Classic",
+            "wei\u00df",
+            "gelb"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Classic Armband Rot",
+        "id": 14.0,
+        "image": [
+            "RedClassicChain.webp"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Classic Edition",
+        "descriptionul1": "Wei\u00df & Rot",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "Classic",
+            "wei\u00df",
+            "rot"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Classic Armband Regenbogen",
+        "id": 15.0,
+        "image": [
+            "RainbowClassicChain.webp"
+        ],
+        "cost": 12.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Armband aus der",
+        "description2": null,
+        "descriptionheader": "Classic Edition",
+        "descriptionul1": "Bunt",
+        "descriptionul2": "made in Germany",
+        "descriptionul3": "Verschluss: Silber",
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "Classic",
+            "wei\u00df",
+            "bunt"
+        ],
+        "size": [
+            {
+                "value": "12",
+                "active": true
+            },
+            {
+                "value": "13",
+                "active": true
+            },
+            {
+                "value": "14",
+                "active": true
+            },
+            {
+                "value": "15",
+                "active": true
+            },
+            {
+                "value": "16",
+                "active": true
+            },
+            {
+                "value": "17",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Verbindung Blau",
+        "id": 16.0,
+        "image": [
+            "BlueConnect.webp"
+        ],
+        "cost": 3.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Erstelle deine pers\u00f6nnliche Halskette",
+        "description2": "Kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
+        "descriptionheader": "Blau",
+        "descriptionul1": "made in Germany",
+        "descriptionul2": "Verschluss: Silber",
+        "descriptionul3": null,
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "Verbindung",
+            "blau"
+        ],
+        "size": [
+            {
+                "value": "3",
+                "active": true
+            },
+            {
+                "value": "4",
+                "active": true
+            },
+            {
+                "value": "5",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Verbindung Gelb",
+        "id": 17.0,
+        "image": [
+            "YellowConnect.webp"
+        ],
+        "cost": 3.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Erstelle deine pers\u00f6nnliche Halskette",
+        "description2": "Kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
+        "descriptionheader": "Gelb",
+        "descriptionul1": "made in Germany",
+        "descriptionul2": "Verschluss: Silber",
+        "descriptionul3": null,
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "Verbindung",
+            "gelb"
+        ],
+        "size": [
+            {
+                "value": "3",
+                "active": true
+            },
+            {
+                "value": "4",
+                "active": true
+            },
+            {
+                "value": "5",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Verbindung T\u00fcrkis",
+        "id": 18.0,
+        "image": [
+            "TurquoiseConnect.webp"
+        ],
+        "cost": 3.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Erstelle deine pers\u00f6nnliche Halskette",
+        "description2": "Kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
+        "descriptionheader": "T\u00fcrkis",
+        "descriptionul1": "made in Germany",
+        "descriptionul2": "Verschluss: Silber",
+        "descriptionul3": null,
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "Verbindung",
+            "t\u00fcrkis"
+        ],
+        "size": [
+            {
+                "value": "3",
+                "active": true
+            },
+            {
+                "value": "4",
+                "active": true
+            },
+            {
+                "value": "5",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Verbindung Wei\u00df",
+        "id": 19.0,
+        "image": [
+            "WhiteConnect.webp"
+        ],
+        "cost": 3.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Erstelle deine pers\u00f6nnliche Halskette",
+        "description2": "Kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
+        "descriptionheader": "Wei\u00df",
+        "descriptionul1": "made in Germany",
+        "descriptionul2": "Verschluss: Silber",
+        "descriptionul3": null,
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "Verbindung",
+            "wei\u00df"
+        ],
+        "size": [
+            {
+                "value": "3",
+                "active": true
+            },
+            {
+                "value": "4",
+                "active": true
+            },
+            {
+                "value": "5",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Verbindung Pink",
+        "id": 20.0,
+        "image": [
+            "PinkConnect.webp"
+        ],
+        "cost": 3.99,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Erstelle deine pers\u00f6nnliche Halskette",
+        "description2": "Kombiniere einfach zwei Armketten mit einem Verbindungsst\u00fcck und setzte deine eigen Halskette zusammen!",
+        "descriptionheader": "Pink",
+        "descriptionul1": "made in Germany",
+        "descriptionul2": "Verschluss: Silber",
+        "descriptionul3": null,
+        "descriptionul4": null,
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "Verbindung",
+            "pink"
+        ],
+        "size": [
+            {
+                "value": "3",
+                "active": true
+            },
+            {
+                "value": "4",
+                "active": true
+            },
+            {
+                "value": "5",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Thunder Shirt Wei\u00df",
+        "id": 21.0,
+        "image": [
+            "shirt1.webp",
+            "shirt2.webp",
+            "shirt3.webp",
+            "black.webp"
+        ],
+        "cost": 40.0,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Das ikonische",
+        "description2": null,
+        "descriptionheader": "Thunder T-Shirt",
+        "descriptionul1": "Wei\u00df & Schwarz",
+        "descriptionul2": "printed in Germany",
+        "descriptionul3": "100% Baumwolle",
+        "descriptionul4": "regular fit",
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "T-Shirt"
+        ],
+        "size": [
+            {
+                "value": "S",
+                "active": true
+            },
+            {
+                "value": "M",
+                "active": true
+            },
+            {
+                "value": "L",
+                "active": true
+            }
+        ]
+    },
+    {
+        "name": "Thunder Shirt Schwarz",
+        "id": 22.0,
+        "image": [
+            "shirtBlack1.jpg",
+            "shirtBlack2.jpg"
+        ],
+        "cost": 40.0,
+        "saleCost": 0.0,
+        "sale": false,
+        "closure": "silver",
+        "customize": true,
+        "description1": "Das ikonische",
+        "description2": null,
+        "descriptionheader": "Thunder T-Shirt",
+        "descriptionul1": "Wei\u00df & Schwarz",
+        "descriptionul2": "printed in Germany",
+        "descriptionul3": "100% Baumwolle",
+        "descriptionul4": "regular fit",
+        "active": true,
+        "dots": [],
+        "productCategories": [
+            "T-Shirt"
+        ],
+        "size": [
+            {
+                "value": "S",
+                "active": true
+            },
+            {
+                "value": "M",
+                "active": true
+            },
+            {
+                "value": "L",
+                "active": true
+            }
+        ]
+    }
+]
