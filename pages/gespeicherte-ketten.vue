@@ -31,6 +31,9 @@
 
           </div>
         </div>
+
+        <!--<button @click="exportChainsToFile">Export Chains to File</button>-->
+
       </div>
     </div>
   </div>
@@ -44,6 +47,23 @@ import { useDotsStore } from '~/stores/dots';
 import { useRouter } from 'vue-router';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useNuxtApp } from '#imports';
+
+const exportChainsToFile = () => {
+  // Convert data to JSON
+  const data = JSON.stringify(allChainsFromUserId.value, null, 2);
+  // Create a Blob with the JSON data
+  const blob = new Blob([data], { type: 'application/json' });
+  // Create a link element
+  const link = document.createElement('a');
+  // Create a URL for the Blob and set it as href of the link
+  link.href = URL.createObjectURL(blob);
+  // Set the download attribute to specify the file name
+  link.download = 'chains.json';
+  // Append the link to the document, click it to download the file, then remove it
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+};
 
 useHead({
   title: 'Gespeicherte Ketten | Les Freres - Individuelle Ketten selbst gestalten',
