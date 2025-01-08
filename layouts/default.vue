@@ -73,31 +73,29 @@
     <div class="footerContainerMobileMain">
       <div class="footerContainerMobile">
         <div class="footerContentMobile">
-          <div @click="toggleAboutMenu" class="dropdown-header">
-            <h4>About</h4>
-            <div v-show="showAboutMenu" class="dropdown-contentMobile">
+          <div class="dropdown-header">
+            <div class="dropdown-contentMobile">
               <router-link :to="{ path: '/ueber-uns' }" :class="{ 'active-direction': isActive('/ueber-uns') }"
                 class="nospace">
-                Über uns
+                <h4>Über uns </h4>
               </router-link>
-              <router-link :to="{ path: '/size' }" :class="{ 'active-direction': isActive('/size') }" class="nospace">
-                Maße
-              </router-link>
+
             </div>
           </div>
           <div @click="toggleServiceMenu" class="dropdown-header">
             <h4>Service</h4>
             <div v-show="showServiceMenu" class="dropdown-contentMobile">
-              <router-link :to="{ path: '/hilfe' }" :class="{ 'active-direction': isActive('/hilfe') }">Support
+              <router-link :to="{ path: '/hilfe' }" :class="{ 'active-direction': isActive('/hilfe') }">Hilfe
               </router-link>
-              <router-link :to="{ path: '/retouren' }" :class="{ 'active-direction': isActive('/retouren') }">Returns
+              <router-link :to="{ path: '/retouren' }"
+                :class="{ 'active-direction': isActive('/retouren') }">Rücksendungen
               </router-link>
-              <router-link :to="{ path: '/versand' }" :class="{ 'active-direction': isActive('/versand') }">Shipping
+              <router-link :to="{ path: '/versand' }" :class="{ 'active-direction': isActive('/versand') }">Versand
               </router-link>
             </div>
           </div>
           <div @click="toggleLegalMenu" class="dropdown-header">
-            <h4>Legal</h4>
+            <h4>Rechtliches</h4>
             <div v-show="showLegalMenu" class="dropdown-contentMobile">
               <router-link :to="{ path: '/agb' }" :class="{ 'active-direction': isActive('/agb') }">AGB
               </router-link> <router-link :to="{ path: '/impressum' }"
@@ -239,7 +237,7 @@
     <div class="footerContainer1">
       <div class="footerContainer2">
         <div class="footerContent">
-          <h3>Legal</h3>
+          <h3>Rechtliches</h3>
           <div class="linkContainer"> <router-link :to="{ path: '/datenschutz' }"
               :class="{ 'active-direction': isActive('/datenschutz') }">Datenschutzerklärung
             </router-link>
@@ -258,25 +256,25 @@
         <div class="footerContent">
           <h3>Service</h3>
           <div class="linkContainer"> <router-link :to="{ path: '/hilfe' }"
-              :class="{ 'active-direction': isActive('/hilfe') }">Support
+              :class="{ 'active-direction': isActive('/hilfe') }">Hilfe
             </router-link>
           </div>
           <div class="linkContainer"> <router-link :to="{ path: '/retouren' }"
-              :class="{ 'active-direction': isActive('/retouren') }">Returns
+              :class="{ 'active-direction': isActive('/retouren') }">Rücksendungen
             </router-link>
           </div>
           <div class="linkContainer"> <router-link :to="{ path: '/versand' }"
-              :class="{ 'active-direction': isActive('/versand') }">Shipping
+              :class="{ 'active-direction': isActive('/versand') }">Versand
             </router-link>
           </div>
         </div>
       </div>
       <div class="footerContainer2">
         <div class="footerContent">
-          <h3>About</h3>
+
           <div class="linkContainer"> <router-link :to="{ path: '/ueber-uns' }"
               :class="{ 'active-direction': isActive('/ueber-uns') }" class="nospace">
-              Über uns
+              <h3>Über uns </h3>
             </router-link>
           </div>
           <div class="linkContainer"> <router-link :to="{ path: '/size' }"
