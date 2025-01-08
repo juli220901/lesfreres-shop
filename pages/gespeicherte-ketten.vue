@@ -256,8 +256,4 @@ h1 {
   justify-content: center;
   width: auto;
 }
-
-.dot-image {
-  //object-fit: contain;
-}
 </style>
