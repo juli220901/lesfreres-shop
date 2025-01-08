@@ -258,6 +258,6 @@ h1 {
 }
 
 .dot-image {
-  object-fit: contain;
+  //object-fit: contain;
 }
 </style>
