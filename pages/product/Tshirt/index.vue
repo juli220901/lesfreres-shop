@@ -64,7 +64,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                    }}</h3>
+                                }}</h3>
 
 
                                 <div class="center2">
@@ -488,8 +488,9 @@ const handleOutsideClick = (event) => {
 
     .arrow:hover {
         opacity: 1;
+        border: 1px solid #ccc;
         border-radius: 5px;
-        border: 2px solid black;
+        background-color: white;
 
         @media (max-width: 768px) {
             border: none;
@@ -507,14 +508,12 @@ const handleOutsideClick = (event) => {
 }
 
 .item-container {
-
-
     position: relative; // Hinzufügen
     overflow: hidden;
 
     background-color: style.$primary-color;
+    border: 1px solid #ccc;
     border-radius: 5px;
-    border: 2px solid black;
     height: auto;
 
     img {

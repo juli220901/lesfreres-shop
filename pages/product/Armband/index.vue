@@ -534,8 +534,9 @@ const handleOutsideClick = (event) => {
 
     .arrow:hover {
         opacity: 1;
+        border: 1px solid #ccc;
         border-radius: 5px;
-        border: 2px solid black;
+        background-color: white;
 
         @media (max-width: 768px) {
             border: none;
@@ -559,8 +560,8 @@ const handleOutsideClick = (event) => {
     overflow: hidden;
 
     background-color: style.$primary-color;
+    border: 1px solid #ccc;
     border-radius: 5px;
-    border: 2px solid black;
     height: auto;
 
     img {
