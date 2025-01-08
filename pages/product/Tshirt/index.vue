@@ -55,6 +55,7 @@
                                             :alt="`Produktbild ${item.name}`" :placeholder="[390, 390]" width="390"
                                             height="390" />
 
+
                                         <div v-if="item.image.length > 1" class="arrow-container rightArrow">
                                             <button @click="nextImage('right', item)" class="arrow">►</button>
                                         </div>
@@ -64,7 +65,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                }}</h3>
+                                    }}</h3>
 
 
                                 <div class="center2">
@@ -130,24 +131,32 @@ useHead({
 
 const handleTouchStart = (event) => {
     touchStartX.value = event.changedTouches[0].clientX;
+    touchStartY.value = event.changedTouches[0].clientY; // Speichert den Y-Wert
 };
 
 const handleTouchMove = (event) => {
     touchEndX.value = event.changedTouches[0].clientX;
+    touchEndY.value = event.changedTouches[0].clientY; // Speichert den aktuellen Y-Wert
 };
 
 const handleTouchEnd = (product) => {
-    const swipeDistance = touchEndX.value - touchStartX.value;
-    const swipeThreshold = 50; // Mindestdistanz für einen Swipe
+    const deltaX = touchEndX.value - touchStartX.value; // Horizontaler Abstand
+    const deltaY = touchEndY.value - touchStartY.value; // Vertikaler Abstand
 
-    if (swipeDistance > swipeThreshold) {
-        // Swipe nach rechts
-        nextImage('left', product);
-    } else if (swipeDistance < -swipeThreshold) {
-        // Swipe nach links
-        nextImage('right', product);
+    // Prüfe, ob die horizontale Bewegung signifikant größer als die vertikale ist
+    if (Math.abs(deltaX) > Math.abs(deltaY)) {
+        const swipeThreshold = 50; // Mindestdistanz für einen Swipe
+
+        if (deltaX > swipeThreshold) {
+            // Swipe nach rechts
+            nextImage('left', product);
+        } else if (deltaX < -swipeThreshold) {
+            // Swipe nach links
+            nextImage('right', product);
+        }
     }
 };
+
 
 
 const toggleFeature = () => {
