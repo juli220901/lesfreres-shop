@@ -12,7 +12,7 @@
       </div>
 
       <div style="align-items: center;width: 100%;display: flex;">
-        <router-link :to="{ path: '/ShoppingcartPage' }" :class="{ 'active-direction': isActive('/ShoppingcartPage') }"
+        <router-link :to="{ path: '/einkaufswagen' }" :class="{ 'active-direction': isActive('/einkaufswagen') }"
           style="display: flex; width: 100%;">
           <div class="headerItem2">
             <p>
@@ -211,8 +211,8 @@
 
 
           <div class="directionContainer" style="display: flex; margin-right: 20px;">
-            <router-link :to="{ path: '/ShoppingcartPage' }"
-              :class="{ 'active-direction': isActive('/ShoppingcartPage') }" style="display: flex;">
+            <router-link :to="{ path: '/einkaufswagen' }" :class="{ 'active-direction': isActive('/einkaufswagen') }"
+              style="display: flex;">
               <p>Warenkorb</p>
 
               <span style="margin-left: 10px; text-decoration: none;">

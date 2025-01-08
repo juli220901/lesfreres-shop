@@ -240,7 +240,7 @@ const goToWarenkorb = () => {
         image: ["customizedTee.jpg"],
     });
 
-    router.push({ path: `/ShoppingCartPage` });
+    router.push({ path: `/einkaufswagen` });
 
 };
 </script>
