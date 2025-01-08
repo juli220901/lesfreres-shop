@@ -80,8 +80,7 @@
                 class="nospace">
                 Über uns
               </router-link>
-              <router-link :to="{ path: '/SizePage' }" :class="{ 'active-direction': isActive('/SizePage') }"
-                class="nospace">
+              <router-link :to="{ path: '/size' }" :class="{ 'active-direction': isActive('/size') }" class="nospace">
                 Maße
               </router-link>
             </div>
@@ -89,8 +88,7 @@
           <div @click="toggleServiceMenu" class="dropdown-header">
             <h4>Service</h4>
             <div v-show="showServiceMenu" class="dropdown-contentMobile">
-              <router-link :to="{ path: '/SupportPage' }"
-                :class="{ 'active-direction': isActive('/SupportPage') }">Support
+              <router-link :to="{ path: '/hilfe' }" :class="{ 'active-direction': isActive('/hilfe') }">Support
               </router-link>
               <router-link :to="{ path: '/retouren' }" :class="{ 'active-direction': isActive('/retouren') }">Returns
               </router-link>
@@ -259,8 +257,8 @@
       <div class="footerContainer2">
         <div class="footerContent">
           <h3>Service</h3>
-          <div class="linkContainer"> <router-link :to="{ path: '/SupportPage' }"
-              :class="{ 'active-direction': isActive('/SupportPage') }">Support
+          <div class="linkContainer"> <router-link :to="{ path: '/hilfe' }"
+              :class="{ 'active-direction': isActive('/hilfe') }">Support
             </router-link>
           </div>
           <div class="linkContainer"> <router-link :to="{ path: '/retouren' }"
@@ -281,8 +279,8 @@
               Über uns
             </router-link>
           </div>
-          <div class="linkContainer"> <router-link :to="{ path: '/SizePage' }"
-              :class="{ 'active-direction': isActive('/SizePage') }" class="nospace">
+          <div class="linkContainer"> <router-link :to="{ path: '/size' }"
+              :class="{ 'active-direction': isActive('/size') }" class="nospace">
               Maße
             </router-link>
           </div>
