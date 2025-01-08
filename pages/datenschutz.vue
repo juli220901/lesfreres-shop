@@ -1,32 +1,47 @@
 <template>
     <div>
-        <title>Datenschutzverordnung</title>
         <div style="height: 20px;"></div>
         <div class="container background-color">
             <h1>Datenschutz&shy;erkl&auml;rung</h1>
             <h2>1. Datenschutz auf einen Blick</h2>
             <h3>Allgemeine Hinweise</h3>
-            <p>Die folgenden Hinweise geben einen einfachen &Uuml;berblick dar&uuml;ber, was mit Ihren personenbezogenen
+            <p>
+                Die folgenden Hinweise geben einen einfachen &Uuml;berblick dar&uuml;ber, was mit Ihren
+                personenbezogenen
                 Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie
                 pers&ouml;nlich identifiziert werden k&ouml;nnen. Ausf&uuml;hrliche Informationen zum Thema Datenschutz
-                entnehmen Sie unserer unter diesem Text aufgef&uuml;hrten Datenschutzerkl&auml;rung.</p>
+                entnehmen Sie unserer unter diesem Text aufgef&uuml;hrten Datenschutzerkl&auml;rung.
+            </p>
+
             <h3>Datenerfassung auf dieser Website</h3>
             <h4>Wer ist verantwortlich f&uuml;r die Datenerfassung auf dieser Website?</h4>
-            <p>Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten
+            <p>
+                Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten
                 k&ouml;nnen Sie dem Abschnitt &bdquo;Hinweis zur Verantwortlichen Stelle&ldquo; in dieser
-                Datenschutzerkl&auml;rung entnehmen.</p>
+                Datenschutzerkl&auml;rung entnehmen.
+            </p>
+
             <h4>Wie erfassen wir Ihre Daten?</h4>
-            <p>Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei kann es sich
-                z.&nbsp;B. um Daten handeln, die Sie in ein Kontaktformular eingeben.</p>
-            <p>Andere Daten werden automatisch oder nach Ihrer Einwilligung beim Besuch der Website durch unsere
+            <p>
+                Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei kann es sich
+                z.&nbsp;B. um Daten handeln, die Sie in ein Kontaktformular eingeben.
+            </p>
+            <p>
+                Andere Daten werden automatisch oder nach Ihrer Einwilligung beim Besuch der Website durch unsere
                 IT-Systeme erfasst. Das sind vor allem technische Daten (z.&nbsp;B. Internetbrowser, Betriebssystem oder
                 Uhrzeit des Seitenaufrufs). Die Erfassung dieser Daten erfolgt automatisch, sobald Sie diese Website
-                betreten.</p>
+                betreten.
+            </p>
+
             <h4>Wof&uuml;r nutzen wir Ihre Daten?</h4>
-            <p>Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der Website zu gew&auml;hrleisten.
-                Andere Daten k&ouml;nnen zur Analyse Ihres Nutzerverhaltens verwendet werden.</p>
+            <p>
+                Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der Website zu gew&auml;hrleisten.
+                Andere Daten k&ouml;nnen zur Analyse Ihres Nutzerverhaltens verwendet werden.
+            </p>
+
             <h4>Welche Rechte haben Sie bez&uuml;glich Ihrer Daten?</h4>
-            <p>Sie haben jederzeit das Recht, unentgeltlich Auskunft &uuml;ber Herkunft, Empf&auml;nger und Zweck Ihrer
+            <p>
+                Sie haben jederzeit das Recht, unentgeltlich Auskunft &uuml;ber Herkunft, Empf&auml;nger und Zweck Ihrer
                 gespeicherten personenbezogenen Daten zu erhalten. Sie haben au&szlig;erdem ein Recht, die Berichtigung
                 oder L&ouml;schung dieser Daten zu verlangen. Wenn Sie eine Einwilligung zur Datenverarbeitung erteilt
                 haben, k&ouml;nnen Sie diese Einwilligung jederzeit f&uuml;r die Zukunft widerrufen. Au&szlig;erdem
@@ -131,77 +146,99 @@
             </div>
 
             <h2>Newsletter</h2>
-            <p>Hier können Sie sich für den Newsletter abmelden und lauter tolle Sachen verpassen :(</p>
+            <p>Hier können Sie sich für den Newsletter abmelden.</p>
             <form @submit.prevent="unsubmitNewsletter()" class="horizontal spaceBottom">
-
                 <input class="inputOnly inputBtn" type="email" placeholder="Email" v-model="email" />
-                <button class="buttonInput" type="submit">abmelden</button>
+                <button class="buttonInput" type="submit">Abmelden</button>
             </form>
 
             <div v-if="errorMsg">
                 <p class="error-msg">{{ errorMsg }}</p>
             </div>
-
             <div v-if="completMsg">
                 <p class="complet-msg">{{ completMsg }}</p>
+            </div>
+
+            <div class="footer spaceBottom">
+                <p>&copy; 2024 Les Freres. Alle Rechte vorbehalten.</p>
             </div>
         </div>
     </div>
 </template>
 
 <script setup>
+// Verwenden von useHead für SEO-Optimierung in Nuxt3
+import { useHead } from 'nuxt/app';
 import { collection, query, where, getDocs, updateDoc } from 'firebase/firestore';
 
 const { $firebaseFirestore } = useNuxtApp();
 const email = ref('');
-const errorMsg = ref("");
-const completMsg = ref("");
+const errorMsg = ref('');
+const completMsg = ref('');
 
-// Watcher für errorMsg
-watch(errorMsg, () => {
-    setTimeout(() => {
-        errorMsg.value = "";
-    }, 5000);
-}, { deep: true });
+// SEO-Optimierung
+useHead({
+    title: 'Datenschutz | Les Freres - Individuelle Ketten selbst gestalten',
+    meta: [
+        {
+            name: 'description',
+            content:
+                'Erfahren Sie alles über den Schutz Ihrer Daten bei Les Freres, inklusive unserer Datenschutzrichtlinien und der Verarbeitung Ihrer personenbezogenen Daten.',
+        },
+        {
+            name: 'keywords',
+            content:
+                'Datenschutz, Les Freres, individuelle Ketten, Datenverarbeitung, personenbezogene Daten, DSGVO, Datenschutzrichtlinien',
+        },
+    ],
+});
 
-// Watcher für completMsg
-watch(completMsg, () => {
-    setTimeout(() => {
-        completMsg.value = "";
-    }, 5000);
-}, { deep: true });
+// Error Message Timeout
+watch(
+    errorMsg,
+    () => {
+        setTimeout(() => {
+            errorMsg.value = '';
+        }, 5000);
+    },
+    { deep: true }
+);
+
+// Completion Message Timeout
+watch(
+    completMsg,
+    () => {
+        setTimeout(() => {
+            completMsg.value = '';
+        }, 5000);
+    },
+    { deep: true }
+);
 
 const unsubmitNewsletter = async () => {
-    const emailValue = email.value; // Stelle sicher, dass `email` korrekt aus deinem Formular bezogen wird
-    if (!emailValue) {
-        console.log('Keine E-Mail angegeben.');
-        return; // Beende die Funktion, falls keine E-Mail angegeben wurde
+    if (!email.value) {
+        errorMsg.value = 'Bitte geben Sie eine E-Mail-Adresse ein.';
+        return;
     }
 
     const newsletterRef = collection($firebaseFirestore, 'newsletter');
-    const q = query(newsletterRef, where('email', '==', emailValue));
+    const q = query(newsletterRef, where('email', '==', email.value));
     const querySnapshot = await getDocs(q);
 
     if (!querySnapshot.empty) {
-        // E-Mail existiert bereits in der Collection
-        const docRef = querySnapshot.docs[0].ref; // Erhalte die Referenz des ersten Dokuments
+        const docRef = querySnapshot.docs[0].ref;
         const docData = querySnapshot.docs[0].data();
-        if (docData.allowed === "yes") {
-            await updateDoc(docRef, { allowed: "no" }); // Setze `allowed` auf "no", falls es vorher auf "yes" gesetzt war
-            completMsg.value = "Erfolgreich abgemeldet";
-            console.log(`E-Mail ${emailValue} wurde erfolgreich im Newsletter deaktiviert.`);
+        if (docData.allowed === 'yes') {
+            await updateDoc(docRef, { allowed: 'no' });
+            completMsg.value = 'Erfolgreich abgemeldet.';
         } else {
-            errorMsg.value = "Newsletter bereits deaktiviert";
-            console.log(`E-Mail ${emailValue} ist bereits deaktiviert.`);
+            errorMsg.value = 'Newsletter ist bereits deaktiviert.';
         }
     } else {
-        errorMsg.value = "Keine Newsletter anmeldung vorhanden";
-
-        console.log(`E-Mail nicht angemeldet.`);
+        errorMsg.value = 'Diese E-Mail ist nicht angemeldet.';
     }
-    email.value = ""; // Setze das E-Mail-Feld zurück
+    email.value = '';
 };
-
 </script>
 
 <style scoped lang="scss">
@@ -225,7 +262,6 @@ h1 {
 h2 {
     color: black;
     font-size: 26px;
-
 }
 
 h3 {
@@ -233,7 +269,6 @@ h3 {
 }
 
 p {
-    // text-align: justify;
     font-size: 18px;
 }
 
@@ -244,20 +279,15 @@ p {
 }
 
 .buttonInput {
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
-    border-top-right-radius: 4px;
-    border-bottom-right-radius: 4px;
+    border-radius: 4px;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
 }
 
 .inputBtn {
-    border-top: 2px solid #000;
-    border-left: 2px solid #000;
-    border-bottom: 2px solid #000;
-    border-right: none;
-    border-top-left-radius: 4px;
-    border-bottom-left-radius: 4px;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
+    border: 2px solid #000;
+    padding: 5px;
 }
 </style>

@@ -110,7 +110,21 @@ const isFeatureActive = ref(false);
 const touchStartX = ref(0); // Startpunkt des Touches
 const touchEndX = ref(0);   // Endpunkt des Touches
 
-
+useHead({
+    title: 'T-Shirts | Les Freres - Individuelle T-Shirts und Ketten gestalten',
+    meta: [
+        {
+            name: 'description',
+            content:
+                'Entdecken Sie unsere exklusiven T-Shirts von Les Freres. Gestalten Sie individuelle Designs oder wählen Sie aus unserer hochwertigen Kollektion.',
+        },
+        {
+            name: 'keywords',
+            content:
+                'Les Freres, T-Shirts, individuelle T-Shirts, hochwertige Kleidung, Mode, Design, T-Shirts kaufen',
+        },
+    ],
+});
 
 // Zugriff auf den Query-Parameter
 
@@ -488,8 +502,9 @@ const handleOutsideClick = (event) => {
 
     .arrow:hover {
         opacity: 1;
+        border: 1px solid #ccc;
         border-radius: 5px;
-        border: 2px solid black;
+        background-color: white;
 
         @media (max-width: 768px) {
             border: none;
@@ -507,14 +522,12 @@ const handleOutsideClick = (event) => {
 }
 
 .item-container {
-
-
     position: relative; // Hinzufügen
     overflow: hidden;
 
     background-color: style.$primary-color;
+    border: 1px solid #ccc;
     border-radius: 5px;
-    border: 2px solid black;
     height: auto;
 
     img {
