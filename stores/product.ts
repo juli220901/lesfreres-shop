@@ -53,6 +53,57 @@ export const useProductStore = defineStore({
         // Direktes Einbetten der Produkt-Daten in den State
         products: [
             {
+                "name": "Chaos Armband",
+                "id": 201.0,
+                "image": [
+                    "chaosBlack.jpg",
+                    "chaosBlack1.jpg"
+                ],
+                "cost": 14.99,
+                "saleCost": 0.0,
+                "sale": false,
+                "closure": "silver",
+                "customize": true,
+                "description1": null,
+                "description2": null,
+                "descriptionheader": "Chaos Armband",
+                "descriptionul1": "Schwarz",
+                "descriptionul2": "made in Germany",
+                "descriptionul3": "Verschluss: Silber",
+                "descriptionul4": null,
+                "active": true,
+                "dots": [],
+                "productCategories": [
+                    "schwarz"
+                ],
+                "size": [
+                    {
+                        "value": 12,
+                        "active": true
+                    },
+                    {
+                        "value": 13,
+                        "active": true
+                    },
+                    {
+                        "value": 14,
+                        "active": true
+                    },
+                    {
+                        "value": 15,
+                        "active": true
+                    },
+                    {
+                        "value": 16,
+                        "active": true
+                    },
+                    {
+                        "value": 17,
+                        "active": true
+                    }
+                ]
+            },
+            {
                 "name": "Star Armband Grau",
                 "id": 105.0,
                 "image": [
@@ -1261,15 +1312,15 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
-                        "value": "S",
+                        "value": 100,
                         "active": true
                     },
                     {
-                        "value": "M",
+                        "value": 200,
                         "active": true
                     },
                     {
-                        "value": "L",
+                        "value": 300,
                         "active": true
                     }
                 ]
@@ -1300,15 +1351,15 @@ export const useProductStore = defineStore({
                 ],
                 "size": [
                     {
-                        "value": "S",
+                        "value": 100,
                         "active": true
                     },
                     {
-                        "value": "M",
+                        "value": 200,
                         "active": true
                     },
                     {
-                        "value": "L",
+                        "value": 300,
                         "active": true
                     }
                 ]
