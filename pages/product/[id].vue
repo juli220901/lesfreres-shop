@@ -281,6 +281,7 @@ const handleClickOutside = (event) => {
 <style scoped lang="scss">
 .container {
     padding: 20px;
+    margin-top: 15px;
 }
 
 .loading-container {
