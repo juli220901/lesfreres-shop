@@ -146,6 +146,41 @@ onMounted(() => {
         selectedMaxSize.value = product.size[0].value;
         updateDescriptions();
         preloadImages();
+
+        const jsonLdData = {
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": product.name,
+            "image": product.image.map(img => `https://www.lesfreres.com/images/produkte/${img}`),
+            "description": product.description1 || product.description2 || '',
+            "sku": product.id,
+            "offers": {
+                "@type": "Offer",
+                "priceCurrency": "EUR",
+                "price": product.sale ? product.saleCost : product.cost,
+                "availability": product.active
+                    ? "https://schema.org/InStock"
+                    : "https://schema.org/OutOfStock"
+            },
+            "brand": {
+                "@type": "Brand",
+                "name": "Les Freres"
+            }
+        };
+
+        useHead({
+            title: `${product.name} - Les Freres | Individuelle Ketten selbst gestalten`,
+            meta: [
+                { name: 'description', content: product.description1 || product.description2 || '' },
+                { name: 'keywords', content: `${product.name}, Les Freres, Ketten, Schmuck` }
+            ],
+            script: [
+                {
+                    type: 'application/ld+json',
+                    children: JSON.stringify(jsonLdData)
+                }
+            ]
+        });
     } else {
         console.error(`Produkt mit ID ${id} nicht gefunden`);
     }
@@ -240,54 +275,6 @@ const handleClickOutside = (event) => {
     }
 };
 
-onMounted(() => {
-    const numericId = Number(id);
-    const product = productStore.products.find(product => product.id === numericId);
-
-    if (product) {
-        selectedProduct.value = product;
-        selectedMaxLength.value = parseInt(product.size[0].value, 10);
-        selectedMaxSize.value = product.size[0].value;
-        updateDescriptions();
-        preloadImages();
-
-        // JSON-LD generieren
-        const jsonLdData = {
-            "@context": "https://schema.org/",
-            "@type": "Product",
-            "name": product.name,
-            "image": product.image.map(img => `https://www.lesfreres.com/images/produkte/${img}`),
-            "description": product.description1 || product.description2 || '',
-            "sku": product.id,
-            "offers": {
-                "@type": "Offer",
-                "priceCurrency": "EUR",
-                "price": product.sale ? product.saleCost : product.cost,
-                "availability": product.active
-                    ? "https://schema.org/InStock"
-                    : "https://schema.org/OutOfStock"
-            },
-            "brand": {
-                "@type": "Brand",
-                "name": "Les Freres"
-            }
-        };
-
-        // JSON-LD in den Head-Bereich einfügen
-        useHead({
-            script: [
-                {
-                    type: 'application/ld+json',
-                    children: JSON.stringify(jsonLdData)
-                }
-            ]
-        });
-    } else {
-        console.error(`Produkt mit ID ${id} nicht gefunden`);
-    }
-    loading.value = false; // Ladezustand abschließen
-    document.addEventListener('click', handleClickOutside);
-});
 
 </script>
 
@@ -378,6 +365,8 @@ ul {
         width: auto;
         height: auto;
         object-fit: contain;
+        border-radius: 10px;
+        /* Hier werden die Ecken des Bildes abgerundet */
     }
 
     .arrow-container {
@@ -402,13 +391,20 @@ ul {
 
         .arrow:hover {
             opacity: 1;
+            border: 1px solid #ccc;
             border-radius: 5px;
-            border: 2px solid black;
+            background-color: white;
+
+            @media (max-width: 768px) {
+                border: none;
+            }
         }
     }
 
     .image-container {
         width: 500px;
+        border-radius: 10px;
+        /* Abgerundete Ecken für die Bilder */
 
         @media (max-width: 1024px) {
             width: 400px;
