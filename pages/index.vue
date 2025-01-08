@@ -85,7 +85,7 @@ const goToEditor = async () => {
 
 <style scoped lang="scss">
 .container {
-  width: 80%;
+  width: 90%;
   margin: auto;
   padding: 10px;
 }
@@ -105,12 +105,17 @@ const goToEditor = async () => {
 
 .category {
   position: relative;
-  width: 300px;
-  height: 300px;
+  width: 400px;
+  height: 400px;
   overflow: hidden;
   border-radius: 15px;
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  @media (max-width: 768px) {
+    width: 300px;
+    height: 300px;
+  }
 }
 
 .category:hover {
@@ -140,7 +145,7 @@ const goToEditor = async () => {
 /* Galerie Styling */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 20px;
   justify-content: center;
   margin: 40px 0;
