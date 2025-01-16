@@ -51,7 +51,15 @@ export default defineNuxtConfig({
       ],
       link: [
         // @ts-ignore
-        { rel: 'icon', type: 'image/x-icon', href: '/LogoIcon.ico' }
+        { rel: 'icon', type: 'image/x-icon', href: '/LogoIcon.ico' },
+      ],
+      script: [
+        {
+          src: 'https://consent.cookiebot.com/uc.js',
+          async: true,
+          'data-cbid': 'f4322814-4443-4310-a401-04698ee3f353', // Ersetze mit deiner Cookiebot-ID
+          'data-blockingmode': 'auto',
+        },
       ],
     },
   },
@@ -60,7 +68,7 @@ export default defineNuxtConfig({
     '@nuxt/image',
     'nuxt-simple-sitemap',
     'nuxt-gtag',
-    '@nuxtjs/device'
+    '@nuxtjs/device',
   ],
   gtag: {
     id: process.env.GTAG_ID_Live,
