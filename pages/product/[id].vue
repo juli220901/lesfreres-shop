@@ -94,6 +94,29 @@
                     </div>
                 </div>
             </div>
+            <div class="textBox" v-if="selectedProduct.name && selectedProduct.name.includes('Armband')">
+                <h4>{{ selectedProduct.name }} – Dein einzigartiges Schmuckstück in {{ descriptionul1 }}</h4>
+
+                Das {{ selectedProduct.name }} ist mehr als nur ein Accessoire – es ist ein Ausdruck deiner
+                Individualität. Die
+                Perlen in {{ descriptionul1 }} und in Kombination mit einzigartigen Details verleihen diesem
+                handgefertigten
+                Schmuckstück eine besondere Ausstrahlung. Egal, ob du es für dich selbst designst oder als besonderes
+                Geschenk verschenken möchtest, das {{ selectedProduct.name }} erzählt deine Geschichte.
+                <br><br>
+                Mit nur einem Klick auf den Bearbeiten-Button kannst du dieses Armband ganz nach deinen Vorstellungen
+                personalisieren. Wähle weitere Perlen, füge individuelle Akzente hinzu oder spiele mit deinem Design, um
+                ein echtes Unikat zu kreieren, das perfekt zu dir passt.
+                <br><br>
+                Das {{ selectedProduct.name }} in Schwarz ist nicht nur ein modisches Highlight, sondern auch ein Symbol
+                für deine
+                Kreativität und deinen Stil. Kreiere ein Stück, das niemand sonst hat, und trage deine Persönlichkeit am
+                Handgelenk.
+                <br><br>
+                Fange jetzt an, das {{ selectedProduct.name }} nach deinen Wünschen zu gestalten – entdecke die
+                Möglichkeiten und
+                werde Teil von Les Freres.
+            </div>
         </div>
         <div v-else>
             <div class="container" style="align-items: center; text-align: center;">
@@ -279,6 +302,17 @@ const handleClickOutside = (event) => {
 </script>
 
 <style scoped lang="scss">
+.textBox {
+    padding-left: 20%;
+    padding-right: 20%;
+
+    @media (max-width: 768px) {
+        padding-left: 5%;
+        padding-right: 5%;
+        padding-top: 30px;
+    }
+}
+
 .container {
     padding: 20px;
     margin-top: 15px;
