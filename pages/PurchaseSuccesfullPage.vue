@@ -117,6 +117,22 @@ onMounted(async () => {
 
             saveOrder(data)
 
+            // Google Ads Conversion Tracking
+            const gtag = useGtag();
+            if (gtag?.gtag) {
+                gtag.gtag('event', 'conversion', {
+                    'send_to': 'AW-16634316051/S28UCJ-ZpZYaEJOK7vs9',
+                    'value': parseFloat(orderDetails.value.amount),
+                    'currency': 'EUR',
+                    'transaction_id': orderDetails.value.id_order,
+                    'event_callback': function () {
+                        console.log('Google Ads Purchase Conversion erfolgreich gesendet!');
+                    }
+                });
+            } else {
+                console.error("Google Ads gtag() nicht gefunden!");
+            }
+
 
         } else {
             // Andernfalls zur Fehlerseite umleiten oder eine Nachricht anzeigen
