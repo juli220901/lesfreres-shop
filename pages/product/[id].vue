@@ -30,18 +30,16 @@
 
 
                             <!--kleine bilder-->
-                            <div style="display: flex;" v-if="selectedProduct.image.length > 1">
+                            <div style="display: flex;align-items: center; justify-content: center;"
+                                v-if="selectedProduct.image.length > 1">
                                 <div v-for="(image, index) in selectedProduct.image.slice(0, 5)" :key="index"
                                     style="margin: 5px;" class="category-item hover" @click="showImage(index)">
-                                    <img :src="`/images/produkte/${image}`" :alt="`Produktbild ${selectedProduct.name}`"
+                                    <img :src="`/images/produkte/${image}`"
+                                        :alt="`Miniatur Produktvorschau ${selectedProduct.name}`"
                                         class="image-container-small" />
                                 </div>
                             </div>
-
-
-
                         </div>
-
                     </div>
 
 
