@@ -349,7 +349,7 @@ const handleClickOutside = (event) => {
     @media (max-width: 768px) {
         padding-left: 5%;
         padding-right: 5%;
-        padding-top: 30px;
+        padding-top: 80px;
     }
 }
 
