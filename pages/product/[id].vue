@@ -9,7 +9,7 @@
         <div v-else-if="selectedProduct">
             <div class="container">
                 <div class="containerTop">
-                    <h1 class="showSmall" style="margin-top: 80px; text-align: center;">
+                    <h1 class="showSmall" style="margin-top: 120px; text-align: center;">
                         {{ selectedProduct.name }}
                     </h1>
 
@@ -31,13 +31,13 @@
 
                             <!--kleine bilder-->
                             <div style="display: flex;">
-                                <div v-for="(image, index) in selectedProduct.image" :key="index" style="margin: 5px;"
-                                    class="category-item hover" @click="showImage(index)">
+                                <div v-for="(image, index) in selectedProduct.image.slice(0, 5)" :key="index"
+                                    style="margin: 5px;" class="category-item hover" @click="showImage(index)">
                                     <img :src="`/images/produkte/${image}`" :alt="`Produktbild ${selectedProduct.name}`"
                                         class="image-container-small" />
                                 </div>
-
                             </div>
+
 
 
                         </div>
@@ -47,17 +47,18 @@
 
 
                     <div class="right generellContainer">
+
                         <h1 class="showBig" style="margin-top: 50px;">
                             {{ selectedProduct.name }}
                         </h1>
                         <h2 v-show="selectedProduct.sale"> Spezial Preis: {{ selectedProduct.saleCost }} €</h2>
-                        <h2>Preis: <a :class="{ strikethrough: selectedProduct.sale }">
-                                {{ selectedProduct.cost }} €
-                            </a></h2>
 
-                        <button @click="goToWarenkorb()" style="margin-top: 20px; font-size: 30px;">
+                        <button @click="goToWarenkorb()" style="font-size: 30px;">
                             Warenkorb
                         </button>
+
+
+
                         <div style="margin-top: 20px;">
                             <button v-if="isValidLength" style="margin-right: 10px;"
                                 @click="selectedProduct.customize && goToEditor()"
@@ -93,8 +94,12 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <h2>Preis: <a :class="{ strikethrough: selectedProduct.sale }">
+                                    {{ selectedProduct.cost }} €
+                                </a></h2>
                         </div>
-                        <div style="margin-top: 40px;">
+                        <div class="marginTop">
                             <p v-if="description1">{{ description1 }}</p>
                             <p v-if="description2">{{ description2 }}</p>
                             <h3 v-if="descriptionheader"> {{ descriptionheader }}</h3>
@@ -328,6 +333,15 @@ const handleClickOutside = (event) => {
 </script>
 
 <style scoped lang="scss">
+.marginTop {
+    margin-top: 40px;
+
+    @media (max-width: 768px) {
+        margin-top: 5px;
+
+    }
+}
+
 .textBox {
     padding-left: 20%;
     padding-right: 20%;
