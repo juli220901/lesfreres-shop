@@ -308,6 +308,18 @@ const goToWarenkorb = () => {
         image: selectedProduct.value.image,
     };
     shoppingcartStore.addItemWithValidation(item);
+
+    // Google Ads Conversion Tracking auslösen
+    if (window.gtag) {
+        window.gtag('event', 'conversion', {
+            'send_to': 'AW-16634316051/9q0SCLDtsJYaEJOK7vs9',
+            'value': parseFloat(cost), // Der tatsächliche Wert des Artikels
+            'currency': 'EUR',
+            'event_callback': function () {
+                //   console.log('Google Ads Conversion für AddToCart getrackt');
+            }
+        });
+    }
 };
 
 const goToEditor = () => {
