@@ -30,18 +30,16 @@
 
 
                             <!--kleine bilder-->
-                            <div style="display: flex;" v-if="selectedProduct.image.length > 1">
+                            <div style="display: flex;align-items: center; justify-content: center;"
+                                v-if="selectedProduct.image.length > 1">
                                 <div v-for="(image, index) in selectedProduct.image.slice(0, 5)" :key="index"
                                     style="margin: 5px;" class="category-item hover" @click="showImage(index)">
-                                    <img :src="`/images/produkte/${image}`" :alt="`Produktbild ${selectedProduct.name}`"
+                                    <img :src="`/images/produkte/${image}`"
+                                        :alt="`Miniatur Produktvorschau ${selectedProduct.name}`"
                                         class="image-container-small" />
                                 </div>
                             </div>
-
-
-
                         </div>
-
                     </div>
 
 
@@ -310,6 +308,18 @@ const goToWarenkorb = () => {
         image: selectedProduct.value.image,
     };
     shoppingcartStore.addItemWithValidation(item);
+
+    // Google Ads Conversion Tracking auslösen
+    if (window.gtag) {
+        window.gtag('event', 'conversion', {
+            'send_to': 'AW-16634316051/9q0SCLDtsJYaEJOK7vs9',
+            'value': parseFloat(cost), // Der tatsächliche Wert des Artikels
+            'currency': 'EUR',
+            'event_callback': function () {
+                //   console.log('Google Ads Conversion für AddToCart getrackt');
+            }
+        });
+    }
 };
 
 const goToEditor = () => {
