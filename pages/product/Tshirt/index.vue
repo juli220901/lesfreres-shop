@@ -9,8 +9,11 @@
 
             <div class="filterContainer" style="flex-direction: column;">
 
+                <div>
+                    <button @click="goToMainCat()" style="margin-bottom: 5px;">Kategorien</button>
+                    <button @click="goToTshirt()" style="margin-bottom: 5px; margin-left: 10px;">Armbänder</button>
 
-                <button @click="goToMainCat('Produkte')" style="margin-bottom: 5px;">Kategorie Auswahl</button>
+                </div>
 
                 <div>
                     <div v-show="activeCategorie.length == 0" class="dropdown onlyMobile"
@@ -241,8 +244,13 @@ onUnmounted(() => {
     window.removeEventListener('resize', updateWidthForSmallScreens);
 });
 
-const goToMainCat = (mainCat) => {
+const goToMainCat = () => {
     router.push({ path: `/product` });
+
+};
+
+const goToTshirt = () => {
+    router.push({ path: `/product/Armband` });
 
 };
 
