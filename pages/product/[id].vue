@@ -30,7 +30,7 @@
 
 
                             <!--kleine bilder-->
-                            <div style="display: flex;">
+                            <div style="display: flex;" v-if="selectedProduct.image.length > 1">
                                 <div v-for="(image, index) in selectedProduct.image.slice(0, 5)" :key="index"
                                     style="margin: 5px;" class="category-item hover" @click="showImage(index)">
                                     <img :src="`/images/produkte/${image}`" :alt="`Produktbild ${selectedProduct.name}`"
@@ -199,7 +199,6 @@ onMounted(() => {
 
         const jsonLdData = {
             "@context": "https://schema.org/",
-            "@type": "Product",
             "name": product.name,
             "image": product.image.map(img => `https://www.lesfreres.com/images/produkte/${img}`),
             "description": product.description1 || product.description2 || '',
@@ -222,7 +221,15 @@ onMounted(() => {
             title: `${product.name} - Les Freres | Individuelle Ketten selbst gestalten`,
             meta: [
                 { name: 'description', content: product.description1 || product.description2 || '' },
-                { name: 'keywords', content: `${product.name}, Les Freres, Ketten, Schmuck` }
+                { name: 'keywords', content: `${product.name}, Les Freres, Ketten, Schmuck` },
+                { property: 'og:image', content: `https://www.lesfreres.com/images/produkte/${product.image[0]}` },
+                { property: 'og:image:width', content: '1200' },
+                { property: 'og:image:height', content: '630' },
+                { property: 'og:type', content: 'product' },
+                { property: 'og:title', content: product.name },
+                { property: 'og:description', content: product.description1 || product.description2 },
+                { property: 'og:url', content: `https://www.lesfreres.com/product/${product.id}` }
+
             ],
             script: [
                 {
