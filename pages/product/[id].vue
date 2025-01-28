@@ -9,35 +9,56 @@
         <div v-else-if="selectedProduct">
             <div class="container">
                 <div class="containerTop">
-                    <h1 class="showSmall" style="margin-top: 80px; text-align: center;">
+                    <h1 class="showSmall" style="margin-top: 120px; text-align: center;">
                         {{ selectedProduct.name }}
                     </h1>
 
                     <div class="left horizontal generellContainer">
-                        <div class="arrow-container leftArrow" v-if="selectedProduct.image.length > 1">
-                            <button @click="nextImage('left')" class="arrow">◄</button>
+                        <div>
+                            <div class="arrow-container leftArrow" v-if="selectedProduct.image.length > 1">
+                                <button @click="nextImage('left')" class="arrow">◄</button>
+                            </div>
+                            <div class="center">
+                                <img @touchstart="handleTouchStart" @touchmove="handleTouchMove"
+                                    @touchend="handleTouchEnd"
+                                    :src="`/images/produkte/${selectedProduct.image[imageCount]}`" width="500"
+                                    height="500" :alt="`Produktbild ${selectedProduct.name}`" class="image-container" />
+                            </div>
+                            <div class="arrow-container rightArrow" v-if="selectedProduct.image.length > 1">
+                                <button @click="nextImage('right')" class="arrow">►</button>
+                            </div>
+
+
+                            <!--kleine bilder-->
+                            <div style="display: flex;">
+                                <div v-for="(image, index) in selectedProduct.image.slice(0, 5)" :key="index"
+                                    style="margin: 5px;" class="category-item hover" @click="showImage(index)">
+                                    <img :src="`/images/produkte/${image}`" :alt="`Produktbild ${selectedProduct.name}`"
+                                        class="image-container-small" />
+                                </div>
+                            </div>
+
+
+
                         </div>
-                        <div class="center">
-                            <img @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd"
-                                :src="`/images/produkte/${selectedProduct.image[imageCount]}`" width="500" height="500"
-                                :alt="`Produktbild ${selectedProduct.name}`" class="image-container" />
-                        </div>
-                        <div class="arrow-container rightArrow" v-if="selectedProduct.image.length > 1">
-                            <button @click="nextImage('right')" class="arrow">►</button>
-                        </div>
+
                     </div>
+
+
+
                     <div class="right generellContainer">
+
                         <h1 class="showBig" style="margin-top: 50px;">
                             {{ selectedProduct.name }}
                         </h1>
                         <h2 v-show="selectedProduct.sale"> Spezial Preis: {{ selectedProduct.saleCost }} €</h2>
-                        <h2>Preis: <a :class="{ strikethrough: selectedProduct.sale }">
-                                {{ selectedProduct.cost }} €
-                            </a></h2>
 
-                        <button @click="goToWarenkorb()" style="margin-top: 20px; font-size: 30px;">
+                        <button @click="goToWarenkorb()" style="font-size: 30px;">
                             Warenkorb
                         </button>
+
+
+
                         <div style="margin-top: 20px;">
                             <button v-if="isValidLength" style="margin-right: 10px;"
                                 @click="selectedProduct.customize && goToEditor()"
@@ -73,8 +94,12 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <h2>Preis: <a :class="{ strikethrough: selectedProduct.sale }">
+                                    {{ selectedProduct.cost }} €
+                                </a></h2>
                         </div>
-                        <div style="margin-top: 40px;">
+                        <div class="marginTop">
                             <p v-if="description1">{{ description1 }}</p>
                             <p v-if="description2">{{ description2 }}</p>
                             <h3 v-if="descriptionheader"> {{ descriptionheader }}</h3>
@@ -92,6 +117,7 @@
                             </ul>
                         </div>
                     </div>
+
                 </div>
             </div>
             <div class="textBox" v-if="selectedProduct.name && selectedProduct.name.includes('Armband')">
@@ -117,6 +143,7 @@
                 Möglichkeiten und
                 werde Teil von Les Freres.
             </div>
+
         </div>
         <div v-else>
             <div class="container" style="align-items: center; text-align: center;">
@@ -215,6 +242,10 @@ onBeforeUnmount(() => {
     document.removeEventListener('click', handleClickOutside);
 });
 
+const showImage = (index) => {
+    imageCount.value = index;
+}
+
 const isValidLength = computed(() => !isNaN(selectedMaxLength.value));
 
 const updateDescriptions = () => {
@@ -302,6 +333,15 @@ const handleClickOutside = (event) => {
 </script>
 
 <style scoped lang="scss">
+.marginTop {
+    margin-top: 40px;
+
+    @media (max-width: 768px) {
+        margin-top: 5px;
+
+    }
+}
+
 .textBox {
     padding-left: 20%;
     padding-right: 20%;
@@ -309,7 +349,7 @@ const handleClickOutside = (event) => {
     @media (max-width: 768px) {
         padding-left: 5%;
         padding-right: 5%;
-        padding-top: 30px;
+        padding-top: 80px;
     }
 }
 
@@ -378,6 +418,24 @@ ul {
 
 .generellContainer {
     margin: 3%;
+}
+
+.category-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.category-item {
+    width: 100px;
+    height: 100px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    @media (max-width: 768px) {
+        width: 70px;
+        height: 70px;
+    }
 }
 
 .button {
