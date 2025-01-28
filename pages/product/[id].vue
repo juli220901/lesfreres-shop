@@ -196,11 +196,12 @@ watch(() => selectedProduct.value, (product) => {
             meta: [
                 { hid: 'description', name: 'description', content: product.description1 || product.description2 || '' },
                 { hid: 'keywords', name: 'keywords', content: `${product.name}, Les Freres, Ketten, Schmuck` },
-                { hid: 'og:image', property: 'og:image', content: `https://www.lesfreres.com/images/produkte/${product.image[0]}` },
+                { property: 'og:image', content: `https://www.lesfreres.com/images/produkte/${product.image[0]}` },
                 { property: 'og:type', content: 'product' },
                 { property: 'og:title', content: product.name },
                 { property: 'og:description', content: product.description1 || product.description2 },
                 { property: 'og:url', content: `https://www.lesfreres.com/product/${product.id}` }
+
             ],
             script: [
                 {
