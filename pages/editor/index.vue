@@ -932,19 +932,23 @@ const addAllDotsToCart = async (input) => {
         resultMessage.value = await $addAllDotsToCart(input, cost.value, length.value.toFixed(2), dotsStore.closureType);
         if (resultMessage.value === "Kette zum Warenkorb hinzugefügt!") {
             completMsg.value = resultMessage.value;
-        } else {
 
             // Google Ads Conversion Tracking auslösen
-            if (window.gtag) {
-                window.gtag('event', 'conversion', {
+            const gtag = useGtag();
+
+            if (gtag?.gtag) {
+                gtag.gtag('event', 'conversion', {
                     'send_to': 'AW-16634316051/9q0SCLDtsJYaEJOK7vs9',
-                    'value': parseFloat(cost.value), // Der tatsächliche Wert des Artikels
+                    'value': parseFloat(cost.value),
                     'currency': 'EUR',
-                    'event_callback': function () {
-                        //   console.log('Google Ads Conversion für AddToCart getrackt');
+                    'event_callback': () => {
+                        console.log('succed gtag');
                     }
                 });
+            } else {
+                console.error("error");
             }
+        } else {
             errorMsg.value = resultMessage.value;
         }
     } else {
