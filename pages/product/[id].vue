@@ -164,6 +164,8 @@ import { useProductStore } from '~/stores/product';
 import { useDotsStore } from '~/stores/dots';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { watch } from 'vue';
+
 
 const router = useRouter();
 const productStore = useProductStore();
@@ -187,6 +189,47 @@ const touchStartX = ref(0);
 const touchEndX = ref(0);
 const loading = ref(true);
 
+watch(() => selectedProduct.value, (product) => {
+    if (product) {
+        useHead({
+            title: `${product.name} - Les Freres | Individuelle Ketten selbst gestalten`,
+            meta: [
+                { hid: 'description', name: 'description', content: product.description1 || product.description2 || '' },
+                { hid: 'keywords', name: 'keywords', content: `${product.name}, Les Freres, Ketten, Schmuck` },
+                { hid: 'og:image', property: 'og:image', content: `https://www.lesfreres.com/images/produkte/${product.image[0]}` },
+                { property: 'og:type', content: 'product' },
+                { property: 'og:title', content: product.name },
+                { property: 'og:description', content: product.description1 || product.description2 },
+                { property: 'og:url', content: `https://www.lesfreres.com/product/${product.id}` }
+            ],
+            script: [
+                {
+                    type: 'application/ld+json',
+                    children: JSON.stringify({
+                        "@context": "https://schema.org/",
+                        "name": product.name,
+                        "image": product.image.map(img => `https://www.lesfreres.com/images/produkte/${img}`),
+                        "description": product.description1 || product.description2 || '',
+                        "sku": product.id,
+                        "offers": {
+                            "@type": "Offer",
+                            "priceCurrency": "EUR",
+                            "price": product.sale ? product.saleCost : product.cost,
+                            "availability": product.active
+                                ? "https://schema.org/InStock"
+                                : "https://schema.org/OutOfStock"
+                        },
+                        "brand": {
+                            "@type": "Brand",
+                            "name": "Les Freres"
+                        }
+                    })
+                }
+            ]
+        });
+    }
+}, { immediate: true });
+
 onMounted(() => {
     const numericId = Number(id);
     const product = productStore.products.find(product => product.id === numericId);
@@ -197,44 +240,7 @@ onMounted(() => {
         updateDescriptions();
         preloadImages();
 
-        const jsonLdData = {
-            "@context": "https://schema.org/",
-            "name": product.name,
-            "image": product.image.map(img => `https://www.lesfreres.com/images/produkte/${img}`),
-            "description": product.description1 || product.description2 || '',
-            "sku": product.id,
-            "offers": {
-                "@type": "Offer",
-                "priceCurrency": "EUR",
-                "price": product.sale ? product.saleCost : product.cost,
-                "availability": product.active
-                    ? "https://schema.org/InStock"
-                    : "https://schema.org/OutOfStock"
-            },
-            "brand": {
-                "@type": "Brand",
-                "name": "Les Freres"
-            }
-        };
 
-        useHead({
-            title: `${selectedProduct.value.name} - Les Freres | Individuelle Ketten selbst gestalten`,
-            meta: [
-                { hid: 'description', name: 'description', content: selectedProduct.value.description1 || selectedProduct.value.description2 || '' },
-                { hid: 'keywords', name: 'keywords', content: `${selectedProduct.value.name}, Les Freres, Ketten, Schmuck` },
-                { hid: 'og:image', property: 'og:image', content: `https://www.lesfreres.com/images/produkte/${selectedProduct.value.image[0]}` },
-                { property: 'og:type', content: 'product' },
-                { property: 'og:title', content: selectedProduct.value.name },
-                { property: 'og:description', content: selectedProduct.value.description1 || selectedProduct.value.description2 },
-                { property: 'og:url', content: `https://www.lesfreres.com/product/${selectedProduct.value.id}` }
-            ],
-            script: [
-                {
-                    type: 'application/ld+json',
-                    children: JSON.stringify(jsonLdData)
-                }
-            ]
-        });
     } else {
         console.error(`Produkt mit ID ${id} nicht gefunden`);
     }
