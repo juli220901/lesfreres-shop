@@ -308,6 +308,7 @@ const goToWarenkorb = () => {
         image: selectedProduct.value.image,
     };
     shoppingcartStore.addItemWithValidation(item);
+    console.log('hier');
 
     // Google Ads Conversion Tracking auslösen
     if (window.gtag) {
@@ -316,7 +317,7 @@ const goToWarenkorb = () => {
             'value': parseFloat(cost), // Der tatsächliche Wert des Artikels
             'currency': 'EUR',
             'event_callback': function () {
-                //   console.log('Google Ads Conversion für AddToCart getrackt');
+                console.log('Google Ads Conversion für AddToCart getrackt');
             }
         });
     }
