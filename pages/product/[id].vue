@@ -218,18 +218,15 @@ onMounted(() => {
         };
 
         useHead({
-            title: `${product.name} - Les Freres | Individuelle Ketten selbst gestalten`,
+            title: `${selectedProduct.value.name} - Les Freres | Individuelle Ketten selbst gestalten`,
             meta: [
-                { name: 'description', content: product.description1 || product.description2 || '' },
-                { name: 'keywords', content: `${product.name}, Les Freres, Ketten, Schmuck` },
-                { property: 'og:image', content: `https://www.lesfreres.com/images/produkte/${product.image[0]}` },
-                { property: 'og:image:width', content: '1200' },
-                { property: 'og:image:height', content: '630' },
+                { hid: 'description', name: 'description', content: selectedProduct.value.description1 || selectedProduct.value.description2 || '' },
+                { hid: 'keywords', name: 'keywords', content: `${selectedProduct.value.name}, Les Freres, Ketten, Schmuck` },
+                { hid: 'og:image', property: 'og:image', content: `https://www.lesfreres.com/images/produkte/${selectedProduct.value.image[0]}` },
                 { property: 'og:type', content: 'product' },
-                { property: 'og:title', content: product.name },
-                { property: 'og:description', content: product.description1 || product.description2 },
-                { property: 'og:url', content: `https://www.lesfreres.com/product/${product.id}` }
-
+                { property: 'og:title', content: selectedProduct.value.name },
+                { property: 'og:description', content: selectedProduct.value.description1 || selectedProduct.value.description2 },
+                { property: 'og:url', content: `https://www.lesfreres.com/product/${selectedProduct.value.id}` }
             ],
             script: [
                 {
