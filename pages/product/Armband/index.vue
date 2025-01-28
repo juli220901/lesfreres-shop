@@ -11,8 +11,11 @@
 
 
 
-                <button @click="goToMainCat('Produkte')" style="margin-bottom: 5px;">Kategorie Auswahl</button>
+                <div>
+                    <button @click="goToMainCat()" style="margin-bottom: 5px;">Kategorien</button>
+                    <button @click="goToTshirt()" style="margin-bottom: 5px; margin-left: 10px;">T-Shirts</button>
 
+                </div>
                 <div>
 
                     <div class="filterContainerTop">
@@ -111,7 +114,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                    }}</h3>
+                                }}</h3>
 
 
                                 <div class="center2">
@@ -243,8 +246,14 @@ onUnmounted(() => {
     window.removeEventListener('resize', updateWidthForSmallScreens);
 });
 
-const goToMainCat = (mainCat) => {
+const goToMainCat = () => {
     router.push({ path: `/product` });
+
+};
+
+const goToTshirt = () => {
+    router.push({ path: `/product/Tshirt` });
+
 };
 
 const filteredProducts = computed(() => {
