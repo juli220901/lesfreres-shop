@@ -14,18 +14,38 @@
                     </h1>
 
                     <div class="left horizontal generellContainer">
-                        <div class="arrow-container leftArrow" v-if="selectedProduct.image.length > 1">
-                            <button @click="nextImage('left')" class="arrow">◄</button>
+                        <div>
+                            <div class="arrow-container leftArrow" v-if="selectedProduct.image.length > 1">
+                                <button @click="nextImage('left')" class="arrow">◄</button>
+                            </div>
+                            <div class="center">
+                                <img @touchstart="handleTouchStart" @touchmove="handleTouchMove"
+                                    @touchend="handleTouchEnd"
+                                    :src="`/images/produkte/${selectedProduct.image[imageCount]}`" width="500"
+                                    height="500" :alt="`Produktbild ${selectedProduct.name}`" class="image-container" />
+                            </div>
+                            <div class="arrow-container rightArrow" v-if="selectedProduct.image.length > 1">
+                                <button @click="nextImage('right')" class="arrow">►</button>
+                            </div>
+
+
+                            <!--kleine bilder-->
+                            <div style="display: flex;">
+                                <div v-for="(image, index) in selectedProduct.image" :key="index" style="margin: 5px;"
+                                    class="category-item hover" @click="showImage(index)">
+                                    <img :src="`/images/produkte/${image}`" :alt="`Produktbild ${selectedProduct.name}`"
+                                        class="image-container-small" />
+                                </div>
+
+                            </div>
+
+
                         </div>
-                        <div class="center">
-                            <img @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd"
-                                :src="`/images/produkte/${selectedProduct.image[imageCount]}`" width="500" height="500"
-                                :alt="`Produktbild ${selectedProduct.name}`" class="image-container" />
-                        </div>
-                        <div class="arrow-container rightArrow" v-if="selectedProduct.image.length > 1">
-                            <button @click="nextImage('right')" class="arrow">►</button>
-                        </div>
+
                     </div>
+
+
+
                     <div class="right generellContainer">
                         <h1 class="showBig" style="margin-top: 50px;">
                             {{ selectedProduct.name }}
@@ -92,6 +112,7 @@
                             </ul>
                         </div>
                     </div>
+
                 </div>
             </div>
             <div class="textBox" v-if="selectedProduct.name && selectedProduct.name.includes('Armband')">
@@ -117,6 +138,7 @@
                 Möglichkeiten und
                 werde Teil von Les Freres.
             </div>
+
         </div>
         <div v-else>
             <div class="container" style="align-items: center; text-align: center;">
@@ -214,6 +236,10 @@ onMounted(() => {
 onBeforeUnmount(() => {
     document.removeEventListener('click', handleClickOutside);
 });
+
+const showImage = (index) => {
+    imageCount.value = index;
+}
 
 const isValidLength = computed(() => !isNaN(selectedMaxLength.value));
 
@@ -378,6 +404,24 @@ ul {
 
 .generellContainer {
     margin: 3%;
+}
+
+.category-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.category-item {
+    width: 100px;
+    height: 100px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    @media (max-width: 768px) {
+        width: 70px;
+        height: 70px;
+    }
 }
 
 .button {
