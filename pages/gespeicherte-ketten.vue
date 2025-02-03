@@ -158,11 +158,19 @@ const fetchDataFromFirestore = async (userId) => {
   const q = query(collection($firebaseFirestore, 'customKette'), where('userId', '==', userId));
   try {
     const querySnapshot = await getDocs(q);
-    allChainsFromUserId.value = querySnapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+    allChainsFromUserId.value = querySnapshot.docs
+      .map((doc) => ({ id: doc.id, ...doc.data() }))
+      .sort((a, b) => {
+        if (!a.timestamp && !b.timestamp) return 0; // Falls beide keinen Timestamp haben, Reihenfolge beibehalten
+        if (!a.timestamp) return 1; // Falls a keinen Timestamp hat, nach unten sortieren
+        if (!b.timestamp) return -1; // Falls b keinen Timestamp hat, nach unten sortieren
+        return new Date(b.timestamp) - new Date(a.timestamp); // Neueste zuerst
+      });
   } catch (error) {
     errorMsg.value = `Fehler beim Abrufen der Ketten: ${error.message}`;
   }
 };
+
 </script>
 
 

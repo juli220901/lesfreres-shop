@@ -342,6 +342,21 @@ const router = useRouter();
 const { isMobile } = useDevice();
 const dotsStore = useDotsStore();
 
+onMounted(() => {
+  if (process.client) {
+    router.afterEach((to) => {
+      console.log("Tracking page_view:", to.fullPath); // Debugging
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "page_view",
+        page_path: to.fullPath,
+        page_title: document.title,
+      });
+    });
+  }
+});
+
+
 const isActive = (path) => {
   // Spezielle Behandlung für die Startseite
   if (path === '/') {
