@@ -84,10 +84,7 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
     '@nuxt/image',
     'nuxt-simple-sitemap',
-    'nuxt-gtag',
     '@nuxtjs/device',
   ],
-  gtag: {
-    id: process.env.GTAG_ID_Live,
-  },
+
 });

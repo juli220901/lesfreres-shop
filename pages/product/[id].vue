@@ -163,7 +163,6 @@ import { useDotsStore } from '~/stores/dots';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { watch } from 'vue';
-import { useGtag } from '#imports';
 
 
 const router = useRouter();
@@ -310,21 +309,6 @@ const goToWarenkorb = () => {
     };
     shoppingcartStore.addItemWithValidation(item);
 
-    // Google Ads Conversion Tracking auslösen
-    const gtag = useGtag();
-
-    if (gtag?.gtag) {
-        gtag.gtag('event', 'conversion', {
-            'send_to': 'AW-16634316051/9q0SCLDtsJYaEJOK7vs9',
-            'value': parseFloat(cost),
-            'currency': 'EUR',
-            'event_callback': () => {
-                console.log('succed gtag');
-            }
-        });
-    } else {
-        console.error("error");
-    }
 };
 
 const goToEditor = () => {
