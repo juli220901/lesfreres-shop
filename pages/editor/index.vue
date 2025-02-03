@@ -893,13 +893,17 @@ const saveKetteFirestore = async (input) => {
     const queryRef = query(collectionRef, where('name', '==', saveName.value), where('userId', '==', activeUser.value.uid));
     const querySnapshot = await getDocs(queryRef);
 
+    const currentTimestamp = new Date().toISOString(); // Zeitstempel im ISO-Format
+
     if (!querySnapshot.empty) {
         const doc = querySnapshot.docs[0];
         await updateDoc(doc.ref, {
             length: 10,
             dots: input,
             cost: cost.value,
-            closure: dotsStore.closureType
+            closure: dotsStore.closureType,
+            timestamp: currentTimestamp  // Datum der Speicherung hinzufügen
+
         });
         console.log('Dokument erfolgreich aktualisiert.');
     } else {
@@ -909,7 +913,9 @@ const saveKetteFirestore = async (input) => {
             userId: activeUser.value.uid,
             dots: input,
             cost: cost.value,
-            closure: dotsStore.closureType
+            closure: dotsStore.closureType,
+            timestamp: currentTimestamp  // Neues Dokument mit Datum erstellen
+
         };
         try {
             const docRef = await addDoc(collectionRef, myObject);
