@@ -939,21 +939,7 @@ const addAllDotsToCart = async (input) => {
         if (resultMessage.value === "Kette zum Warenkorb hinzugefügt!") {
             completMsg.value = resultMessage.value;
 
-            // Google Ads Conversion Tracking auslösen
-            const gtag = useGtag();
 
-            if (gtag?.gtag) {
-                gtag.gtag('event', 'conversion', {
-                    'send_to': 'AW-16634316051/9q0SCLDtsJYaEJOK7vs9',
-                    'value': parseFloat(cost.value),
-                    'currency': 'EUR',
-                    'event_callback': () => {
-                        console.log('succed gtag');
-                    }
-                });
-            } else {
-                console.error("error");
-            }
         } else {
             errorMsg.value = resultMessage.value;
         }
