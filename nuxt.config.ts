@@ -25,9 +25,9 @@ export default defineNuxtConfig({
       },
       meta: [
         {
-          hid: 'description', // `hid` sorgt dafür, dass es überschreibbar ist
+          hid: 'description',
           name: 'description',
-          content: 'Gestalte einzigartige Perlenarmbänder und Schmuckstücke bei Les Freres. Personalisiere deine individuelle Ketten/Armnbänder.',
+          content: 'Gestalte einzigartige Perlenarmbänder und Schmuckstücke bei Les Freres. Personalisiere deine individuelle Ketten/Armbänder.',
         },
         {
           hid: 'google-site-verification',
@@ -35,12 +35,10 @@ export default defineNuxtConfig({
           content: 'eAccgXAtMZdUMp36yYYiyI8xGaNRgC74CUk7RyyOg6I',
         },
         {
-          // @ts-ignore
           name: 'p:domain_verify',
           content: '9caa63b49c73cc88d99b3323cc18baa1',
         },
         {
-          // @ts-ignore
           name: 'facebook-domain-verification',
           content: 'fqu1136qjmst01y6u16vm7achket9x',
         },
@@ -50,15 +48,34 @@ export default defineNuxtConfig({
         },
       ],
       link: [
-        // @ts-ignore
         { rel: 'icon', type: 'image/x-icon', href: '/LogoIcon.ico' },
       ],
       script: [
         {
           src: 'https://consent.cookiebot.com/uc.js',
           async: true,
-          'data-cbid': 'f4322814-4443-4310-a401-04698ee3f353', // Ersetze mit deiner Cookiebot-ID
+          'data-cbid': 'f4322814-4443-4310-a401-04698ee3f353',
           'data-blockingmode': 'auto',
+        },
+        {
+          hid: 'gtm-script',
+          innerHTML: `
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-PCC4VRPS');
+          `,
+          type: 'text/javascript',
+        },
+      ],
+      noscript: [
+        {
+          hid: 'gtm-noscript',
+          innerHTML: `
+            <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PCC4VRPS"
+            height="0" width="0" style="display:none;visibility:hidden"></iframe>
+          `,
         },
       ],
     },
