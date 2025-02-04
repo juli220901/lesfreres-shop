@@ -32,7 +32,7 @@ export default defineNuxtConfig({
         {
           hid: 'google-site-verification',
           name: 'google-site-verification',
-          content: 'eAccgXAtMZdUMp36yYYiyI8xGaNRgC74CUk7RyyOg6I',
+          content: 'KFZ02pSAW5MUzqmd6fzK3C0Bs98EC7KD0oHKXw1piOQ',
         },
         {
           name: 'p:domain_verify',
