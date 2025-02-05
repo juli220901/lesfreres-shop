@@ -115,21 +115,6 @@ onMounted(async () => {
             // 🛒 Bestellung in Firestore speichern
             saveOrder(data)
 
-            // 📌 `dataLayer.push()` für Google Ads & Google Analytics Conversion Tracking
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({
-                'event': 'purchase',
-                'transaction_id': data.payment_intent_id,
-                'transaction_value': (data.amount_total / 100).toFixed(2),
-                'currency': 'EUR',
-                'items': shoppingcartStore.items.map(item => ({
-                    'id': "item.id",
-                    'name': "item.name",
-                    'price': "item.price",
-                    'quantity': "item.quantity"
-                }))
-            });
-
             console.log("Google Ads Conversion Tracking ausgelöst", window.dataLayer);
 
         } else {
