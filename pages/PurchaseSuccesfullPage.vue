@@ -91,41 +91,56 @@ const deleteCart = async () => {
 
 
 // Beim Laden der Seite
+// Beim Laden der Seite
 onMounted(async () => {
     const sessionId = route.query.session_id
 
     if (!sessionId) {
-        // Falls keine session_id in der URL ist, zurück zur Startseite
         router.push('/')
         return
     }
 
     try {
-        // !! ändern bei prod !!
         const stage = 'test'; // Oder 'prod', je nach Umgebung
-        // Anfrage an die API, um die Session-Daten von Stripe zu erhalten
         const response = await fetch(`https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/verify-checkout?session_id=${sessionId}&stage=${stage}`)
         const data = await response.json()
 
         if (data.status === 'paid') {
-            // Wenn der Kauf erfolgreich war, zeige die Bestellinformationen
             orderDetails.value = {
                 id: data.id,
                 amount: (data.amount_total / 100).toFixed(2), // Betrag in EUR
                 id_order: data.payment_intent_id
             }
 
+            // 🛒 Bestellung in Firestore speichern
             saveOrder(data)
 
+            // 📌 `dataLayer.push()` für Google Ads & Google Analytics Conversion Tracking
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                'event': 'purchase',
+                'transaction_id': data.payment_intent_id,
+                'transaction_value': (data.amount_total / 100).toFixed(2),
+                'currency': 'EUR',
+                'items': shoppingcartStore.items.map(item => ({
+                    'id': "item.id",
+                    'name': "item.name",
+                    'price': "item.price",
+                    'quantity': "item.quantity"
+                }))
+            });
+
+            console.log("Google Ads Conversion Tracking ausgelöst", window.dataLayer);
+
         } else {
-            // Andernfalls zur Fehlerseite umleiten oder eine Nachricht anzeigen
             router.push('/error')
         }
     } catch (error) {
         console.error('Fehler beim Abrufen der Bestellinformationen:', error)
         router.push('/error')
     }
-})
+});
+
 
 // Zurück zur Startseite
 const redirectHome = () => {
