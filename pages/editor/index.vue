@@ -327,7 +327,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
@@ -374,7 +374,7 @@
                                         style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                     <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
                                         dot.length
-                                        }}cm</p>
+                                    }}cm</p>
 
                                 </div>
                             </div>
@@ -627,7 +627,7 @@ const buttonText = computed(() => {
 });
 
 const buttonTextView = computed(() => {
-    return isToggledView.value ? 'Gerade Ansicht' : 'Vorschau';
+    return isToggledView.value ? 'Gerade Ansicht' : 'Vorschau (beta)';
 });
 
 const totalCost = async () => {  //
@@ -642,38 +642,38 @@ const totalCost = async () => {  //
         return 18 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
     else if (length.value.toFixed(2) <= 10) {
-        return 22 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 19 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
     else if (length.value.toFixed(2) <= 12) {
-        return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 19 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (length.value.toFixed(2) <= 13) {
-        return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 19 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
     else if (length.value.toFixed(2) <= 14) {
-        return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 19 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (length.value.toFixed(2) <= 15) {
-        return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 19 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (length.value.toFixed(2) <= 16) {
-        return 26 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 21 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (length.value.toFixed(2) <= 17) {
-        return 27 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 22 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (length.value.toFixed(2) <= 18) {
-        return 27 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 22 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (length.value.toFixed(2) <= 20) {
         return 25 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (length.value.toFixed(2) <= 23) {
         return 29 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (length.value.toFixed(2) <= 26) {
-        return 34 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 29 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (length.value.toFixed(2) <= 29) {
-        return 39 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 31 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
     else if (length.value.toFixed(2) <= 31) {
-        return 43 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 32 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else if (length.value.toFixed(2) <= 35) {
-        return 47 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 33 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     } else {
-        return 48 + dots.value.reduce((total, dot) => total + dot.cost, 0);
+        return 36 + dots.value.reduce((total, dot) => total + dot.cost, 0);
     }
 };
 
