@@ -115,7 +115,6 @@ onMounted(async () => {
             // 🛒 Bestellung in Firestore speichern
             saveOrder(data)
 
-            console.log("Google Ads Conversion Tracking ausgelöst", window.dataLayer);
 
         } else {
             router.push('/error')
