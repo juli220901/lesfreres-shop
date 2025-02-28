@@ -101,7 +101,10 @@ onMounted(async () => {
     }
 
     try {
-        const stage = 'test'; // Oder 'prod', je nach Umgebung
+
+        // !! ändern bei prod !!
+        const stage = 'prod'; // Oder 'prod', je nach Umgebung
+        // Anfrage an die API, um die Session-Daten von Stripe zu erhalten
         const response = await fetch(`https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/verify-checkout?session_id=${sessionId}&stage=${stage}`)
         const data = await response.json()
 
