@@ -5,20 +5,23 @@
 
     <!-- Kategorien -->
     <div class="categories-container">
-      <div class="category" @click="goToProductKette('Armband')">
-        <NuxtImg class="category-image" src="/images/produkte/2.jpg" alt="Personalisiere Armbänder und Ketten" width="400" height="400" format="webp" />
+      <router-link :to="`/product/Armband`" class="category">
+        <NuxtImg class="category-image" src="/images/produkte/2.jpg" alt="Personalisiere Armbänder und Ketten"
+          width="400" height="400" format="webp" />
         <h2 class="category-title">Ketten</h2>
-      </div>
+      </router-link>
 
-      <div class="category" @click="goToEditor()">
-        <NuxtImg class="category-image" src="/images/produkte/3.jpeg" alt="Gestalte deine personalisierte Kette" width="400" height="400" format="webp" />
+      <router-link :to="`/editor`" class="category">
+        <NuxtImg class="category-image" src="/images/produkte/3.jpeg" alt="Gestalte deine personalisierte Kette"
+          width="400" height="400" format="webp" />
         <h2 class="category-title">Personalisiere deine Kette</h2>
-      </div>
+      </router-link>
 
-      <div class="category" @click="goToProductKette('TShirt')">
-        <NuxtImg class="category-image" src="/images/produkte/1.jpeg" alt="Les Freres T-Shirts in verschiedenen Farben" width="400" height="400" format="webp" />
+      <router-link :to="`/product/TShirt`" class="category">
+        <NuxtImg class="category-image" src="/images/produkte/1.jpeg" alt="Les Freres T-Shirts in verschiedenen Farben"
+          width="400" height="400" format="webp" />
         <h2 class="category-title">T-Shirts</h2>
-      </div>
+      </router-link>
     </div>
 
     <h2 class="center h1-style">by Les Freres</h2>
@@ -68,13 +71,6 @@ const galleryImages = [
   { src: '/images/Galerie/15.webp', alt: 'Les Freres Schmuckstück in Geschenkverpackung' },
 ];
 
-const goToProductKette = async (category) => {
-  await router.push(`/product/${category}`);
-};
-
-const goToEditor = async () => {
-  router.push('/editor');
-};
 </script>
 
 <style scoped lang="scss">
@@ -89,6 +85,7 @@ const goToEditor = async () => {
 
 .category {
   position: relative;
+  display: block;
   width: 400px;
   height: 400px;
   overflow: hidden;
@@ -111,6 +108,9 @@ const goToEditor = async () => {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .category-title {
@@ -124,6 +124,7 @@ const goToEditor = async () => {
   border-radius: 10px;
   font-size: 1.5rem;
   text-align: center;
+  pointer-events: none;
+  user-select: none;
 }
-
 </style>

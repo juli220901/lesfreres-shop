@@ -4,7 +4,7 @@
             <div class="showSmall" style="width: 100%;">
                 <div class="button-row-top" style="justify-content: center; width: 100%;">
                     <div class="dropdown" style="margin-right: 10px;">
-                        <button class="dropdown-button" @click.stop="toggleDropdown" style=" height: auto;">
+                        <button class="dropdown-button toolbar-btn" @click.stop="toggleDropdown">
                             Perlen pro <br> Klick: {{ dotAmount }}
                         </button>
                         <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen">
@@ -20,19 +20,21 @@
                             <p @click="updateAmount(10)">10</p>
                         </div>
                     </div>
-                    <button @click="$emit('toggleAction')" style=" height: auto;">{{ actionText }}</button>
+                    <button class="toolbar-btn" @click="$emit('toggleAction')">{{ actionText }}</button>
                 </div>
 
-                <div class="button-row-top" style="justify-content: center; width: 100%;">
-                    <button style="height: auto;" @click="$emit('deleteAll')">Alles löschen</button>
+                <div class="button-row-top" style="justify-content: center; width: 100%; margin-top: 10px;">
+                    <button class="toolbar-btn" @click="$emit('deleteAll')">Alles löschen</button>
 
-                    <div class="zoomBtn button-mid" style="margin-left: 10px;margin-right: 10px;height: auto;">
-                        <button class="noBtn" style="margin-right: 5px; width: 40px;" @click="$emit('zoomOut')">-</button>
+                    <div class="zoomBtn button-mid toolbar-btn" style="margin-left: 10px;margin-right: 10px;">
+                        <button class="noBtn" style="margin-right: 5px; width: 40px;"
+                            @click="$emit('zoomOut')">-</button>
                         <p @click="$emit('zoomBack')" style="text-align: center; margin: 0px; cursor: pointer;">Zoom</p>
                         <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="$emit('zoomIn')">+</button>
                     </div>
 
-                    <button style="margin-right: 10px;height: auto;" @click="$emit('toggleView')">{{ viewText }}</button>
+                    <button class="toolbar-btn" style="margin-right: 10px;" @click="$emit('toggleView')">{{ viewText
+                    }}</button>
                 </div>
             </div>
 
@@ -40,7 +42,7 @@
                 <div class="button-row-top">
                     <div class="button-left">
                         <div class="dropdown" style="margin-right: 10px;">
-                            <button class="dropdown-button" @click.stop="toggleDropdown" style="height: auto;">
+                            <button class="dropdown-button toolbar-btn" @click.stop="toggleDropdown">
                                 Perlen pro Klick: {{ dotAmount }}
                             </button>
                             <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen">
@@ -57,21 +59,27 @@
                             </div>
                         </div>
 
-                        <button style="margin-right: 10px;" @click="$emit('toggleAction')">{{ actionText }}</button>
-                        <button @click="$emit('resetDots')"> Zurücksetzen</button>
+                        <button class="toolbar-btn" style="margin-right: 10px;" @click="$emit('toggleAction')">{{
+                            actionText }}</button>
+                        <button class="toolbar-btn" @click="$emit('resetDots')"> Zurücksetzen</button>
                     </div>
 
-                    <div class="zoomBtn">
+                    <div class="zoomBtn toolbar-btn">
                         <div class="button-mid">
-                            <button class="noBtn" style="margin-right: 5px; width: 40px;" @click="$emit('zoomOut')">-</button>
-                            <p @click="$emit('zoomBack')" style="text-align: center; margin: 0px; cursor: pointer;">Zoom</p>
-                            <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="$emit('zoomIn')">+</button>
+                            <button class="noBtn" style="margin-right: 5px; width: 40px;"
+                                @click="$emit('zoomOut')">-</button>
+                            <p @click="$emit('zoomBack')" style="text-align: center; margin: 0px; cursor: pointer;">Zoom
+                            </p>
+                            <button class="noBtn" style="margin-left: 5px; width: 40px;"
+                                @click="$emit('zoomIn')">+</button>
                         </div>
                     </div>
 
                     <div class="button-rigth">
-                        <button style="margin-right: 10px;" @click="$emit('toggleView')">{{ viewText }}</button>
-                        <button @click="$emit('deleteAll')" style="margin-left: 10px;">Alles löschen</button>
+                        <button class="toolbar-btn" style="margin-right: 10px;" @click="$emit('toggleView')">{{ viewText
+                        }}</button>
+                        <button class="toolbar-btn" @click="$emit('deleteAll')" style="margin-left: 10px;">Alles
+                            löschen</button>
                     </div>
                 </div>
             </div>
@@ -89,7 +97,7 @@ const props = defineProps({
 });
 
 const emit = defineEmits([
-    'updateDotAmount', 'toggleAction', 'deleteAll', 
+    'updateDotAmount', 'toggleAction', 'deleteAll',
     'zoomOut', 'zoomBack', 'zoomIn', 'toggleView', 'resetDots'
 ]);
 
@@ -124,21 +132,29 @@ onUnmounted(() => {
 @use '~/style.scss' as style;
 
 .sticky {
-    position: sticky;
-    z-index: 1;
-    top: 60px;
     background-image: url("/images/startPage/background.jpg");
+}
+
+.toolbar-btn {
+    height: 40px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+    margin: 0;
 }
 
 .button-left {
     width: 50%;
-    height: 20px;
+    height: 40px;
     display: flex;
 }
 
 .button-rigth {
     width: 50%;
-    height: 20px;
+    height: 40px;
     display: flex;
     justify-content: flex-end;
 }
@@ -148,12 +164,13 @@ onUnmounted(() => {
     border: none;
     background: transparent;
     cursor: pointer;
+    height: 100%;
 }
 
 .button-row-top {
     width: 100%;
     height: auto;
-    min-height: 30px;
+    min-height: 40px;
     display: flex;
     align-items: center;
 }
@@ -162,7 +179,6 @@ onUnmounted(() => {
     border: 2px solid black;
     border-radius: 5px;
     background-color: style.$primary-color;
-    padding: 0 5px;
 }
 
 .button-mid {
@@ -171,5 +187,6 @@ onUnmounted(() => {
     flex-direction: row;
     align-items: center;
     justify-content: center;
+    height: 100%;
 }
 </style>

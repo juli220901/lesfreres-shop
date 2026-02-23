@@ -41,12 +41,12 @@
         <p>Produkte</p>
       </router-link>
 
-      <span class="directionContainer">
+      <div class="directionContainer">
         <router-link :to="{ path: '/editor' }" :class="{ 'active-direction': isActive('/editor') }"
           style="width: 100%; text-align: center;">
           <p>Kette gestalten</p>
         </router-link>
-      </span>
+      </div>
       <router-link :to="{ path: '/gespeicherte-ketten' }"
         :class="{ 'active-direction': isActive('/gespeicherte-ketten') }" style="width: 100%; text-align: center;">
         <p>Gespeicherte Ketten</p>
@@ -192,16 +192,16 @@
             </div>
 
             <div class="directionContainer">
-              <span v-if="!!activeUser" class="breadcrumb-item" @click="handleSignOut">
+              <div v-if="!!activeUser" class="breadcrumb-item" @click="handleSignOut">
                 <p :class="{ 'active-direction': isActive('/anmelden') }">
                   Log out
                 </p>
-              </span>
-              <span v-else>
+              </div>
+              <div v-else class="breadcrumb-item">
                 <router-link :to="{ path: '/anmelden' }" :class="{ 'active-direction': isActive('/anmelden') }">
                   <p>Log in</p>
                 </router-link>
-              </span>
+              </div>
             </div>
             <NuxtImg class="img" src="/images/startPage/Logo.png" alt="Les Freres Logo" @click="goToEditor()"
               style="object-fit: contain; max-width: 100px; margin-left: 150px;" />

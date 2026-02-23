@@ -16,14 +16,21 @@ button:hover {
 
 }
 
-button {
+button,
+a,
+[role="button"],
+input,
+select,
+textarea,
+.category-item,
+.hamburger,
+.dropdown-button,
+.headerItem1 {
     touch-action: manipulation;
-    /* Verhindert Zoom bei Doppelklick */
 }
 
 img {
     touch-action: manipulation;
-    /* Verhindert Zoom bei Doppelklick */
 }
 
 .background-color {

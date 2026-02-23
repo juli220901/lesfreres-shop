@@ -1,6 +1,5 @@
 <template>
     <div>
-        <title>Warenkorb</title>
         <h1 class="center">Warenkorb</h1>
         <!-- Iteration über die einzelnen Kosten der Items und somit über alle Items im Warenkorb -->
         <div style="margin-top: 100px; margin-bottom: 150px;" v-if="shoppingcartStore.items.length === 0">
@@ -9,17 +8,9 @@
 
         <div class="vertikalSmall horizontal">
             <div class="cartItemContainer">
-                <CartItem 
-                    v-for="(item, index) in shoppingcartStore.items" 
-                    :key="index"
-                    :item="item"
-                    :index="index"
-                    @remove="removeCostItemAtIndex"
-                    @edit="openEditor"
-                    @updateCount="updateCount"
-                    @updateSize="updateSize"
-                    @goToProduct="goToProduct"
-                />
+                <CartItem v-for="(item, index) in shoppingcartStore.items" :key="index" :item="item" :index="index"
+                    @remove="removeCostItemAtIndex" @edit="openEditor" @updateCount="updateCount"
+                    @updateSize="updateSize" @goToProduct="goToProduct" />
             </div>
             <div class="overviewContainer" v-if="shoppingcartStore.items.length > 0">
                 <div style="min-height: 100%; margin-top: 0%; padding-left: 30px;" class="itemContainer">

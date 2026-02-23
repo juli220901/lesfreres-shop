@@ -1,6 +1,5 @@
 <template>
     <div @click="handleOutsideClick">
-        <title>Les Freres - T-Shirt Produktseite</title>
 
         <div class="container">
 
@@ -51,12 +50,11 @@
                                             <button @click="nextImage('left', item)" class="arrow">◄</button>
                                         </div>
 
-                                        <img @touchstart="handleTouchStart" @touchmove="handleTouchMove"
+                                        <NuxtImg @touchstart="handleTouchStart" @touchmove="handleTouchMove"
                                             @touchend="handleTouchEnd(item)" @click="goToProduct(item.id)"
                                             class="imgSmall"
                                             :src="`/images/produkte/${item.image[productStatus[item.id]]}`"
-                                            :alt="`Produktbild ${item.name}`" :placeholder="[390, 390]" width="390"
-                                            height="390" />
+                                            :alt="`Produktbild ${item.name}`" width="390" height="390" format="webp" />
 
 
                                         <div v-if="item.image.length > 1" class="arrow-container rightArrow">
@@ -68,7 +66,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                    }}</h3>
+                                }}</h3>
 
 
                                 <div class="center2">

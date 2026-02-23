@@ -1,6 +1,5 @@
 <template>
     <div>
-        <title>Les Freres - Generator | Individuelle Ketten selbst gestalten</title>
         <div class="container">
             <h1>Generator</h1>
             <div class="imageContainerTop" v-if="true">
@@ -68,11 +67,8 @@
 
                 <div class="halfNotMobile" v-if="showColorway">
                     <h3 style="text-align: center;">Dein Colorway:</h3>
-                    <GeneratorPreview 
-                        :topImage="imageTop[randomNumber1]"
-                        :midImage="imageMid[randomNumber2]"
-                        :botImage="imageBotton[randomNumber3]"
-                    />
+                    <GeneratorPreview :topImage="imageTop[randomNumber1]" :midImage="imageMid[randomNumber2]"
+                        :botImage="imageBotton[randomNumber3]" />
                 </div>
                 <div v-else>
                     <h4 style="margin-top: 50px; text-align: center;">Erwerbe mit etwas Glück den matching Colorway
@@ -146,10 +142,10 @@ const { $auth, $firebaseFirestore } = useNuxtApp();
 const showShoppingCart = ref(false);
 const freeSpin = ref(false);
 
-const { 
-  randomNumber1, randomNumber2, randomNumber3,
-  imageTop, imageMid, imageBotton,
-  showColorway, generateRandomNumbers, getColor 
+const {
+    randomNumber1, randomNumber2, randomNumber3,
+    imageTop, imageMid, imageBotton,
+    showColorway, generateRandomNumbers, getColor
 } = useColorGenerator();
 
 onAuthStateChanged($auth, (user) => {

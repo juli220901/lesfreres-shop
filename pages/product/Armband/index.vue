@@ -1,6 +1,5 @@
 <template>
     <div @click="handleOutsideClick">
-        <title>Les Freres - Individuelle Perlenarmbänder & Schmuck</title>
 
         <div class="container">
 
@@ -98,12 +97,11 @@
                                             <button @click="nextImage('left', item)" class="arrow">◄</button>
                                         </div>
 
-                                        <img @touchstart="handleTouchStart" @touchmove="handleTouchMove"
+                                        <NuxtImg @touchstart="handleTouchStart" @touchmove="handleTouchMove"
                                             @touchend="handleTouchEnd(item)" @click="goToProduct(item.id)"
                                             class="imgSmall"
                                             :src="`/images/produkte/${item.image[productStatus[item.id]]}`"
-                                            :alt="`Produktbild ${item.name}`" :placeholder="[390, 390]" width="390"
-                                            height="390" />
+                                            :alt="`Produktbild ${item.name}`" width="390" height="390" format="webp" />
 
                                         <div v-if="item.image.length > 1" class="arrow-container rightArrow">
                                             <button @click="nextImage('right', item)" class="arrow">►</button>

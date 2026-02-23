@@ -1,38 +1,35 @@
 <template>
-  <div class="left horizontal generellContainer">
-    <div>
-        <div class="arrow-container leftArrow" v-if="images.length > 1">
-            <button @click="nextImage('left')" class="arrow">◄</button>
-        </div>
-        <div class="center">
-            <img @touchstart="handleTouchStart" @touchmove="handleTouchMove"
-                @touchend="handleTouchEnd"
-                :src="`/images/produkte/${images[imageCount]}`" width="500"
-                height="500" :alt="altText" class="image-container" />
-        </div>
-        <div class="arrow-container rightArrow" v-if="images.length > 1">
-            <button @click="nextImage('right')" class="arrow">►</button>
-        </div>
+    <div class="left horizontal generellContainer">
+        <div>
+            <div class="arrow-container leftArrow" v-if="images.length > 1">
+                <button @click="nextImage('left')" class="arrow">◄</button>
+            </div>
+            <div class="center">
+                <NuxtImg @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd"
+                    :src="`/images/produkte/${images[imageCount]}`" width="500" height="500" :alt="altText"
+                    class="image-container" format="webp" />
+            </div>
+            <div class="arrow-container rightArrow" v-if="images.length > 1">
+                <button @click="nextImage('right')" class="arrow">►</button>
+            </div>
 
-        <div style="display: flex;align-items: center; justify-content: center;"
-            v-if="images.length > 1">
-            <div v-for="(image, index) in images.slice(0, 5)" :key="index"
-                style="margin: 5px;" class="category-item hover" @click="showImage(index)">
-                <img :src="`/images/produkte/${image}`"
-                    :alt="`Miniatur Produktvorschau ${altText}`"
-                    class="image-container-small" />
+            <div style="display: flex;align-items: center; justify-content: center;" v-if="images.length > 1">
+                <div v-for="(image, index) in images.slice(0, 5)" :key="index" style="margin: 5px;"
+                    class="category-item hover" @click="showImage(index)">
+                    <NuxtImg :src="`/images/produkte/${image}`" :alt="`Miniatur Produktvorschau ${altText}`"
+                        class="image-container-small" format="webp" />
+                </div>
             </div>
         </div>
     </div>
-  </div>
 </template>
 
 <script setup>
 import { ref } from 'vue';
 
 const props = defineProps({
-  images: { type: Array, required: true },
-  altText: { type: String, default: 'Produktbild' }
+    images: { type: Array, required: true },
+    altText: { type: String, default: 'Produktbild' }
 });
 
 const imageCount = ref(0);
@@ -69,15 +66,15 @@ const nextImage = (direction) => {
 
 <style scoped lang="scss">
 .horizontal {
-  display: flex;
-  flex-direction: row;
+    display: flex;
+    flex-direction: row;
 }
 
 .center {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
 }
 
 .generellContainer {
@@ -102,10 +99,10 @@ const nextImage = (direction) => {
 }
 
 .image-container-small {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 5px;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 5px;
 }
 
 .left {
@@ -114,7 +111,8 @@ const nextImage = (direction) => {
     justify-content: space-between;
     position: relative;
 
-    img {
+    img,
+    .image-container {
         max-width: 100%;
         max-height: 100%;
         width: auto;

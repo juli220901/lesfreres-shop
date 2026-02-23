@@ -1,5 +1,4 @@
 <template>
-    <title>Les Freres - Individuelle Perlenarmbänder & Schmuck</title>
 
     <div>
         <LoadingSpinner v-if="loading" text="Lade Produktdaten..." />

@@ -1,22 +1,23 @@
 <template>
     <div>
-        <title>Produktauswahl - Les Freres | Individuelle Perlenarmbänder & Schmuck</title>
 
         <div class="container">
             <h1 class="center">Produkte</h1>
 
             <div class="category-container">
                 <!-- Kategorie: Ketten -->
-                <div class="category-item hover" @click="goToMainCat('Armband')">
-                    <img class="imgCategory" src="/images/produkte/2.jpeg" alt="Kettenkategorie - Les Freres" />
+                <router-link :to="`/product/Armband`" class="category-item hover">
+                    <NuxtImg class="imgCategory" src="/images/produkte/2.jpeg" alt="Kettenkategorie - Les Freres"
+                        format="webp" />
                     <h2>Ketten</h2>
-                </div>
+                </router-link>
 
                 <!-- Kategorie: T-Shirts -->
-                <div class="category-item hover" @click="goToMainCat('TShirt')">
-                    <img class="imgCategory" src="/images/produkte/1.jpeg" alt="T-Shirt-Kategorie - Les Freres" />
+                <router-link :to="`/product/TShirt`" class="category-item hover">
+                    <NuxtImg class="imgCategory" src="/images/produkte/1.jpeg" alt="T-Shirt-Kategorie - Les Freres"
+                        format="webp" />
                     <h2>T-Shirts</h2>
-                </div>
+                </router-link>
             </div>
         </div>
     </div>
@@ -24,7 +25,7 @@
 
 <script setup>
 import { useHead } from 'nuxt/app';
-import { useRouter } from 'vue-router';
+// import { useRouter } from 'vue-router';  // No longer needed for push
 
 const router = useRouter();
 

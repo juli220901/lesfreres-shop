@@ -1,8 +1,6 @@
 <template>
-    <title>Les Freres - Erstelle deine individuelle Kette</title>
 
-    <div class="editor" @click="handleOutsideClick">
-        <title>Gestalte deine persönliche Kette</title>
+    <div class="editor">
         <h1 style="text-align: center;">Gestalte deine persönliche Kette</h1>
 
         <EditorToolbar :dotAmount="dotAmount" :actionText="buttonText" :viewText="buttonTextView"
@@ -448,6 +446,16 @@ const fetchDataFromPiniaStore = async () => {
 
 <style scoped lang="scss">
 @use '~/style.scss' as style;
+
+.editor {
+    position: sticky;
+    top: 60px;
+    /* Offset to clear fixed header if any */
+    z-index: 100;
+    background-color: white;
+    /* Ensure background is solid so items scroll underneath */
+    padding-bottom: 5px;
+}
 
 
 

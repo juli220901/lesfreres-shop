@@ -1,6 +1,5 @@
 <template>
-  <TextPageLayout title="Versand">
-    <title>Versandinformationen - Les Freres | Individuelle Ketten selbst gestalten</title>
+    <TextPageLayout title="Versand">
 
         <p class="info">
             Alle Pakete werden aus Baden-Württemberg, Deutschland verschickt. Die Versandkosten werden im Checkout
@@ -27,7 +26,7 @@
             Wir übernehmen auch keine Versandkosten für Rücksendungen, die durch unbezahlte Zoll-/Steuergebühren
             entstehen.
         </p>
-  </TextPageLayout>
+    </TextPageLayout>
 </template>
 
 <script setup>
