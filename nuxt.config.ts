@@ -1,5 +1,8 @@
 import { defineNuxtConfig } from 'nuxt/config';
 
+// Determine if we are in production or development
+const isDev = process.env.NODE_ENV !== 'production';
+
 export default defineNuxtConfig({
   compatibilityDate: '2024-12-17',
 
@@ -17,14 +20,15 @@ export default defineNuxtConfig({
       { label: 'URL', width: '75%' },
     ],
     exclude: [
-      '/PurchaseSuccesfullPage', // Seite von der Sitemap ausschließen
-      '/documents/returnForm.pdf', // PDF von der Sitemap ausschließen
+      '/PurchaseSuccesfullPage',
+      '/documents/returnForm.pdf',
     ],
   },
   devtools: { enabled: true },
   plugins: [
     '~/plugins/firebase.ts',
     '~/plugins/addToCart.ts',
+    '~/plugins/catalog.client.ts',
   ],
   app: {
     head: {
@@ -64,12 +68,13 @@ export default defineNuxtConfig({
         { rel: 'manifest', href: '/site.webmanifest' }
       ],
       script: [
-        {
+        // Load Cookiebot only in production to prevent TypeError blocks in localhost Nuxt SSR
+        ...(isDev ? [] : [{
           src: 'https://consent.cookiebot.com/uc.js',
           async: true,
           'data-cbid': 'f4322814-4443-4310-a401-04698ee3f353',
           'data-blockingmode': 'auto',
-        },
+        }]),
         {
           hid: 'gtm-script',
           innerHTML: `

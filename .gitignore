@@ -25,6 +25,8 @@ logs
 
 .LesFreres/
 
+app/
+
 #Live System ist anders
 
 nuxt.config.ts
