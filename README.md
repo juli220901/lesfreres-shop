@@ -1,75 +1,125 @@
-# Nuxt 3 Minimal Starter
+# Les Freres Online Store
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Nuxt-3-Shop für personalisierbare Schmuckstücke (z. B. Armbänder/Ketten) mit Checkout, Gutschein-Logik und Produkt-Generator. Das Projekt ist auf Deutsch lokalisiert und nutzt Stripe für Zahlungen sowie Firebase für Auth/Firestore.
+
+## Features
+
+- Produktseiten, Kategorien und statische Inhaltsseiten
+- Einkaufswagen mit Gutscheinprüfung
+- Stripe Checkout (inkl. Versandoptionen)
+- Nuxt Server-API für Stripe-Operationen
+- Firebase Auth & Firestore (Plugin-Integration)
+- Sitemap-Generierung inkl. Ausschlüsse
+- Nuxt Image und Device-Detection
+
+## Tech-Stack
+
+- Nuxt 3 / Vue 3
+- Pinia (State-Management)
+- Stripe (Checkout + Promotion Codes)
+- Firebase (Auth + Firestore)
+- Sass
+
+## Voraussetzungen
+
+- Node.js (empfohlen: aktuelle LTS)
+- npm (oder pnpm/yarn/bun)
+- Stripe Test- oder Live-Keys
+- Firebase Projekt (falls Auth/Firestore genutzt wird)
 
 ## Setup
 
-Make sure to install the dependencies:
-
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+## Entwicklung
 
 ```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+App läuft standardmäßig unter `http://localhost:3000`.
 
-Build the application for production:
+## Build & Preview
 
 ```bash
-# npm
 npm run build
-
-# pnpm
-pnpm run build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+npm run preview
 ```
 
-Locally preview production build:
+## Wichtige Konfiguration
+
+### Umgebungsvariablen
+
+Die Stripe-API nutzt derzeit `STRIPE_TEST` aus der Umgebung:
 
 ```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+STRIPE_TEST="sk_test_..."
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Optional kannst du diese Variable auch für Live-Keys verwenden. Achte darauf, die passende Checkout-URL/Mode zu verwenden.
+
+### Firebase
+
+Die Firebase-Konfiguration wird in `plugins/firebase.ts` gepflegt. Trage dort deine Projektwerte ein:
+
+- `apiKey`
+- `authDomain`
+- `projectId`
+- `storageBucket`
+- `messagingSenderId`
+- `appId`
+- `measurementId`
+
+## Server-API (Nuxt)
+
+Die Stripe-Logik befindet sich in `server/api/`:
+
+- `create-checkout-session.ts` erstellt die Checkout-Session
+- `verify-checkout-session.ts` validiert den Zahlungsstatus
+- `verify-voucher.ts` prüft Promotion Codes
+
+Hinweis: `create-checkout-session.ts` verwendet aktuell lokale Success/Cancel-URLs. Für Produktion solltest du diese URLs an deine Domain anpassen.
+
+## Projektstruktur (Auszug)
+
+```
+.
+├── data/                 # Produkt-/Bead-Daten (z. B. perlen.ts)
+├── pages/                # Routen/Seiten (Nuxt Pages)
+├── plugins/              # Nuxt Plugins (Firebase, Cart)
+├── public/               # Statische Assets
+├── server/api/            # Server-Routen (Stripe)
+├── services/             # Service-Layer (z. B. DB)
+├── stores/               # Pinia Stores
+├── layouts/              # Nuxt Layouts
+├── nuxt.config.ts        # Nuxt Konfiguration
+└── style.scss            # Globales Styling
+```
+
+## Stores & Daten
+
+- `stores/shoppingcart.ts` verwaltet Warenkorb und Preise
+- `stores/product.ts` & `stores/data.ts` enthalten Produkt- und Datensichten
+- `data/perlen.ts` enthält die Perlen-/Produktdatenbasis
+
+## Sitemap & SEO
+
+Die Sitemap wird über `nuxt-simple-sitemap` erzeugt. Ausgeschlossen sind aktuell:
+
+- `PurchaseSuccesfullPage`
+- `/documents/returnForm.pdf`
+
+Meta-Tags (Beschreibung, Verifizierungen, Viewport) werden zentral in `nuxt.config.ts` gepflegt.
+
+## Deployment
+
+Empfohlen: Nuxt-Standard-Deployment (Node-Server oder Static Generate). Details:
+`https://nuxt.com/docs/getting-started/deployment`
+
+## Troubleshooting
+
+- **Stripe Fehler**: Prüfe `STRIPE_TEST` und ob die Keys zum verwendeten Modus passen.
+- **Checkout-Redirects**: Passe `success_url` und `cancel_url` in `create-checkout-session.ts` an.
+- **Firebase Fehler**: Stelle sicher, dass die Config vollständig ist und die Dienste im Firebase-Projekt aktiv sind.

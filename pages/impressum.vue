@@ -1,7 +1,6 @@
 <template>
-    <div class="container">
-        <h1>Impressum</h1>
-        <p style="margin-top: 100px;">Angaben gemäß § 5 TMG</p>
+  <TextPageLayout title="Impressum">
+    <p style="margin-top: 100px;">Angaben gemäß § 5 TMG</p>
         <p><a href="mailto:support@lesfreres.de">support@lesfreres.de</a></p>
         <p>Les Freres</p>
         <p>[Straße und Hausnummer]</p>
@@ -19,12 +18,13 @@
             Wir sind zur Teilnahme an einem Streitbeilegungsverfahren vor einer
             Verbraucherschlichtungsstelle weder verpflichtet noch bereit.
         </p>
-    </div>
+  </TextPageLayout>
 </template>
 
 <script setup>
 // Verwenden von useHead für SEO-Optimierung in Nuxt3
 import { useHead } from 'nuxt/app';
+import TextPageLayout from '~/components/TextPageLayout.vue';
 
 useHead({
     title: 'Impressum | Les Freres - Individuelle Ketten selbst gestalten',
@@ -45,32 +45,6 @@ useHead({
 
 <style scoped lang="scss">
 @use '~/style.scss' as style;
-
-.container {
-    width: 80%;
-    margin: auto;
-    padding: 20px;
-}
-
-h1 {
-    text-align: center;
-}
-
-a {
-    color: black;
-    text-decoration: underline;
-}
-
-p {
-    text-align: justify;
-    margin-bottom: 15px;
-}
-
-.footer {
-    text-align: center;
-    margin-top: 40px;
-    font-size: 0.8em;
-}
 
 .spaceBottom {
     margin-bottom: 35px;

@@ -68,18 +68,11 @@
 
                 <div class="halfNotMobile" v-if="showColorway">
                     <h3 style="text-align: center;">Dein Colorway:</h3>
-                    <div class="image-stack">
-                        <NuxtImg :src="`/images/Generator/${imageTop[randomNumber1]}`" :placeholder="[400, 575]"
-                            width="400" max-height="575px" alt="Wolke" class="img border"
-                            sizes="(max-width: 1000px) 100vw, 600px" />
-                        <NuxtImg :src="`/images/Generator/${imageMid[randomNumber2]}`" :placeholder="[400, 575]"
-                            width="400" max-height="575px" alt="Thunder" class="img border"
-                            sizes="(max-width: 1000px) 100vw, 600px" />
-                        <NuxtImg :src="`/images/Generator/${imageBotton[randomNumber3]}`" :placeholder="[400, 575]"
-                            width="400" max-height="575px" alt="Baum" class="img border"
-                            sizes="(max-width: 1000px) 100vw, 600px" />
-                    </div>
-
+                    <GeneratorPreview 
+                        :topImage="imageTop[randomNumber1]"
+                        :midImage="imageMid[randomNumber2]"
+                        :botImage="imageBotton[randomNumber3]"
+                    />
                 </div>
                 <div v-else>
                     <h4 style="margin-top: 50px; text-align: center;">Erwerbe mit etwas Glück den matching Colorway
@@ -100,10 +93,13 @@
 
 <script setup>
 import { ref } from 'vue';
-import { collection, addDoc, updateDoc, query, where, getDocs } from 'firebase/firestore';
+import { collection, addDoc, updateDoc } from 'firebase/firestore';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onAuthStateChanged } from 'firebase/auth';
-import { useRouter } from 'vue-router'; // Importiere useRouter
+import { useRouter } from 'vue-router';
+import { useNuxtApp } from '#imports';
+import GeneratorPreview from '~/components/GeneratorPreview.vue';
+import { useColorGenerator } from '~/composables/useColorGenerator';
 
 const isLoading = ref(false);
 
@@ -147,36 +143,18 @@ const activeUser = ref(false);
 
 const { $auth, $firebaseFirestore } = useNuxtApp();
 
+const showShoppingCart = ref(false);
+const freeSpin = ref(false);
 
-const showShoppingCart = ref(false)
-const showColorway = ref(false)
-
-const freeSpin = ref(false)
-
-// Definieren der Datenvariablen
-const randomNumber1 = ref(0);
-const randomNumber2 = ref(0);
-const randomNumber3 = ref(0);
-
-const imageTop = ref(["cloudBlack.webp", "cloudGreen.webp", "cloudYellow.webp", "cloudBlue.webp"]);
-const imageMid = ref(["thunderBlack.webp", "thunderGreen.webp", "thunderYellow.webp", "thunderBlue.webp"]);
-const imageBotton = ref(["treeBlack.webp", "treeGreen.webp", "treeYellow.webp", "treeBlue.webp"]);
-
+const { 
+  randomNumber1, randomNumber2, randomNumber3,
+  imageTop, imageMid, imageBotton,
+  showColorway, generateRandomNumbers, getColor 
+} = useColorGenerator();
 
 onAuthStateChanged($auth, (user) => {
     activeUser.value = user;
 });
-
-// Methode zum Generieren der Zufallszahlen
-const generateRandomNumbers = () => {
-
-    showColorway.value = true;
-    randomNumber1.value = Math.floor(Math.random() * imageTop.value.length); // Generiert eine Zahl zwischen 0 und 7
-    randomNumber2.value = Math.floor(Math.random() * imageMid.value.length);
-    randomNumber3.value = Math.floor(Math.random() * imageBotton.value.length);
-
-    freeSpin.value = false;
-};
 
 
 
@@ -205,24 +183,7 @@ const addVoucher = async (details) => {
 
 }
 
-const getColor = (string) => {
-    if (string.includes("Black")) {
-        // Der String enthält das Wort "black"
-        return "Black";
-    } if (string.includes("Green")) {
-        // Der String enthält das Wort "black"
-        return "Green";
-    } if (string.includes("Yellow")) {
-        // Der String enthält das Wort "black"
-        return "Yellow";
-    } if (string.includes("Blue")) {
-        // Der String enthält das Wort "black"
-        return "Blue";
-    } else {
-        // Der String enthält das Wort "black" nicht
-        return "?";
-    }
-}
+
 
 
 const goToWarenkorb = () => {
@@ -296,27 +257,7 @@ p {
     max-width: 200px; // Ensure images don't exceed a specific size
 }
 
-.image-stack {
-    border: 2px solid black;
-    background-color: style.$primary-color;
-    border-radius: 5px;
-    position: relative;
-    width: 400px;
-    height: 575px;
-    margin: 20px auto;
 
-    @media (max-width: 768px) {
-        width: 350px;
-        height: 505px;
-
-    }
-}
-
-.image-stack .img {
-    position: absolute;
-    top: 0;
-    left: 0;
-}
 
 button {
     display: block;

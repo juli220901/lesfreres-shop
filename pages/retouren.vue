@@ -1,7 +1,6 @@
 <template>
-    <div class="container">
-        <h1>Rücksendungen</h1>
-        <div class="content">
+  <TextPageLayout title="Rücksendungen">
+    <div class="content">
             <h4>Rücksendungen:</h4>
             <p>
                 Alle Artikel können innerhalb von 14 Tagen nach Ankunft zurückgesendet werden. Zurückgesendete Waren
@@ -18,12 +17,13 @@
                 </a>.
             </p>
         </div>
-    </div>
+  </TextPageLayout>
 </template>
 
 <script setup>
 // Verwenden von useHead für SEO-Optimierung in Nuxt3
 import { useHead } from 'nuxt/app';
+import TextPageLayout from '~/components/TextPageLayout.vue';
 
 useHead({
     title: 'Rückgabe | Les Freres - Individuelle Ketten selbst gestalten',
@@ -42,18 +42,6 @@ useHead({
 </script>
 
 <style scoped lang="scss">
-.container {
-    width: 80%;
-    margin: auto;
-    padding: 20px;
-    max-width: 800px;
-}
-
-h1 {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
 .content {
     margin-top: 20px;
 }
@@ -61,12 +49,6 @@ h1 {
 h4 {
     margin-top: 20px;
     font-size: 1.2rem;
-}
-
-p {
-    text-align: justify;
-    margin: 10px 0;
-    line-height: 1.6;
 }
 
 .download-link {

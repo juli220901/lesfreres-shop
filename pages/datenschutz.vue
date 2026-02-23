@@ -1,9 +1,8 @@
 <template>
-    <div>
-        <div style="height: 20px;"></div>
-        <div class="container background-color">
-            <h1>Datenschutz&shy;erkl&auml;rung</h1>
-            <h2>1. Datenschutz auf einen Blick</h2>
+  <TextPageLayout>
+    <div class="spaceBottom">
+      <h1>Datenschutz&shy;erkl&auml;rung</h1>
+      <h2>1. Datenschutz auf einen Blick</h2>
             <h3>Allgemeine Hinweise</h3>
             <p>
                 Die folgenden Hinweise geben einen einfachen &Uuml;berblick dar&uuml;ber, was mit Ihren
@@ -141,9 +140,7 @@
 
 
 
-            <div class="footer spaceBottom">
-                <p>&copy; 2024 Les Freres. Alle Rechte vorbehalten.</p>
-            </div>
+            <div class="spaceBottom"></div>
 
             <h2>Newsletter</h2>
             <p>Hier können Sie sich für den Newsletter abmelden.</p>
@@ -159,17 +156,16 @@
                 <p class="complet-msg">{{ completMsg }}</p>
             </div>
 
-            <div class="footer spaceBottom">
-                <p>&copy; 2024 Les Freres. Alle Rechte vorbehalten.</p>
-            </div>
+            <div class="spaceBottom"></div>
         </div>
-    </div>
+  </TextPageLayout>
 </template>
 
 <script setup>
 // Verwenden von useHead für SEO-Optimierung in Nuxt3
 import { useHead } from 'nuxt/app';
 import { collection, query, where, getDocs, updateDoc } from 'firebase/firestore';
+import TextPageLayout from '~/components/TextPageLayout.vue';
 
 const { $firebaseFirestore } = useNuxtApp();
 const email = ref('');
@@ -244,38 +240,8 @@ const unsubmitNewsletter = async () => {
 <style scoped lang="scss">
 @use '~/style.scss' as style;
 
-.container {
-    width: 80%;
-    margin: auto;
-    padding: 20px;
-}
-
-h1 {
-    text-align: center;
-    margin-top: 10px;
-}
-
 .spaceBottom {
     margin-bottom: 50px;
-}
-
-h2 {
-    color: black;
-    font-size: 26px;
-}
-
-h3 {
-    font-size: 20px;
-}
-
-p {
-    font-size: 18px;
-}
-
-.footer {
-    text-align: center;
-    margin-top: 40px;
-    font-size: 0.8em;
 }
 
 .buttonInput {

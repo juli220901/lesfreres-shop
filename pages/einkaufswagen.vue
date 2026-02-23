@@ -9,75 +9,17 @@
 
         <div class="vertikalSmall horizontal">
             <div class="cartItemContainer">
-                <div v-for="(item, index) in shoppingcartStore.items" :key="index" class="vertikalSmall itemContainer"
-                    style="display: flex;">
-
-                    <div class="cartItem" style="width: auto; margin-top: 0%;">
-                        <div>
-                            <h3>{{ item.description }}</h3>
-                        </div>
-                        <div v-if="item.id != 9999999999" class="horizontal"
-                            style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between;">
-                            <p style="margin-left: 20px;">Preis: {{ item.costItem.toFixed(2) }}€</p>
-                            <p v-if="item.id != 9999998 && item.id != 20" style="margin-right: 20px;"> Size: {{
-                                item.length }}</p>
-                            <div v-if="item.id == 9999998 || item.id == 20" class="dropdown">
-                                <button class="dropdown-button" @click="toggleDropdown2(index)">
-                                    Größe: {{ item.length }} </button>
-                                <div class="dropdown-content" v-if="dropdownStates2[index]">
-                                    <p @click="updateSize('S', index, item.key)">S</p>
-                                    <p @click="updateSize('M', index, item.key)">M</p>
-                                    <p @click="updateSize('L', index, item.key)">L</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div v-if="item.id == 9999999999" class="horizontal"
-                            style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between; width: 100%; text-align: center;">
-                            <p style="width: 100%; text-align: center;">Wert: {{ item.costItem.toFixed(2) }}€</p>
-                        </div>
-                        <div style="display: flex; justify-content: center;">
-                            <button style="margin-left: 5px;" @click="removeCostItemAtIndex(item.key)">Löschen</button>
-                            <div style="width: 5px;"></div>
-                            <button v-if="item.id != 9999999999" @click="openEditor(index)" :disabled="!item.customized"
-                                :style="item.customized ? '' : 'opacity: 0.5; cursor: not-allowed;'">
-                                Bearbeiten
-                            </button>
-                            <div style="width: 5px;"></div>
-                            <div v-if="item.id != 9999999999" class="dropdown">
-                                <button class="dropdown-button" @click="toggleDropdown(index)">
-                                    Menge: {{ item.itemCount }}
-                                </button>
-                                <div class="dropdown-content" v-if="dropdownStates[index]">
-                                    <p @click="updateCount(1, item.key, index)">1</p>
-                                    <p @click="updateCount(2, item.key, index)">2</p>
-                                    <p @click="updateCount(3, item.key, index)">3</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div style="height: 10px;"></div>
-                    </div>
-
-                    <div v-if="item.customized" class="image-container" style="height: 100px;">
-                        <img v-for=" (dot, dotIndex) in item.allDots" :key="dotIndex"
-                            :src="`/images/perlen/${dot.image}`" alt="Perle"
-                            :style="{ width: `${(dot.sizeX * 40)}px`, height: `${(dot.sizeY * 40)}px` }" />
-                    </div>
-                    <div v-else-if="item.id === 9999998" class="imageContainer" style="padding: 5px;">
-                        <div class="image-stack">
-                            <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[0]}`"
-                                alt="produkt Thunder Shirt" class="img" />
-                            <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[1]}`"
-                                alt="produkt Thunder Shirt" class="img" />
-                            <NuxtImg @click="goToProduct(item.id)" :src="`/images/Generator/${item.generatorImages[2]}`"
-                                alt="produkt Thunder Shirt" class="img" />
-                        </div>
-                    </div>
-                    <div v-else class="imageContainer" style="padding: 5px;">
-                        <NuxtImg @click="goToProduct(item.id)" class="borderBlack"
-                            :src="`/images/produkte/${item.image[0]}`" :alt="`Produktbild ${item.description}`"
-                            :placeholder="[140, 140]" width="140" height="140" />
-                    </div>
-                </div>
+                <CartItem 
+                    v-for="(item, index) in shoppingcartStore.items" 
+                    :key="index"
+                    :item="item"
+                    :index="index"
+                    @remove="removeCostItemAtIndex"
+                    @edit="openEditor"
+                    @updateCount="updateCount"
+                    @updateSize="updateSize"
+                    @goToProduct="goToProduct"
+                />
             </div>
             <div class="overviewContainer" v-if="shoppingcartStore.items.length > 0">
                 <div style="min-height: 100%; margin-top: 0%; padding-left: 30px;" class="itemContainer">
@@ -150,6 +92,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { collection, addDoc, updateDoc, query, where, getDocs } from 'firebase/firestore';
 import { useNuxtApp } from '#imports';
 import { useProductStore } from '~/stores/product';
+import CartItem from '~/components/cart/CartItem.vue';
 
 const productStore = useProductStore();
 const router = useRouter();
@@ -157,12 +100,7 @@ const dotsStore = useDotsStore();
 const shoppingcartStore = useShoppingcartStore();
 const activeUser = ref(false);
 const { $auth, $firebaseFirestore } = useNuxtApp();
-const selectedCount = ref(1);
 
-const dropdownStates = ref({});
-const dropdownStates2 = ref({});
-
-const selectedCounts = ref([]);
 const voucherCode = ref('');
 const voucher = ref(null); // Hier wird das Ergebnis der Gutscheinprüfung gespeichert
 
@@ -200,21 +138,11 @@ onAuthStateChanged($auth, (user) => {
     activeUser.value = user;
 });
 
-const toggleDropdown2 = (index) => {
-    dropdownStates2.value[index] = !dropdownStates2.value[index];
-};
-
-const toggleDropdown = (index) => {
-    dropdownStates.value[index] = !dropdownStates.value[index];
-};
-
 const updateCount = async (count, key, index) => {
     shoppingcartStore.changeCountByKey(count, key);
-    dropdownStates.value[index] = false;
 };
 
 const updateSize = async (size, index, key) => {
-    dropdownStates2.value[index] = false;
     shoppingcartStore.changeSize(key, size);
 };
 
@@ -234,43 +162,14 @@ const goToProduct = async (index) => {
     router.push({ path: `/product/` + index });
 };
 
-const handleClickOutside = (event) => {
-    if (!event.target.closest('.dropdown-button') && !event.target.closest('.dropdown-content')) {
-        Object.keys(dropdownStates.value).forEach(index => {
-            dropdownStates.value[index] = false;
-        });
-        Object.keys(dropdownStates2.value).forEach(index => {
-            dropdownStates2.value[index] = false;
-        });
-    }
-};
-
-
 onMounted(() => {
     shoppingcartStore.initializeCart();
-
-    if (shoppingcartStore.itemCount) {
-        selectedCounts.value = shoppingcartStore.itemCount;
-    }
-    shoppingcartStore.items.forEach((_, index) => {
-        dropdownStates.value[index] = false;
-    });
-
-    document.addEventListener('click', handleClickOutside);
-});
-
-onBeforeUnmount(() => {
-    document.removeEventListener('click', handleClickOutside);
 });
 
 import { loadStripe } from '@stripe/stripe-js';
 
-
-// !! ändern bei prod !!
-//const stripePromise = loadStripe('pk_test_51QSziuRxbxOapuxiyKdyEUGbMsMR8zxipNu52n3nxj6tiEEmDxII3LeT6TyfHvslTW4pbWQR5k1mafp79J7Mv3Lm00D0pJutIU');
-const stripePromise = loadStripe('pk_live_51QSziuRxbxOapuxic9gwFjyXEXwaIWZDutXDoWZ6jeVAOZlnEpycJnGDDm5VKs3OlN74Qfmu7kFVqyEIiD3xvPqV005kLXOZSF');
-
-
+const config = useRuntimeConfig();
+const stripePromise = loadStripe(config.public.stripePublicKey);
 
 const handleCheckout = async () => {
     const shoppingCartStripe = shoppingcartStore.items
@@ -283,9 +182,8 @@ const handleCheckout = async () => {
 
     try {
         const stripe = await stripePromise;
-        // !! ändern bei prod !!
-        const stage = 'prod'; // Setze dies dynamisch je nach Umgebung
-        const apiUrl = `https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/create-checkout?stage=${stage}`;
+        const stage = config.public.apiStage;
+        const apiUrl = `${config.public.apiBaseUrl}/test/create-checkout?stage=${stage}`;
 
 
         const response = await fetch(apiUrl, {
@@ -331,10 +229,8 @@ const checkVoucherCode = async (code) => {
 
     try {
 
-        // !! ändern bei prod !!
-        const stage = 'prod'; // Oder 'prod', je nach Umgebung
-        // Sende die Anfrage an dein Backend oder Stripe-Server
-        const apiUrl = `https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/voucher?stage=${stage}`;
+        const stage = config.public.apiStage;
+        const apiUrl = `${config.public.apiBaseUrl}/test/voucher?stage=${stage}`;
 
         const response = await fetch(apiUrl, {
             method: 'POST',
@@ -414,73 +310,7 @@ const checkVoucherCode = async (code) => {
     color: black;
 }
 
-.image-stack {
-    position: relative;
-    width: 100px;
-    height: 140px;
-}
-
-.img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100px;
-    height: 140px;
-    border: 2px solid black;
-    border-radius: 5px;
-}
-
-.imageContainer {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.cartItem {
-    min-width: 300px;
-}
-
-.cartItemContent {
-    display: flex;
-    justify-content: space-between;
-}
-
-.itemImage {
-    max-width: 100px;
-    /* Adjust the max-width as needed */
-}
-
-.paymantBox {
-    display: flex;
-    justify-content: center;
-    /* Zentriert den Inhalt horizontal */
-    width: 100%;
-}
-
-.linieBottom {
-    border-bottom: 2px solid #000;
-}
-
-.linieTop {
-    border-top: 2px solid #000;
-}
-
-.linieTopGrey {
-    border-top: 2px solid #71817f;
-}
-
-.paymantBoxData {
-    display: flex;
-    justify-content: center;
-    /* Zentriert den Inhalt horizontal */
-    width: 100%;
-    /* Stellt sicher, dass der Container die volle Breite einnimmt */
-}
-
-.center {
-    text-align: center;
-}
+/* Extracted redundant classes like .image-stack, .cartItem, .linie* */
 
 .frame {
     width: auto;

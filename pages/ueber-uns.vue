@@ -1,10 +1,6 @@
 <template>
-    <div>
-        <div class="container">
-            <!-- Hauptüberschrift -->
-            <h1>Willkommen bei Les Freres</h1>
-
-            <p class="background-color">
+  <TextPageLayout title="Willkommen bei Les Freres" :show-footer="false">
+    <p class="background-color">
                 Im Herzen von Les Freres pulsiert die Begeisterung für einzigartigen Schmuck, der Geschichten
                 erzählt und Persönlichkeit unterstreicht. Uns treibt die Idee an, dass jeder die Freiheit haben sollte,
                 seine eigene Ästhetik zu erkunden und zu definieren. Aus diesem Grund haben wir eine Plattform
@@ -37,17 +33,16 @@
                 gestalten Sie mit uns Schmuck, der so einzigartig ist wie Ihr Fingerabdruck.
             </p>
 
-            <!-- Footer -->
-            <footer class="footer">
-                <p>&copy; 2024 Les Freres. Entdecken Sie mit uns die Kunst des Möglichen.</p>
-            </footer>
-        </div>
-    </div>
+      <footer class="footer">
+        <p>&copy; 2024 Les Freres. Entdecken Sie mit uns die Kunst des Möglichen.</p>
+      </footer>
+  </TextPageLayout>
 </template>
 
 <script setup>
 // Verwenden von useHead für SEO-Optimierung in Nuxt3
 import { useHead } from 'nuxt/app';
+import TextPageLayout from '~/components/TextPageLayout.vue';
 
 useHead({
     title: 'Über Uns | Les Freres - Individuelle Schmuckgestaltung',
@@ -68,40 +63,9 @@ useHead({
 <style scoped lang="scss">
 @use '~/style.scss' as style;
 
-// Beibehaltung der alten Schriftart
-.container {
-    width: 80%;
-    margin: auto;
-    padding: 20px;
-    /* Alte Schriftarten */
-}
-
-h1,
-h2 {
-    text-align: center;
-    color: #333;
-    margin-bottom: 20px;
-
-}
-
-p {
-    text-align: justify;
-    line-height: 1.6;
-    color: #555;
-    /* Lesefreundlicher Farbton */
-}
-
 .background-color {
     background-color: #f9f9f9;
     padding: 10px;
     border-radius: 5px;
-    /* Abgerundete Ecken für ein moderneres Design */
-}
-
-.footer {
-    text-align: center;
-    margin-top: 40px;
-    font-size: 0.8em;
-    color: #888;
 }
 </style>

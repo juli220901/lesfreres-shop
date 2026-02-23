@@ -1,11 +1,8 @@
 <template>
     <title>Les Freres - Individuelle Perlenarmbänder & Schmuck</title>
 
-    <div @click="handleClickOutside">
-        <div v-if="loading" class="loading-container">
-            <div class="spinner"></div>
-            <p>Lade Produktdaten...</p>
-        </div>
+    <div>
+        <LoadingSpinner v-if="loading" text="Lade Produktdaten..." />
         <div v-else-if="selectedProduct">
             <div class="container">
                 <div class="containerTop">
@@ -13,34 +10,8 @@
                         {{ selectedProduct.name }}
                     </h1>
 
-                    <div class="left horizontal generellContainer">
-                        <div>
-                            <div class="arrow-container leftArrow" v-if="selectedProduct.image.length > 1">
-                                <button @click="nextImage('left')" class="arrow">◄</button>
-                            </div>
-                            <div class="center">
-                                <img @touchstart="handleTouchStart" @touchmove="handleTouchMove"
-                                    @touchend="handleTouchEnd"
-                                    :src="`/images/produkte/${selectedProduct.image[imageCount]}`" width="500"
-                                    height="500" :alt="`Produktbild ${selectedProduct.name}`" class="image-container" />
-                            </div>
-                            <div class="arrow-container rightArrow" v-if="selectedProduct.image.length > 1">
-                                <button @click="nextImage('right')" class="arrow">►</button>
-                            </div>
-
-
-                            <!--kleine bilder-->
-                            <div style="display: flex;align-items: center; justify-content: center;"
-                                v-if="selectedProduct.image.length > 1">
-                                <div v-for="(image, index) in selectedProduct.image.slice(0, 5)" :key="index"
-                                    style="margin: 5px;" class="category-item hover" @click="showImage(index)">
-                                    <img :src="`/images/produkte/${image}`"
-                                        :alt="`Miniatur Produktvorschau ${selectedProduct.name}`"
-                                        class="image-container-small" />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <ProductImageSlider :images="selectedProduct.image"
+                        :alt-text="`Produktbild ${selectedProduct.name}`" />
 
 
 
@@ -68,30 +39,12 @@
                                 :style="selectedProduct.customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
                                 Bearbeiten
                             </button>
-                            <div class="dropdown" v-if="isValidLength" ref="dropdown1">
-                                <button class="dropdown-button" @click="toggleDropdown">
-                                    Länge: {{ selectedMaxLength }}cm
-                                </button>
-                                <div class="dropdown-content" v-if="dropdownOpen1">
-                                    <div v-for="size in selectedProduct.size" :key="size.value">
-                                        <p v-if="size.active" @click="updateSelection(size.value, 'length')">
-                                            {{ size.value }}cm
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="dropdown" v-else ref="dropdown2">
-                                <button class="dropdown-button" @click="toggleDropdown">
-                                    Größe: {{ selectedMaxSize }}
-                                </button>
-                                <div class="dropdown-content" v-if="dropdownOpen1">
-                                    <div v-for="size in selectedProduct.size" :key="size.value">
-                                        <p v-if="size.active" @click="updateSelection(size.value, 'size')">
-                                            {{ size.value }}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
+                            <BaseDropdown v-if="isValidLength" :label="`Länge: ${selectedMaxLength}cm`"
+                                :options="selectedProduct.size.filter(s => s.active).map(s => ({ label: `${s.value}cm`, val: s.value }))"
+                                @select="updateSelection($event.val, 'length')" />
+                            <BaseDropdown v-else :label="`Größe: ${selectedMaxSize}`"
+                                :options="selectedProduct.size.filter(s => s.active).map(s => ({ label: s.value, val: s.value }))"
+                                @select="updateSelection($event.val, 'size')" />
 
                             <h2>Preis: <a :class="{ strikethrough: selectedProduct.sale }">
                                     {{ selectedProduct.cost }} €
@@ -153,6 +106,12 @@
                 </router-link>
             </div>
         </div>
+
+        <!-- Hidden preloads for gallery images -->
+        <div style="display: none;" v-if="selectedProduct && selectedProduct.image">
+            <NuxtImg v-for="(img, idx) in selectedProduct.image" :key="'preload-' + idx"
+                :src="`/images/produkte/${img}`" preload format="webp" />
+        </div>
     </div>
 </template>
 
@@ -161,8 +120,10 @@ import { useRoute, useRouter } from 'vue-router';
 import { useProductStore } from '~/stores/product';
 import { useDotsStore } from '~/stores/dots';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
-import { watch } from 'vue';
+import { ref, watch, computed, onMounted } from 'vue';
+import ProductImageSlider from '~/components/ProductImageSlider.vue';
+import BaseDropdown from '~/components/BaseDropdown.vue';
+import LoadingSpinner from '~/components/LoadingSpinner.vue';
 
 
 const router = useRouter();
@@ -171,21 +132,22 @@ const shoppingcartStore = useShoppingcartStore();
 const dotsStore = useDotsStore();
 
 const { id } = useRoute().params;
-const selectedProduct = ref(null);
-const selectedMaxLength = ref(null);
-const selectedMaxSize = ref(null);
-const dropdownOpen1 = ref(false);
-const description1 = ref('');
-const description2 = ref('');
-const descriptionheader = ref('');
-const descriptionul1 = ref('');
-const descriptionul2 = ref('');
-const descriptionul3 = ref('');
-const descriptionul4 = ref('');
-const imageCount = ref(0);
-const touchStartX = ref(0);
-const touchEndX = ref(0);
-const loading = ref(true);
+const numericId = Number(id);
+const selectedProduct = ref(productStore.getProductById(numericId));
+
+// Initiale Datenzuweisung (unterstützt SSR)
+const selectedMaxLength = ref(selectedProduct.value ? parseInt(selectedProduct.value.size[0].value, 10) : null);
+const selectedMaxSize = ref(selectedProduct.value ? selectedProduct.value.size[0].value : null);
+
+const description1 = ref(selectedProduct.value?.description1 || '');
+const description2 = ref(selectedProduct.value?.description2 || '');
+const descriptionheader = ref(selectedProduct.value?.descriptionheader || '');
+const descriptionul1 = ref(selectedProduct.value?.descriptionul1 || '');
+const descriptionul2 = ref(selectedProduct.value?.descriptionul2 || '');
+const descriptionul3 = ref(selectedProduct.value?.descriptionul3 || '');
+const descriptionul4 = ref(selectedProduct.value?.descriptionul4 || '');
+
+const loading = ref(selectedProduct.value ? false : true);
 
 watch(() => selectedProduct.value, (product) => {
     if (product) {
@@ -230,68 +192,31 @@ watch(() => selectedProduct.value, (product) => {
 }, { immediate: true });
 
 onMounted(() => {
-    const numericId = Number(id);
-    const product = productStore.products.find(product => product.id === numericId);
-    if (product) {
-        selectedProduct.value = product;
-        selectedMaxLength.value = parseInt(product.size[0].value, 10);
-        selectedMaxSize.value = product.size[0].value;
-        updateDescriptions();
-        preloadImages();
-
-
-    } else {
+    if (!selectedProduct.value) {
         console.error(`Produkt mit ID ${id} nicht gefunden`);
     }
-    loading.value = false; // Ladezustand abschließen
-    document.addEventListener('click', handleClickOutside);
+    loading.value = false;
 });
-
-onBeforeUnmount(() => {
-    document.removeEventListener('click', handleClickOutside);
-});
-
-const showImage = (index) => {
-    imageCount.value = index;
-}
 
 const isValidLength = computed(() => !isNaN(selectedMaxLength.value));
 
 const updateDescriptions = () => {
-    ['description1', 'description2', 'descriptionheader', 'descriptionul1', 'descriptionul2', 'descriptionul3', 'descriptionul4']
-        .forEach(key => {
-            eval(`${key}.value = selectedProduct.value[key] || ''`);
-        });
+    if (!selectedProduct.value) return;
+    description1.value = selectedProduct.value.description1 || '';
+    description2.value = selectedProduct.value.description2 || '';
+    descriptionheader.value = selectedProduct.value.descriptionheader || '';
+    descriptionul1.value = selectedProduct.value.descriptionul1 || '';
+    descriptionul2.value = selectedProduct.value.descriptionul2 || '';
+    descriptionul3.value = selectedProduct.value.descriptionul3 || '';
+    descriptionul4.value = selectedProduct.value.descriptionul4 || '';
 };
 
-const preloadImages = () => {
-    selectedProduct.value.image.forEach(img => {
-        const image = new Image();
-        image.src = `/images/produkte/${img}`;
-    });
-};
-
-const handleTouchStart = (event) => {
-    touchStartX.value = event.changedTouches[0].clientX;
-};
-
-const handleTouchMove = (event) => {
-    touchEndX.value = event.changedTouches[0].clientX;
-};
-
-const handleTouchEnd = () => {
-    const swipeDistance = touchEndX.value - touchStartX.value;
-    const swipeThreshold = 50;
-    if (Math.abs(swipeDistance) > swipeThreshold) {
-        nextImage(swipeDistance > 0 ? 'left' : 'right');
+const updateSelection = (val, type) => {
+    if (type === 'length') {
+        selectedMaxLength.value = parseInt(val, 10);
+    } else if (type === 'size') {
+        selectedMaxSize.value = val;
     }
-};
-
-const nextImage = (direction) => {
-    const imageCountLength = selectedProduct.value.image.length;
-    imageCount.value = direction === "left"
-        ? (imageCount.value - 1 + imageCountLength) % imageCountLength
-        : (imageCount.value + 1) % imageCountLength;
 };
 
 const goToWarenkorb = () => {
@@ -320,26 +245,6 @@ const goToGenerator = () => {
     router.push({ path: `/GeneratorPage` });
 };
 
-const toggleDropdown = () => {
-    dropdownOpen1.value = !dropdownOpen1.value;
-};
-
-const updateSelection = (value, type) => {
-    dropdownOpen1.value = false;
-    if (type === 'length') {
-        selectedMaxLength.value = value;
-    } else if (type === 'size') {
-        selectedMaxSize.value = value;
-    }
-};
-
-const handleClickOutside = (event) => {
-    if (!event.target.closest('.dropdown') && dropdownOpen1.value) {
-        dropdownOpen1.value = false;
-    }
-};
-
-
 </script>
 
 <style scoped lang="scss">
@@ -366,33 +271,6 @@ const handleClickOutside = (event) => {
 .container {
     padding: 20px;
     margin-top: 15px;
-}
-
-.loading-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-}
-
-.spinner {
-    border: 5px solid #f3f3f3;
-    border-top: 5px solid #3498db;
-    border-radius: 50%;
-    width: 50px;
-    height: 50px;
-    animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-    0% {
-        transform: rotate(0deg);
-    }
-
-    100% {
-        transform: rotate(360deg);
-    }
 }
 
 ul {
@@ -426,104 +304,11 @@ ul {
     text-align: center;
 }
 
-.generellContainer {
-    margin: 3%;
-}
-
-.category-item:hover {
-    transform: scale(1.05);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-.category-item {
-    width: 100px;
-    height: 100px;
-
-    cursor: pointer;
-    transition: all 0.3s ease;
-
-    @media (max-width: 768px) {
-        width: 70px;
-        height: 70px;
-    }
-}
-
 .button {
     font-size: medium;
     border: 2px solid black;
     background-color: white;
     border-radius: 5px;
     color: black;
-}
-
-.left {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-
-    img {
-        max-width: 100%;
-        max-height: 100%;
-        width: auto;
-        height: auto;
-        object-fit: contain;
-        border-radius: 10px;
-        /* Hier werden die Ecken des Bildes abgerundet */
-    }
-
-    .arrow-container {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        background-color: transparent;
-
-        .arrow {
-            background-color: transparent;
-            border: none;
-            opacity: 0.5;
-            color: black;
-            cursor: pointer;
-            font-size: 24px;
-        }
-
-        .arrow:hover {
-            opacity: 1;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            background-color: white;
-
-            @media (max-width: 768px) {
-                border: none;
-            }
-        }
-    }
-
-    .image-container {
-        width: 500px;
-        border-radius: 10px;
-        /* Abgerundete Ecken für die Bilder */
-
-        @media (max-width: 1024px) {
-            width: 400px;
-        }
-
-        @media (max-width: 768px) {
-            width: 320px;
-        }
-    }
-
-    .leftArrow {
-        left: 0;
-    }
-
-    .rightArrow {
-        right: 0;
-    }
 }
 </style>

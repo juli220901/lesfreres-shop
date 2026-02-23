@@ -1,36 +1,30 @@
 <template>
   <div class="container">
-    <!-- <h1>Les Freres - Individuelle Perlenarmbänder & Schmuck</h1> -->
+    <!-- Versteckte H1 für SEO, um das Design nicht zu stören -->
+    <h1 class="visually-hidden">Les Freres - Individuelle Perlenarmbänder & Schmuck</h1>
 
     <!-- Kategorien -->
     <div class="categories-container">
       <div class="category" @click="goToProductKette('Armband')">
-        <img class="category-image" src="/images/produkte/2.jpg" alt="Personalisiere Armbänder und Ketten" />
+        <NuxtImg class="category-image" src="/images/produkte/2.jpg" alt="Personalisiere Armbänder und Ketten" width="400" height="400" format="webp" />
         <h2 class="category-title">Ketten</h2>
       </div>
 
       <div class="category" @click="goToEditor()">
-        <img class="category-image" src="/images/produkte/3.jpeg" alt="Gestalte deine personalisierte Kette" />
+        <NuxtImg class="category-image" src="/images/produkte/3.jpeg" alt="Gestalte deine personalisierte Kette" width="400" height="400" format="webp" />
         <h2 class="category-title">Personalisiere deine Kette</h2>
       </div>
 
       <div class="category" @click="goToProductKette('TShirt')">
-        <img class="category-image" src="/images/produkte/1.jpeg" alt="Les Freres T-Shirts in verschiedenen Farben" />
+        <NuxtImg class="category-image" src="/images/produkte/1.jpeg" alt="Les Freres T-Shirts in verschiedenen Farben" width="400" height="400" format="webp" />
         <h2 class="category-title">T-Shirts</h2>
       </div>
     </div>
 
-    <h1 class="center">by Les Freres</h1>
+    <h2 class="center h1-style">by Les Freres</h2>
 
     <!-- Galerie -->
-    <ClientOnly>
-      <h2>Galerie</h2>
-      <div class="gallery">
-        <div v-for="img in galleryImages" :key="img.src" class="gallery-item">
-          <NuxtImg :src="img.src" :alt="img.alt" class="gallery-image" width="300" height="300" />
-        </div>
-      </div>
-    </ClientOnly>
+    <ImageGallery title="Galerie" :images="galleryImages" />
   </div>
 </template>
 
@@ -38,6 +32,7 @@
 // Verwenden von useHead für SEO-Optimierung in Nuxt3
 import { useHead } from 'nuxt/app';
 import { useRouter } from 'vue-router';
+import ImageGallery from '~/components/ImageGallery.vue';
 
 useHead({
   title: 'Les Freres | Individuelle Perlenarmbänder & Schmuck gestalten',
@@ -56,22 +51,21 @@ useHead({
 
 const router = useRouter();
 const galleryImages = [
-  { src: '/images/Galerie/1.webp', alt: 'Perlenketten Bild 1' },
-  { src: '/images/Galerie/2.webp', alt: 'Perlenketten Bild 2' },
-  { src: '/images/Galerie/3.webp', alt: 'Perlenketten Bild 3' },
-  { src: '/images/Galerie/7.webp', alt: 'Perlenketten Bild 4' },
-  { src: '/images/Galerie/5.webp', alt: 'Perlenketten Bild 5' },
-  { src: '/images/Galerie/6.webp', alt: 'Perlenketten Bild 6' },
-  { src: '/images/Galerie/4.webp', alt: 'Perlenketten Bild 1' },
-  { src: '/images/Galerie/8.webp', alt: 'Perlenketten Bild 2' },
-  { src: '/images/Galerie/9.webp', alt: 'Perlenketten Bild 3' },
-  { src: '/images/Galerie/10.webp', alt: 'Perlenketten Bild 4' },
-  { src: '/images/Galerie/11.webp', alt: 'Perlenketten Bild 5' },
-  { src: '/images/Galerie/12.webp', alt: 'Perlenketten Bild 6' },
-  { src: '/images/Galerie/13.webp', alt: 'Perlenketten Bild 6' },
-  { src: '/images/Galerie/14.webp', alt: 'Perlenketten Bild 6' },
-  { src: '/images/Galerie/15.webp', alt: 'Perlenketten Bild 6' },
-
+  { src: '/images/Galerie/1.webp', alt: 'Perlenkette hellblau mit verschiedenen Charms' },
+  { src: '/images/Galerie/2.webp', alt: 'Personalisierte Namenskette mit bunten Perlen' },
+  { src: '/images/Galerie/3.webp', alt: 'Schwarze Kette mit Totenkopf Charm' },
+  { src: '/images/Galerie/7.webp', alt: 'Elegante weiße Perlenkette mit Silberanhänger' },
+  { src: '/images/Galerie/5.webp', alt: 'Handgelenk mit mehreren bunten Armbändern gestapelt' },
+  { src: '/images/Galerie/6.webp', alt: 'Sommerliche Kette mit Muschelanhängern und blauen Perlen' },
+  { src: '/images/Galerie/4.webp', alt: 'Detailaufnahme einer personalisierten Namensperle' },
+  { src: '/images/Galerie/8.webp', alt: 'Rote und grüne Perlen kombiniert für ein auffälliges Armband' },
+  { src: '/images/Galerie/9.webp', alt: 'Zarte Pastellfarbene Kette auf Holzuntergrund' },
+  { src: '/images/Galerie/10.webp', alt: 'Silberner Anker Charm an einer schwarzen Kette' },
+  { src: '/images/Galerie/11.webp', alt: 'Gruppenbild mehrerer Les Freres Ketten an Freunden' },
+  { src: '/images/Galerie/12.webp', alt: 'Perlen Details in Nahaufnahme' },
+  { src: '/images/Galerie/13.webp', alt: 'Stilvolles Herrenarmband mit dunklen Perlen' },
+  { src: '/images/Galerie/14.webp', alt: 'Ketten Set bestehend aus Halskette und passendem Armband' },
+  { src: '/images/Galerie/15.webp', alt: 'Les Freres Schmuckstück in Geschenkverpackung' },
 ];
 
 const goToProductKette = async (category) => {
@@ -84,16 +78,6 @@ const goToEditor = async () => {
 </script>
 
 <style scoped lang="scss">
-.container {
-  width: 90%;
-  margin: auto;
-  padding: 10px;
-}
-
-.center {
-  text-align: center;
-}
-
 /* Kategorien Styling */
 .categories-container {
   display: flex;
@@ -142,34 +126,4 @@ const goToEditor = async () => {
   text-align: center;
 }
 
-/* Galerie Styling */
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-  justify-content: center;
-  margin: 40px 0;
-}
-
-.gallery-item {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  border-radius: 10px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-.gallery-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-@media (max-width: 768px) {
-  .gallery {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
 </style>

@@ -1,15 +1,15 @@
 <template>
-  <div class="containerLogIn">
-    <div v-if="isLoggedIn" class="content">
+  <AuthFormLayout>
+    <div v-if="isLoggedIn">
       <h1>Sie sind eingeloggt!</h1>
       <p style="margin-bottom: 30px;">Willkommen zurück!</p>
       <button @click="handleSignOut">Log out</button>
     </div>
 
-    <div v-else class="content">
+    <div v-else>
       <h1>Einloggen</h1>
-      <input class="inputOnly" type="text" placeholder="Email" v-model="email" />
-      <input class="inputOnly" type="password" placeholder="Passwort" v-model="password" />
+      <input class="inputAuth" type="text" placeholder="Email" v-model="email" />
+      <input class="inputAuth" type="password" placeholder="Passwort" v-model="password" />
       <p v-if="errMsg" class="error-message">{{ errMsg }}</p>
       <button @click="login">Einloggen</button>
       <button @click="signInWithGoogle">Anmeldung via Google</button>
@@ -20,13 +20,14 @@
         dass Ihre Daten gemäß dieser Richtlinie verarbeitet werden.
       </p>
     </div>
-  </div>
+  </AuthFormLayout>
 </template>
 
 <script setup>
 // Verwenden von useHead für SEO-Optimierung in Nuxt3
 import { useHead } from 'nuxt/app';
 import { ref, onMounted } from 'vue';
+import AuthFormLayout from '~/components/AuthFormLayout.vue';
 import {
   getAuth,
   signInWithEmailAndPassword,
@@ -112,51 +113,6 @@ const handleSignOut = () => {
 </script>
 
 <style scoped lang="scss">
-.containerLogIn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 75vh;
-  padding: 20px;
-  box-sizing: border-box;
-}
-
-.content {
-  text-align: center;
-  width: 100%;
-  max-width: 400px;
-}
-
-.inputOnly {
-  width: 100%;
-  padding: 10px;
-  margin: 10px 0;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  box-sizing: border-box;
-}
-
-button {
-  width: 100%;
-  padding: 10px;
-  margin: 10px 0;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 1rem;
-}
-
-button:hover {
-  background-color: #0056b3;
-}
-
-.error-message {
-  color: red;
-  margin-bottom: 10px;
-}
-
 .register-link {
   display: inline-block;
   margin: 10px 0;

@@ -134,17 +134,21 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       this.allCostWithoutShipping = 0;
       this.allCostWithoutShippingSale = 0;
 
-      this.items.forEach((item, index) => {
+      let totalCents = 0;
+      let totalSaleCents = 0;
 
-
-        this.allCostWithoutShipping += (item.costItem) * item.itemCount;
-        this.allCostWithoutShippingSale += item.costItem * item.itemCount;
-
+      this.items.forEach((item) => {
+        const itemCents = Math.round(item.costItem * 100);
+        totalCents += itemCents * item.itemCount;
+        totalSaleCents += itemCents * item.itemCount;
       });
 
       if (this.voucherPercent != 0) {
-        this.allCostWithoutShipping = this.allCostWithoutShipping * (1 - (this.voucherPercent / 100))
+        totalCents = Math.round(totalCents * (1 - (this.voucherPercent / 100)));
       }
+
+      this.allCostWithoutShipping = totalCents / 100;
+      this.allCostWithoutShippingSale = totalSaleCents / 100;
 
       this.calculateShippingCost();
 
@@ -155,7 +159,7 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       } else {
         this.shippingCost = 0;
       }
-      this.allCost = this.shippingCost + this.allCostWithoutShipping;
+      this.allCost = (Math.round(this.shippingCost * 100) + Math.round(this.allCostWithoutShipping * 100)) / 100;
     },
   },
 });

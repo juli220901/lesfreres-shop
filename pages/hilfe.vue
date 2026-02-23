@@ -1,15 +1,13 @@
 <template>
-    <div>
-        <h1 class="center">Support</h1>
-        <div class="container">
-            <p class="background-color">
+  <TextPageLayout title="Support">
+    <p class="background-color centerText">
                 Wenn Sie ein Anliegen oder Fragen zu Ihrer Bestellung haben, verwenden Sie gerne dieses Formular. Wir
                 werden uns schnellstmöglich um die Bearbeitung Ihrer Anfrage kümmern.
             </p>
-            <p class="background-color">
-                Oder schreiben Sie direkt eine E-Mail an <a href="mailto:support@lesfreres.de">support@lesfreres.de</a>
-            </p>
-            <form @submit.prevent="submitForm">
+      <p class="background-color centerText">
+        Oder schreiben Sie direkt eine E-Mail an <a href="mailto:support@lesfreres.de">support@lesfreres.de</a>
+      </p>
+      <form @submit.prevent="submitForm">
                 <div>
                     <input class="mailInput" type="email" v-model="email" placeholder="Deine E-Mail-Adresse"
                         aria-label="Deine E-Mail-Adresse" />
@@ -25,8 +23,7 @@
                     <p class="complet-msg">Danke für Ihre Support-Anfrage</p>
                 </div>
             </form>
-        </div>
-    </div>
+  </TextPageLayout>
 </template>
 
 <script setup>
@@ -34,6 +31,7 @@ import { ref } from "vue";
 import { collection, addDoc, updateDoc } from "firebase/firestore";
 import { useNuxtApp, useHead } from "#imports";
 import { onAuthStateChanged } from "firebase/auth";
+import TextPageLayout from '~/components/TextPageLayout.vue';
 
 // SEO Optimierung mit useHead
 useHead({
@@ -100,15 +98,10 @@ const submitForm = async () => {
 <style scoped lang="scss">
 @use "~/style.scss" as style;
 
-.container {
-    width: 80%;
-    margin: auto;
-    padding: 20px;
-    text-align: center;
-}
-
-.center {
-    text-align: center;
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .messageInput,

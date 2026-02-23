@@ -1,8 +1,6 @@
 <template>
-    <div class="container">
-        <title>Versandinformationen - Les Freres | Individuelle Ketten selbst gestalten</title>
-
-        <h1>Versand</h1>
+  <TextPageLayout title="Versand">
+    <title>Versandinformationen - Les Freres | Individuelle Ketten selbst gestalten</title>
 
         <p class="info">
             Alle Pakete werden aus Baden-Württemberg, Deutschland verschickt. Die Versandkosten werden im Checkout
@@ -29,11 +27,12 @@
             Wir übernehmen auch keine Versandkosten für Rücksendungen, die durch unbezahlte Zoll-/Steuergebühren
             entstehen.
         </p>
-    </div>
+  </TextPageLayout>
 </template>
 
 <script setup>
 import { useHead } from 'nuxt/app';
+import TextPageLayout from '~/components/TextPageLayout.vue';
 
 // SEO-Optimierung für die Seite
 useHead({
@@ -53,26 +52,6 @@ useHead({
 </script>
 
 <style scoped lang="scss">
-.container {
-    width: 80%;
-    margin: auto;
-    padding: 20px;
-    min-height: 75vh;
-}
-
-h1 {
-    text-align: center;
-    margin-bottom: 20px;
-    font-size: 2rem;
-}
-
-h2 {
-    color: black;
-    margin-top: 30px;
-    font-size: 1.5rem;
-    text-decoration: underline;
-}
-
 .info {
     margin-top: 20px;
     text-align: justify;

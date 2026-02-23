@@ -3,6 +3,14 @@ import { defineNuxtConfig } from 'nuxt/config';
 export default defineNuxtConfig({
   compatibilityDate: '2024-12-17',
 
+  runtimeConfig: {
+    public: {
+      stripePublicKey: process.env.STRIPE_PUBLIC_KEY || 'pk_live_51QSziuRxbxOapuxic9gwFjyXEXwaIWZDutXDoWZ6jeVAOZlnEpycJnGDDm5VKs3OlN74Qfmu7kFVqyEIiD3xvPqV005kLXOZSF',
+      apiBaseUrl: process.env.API_BASE_URL || 'https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com',
+      apiStage: process.env.API_STAGE || 'prod',
+    }
+  },
+
   sitemap: {
     xslTips: false,
     xslColumns: [
@@ -48,7 +56,12 @@ export default defineNuxtConfig({
         },
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/LogoIcon.ico' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'shortcut icon', href: '/favicon.ico' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' }
       ],
       script: [
         {
