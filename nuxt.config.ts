@@ -8,8 +8,8 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      stripePublicKey: process.env.STRIPE_PUBLIC_KEY || 'pk_live_51QSziuRxbxOapuxic9gwFjyXEXwaIWZDutXDoWZ6jeVAOZlnEpycJnGDDm5VKs3OlN74Qfmu7kFVqyEIiD3xvPqV005kLXOZSF',
-      apiBaseUrl: process.env.API_BASE_URL || 'https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com',
+      stripePublicKey: process.env.STRIPE_PUBLIC_KEY,
+      apiBaseUrl: process.env.API_BASE_URL,
       apiStage: process.env.API_STAGE || 'prod',
     }
   },
@@ -24,7 +24,7 @@ export default defineNuxtConfig({
       '/documents/returnForm.pdf',
     ],
   },
-  devtools: { enabled: true },
+  devtools: { enabled: isDev },
   plugins: [
     '~/plugins/firebase.ts',
     '~/plugins/addToCart.ts',

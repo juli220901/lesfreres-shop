@@ -37,12 +37,6 @@
                     </div>
 
                     <div>
-                        <div v-if="false" class="horizontal linieTopGrey">
-                            <p style="width: 50%;">MwSt.</p>
-                            <p style="width: 20%;"></p>
-                            <p style="width: 25%; text-align: center;">{{ (shoppingcartStore.allCost.toFixed(2) *
-                                0.19).toFixed(2) }}€</p>
-                        </div>
                         <div class="linieTop horizontal">
                             <p style="width: 50%;">Gesamt</p>
                             <p style="width: 20%;"></p>
@@ -54,7 +48,7 @@
                     <div v-if="shoppingcartStore.shippingCost > 0">
                         <h3>Gratis versand ab 30€</h3>
                     </div>
-                    <div v-if="true" class="center" style=" padding-right: 30px">
+                    <div class="center" style=" padding-right: 30px">
 
                         <button class="kasseBtn" @click="handleCheckout">
                             <p class="kasseTxt">ZUR KASSE</p>
@@ -85,6 +79,8 @@ import { useNuxtApp } from '#imports';
 import { useProductStore } from '~/stores/product';
 import CartItem from '~/components/cart/CartItem.vue';
 
+const VOUCHER_ITEM_ID = 9999999999;
+
 const productStore = useProductStore();
 const router = useRouter();
 const dotsStore = useDotsStore();
@@ -101,12 +97,12 @@ const addVoucherAmount = async (amount, id) => {
         costItem: amount,
         description: 'Gutschein',
         image: ['gutschein.png'],
-        id: 9999999999,
+        id: VOUCHER_ITEM_ID,
         closureType: id,
         itemCount: 1,
     };
     shoppingcartStore.addItemWithValidation(newItem);
-    const itemIndex = shoppingcartStore.items.findIndex(item => item.id === 9999999999);
+    const itemIndex = shoppingcartStore.items.findIndex(item => item.id === VOUCHER_ITEM_ID);
     shoppingcartStore.itemCount[itemIndex] = 1;
 };
 
@@ -164,7 +160,7 @@ const stripePromise = loadStripe(config.public.stripePublicKey);
 
 const handleCheckout = async () => {
     const shoppingCartStripe = shoppingcartStore.items
-        .filter(item => item.id !== 9999999999) // Entferne Artikel mit id = 9999999999
+        .filter(item => item.id !== VOUCHER_ITEM_ID)
         .map(item => ({
             costItem: item.costItem * 100,
             itemCount: item.itemCount,
@@ -210,7 +206,7 @@ const handleCheckout = async () => {
 
 const checkVoucherCode = async (code) => {
     // Entfernen Sie den bestehenden Gutscheinartikel
-    const existingVoucherIndex = shoppingcartStore.items.findIndex(item => item.id === 9999999999);
+    const existingVoucherIndex = shoppingcartStore.items.findIndex(item => item.id === VOUCHER_ITEM_ID);
     if (existingVoucherIndex !== -1) {
         shoppingcartStore.removeItemAtIndex(shoppingcartStore.items[existingVoucherIndex].key);
     }
@@ -248,7 +244,7 @@ const checkVoucherCode = async (code) => {
                 discount_percent: voucherData.percent, // Beispiel: Rabattbetrag
             };
 
-            console.log('Voucher successfully applied:', voucher);
+
 
             if (voucher.discount_amount) {
                 addVoucherAmount((-voucher.discount_amount), voucher.code)

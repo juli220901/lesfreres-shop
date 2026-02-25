@@ -110,12 +110,12 @@
 
 
         <div class="footerContent footerContentMobile2">
-          <a href="https://www.instagram.com/lesfreres_official/" target="_blank" class="contentImage">
+          <a href="https://www.instagram.com/lesfreres_official/" target="_blank" rel="noopener noreferrer" class="contentImage">
             <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
               src="/images/icons/instaLogo.png" />
           </a>
           <div style="height: 20px;"></div>
-          <a href="https://www.tiktok.com/@lesfreres_official" target="_blank" class="contentImage">
+          <a href="https://www.tiktok.com/@lesfreres_official" target="_blank" rel="noopener noreferrer" class="contentImage">
             <NuxtImg alt="tiktokIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
               src="/images/icons/tiktokLogo.jpg" />
           </a>
@@ -300,13 +300,13 @@
 
       <div class="footerContainer2 vertikal">
         <div class="footerContent">
-          <a href="https://www.instagram.com/lesfreres_official/" target="_blank" class="contentImage">
+          <a href="https://www.instagram.com/lesfreres_official/" target="_blank" rel="noopener noreferrer" class="contentImage">
             <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
               src="/images/icons/instaLogo.png" />
           </a>
 
           <div style="height: 20px;"></div>
-          <a href="https://www.tiktok.com/@lesfreres_official" target="_blank" class="contentImage">
+          <a href="https://www.tiktok.com/@lesfreres_official" target="_blank" rel="noopener noreferrer" class="contentImage">
 
             <NuxtImg alt="tiktokIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
               src="/images/icons/tiktokLogo.jpg" />
@@ -320,16 +320,13 @@
 </template>
 <script setup>
 import { useShoppingcartStore } from '~/stores/shoppingcart';
-import { onMounted, ref } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { collection, query, where, getDocs, addDoc, updateDoc } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
-
 import { onBeforeMount } from 'vue';
 
 const shoppingcartStore = useShoppingcartStore();
-
-
 
 onBeforeMount(() => {
   shoppingcartStore.initializeCart();
@@ -342,27 +339,10 @@ const router = useRouter();
 const { isMobile } = useDevice();
 const dotsStore = useDotsStore();
 
-onMounted(() => {
-  if (process.client) {
-    router.afterEach((to) => {
-      console.log("Tracking page_view:", to.fullPath); // Debugging
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: "page_view",
-        page_path: to.fullPath,
-        page_title: document.title,
-      });
-    });
-  }
-});
-
-
 const isActive = (path) => {
-  // Spezielle Behandlung für die Startseite
   if (path === '/') {
     return router.currentRoute.value.path === '/';
   }
-  // Allgemeine Behandlung für andere Pfade
   return router.currentRoute.value.path.startsWith(path);
 };
 
@@ -372,14 +352,12 @@ const showAboutMenu = ref(false);
 
 const toggleLegalMenu = () => {
   showLegalMenu.value = !showLegalMenu.value;
-
   showAboutMenu.value = false;
   showServiceMenu.value = false;
 };
 
 const toggleServiceMenu = () => {
   showServiceMenu.value = !showServiceMenu.value;
-
   showAboutMenu.value = false;
   showLegalMenu.value = false;
 };
@@ -390,43 +368,32 @@ const goToEditor = () => {
 
 const toggleAboutMenu = () => {
   showAboutMenu.value = !showAboutMenu.value;
-
   showServiceMenu.value = false;
   showLegalMenu.value = false;
 };
 
-
 const submitNewsletter = async () => {
-  const emailValue = email.value; // Stelle sicher, dass `email` korrekt aus deinem Formular bezogen wird
-  if (!emailValue) {
-    console.log('Keine E-Mail angegeben.');
-    return; // Beende die Funktion, falls keine E-Mail angegeben wurde
-  }
+  const emailValue = email.value;
+  if (!emailValue) return;
 
   const newsletterRef = collection($firebaseFirestore, 'newsletter');
   const q = query(newsletterRef, where('email', '==', emailValue));
   const querySnapshot = await getDocs(q);
 
   if (!querySnapshot.empty) {
-    // E-Mail existiert bereits in der Collection
-    const docRef = querySnapshot.docs[0]; // Nehme das erste Dokument (sollte nur eines sein)
+    const docRef = querySnapshot.docs[0];
     const docData = docRef.data();
-    if (docData.allowed === "yes") {
+    if (docData.allowed !== 'yes') {
+      // not yet allowed — no action needed
     }
-    else {
-    }
-    console.log(`E-Mail existiert bereits. Allowed: ${docData.allowed}`);
   } else {
-    // E-Mail existiert nicht, füge sie hinzu und setze `allowed` auf "yes"
     const docRef = await addDoc(newsletterRef, {
       email: emailValue,
-      allowed: "yes"
+      allowed: 'yes',
     });
     await updateDoc(docRef, { id: docRef.id });
-
-    console.log(`E-Mail ${emailValue} erfolgreich zum Newsletter hinzugefügt und als erlaubt markiert.`);
   }
-  email.value = "";
+  email.value = '';
 };
 
 const showMobileMenu = ref(false);
@@ -435,38 +402,42 @@ const toggleMobileMenu = () => {
   showMobileMenu.value = !showMobileMenu.value;
 };
 
-// Optionally, add a close function when clicking outside the menu
 const closeMenu = (event) => {
   if (event.target.classList.contains('mobileMenu') || !event.target.closest('.hamburger')) {
     showMobileMenu.value = false;
   }
 };
 
-onMounted(() => {
-  window.addEventListener('click', closeMenu);
-});
-
-onUnmounted(() => {
-  window.removeEventListener('click', closeMenu);
-});
-
-watch(useDevice(), () => {
-}, { deep: true });
-
 router.afterEach((to, from) => {
-  // Achte darauf, dass gtag.js bereits geladen ist
   gtag('config', process.env['GTAG_ID_Live'], { page_path: to.path });
 });
 
 const handleSignOut = () => {
-  signOut($auth)
-    .then(() => { });
+  signOut($auth).then(() => {});
 };
 
 onMounted(() => {
+  // GTM page_view tracking
+  if (process.client) {
+    router.afterEach((to) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'page_view',
+        page_path: to.fullPath,
+        page_title: document.title,
+      });
+    });
+  }
+  // Mobile menu close listener
+  window.addEventListener('click', closeMenu);
+  // Auth state
   onAuthStateChanged($auth, (user) => {
     activeUser.value = !!user;
   });
+});
+
+onUnmounted(() => {
+  window.removeEventListener('click', closeMenu);
 });
 </script>
 
