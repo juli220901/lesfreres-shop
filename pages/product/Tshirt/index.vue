@@ -26,19 +26,6 @@
 
 
                 <div>
-                    <div class="filterContainerTop">
-
-
-                        <!-- Skalierungs-Slider -->
-                        <div class="slider-container">
-                            <label for="width-slider" style="margin-right: 10px;">Skalierung:</label>
-                            <input id="width-slider" type="range" min="14" max="35" v-model="itemWidthPercentage" />
-                        </div>
-                    </div>
-
-
-
-
                     <div class="containerProduct">
                         <div v-for="(item, index) in filteredProducts" :key="index" class="item-container"
                             :style="{ width: itemWidthPercentage + '%' }">
@@ -66,7 +53,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                }}</h3>
+                                    }}</h3>
 
 
                                 <div class="center2">
@@ -106,7 +93,7 @@ const dropdownOpen2 = ref(false);
 const activeCategorie = ref([]);
 const router = useRouter();
 const productStore = useProductStore();
-const itemWidthPercentage = ref(22); // Standardbreite in Prozent
+const itemWidthPercentage = ref(32); // Standardbreite in Prozent
 const productStatus = ref({});
 const isFeatureActive = ref(false);
 const touchStartX = ref(0); // Startpunkt des Touches
@@ -427,23 +414,6 @@ const handleOutsideClick = (event) => {
     }
 }
 
-.filterContainerTop {
-    width: 100%;
-    margin: 0px;
-    margin-bottom: 5px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-
-    @media (max-width: 768px) {
-        flex-direction: column;
-        align-items: center;
-        /* Mobile: linksbündig */
-        margin-left: 0px;
-    }
-}
-
 .leftArrow {
     left: 0;
 }
@@ -577,23 +547,6 @@ const handleOutsideClick = (event) => {
 
     @media (min-width: 769px) {
         display: flex;
-    }
-}
-
-.slider-container {
-    border-radius: 5px;
-    border: 2px solid black;
-    display: flex;
-    align-items: center;
-    margin-left: auto;
-    margin-right: 50px;
-    padding: 2px;
-    background-color: white;
-    /* Rechtsbündig ausgerichtet */
-    //margin-right: 20px;
-
-    @media (max-width: 768px) {
-        display: none;
     }
 }
 

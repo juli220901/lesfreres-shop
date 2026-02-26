@@ -48,10 +48,15 @@
                     <div v-if="shoppingcartStore.shippingCost > 0">
                         <h3>Gratis versand ab 30€</h3>
                     </div>
-                    <div class="center" style=" padding-right: 30px">
+                    <div class="center" style=" padding-right: 30px; display: flex; flex-direction: column; gap: 10px;">
 
                         <button v-if="false" class="kasseBtn" @click="handleCheckout">
                             <p class="kasseTxt">ZUR KASSE</p>
+                        </button>
+
+                        <button v-if="false" class="kasseBtn"
+                            style="background-color: orange; border: none; cursor: pointer;" @click="testCheckout">
+                            <p class="kasseTxt" style="color: black; font-weight: bold;">TEST CHECKOUT</p>
                         </button>
 
                     </div>
@@ -265,6 +270,10 @@ const checkVoucherCode = async (code) => {
         alert("Es gab einen Fehler bei der Gutscheinprüfung. Bitte versuche es später erneut.");
     }
 
+};
+
+const testCheckout = async () => {
+    router.push({ path: '/PurchaseSuccesfullPage', query: { session_id: 'test_session' } });
 };
 
 </script>
