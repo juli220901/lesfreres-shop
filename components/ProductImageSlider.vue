@@ -13,7 +13,8 @@
                 <button @click="nextImage('right')" class="arrow">►</button>
             </div>
 
-            <div style="display: flex;align-items: center; justify-content: center;" v-if="images.length > 1">
+            <div style="display: flex;align-items: center; justify-content: center; flex-wrap: wrap;"
+                v-if="images.length > 1">
                 <div v-for="(image, index) in images.slice(0, 5)" :key="index" style="margin: 5px;"
                     class="category-item hover" @click="showImage(index)">
                     <NuxtImg :src="`/images/produkte/${image}`" :alt="`Miniatur Produktvorschau ${altText}`"
@@ -155,6 +156,7 @@ const nextImage = (direction) => {
 
     .image-container {
         width: 500px;
+        max-width: 100%;
         border-radius: 10px;
 
         @media (max-width: 1024px) {
@@ -162,7 +164,8 @@ const nextImage = (direction) => {
         }
 
         @media (max-width: 768px) {
-            width: 320px;
+            width: 100%;
+            max-width: 320px;
         }
     }
 

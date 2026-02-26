@@ -1640,10 +1640,19 @@
       }).join('');
 
       // Item list
-      const itemArr = Array.isArray(o.item) ? o.item : (o.item ? [o.item] : []);
-      const itemRows = itemArr.map(it => `
-        <div class="detail-row"><span class="key">${esc(it.name || '–')}</span><span class="val" style="color:var(--muted)">${it.quantity ?? 1}× €${((it.price ?? 0) / 100).toFixed(2)}</span></div>
-      `).join('');
+      const itemArr = Array.isArray(o.item) ? o.item : (o.item ? Object.values(o.item) : []);
+      const itemRows = itemArr.map(it => {
+        const hasDots = it.customized === true && Array.isArray(it.allDots) && it.allDots.length > 0;
+        const sizeStr = it.size ? ` (Größe: ${it.size})` : (it.length ? ` (Länge: ${it.length}cm)` : '');
+        let rowHtml = `<div class="detail-row" ${hasDots ? 'style="border-bottom:none;padding-bottom:2px"' : ''}><span class="key">${esc(it.description || it.name || '–')}${esc(sizeStr)}</span><span class="val" style="color:var(--muted)">${it.itemCount ?? it.quantity ?? 1}× €${(it.costItem ?? ((it.price ?? 0) / 100)).toFixed(2)}</span></div>`;
+        if (hasDots) {
+          const imgs = it.allDots.map(d => `<img src="${beadImg(d.image)}" style="height:28px;width:28px;object-fit:contain;border-radius:4px;background:rgba(255,255,255,.05);flex-shrink:0" title="${esc(d.image)}" onerror="this.style.display='none'">`).join('');
+          const strList = it.allDots.map((d, i) => `${i + 1}. ${esc(String(d.image || '').replace(/\.[^/.]+$/, ""))}`).join('<br>');
+          rowHtml += `<div style="display:flex;gap:4px;padding:0 0 6px 0;overflow-x:auto;">${imgs}</div>`;
+          rowHtml += `<details style="font-size:11px;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--border)"><summary style="cursor:pointer;user-select:none;font-weight:500">Perlen-Liste anzeigen</summary><div style="padding-top:6px;line-height:1.5">${strList}</div></details>`;
+        }
+        return rowHtml;
+      }).join('');
       const itemSection = itemArr.length ? `<div class="detail-section"><h4>Artikel</h4>${itemRows}</div>` : '';
 
       const saveBar = editing ? `<div class="edit-actions"><button class="btn-cancel" onclick="cancelEdit()">Abbrechen</button><button class="btn-save" id="save-btn" onclick="saveOrder()">💾 Speichern</button></div>` : '';
