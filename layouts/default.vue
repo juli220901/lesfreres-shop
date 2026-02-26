@@ -51,11 +51,12 @@
         :class="{ 'active-direction': isActive('/gespeicherte-ketten') }" style="width: 100%; text-align: center;">
         <p>Gespeicherte Ketten</p>
       </router-link>
-      <span v-if="!!activeUser" class="breadcrumb-item" @click="handleSignOut">
-        <p :class="{ 'active-direction': isActive('/anmelden') }">
-          Log out
-        </p>
-      </span>
+      <div v-if="!!activeUser" class="directionContainer">
+        <router-link :to="{ path: '/account' }" :class="{ 'active-direction': isActive('/account') }"
+          style="width: 100%; text-align: center;">
+          <p>Account</p>
+        </router-link>
+      </div>
       <span v-else>
         <router-link :to="{ path: '/anmelden' }" :class="{ 'active-direction': isActive('/anmelden') }"
           style="width: 100%; text-align: center;">
@@ -194,10 +195,10 @@
             </div>
 
             <div class="directionContainer">
-              <div v-if="!!activeUser" class="breadcrumb-item" @click="handleSignOut">
-                <p :class="{ 'active-direction': isActive('/anmelden') }">
-                  Log out
-                </p>
+              <div v-if="!!activeUser">
+                <router-link :to="{ path: '/account' }" :class="{ 'active-direction': isActive('/account') }">
+                  <p>Account</p>
+                </router-link>
               </div>
               <div v-else class="breadcrumb-item">
                 <router-link :to="{ path: '/anmelden' }" :class="{ 'active-direction': isActive('/anmelden') }">
@@ -325,7 +326,7 @@
 <script setup>
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onMounted, onUnmounted, ref } from 'vue';
-import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { onAuthStateChanged } from 'firebase/auth';
 import { collection, query, where, getDocs, addDoc, updateDoc } from 'firebase/firestore';
 import { useDotsStore } from '~/stores/dots';
 import { onBeforeMount } from 'vue';
@@ -414,16 +415,12 @@ const closeMenu = (event) => {
 
 
 
-const handleSignOut = () => {
-  signOut($auth).then(() => { });
-};
-
 onMounted(() => {
   // Mobile menu close listener
   window.addEventListener('click', closeMenu);
   // Auth state
   onAuthStateChanged($auth, (user) => {
-    activeUser.value = !!user;
+    activeUser.value = !!(user && user.emailVerified);
   });
 });
 

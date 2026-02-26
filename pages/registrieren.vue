@@ -6,7 +6,10 @@
       <input class="inputAuth" type="password" placeholder="Passwort" v-model="password" />
       <input class="inputAuth" type="password" placeholder="Passwort bestätigen" v-model="confirmPassword" />
       <button @click="register">Registrieren via Email</button>
-      <button @click="signInWithGoogle">Registrieren mit Google</button>
+      <button @click="signInWithGoogle" class="secondary">Registrieren mit Google</button>
+      <div class="auth-links">
+        <router-link to="/anmelden" class="register-link">Bereits ein Konto? Einloggen</router-link>
+      </div>
       <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
     </div>
   </AuthFormLayout>
@@ -20,6 +23,8 @@ import AuthFormLayout from '~/components/AuthFormLayout.vue';
 import {
   getAuth,
   createUserWithEmailAndPassword,
+  sendEmailVerification,
+  signOut,
   GoogleAuthProvider,
   signInWithPopup,
 } from 'firebase/auth';
@@ -41,6 +46,7 @@ useHead({
 });
 
 const router = useRouter();
+const auth = getAuth();
 
 const email = ref('');
 const password = ref('');
@@ -53,10 +59,17 @@ const register = () => {
     return;
   }
 
-  createUserWithEmailAndPassword(getAuth(), email.value, password.value)
-    .then(() => {
+  createUserWithEmailAndPassword(auth, email.value, password.value)
+    .then((userCredential) => {
       console.log('Erfolgreich registriert');
-      router.push('/gespeicherte-ketten');
+      sendEmailVerification(userCredential.user).then(() => {
+        signOut(auth).then(() => {
+          router.push({ path: '/anmelden', query: { registered: 'true' } });
+        }).catch(err => console.error('Sign out error:', err));
+      }).catch((err) => {
+        console.error('Email verification error:', err);
+        errorMessage.value = 'Fehler beim Senden der Bestätigungs-E-Mail.';
+      });
     })
     .catch((error) => {
       console.error('Fehler bei der Registrierung:', error.code);
@@ -79,10 +92,10 @@ const register = () => {
 
 const signInWithGoogle = () => {
   const provider = new GoogleAuthProvider();
-  signInWithPopup(getAuth(), provider)
+  signInWithPopup(auth, provider)
     .then(() => {
-      console.log('Erfolgreich registriert');
-      router.push('/gespeicherte-ketten');
+      console.log('Erfolgreich registriert via Google');
+      router.push('/account');
     })
     .catch((error) => {
       console.error('Fehler bei der Google-Anmeldung:', error.code);
@@ -91,4 +104,9 @@ const signInWithGoogle = () => {
 };
 </script>
 
-
+<style scoped lang="scss">
+.error {
+  color: red;
+  margin-top: 10px;
+}
+</style>
