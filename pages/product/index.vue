@@ -8,14 +8,14 @@
                 <!-- Kategorie: Ketten -->
                 <router-link :to="`/product/Armband`" class="category-item hover">
                     <NuxtImg class="imgCategory" src="/images/produkte/2.jpeg" alt="Kettenkategorie - Les Freres"
-                        format="webp" />
+                        sizes="sm:100vw md:50vw lg:400px" loading="lazy" format="webp" />
                     <h2>Ketten</h2>
                 </router-link>
 
                 <!-- Kategorie: T-Shirts -->
                 <router-link :to="`/product/TShirt`" class="category-item hover">
                     <NuxtImg class="imgCategory" src="/images/produkte/1.jpeg" alt="T-Shirt-Kategorie - Les Freres"
-                        format="webp" />
+                        sizes="sm:100vw md:50vw lg:400px" loading="lazy" format="webp" />
                     <h2>T-Shirts</h2>
                 </router-link>
             </div>

@@ -6,8 +6,8 @@
             </div>
             <div class="center">
                 <NuxtImg @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd"
-                    :src="`/images/produkte/${images[imageCount]}`" width="500" height="500" :alt="altText"
-                    class="image-container" format="webp" />
+                    :src="`/images/produkte/${images[imageCount]}`" sizes="sm:100vw md:500px lg:500px" preload
+                    fetchpriority="high" :alt="altText" class="image-container" format="webp" />
             </div>
             <div class="arrow-container rightArrow" v-if="images.length > 1">
                 <button @click="nextImage('right')" class="arrow">►</button>
@@ -18,7 +18,7 @@
                 <div v-for="(image, index) in images.slice(0, 5)" :key="index" style="margin: 5px;"
                     class="category-item hover" @click="showImage(index)">
                     <NuxtImg :src="`/images/produkte/${image}`" :alt="`Miniatur Produktvorschau ${altText}`"
-                        class="image-container-small" format="webp" />
+                        sizes="100px" loading="lazy" class="image-container-small" format="webp" />
                 </div>
             </div>
         </div>

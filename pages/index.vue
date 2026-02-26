@@ -7,19 +7,19 @@
     <div class="categories-container">
       <router-link :to="`/product/Armband`" class="category">
         <NuxtImg class="category-image" src="/images/produkte/2.jpg" alt="Personalisiere Armbänder und Ketten"
-          width="400" height="400" format="webp" />
+          sizes="sm:100vw md:400px" fetchpriority="high" preload format="webp" />
         <h2 class="category-title">Ketten</h2>
       </router-link>
 
       <router-link :to="`/editor`" class="category">
         <NuxtImg class="category-image" src="/images/produkte/3.jpeg" alt="Gestalte deine personalisierte Kette"
-          width="400" height="400" format="webp" />
+          sizes="sm:100vw md:400px" loading="lazy" format="webp" />
         <h2 class="category-title">Personalisiere deine Kette</h2>
       </router-link>
 
       <router-link :to="`/product/TShirt`" class="category">
         <NuxtImg class="category-image" src="/images/produkte/1.jpeg" alt="Les Freres T-Shirts in verschiedenen Farben"
-          width="400" height="400" format="webp" />
+          sizes="sm:100vw md:400px" loading="lazy" format="webp" />
         <h2 class="category-title">T-Shirts</h2>
       </router-link>
     </div>

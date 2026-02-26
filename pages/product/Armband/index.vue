@@ -101,7 +101,8 @@
                                             @touchend="handleTouchEnd(item)" @click="goToProduct(item.id)"
                                             class="imgSmall"
                                             :src="`/images/produkte/${item.image[productStatus[item.id]]}`"
-                                            :alt="`Produktbild ${item.name}`" width="390" format="webp" />
+                                            :alt="`Produktbild ${item.name}`" sizes="sm:100vw md:50vw lg:400px"
+                                            loading="lazy" format="webp" />
 
                                         <div v-if="item.image.length > 1" class="arrow-container rightArrow">
                                             <button @click="nextImage('right', item)" class="arrow">►</button>
@@ -112,7 +113,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                }}</h3>
+                                    }}</h3>
 
 
                                 <div class="center2">
