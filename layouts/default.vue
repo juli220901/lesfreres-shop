@@ -412,30 +412,13 @@ const closeMenu = (event) => {
   }
 };
 
-if (process.client) {
-  router.afterEach((to, from) => {
-    if (typeof gtag !== 'undefined') {
-      gtag('config', process.env['GTAG_ID_Live'], { page_path: to.path });
-    }
-  });
-}
+
 
 const handleSignOut = () => {
   signOut($auth).then(() => { });
 };
 
 onMounted(() => {
-  // GTM page_view tracking
-  if (process.client) {
-    router.afterEach((to) => {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: 'page_view',
-        page_path: to.fullPath,
-        page_title: document.title,
-      });
-    });
-  }
   // Mobile menu close listener
   window.addEventListener('click', closeMenu);
   // Auth state
