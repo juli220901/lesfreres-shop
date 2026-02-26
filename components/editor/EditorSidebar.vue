@@ -39,7 +39,7 @@
                         <div :class="{ 'cat-container-bold': allText === activeCategorie, 'cat-container': true }">
                             <div @click="toggleBoom(allText)">
                                 <button :class="{ 'bold': allText === activeCategorie, 'all': true }">{{ allText
-                                }}</button>
+                                    }}</button>
                             </div>
                         </div>
                     </div>
@@ -130,7 +130,8 @@
                         </div>
                     </div>
 
-                    <div v-if="closureText === activeCategorie" class="perlen-button" style="padding-top: 40px;">
+                    <div v-if="closureText === activeCategorie" class="perlen-button horizontal"
+                        style="padding-top: 40px; flex-wrap: wrap; justify-content: center;">
                         <div :class="{ 'activeClosure': dotsStore.closureType === 'gold', 'closureContainer': true }"
                             @click="changeClosure('gold')">
                             <img alt="Verschluss Gold" src="/images/perlen/closer/GoldClose.webp" class="dot-size5"
@@ -157,7 +158,7 @@
                                 <p v-if="dot.cost != 0"
                                     style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
                                 <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{ dot.length
-                                }}cm</p>
+                                    }}cm</p>
                             </div>
                         </div>
                         <div v-else class="perlenContainer padding5px">

@@ -71,7 +71,7 @@
     </div>
 
 
-    <div style="width:100%;">
+    <div style="height: 48px; width:100%;">
         <div v-if="errorMsg">
             <p class="error-msg">{{ errorMsg }}</p>
         </div>
