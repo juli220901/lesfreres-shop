@@ -3,7 +3,8 @@
     <h2>{{ title }}</h2>
     <div class="gallery">
       <div v-for="img in images" :key="img.src" class="gallery-item">
-        <NuxtImg :src="img.src" :alt="img.alt" class="gallery-image" width="300" height="300" />
+        <NuxtImg :src="img.src" :alt="img.alt" class="gallery-image" sizes="sm:33vw md:200px xl:300px" loading="lazy"
+          format="webp" />
       </div>
     </div>
   </ClientOnly>
