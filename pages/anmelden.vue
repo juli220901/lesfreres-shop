@@ -23,8 +23,7 @@
   </AuthFormLayout>
 </template>
 
-<script setup>
-// Verwenden von useHead für SEO-Optimierung in Nuxt3
+<script setup lang="ts">
 import { useHead } from 'nuxt/app';
 import { ref, onMounted } from 'vue';
 import AuthFormLayout from '~/components/AuthFormLayout.vue';
@@ -41,74 +40,60 @@ import { useRouter } from 'vue-router';
 useHead({
   title: 'Log In | Les Freres - Individuelle Ketten selbst gestalten',
   meta: [
-    {
-      name: 'description',
-      content:
-        'Loggen Sie sich ein bei Les Freres, um Ihre personalisierten Ketten zu speichern und wieder aufrufen zu können. Einfache Anmeldung mit E-Mail oder Google.',
-    },
-    {
-      name: 'keywords',
-      content: 'Les Freres, Login, Einloggen, Individuelle Ketten, Google Login',
-    },
+    { name: 'description', content: 'Loggen Sie sich ein bei Les Freres, um Ihre personalisierten Ketten zu speichern und wieder aufrufen zu können. Einfache Anmeldung mit E-Mail oder Google.' },
+    { name: 'keywords', content: 'Les Freres, Login, Einloggen, Individuelle Ketten, Google Login' },
   ],
 });
 
 const router = useRouter();
 const email = ref('');
 const password = ref('');
-const errMsg = ref(null);
+const errMsg = ref<string | null>(null);
 const isLoggedIn = ref(false);
 
-const auth = getAuth();
+// getAuth() with no args = default Firebase app (initialized by firebase.client.ts plugin).
+// Safe inside functions – just never call it at module level (SSR crash).
 
-const login = () => {
-  signInWithEmailAndPassword(auth, email.value, password.value)
-    .then(() => {
-      console.log('Erfolgreich eingeloggt');
-      router.push('/gespeicherte-ketten');
-    })
-    .catch((error) => {
-      console.log('error ' + error.code);
-      switch (error.code) {
-        case 'auth/invalid-email':
-          errMsg.value = 'Ungültige E-Mail';
-          break;
-        case 'auth/user-not-found':
-          errMsg.value = 'Es wurde kein Konto mit dieser E-Mail gefunden';
-          break;
-        case 'auth/wrong-password':
-          errMsg.value = 'Falsches Passwort';
-          break;
-        default:
-          errMsg.value = 'E-Mail oder Passwort waren inkorrekt';
-          break;
-      }
-    });
+const login = async () => {
+  errMsg.value = null;
+  try {
+    await signInWithEmailAndPassword(getAuth(), email.value, password.value);
+    router.push('/gespeicherte-ketten');
+  } catch (error: any) {
+    console.error('Login error:', error);
+    switch (error.code) {
+      case 'auth/invalid-email':
+        errMsg.value = 'Ungültige E-Mail'; break;
+      case 'auth/user-not-found':
+      case 'auth/invalid-credential':
+        errMsg.value = 'E-Mail oder Passwort falsch'; break;
+      case 'auth/wrong-password':
+        errMsg.value = 'Falsches Passwort'; break;
+      default:
+        errMsg.value = `Fehler: ${error.message || error.code || 'Unbekannt'}`;
+    }
+  }
 };
 
-const signInWithGoogle = () => {
-  const provider = new GoogleAuthProvider();
-  signInWithPopup(auth, provider)
-    .then(() => {
-      console.log('Erfolgreich eingeloggt mit Google');
-      router.push('/gespeicherte-ketten');
-    })
-    .catch((error) => {
-      console.log('error ' + error.code);
-      errMsg.value = error.message;
-    });
+const signInWithGoogle = async () => {
+  errMsg.value = null;
+  try {
+    await signInWithPopup(getAuth(), new GoogleAuthProvider());
+    router.push('/gespeicherte-ketten');
+  } catch (error: any) {
+    console.error('Google login error:', error);
+    errMsg.value = error.message || 'Google-Login fehlgeschlagen';
+  }
 };
 
 onMounted(() => {
-  onAuthStateChanged(auth, (user) => {
+  onAuthStateChanged(getAuth(), (user) => {
     isLoggedIn.value = !!user;
   });
 });
 
 const handleSignOut = () => {
-  signOut(auth).then(() => {
-    isLoggedIn.value = false;
-  });
+  signOut(getAuth()).then(() => { isLoggedIn.value = false; });
 };
 </script>
 
@@ -118,24 +103,24 @@ const handleSignOut = () => {
   margin: 10px 0;
   text-decoration: none;
   color: #007bff;
-}
 
-.register-link:hover {
-  text-decoration: underline;
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 .privacy-text {
   margin-top: 20px;
   font-size: 0.9rem;
   color: #666;
-}
 
-.privacy-text a {
-  color: #007bff;
-  text-decoration: none;
-}
+  a {
+    color: #007bff;
+    text-decoration: none;
+  }
 
-.privacy-text a:hover {
-  text-decoration: underline;
+  a:hover {
+    text-decoration: underline;
+  }
 }
 </style>

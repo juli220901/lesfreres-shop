@@ -110,12 +110,14 @@
 
 
         <div class="footerContent footerContentMobile2">
-          <a href="https://www.instagram.com/lesfreres_official/" target="_blank" rel="noopener noreferrer" class="contentImage">
+          <a href="https://www.instagram.com/lesfreres_official/" target="_blank" rel="noopener noreferrer"
+            class="contentImage">
             <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
               src="/images/icons/instaLogo.png" />
           </a>
           <div style="height: 20px;"></div>
-          <a href="https://www.tiktok.com/@lesfreres_official" target="_blank" rel="noopener noreferrer" class="contentImage">
+          <a href="https://www.tiktok.com/@lesfreres_official" target="_blank" rel="noopener noreferrer"
+            class="contentImage">
             <NuxtImg alt="tiktokIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
               src="/images/icons/tiktokLogo.jpg" />
           </a>
@@ -300,13 +302,15 @@
 
       <div class="footerContainer2 vertikal">
         <div class="footerContent">
-          <a href="https://www.instagram.com/lesfreres_official/" target="_blank" rel="noopener noreferrer" class="contentImage">
+          <a href="https://www.instagram.com/lesfreres_official/" target="_blank" rel="noopener noreferrer"
+            class="contentImage">
             <NuxtImg alt="instaIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
               src="/images/icons/instaLogo.png" />
           </a>
 
           <div style="height: 20px;"></div>
-          <a href="https://www.tiktok.com/@lesfreres_official" target="_blank" rel="noopener noreferrer" class="contentImage">
+          <a href="https://www.tiktok.com/@lesfreres_official" target="_blank" rel="noopener noreferrer"
+            class="contentImage">
 
             <NuxtImg alt="tiktokIcon" style="width: 35px; height: 35px;" sizes="22 sm:50vw md:22" format="webp"
               src="/images/icons/tiktokLogo.jpg" />
@@ -408,12 +412,16 @@ const closeMenu = (event) => {
   }
 };
 
-router.afterEach((to, from) => {
-  gtag('config', process.env['GTAG_ID_Live'], { page_path: to.path });
-});
+if (process.client) {
+  router.afterEach((to, from) => {
+    if (typeof gtag !== 'undefined') {
+      gtag('config', process.env['GTAG_ID_Live'], { page_path: to.path });
+    }
+  });
+}
 
 const handleSignOut = () => {
-  signOut($auth).then(() => {});
+  signOut($auth).then(() => { });
 };
 
 onMounted(() => {

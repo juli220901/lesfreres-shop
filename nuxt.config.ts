@@ -11,6 +11,7 @@ export default defineNuxtConfig({
       stripePublicKey: process.env.STRIPE_PUBLIC_KEY,
       apiBaseUrl: process.env.API_BASE_URL,
       apiStage: process.env.API_STAGE || 'prod',
+      firebaseApiKey: process.env.FIREBASE_API_KEY || '',
     }
   },
 
@@ -24,9 +25,9 @@ export default defineNuxtConfig({
       '/documents/returnForm.pdf',
     ],
   },
-  devtools: { enabled: isDev },
+  devtools: { enabled: false },
   plugins: [
-    '~/plugins/firebase.ts',
+    '~/plugins/firebase.client.ts',
     '~/plugins/addToCart.ts',
     '~/plugins/catalog.client.ts',
   ],
