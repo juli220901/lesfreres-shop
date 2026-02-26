@@ -646,17 +646,23 @@ onUnmounted(() => {
 .main {
   flex: 1; // Der main Container nimmt den verfügbaren Platz ein
   // Stellen Sie sicher, dass keine zusätzlichen Margins oder Paddings den Footer nach unten drücken
+  padding-left: 12px;
+  padding-right: 12px;
+  box-sizing: border-box;
 }
 
 
 .mobileContainer {
   padding-top: 60px; // Adjust this value based on the actual height of your fixed header
+  padding-left: 12px;
+  padding-right: 12px;
   background-color: transparent;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 100vh; // This ensures that the container takes at least the height of the viewport
   width: 100%;
+  box-sizing: border-box;
 }
 
 .site-container,
