@@ -66,7 +66,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                }}</h3>
+                                    }}</h3>
 
 
                                 <div class="center2">
@@ -543,7 +543,8 @@ const handleOutsideClick = (event) => {
 
     img {
         width: 100%;
-        height: 80%;
+        height: auto;
+        aspect-ratio: 1 / 1;
         object-fit: cover;
         object-position: center;
     }

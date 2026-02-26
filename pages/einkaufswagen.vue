@@ -50,7 +50,7 @@
                     </div>
                     <div class="center" style=" padding-right: 30px">
 
-                        <button class="kasseBtn" @click="handleCheckout">
+                        <button v-if="false" class="kasseBtn" @click="handleCheckout">
                             <p class="kasseTxt">ZUR KASSE</p>
                         </button>
 

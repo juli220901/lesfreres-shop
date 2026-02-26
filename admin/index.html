@@ -960,6 +960,129 @@
     ::-webkit-scrollbar-thumb:hover {
       background: var(--muted)
     }
+
+    /* ── ORDERS TABLE ── */
+    .orders-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px
+    }
+
+    .orders-table th {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap
+    }
+
+    .orders-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle
+    }
+
+    .order-row {
+      cursor: pointer;
+      transition: background .12s
+    }
+
+    .order-row:hover {
+      background: var(--hover)
+    }
+
+    .order-row:last-child td {
+      border-bottom: none
+    }
+
+    .badge-yes {
+      background: rgba(52, 211, 153, .15);
+      color: var(--green)
+    }
+
+    .badge-no {
+      background: rgba(248, 113, 113, .12);
+      color: var(--red)
+    }
+
+    .badge-paid {
+      background: rgba(52, 211, 153, .15);
+      color: var(--green)
+    }
+
+    .badge-pending {
+      background: rgba(251, 191, 36, .15);
+      color: var(--yellow)
+    }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden
+    }
+
+    /* ── PROCESSED TOGGLE ── */
+    .toggle-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      user-select: none
+    }
+
+    .toggle-switch input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0
+    }
+
+    .toggle-track {
+      width: 34px;
+      height: 18px;
+      background: rgba(248, 113, 113, .25);
+      border-radius: 9px;
+      position: relative;
+      transition: background .2s;
+      flex-shrink: 0
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 12px;
+      height: 12px;
+      background: var(--red);
+      border-radius: 50%;
+      transition: transform .2s, background .2s
+    }
+
+    .toggle-switch input:checked+.toggle-track {
+      background: rgba(52, 211, 153, .25)
+    }
+
+    .toggle-switch input:checked+.toggle-track::after {
+      background: var(--green);
+      transform: translateX(16px)
+    }
+
+    .toggle-switch.saving .toggle-track {
+      opacity: .5
+    }
+
+    .toggle-label {
+      font-size: 12px;
+      font-weight: 600;
+      min-width: 28px
+    }
   </style>
 </head>
 
@@ -1008,6 +1131,10 @@
           <div class="val" id="stat-cats">–</div>
           <div class="lbl">Kategorien</div>
         </div>
+        <div class="stat-card" style="grid-column:1/-1">
+          <div class="val" id="stat-orders">–</div>
+          <div class="lbl">Bestellungen</div>
+        </div>
       </div>
       <div class="sidebar-nav">
         <div class="nav-label">Katalog</div>
@@ -1026,6 +1153,15 @@
             <circle cx="12" cy="12" r="9" />
           </svg>
           Perlen <span class="badge" id="badge-beads">0</span>
+        </button>
+        <div class="nav-label" style="margin-top:8px">Bestellungen</div>
+        <button class="nav-btn" id="nav-orders" onclick="switchView('orders')">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" />
+            <path d="M9 12h6M9 16h4" />
+          </svg>
+          Bestellungen <span class="badge" id="badge-orders">0</span>
         </button>
       </div>
       <div class="sidebar-user">
@@ -1053,10 +1189,15 @@
             <option value="order">Order</option>
             <option value="category">Kategorie</option>
           </select>
-          <div class="toggle-group">
+          <div class="toggle-group" id="catalog-filter">
             <button class="active" onclick="setFilter('all',this)">Alle</button>
             <button onclick="setFilter('active',this)">Aktiv</button>
             <button onclick="setFilter('inactive',this)">Inaktiv</button>
+          </div>
+          <div class="toggle-group" id="orders-filter" style="display:none">
+            <button class="active" onclick="setOrdersFilter('all',this)">Alle</button>
+            <button onclick="setOrdersFilter('unprocessed',this)">Offen</button>
+            <button onclick="setOrdersFilter('processed',this)">Erledigt</button>
           </div>
           <button class="btn-icon" id="refresh-btn" onclick="forceRefresh()">
             <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -1092,7 +1233,7 @@
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js';
-    import { getFirestore, collection, getDocs, doc, updateDoc, increment } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js';
+    import { getFirestore, collection, getDocs, doc, updateDoc, increment, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js';
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js';
 
     const cfg = {
@@ -1114,7 +1255,7 @@
     function productImg(f) { return f?.startsWith('http') ? f : `../public/images/produkte/${f}`; }
 
     // ── State ──────────────────────────────────────────────────
-    const S = { view: 'products', products: [], beads: [], filter: 'all', q: '', loading: false, editMode: false, currentItem: null, currentDocId: null };
+    const S = { view: 'products', products: [], beads: [], orders: [], filter: 'all', ordersFilter: 'all', q: '', loading: false, editMode: false, currentItem: null, currentDocId: null };
 
     // ── Auth ───────────────────────────────────────────────────
     onAuthStateChanged(auth, user => {
@@ -1153,20 +1294,24 @@
       S.loading = true; showSkeleton();
       document.getElementById('refresh-btn').classList.add('spinning');
       try {
-        const [ps, bs] = await Promise.all([
+        const [ps, bs, os] = await Promise.all([
           getDocs(collection(db, 'products')),
           getDocs(collection(db, 'beads')),
+          getDocs(query(collection(db, 'orders'), orderBy('timestamp', 'desc'))),
         ]);
         S.products = ps.docs.map(d => ({ ...d.data(), _id: d.id }));
         S.beads = bs.docs.map(d => ({ ...d.data(), _id: d.id })).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+        S.orders = os.docs.map(d => ({ ...d.data(), _id: d.id }));
         const active = [...S.products, ...S.beads].filter(x => x.active).length;
         const cats = new Set([...S.products.flatMap(p => p.productCategories || []), ...S.beads.flatMap(b => b.categories || [])]);
         document.getElementById('stat-products').textContent = S.products.length;
         document.getElementById('stat-beads').textContent = S.beads.length;
         document.getElementById('stat-active').textContent = active;
         document.getElementById('stat-cats').textContent = cats.size;
+        document.getElementById('stat-orders').textContent = S.orders.length;
         document.getElementById('badge-products').textContent = S.products.length;
         document.getElementById('badge-beads').textContent = S.beads.length;
+        document.getElementById('badge-orders').textContent = S.orders.length;
         render(); toast('Daten geladen ✓');
       } catch (e) { showError(e.message); }
       finally { S.loading = false; document.getElementById('refresh-btn').classList.remove('spinning'); }
@@ -1176,10 +1321,22 @@
     // ── Navigation ─────────────────────────────────────────────
     window.switchView = v => {
       S.view = v;
-      document.getElementById('view-title').textContent = v === 'products' ? 'Produkte' : 'Perlen';
+      const titles = { products: 'Produkte', beads: 'Perlen', orders: 'Bestellungen' };
+      document.getElementById('view-title').textContent = titles[v] || v;
       document.getElementById('nav-products').classList.toggle('active', v === 'products');
       document.getElementById('nav-beads').classList.toggle('active', v === 'beads');
+      document.getElementById('nav-orders').classList.toggle('active', v === 'orders');
+      // Show/hide sort + filter controls
+      const isOrders = v === 'orders';
+      document.getElementById('sort-select').style.display = isOrders ? 'none' : '';
+      document.getElementById('catalog-filter').style.display = isOrders ? 'none' : '';
+      document.getElementById('orders-filter').style.display = isOrders ? '' : 'none';
       closePanel(); render();
+    };
+    window.setOrdersFilter = (f, btn) => {
+      S.ordersFilter = f;
+      btn.closest('.toggle-group').querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); render();
     };
     window.setFilter = (f, btn) => {
       S.filter = f;
@@ -1195,6 +1352,7 @@
 
     // ── Render grid ────────────────────────────────────────────
     window.render = () => {
+      if (S.view === 'orders') { renderOrders(); return; }
       const sortVal = document.getElementById('sort-select').value;
       let items = S.view === 'products' ? [...S.products] : [...S.beads];
       if (S.filter === 'active') items = items.filter(i => i.active);
@@ -1223,6 +1381,44 @@
       grid.innerHTML = items.map(item => S.view === 'products' ? cardProduct(item) : cardBead(item)).join('');
       grid.querySelectorAll('.card').forEach((el, i) => el.addEventListener('click', () => S.view === 'products' ? openProduct(items[i]) : openBead(items[i])));
     };
+
+    function renderOrders() {
+      let items = [...S.orders];
+      if (S.ordersFilter === 'unprocessed') items = items.filter(o => o.processed !== 'yes');
+      if (S.ordersFilter === 'processed') items = items.filter(o => o.processed === 'yes');
+      if (S.q) items = items.filter(o =>
+        (o.userId || '').toLowerCase().includes(S.q) ||
+        (o._id || '').toLowerCase().includes(S.q) ||
+        (o.paypalDetails?.payment_intent_id || '').toLowerCase().includes(S.q)
+      );
+      const grid = document.getElementById('grid');
+      document.getElementById('result-info').textContent = items.length === S.orders.length ? `${S.orders.length} Bestellungen` : `${items.length} von ${S.orders.length} Bestellungen`;
+      if (!items.length) { grid.innerHTML = `<div class="empty"><h3>Keine Bestellungen</h3><p>Andere Filter versuchen.</p></div>`; return; }
+      grid.innerHTML = `<div class="table-wrap" style="grid-column:1/-1">
+        <table class="orders-table">
+          <thead><tr>
+            <th>Datum</th>
+            <th>User</th>
+            <th>Betrag</th>
+            <th>Zahlung</th>
+            <th>Bearbeitet</th>
+          </tr></thead>
+          <tbody>${items.map((o, i) => `
+            <tr class="order-row" data-idx="${i}">
+              <td style="color:var(--muted);white-space:nowrap">${fmtDate(o.timestamp)}</td>
+              <td style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.userId || '–')}</td>
+              <td style="font-weight:600">€${((o.paypalDetails?.amount_total ?? 0) / 100).toFixed(2)}</td>
+              <td><span class="badge badge-${o.paypalDetails?.status === 'paid' ? 'paid' : 'pending'}">${o.paypalDetails?.status || '–'}</span></td>
+              <td><label class="toggle-switch" onclick="event.stopPropagation()">
+                <input type="checkbox" ${o.processed === 'yes' ? 'checked' : ''} onchange="toggleProcessed(this, '${o._id}')">
+                <span class="toggle-track"></span>
+                <span class="toggle-label" style="color:${o.processed === 'yes' ? 'var(--green)' : 'var(--red)'}">${o.processed === 'yes' ? 'Ja' : 'Nein'}</span>
+              </label></td>
+            </tr>`).join('')}
+          </tbody>
+        </table></div>`;
+      grid.querySelectorAll('.order-row').forEach((el, i) => el.addEventListener('click', () => openOrder(items[i])));
+    }
 
     function cardProduct(p) {
       const img = (p.image || [])[0];
@@ -1405,6 +1601,97 @@
       } catch (e) { console.warn('Could not bump catalogVersion:', e.message); }
     }
 
+    // ── Order panel ────────────────────────────────────────────
+    function openOrder(o) {
+      S.currentItem = o; S.currentDocId = o._id; S.editMode = false;
+      document.getElementById('panel-title').textContent = `Bestellung ${fmtDate(o.timestamp)}`;
+      document.getElementById('edit-toggle').classList.remove('active');
+      document.getElementById('edit-toggle').textContent = '✏️ Bearbeiten';
+      renderOrderPanel(o, false);
+      document.getElementById('panel').classList.add('open');
+      document.getElementById('overlay').classList.add('open');
+    }
+    function renderOrderPanel(o, editing) {
+      const pd = o.paypalDetails || {};
+      const amountEur = ((pd.amount_total ?? 0) / 100).toFixed(2);
+      const processedVal = o.processed || 'no';
+
+      const fields = editing ? `
+        <div class="detail-row"><span class="key">Bearbeitet</span>
+          <select class="edit-select" id="ef-processed">
+            <option value="yes" ${processedVal === 'yes' ? 'selected' : ''}>✓ Ja</option>
+            <option value="no" ${processedVal !== 'yes' ? 'selected' : ''}>✗ Nein</option>
+          </select>
+        </div>
+      ` : [
+        ['ID', o._id || '–'],
+        ['Datum', fmtDate(o.timestamp)],
+        ['User ID', o.userId || '–'],
+        ['Betrag', `€${amountEur}`],
+        ['Zahlung', pd.status || '–'],
+        ['Payment Intent', pd.payment_intent_id || '–'],
+        ['Checkout ID', pd.id || '–'],
+        ['Bearbeitet', o.processed === 'yes'],
+      ].map(([k, v]) => {
+        let val = v;
+        if (v === true) val = `<span class="val-yes">✓ Ja</span>`;
+        if (v === false) val = `<span class="val-no">✗ Nein</span>`;
+        return `<div class="detail-row"><span class="key">${k}</span><span class="val">${val}</span></div>`;
+      }).join('');
+
+      // Item list
+      const itemArr = Array.isArray(o.item) ? o.item : (o.item ? [o.item] : []);
+      const itemRows = itemArr.map(it => `
+        <div class="detail-row"><span class="key">${esc(it.name || '–')}</span><span class="val" style="color:var(--muted)">${it.quantity ?? 1}× €${((it.price ?? 0) / 100).toFixed(2)}</span></div>
+      `).join('');
+      const itemSection = itemArr.length ? `<div class="detail-section"><h4>Artikel</h4>${itemRows}</div>` : '';
+
+      const saveBar = editing ? `<div class="edit-actions"><button class="btn-cancel" onclick="cancelEdit()">Abbrechen</button><button class="btn-save" id="save-btn" onclick="saveOrder()">💾 Speichern</button></div>` : '';
+      document.getElementById('panel-content').innerHTML = `<div class="panel-body"><div class="detail-section"><h4>Details</h4>${fields}</div>${itemSection}${saveBar}</div>`;
+    }
+    window.saveOrder = async () => {
+      const btn = document.getElementById('save-btn');
+      btn.disabled = true; btn.textContent = 'Speichert…';
+      try {
+        const processed = document.getElementById('ef-processed').value;
+        await updateDoc(doc(db, 'orders', S.currentDocId), { processed });
+        S.currentItem.processed = processed;
+        const idx = S.orders.findIndex(o => o._id === S.currentDocId);
+        if (idx >= 0) S.orders[idx].processed = processed;
+        S.editMode = false;
+        document.getElementById('edit-toggle').classList.remove('active');
+        document.getElementById('edit-toggle').textContent = '✏️ Bearbeiten';
+        renderOrderPanel(S.currentItem, false);
+        render(); toast('Gespeichert ✓');
+      } catch (e) { toast('Fehler: ' + e.message); btn.disabled = false; btn.textContent = '💾 Speichern'; }
+    };
+
+    // ── Inline processed toggle ────────────────────────────────
+    window.toggleProcessed = async (checkbox, docId) => {
+      const label = checkbox.closest('.toggle-switch');
+      const labelSpan = label.querySelector('.toggle-label');
+      label.classList.add('saving');
+      checkbox.disabled = true;
+      const newVal = checkbox.checked ? 'yes' : 'no';
+      try {
+        await updateDoc(doc(db, 'orders', docId), { processed: newVal });
+        // Update in-memory state
+        const idx = S.orders.findIndex(o => o._id === docId);
+        if (idx >= 0) S.orders[idx].processed = newVal;
+        if (S.currentItem?._id === docId) S.currentItem.processed = newVal;
+        labelSpan.textContent = newVal === 'yes' ? 'Ja' : 'Nein';
+        labelSpan.style.color = newVal === 'yes' ? 'var(--green)' : 'var(--red)';
+        toast('Gespeichert ✓');
+      } catch (e) {
+        // Revert on error
+        checkbox.checked = !checkbox.checked;
+        toast('Fehler: ' + e.message);
+      } finally {
+        label.classList.remove('saving');
+        checkbox.disabled = false;
+      }
+    };
+
     // ── Edit toggle ────────────────────────────────────────────
     window.toggleEdit = () => {
       S.editMode = !S.editMode;
@@ -1412,14 +1699,16 @@
       btn.classList.toggle('active', S.editMode);
       btn.textContent = S.editMode ? '👁 Ansicht' : '✏️ Bearbeiten';
       if (S.view === 'products') renderProductPanel(S.currentItem, S.editMode);
-      else renderBeadPanel(S.currentItem, S.editMode);
+      else if (S.view === 'beads') renderBeadPanel(S.currentItem, S.editMode);
+      else renderOrderPanel(S.currentItem, S.editMode);
     };
     window.cancelEdit = () => {
       S.editMode = false;
       document.getElementById('edit-toggle').classList.remove('active');
       document.getElementById('edit-toggle').textContent = '✏️ Bearbeiten';
       if (S.view === 'products') renderProductPanel(S.currentItem, false);
-      else renderBeadPanel(S.currentItem, false);
+      else if (S.view === 'beads') renderBeadPanel(S.currentItem, false);
+      else renderOrderPanel(S.currentItem, false);
     };
 
     // ── Helpers ─────────────────────────────────────────────────
@@ -1429,6 +1718,14 @@
       document.getElementById('main-thumb').src = src;
     };
     function esc(s) { return String(s).replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+    function fmtDate(ts) {
+      if (!ts) return '–';
+      try {
+        const d = ts.toDate ? ts.toDate() : new Date(ts);
+        return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' ' +
+          d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      } catch { return String(ts); }
+    }
     function showSkeleton() {
       document.getElementById('grid').innerHTML = Array.from({ length: 12 }).map(() => `<div class="skeleton-card"><div class="skeleton skeleton-img"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div>`).join('');
       document.getElementById('result-info').textContent = 'Lädt…';
