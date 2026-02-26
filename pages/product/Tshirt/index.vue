@@ -45,7 +45,7 @@
                             <div>
                                 <div>
 
-                                    <div>
+                                    <div class="image-wrapper">
                                         <div v-if="item.image.length > 1" class="arrow-container leftArrow">
                                             <button @click="nextImage('left', item)" class="arrow">◄</button>
                                         </div>
@@ -66,7 +66,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                }}</h3>
+                                    }}</h3>
 
 
                                 <div class="center2">
@@ -541,11 +541,21 @@ const handleOutsideClick = (event) => {
     border-radius: 5px;
     height: auto;
 
-    img {
+    .image-wrapper {
+        position: relative;
         width: 100%;
-        height: auto;
-        aspect-ratio: 1 / 1;
-        object-fit: contain;
+        padding-top: 100%;
+        /* Forces a 1:1 aspect ratio */
+        overflow: hidden;
+    }
+
+    img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
         object-position: center;
         background-color: #fff;
     }
