@@ -37,6 +37,24 @@ export default defineNuxtPlugin(nuxtApp => {
                 image: []
             });
 
+            // 📊 Tracking: add_to_cart event for custom items
+            if (import.meta.client) {
+                window.dataLayer = window.dataLayer || []
+                window.dataLayer.push({
+                    event: 'add_to_cart',
+                    ecommerce: {
+                        currency: 'EUR',
+                        value: cost,
+                        items: [{
+                            item_id: '0',
+                            item_name: 'Personalisierte ' + Name,
+                            price: cost,
+                            quantity: 1,
+                        }]
+                    }
+                })
+            }
+
             return "Kette zum Warenkorb hinzugefügt!";
         }
     };

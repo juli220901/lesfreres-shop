@@ -133,6 +133,7 @@ const dotsStore = useDotsStore();
 const { id } = useRoute().params;
 const numericId = Number(id);
 const selectedProduct = ref(productStore.getProductById(numericId));
+const { trackEvent } = useTracking();
 
 // Initiale Datenzuweisung (unterstützt SSR)
 const selectedMaxLength = ref(selectedProduct.value ? parseInt(selectedProduct.value.size[0].value, 10) : null);
@@ -195,6 +196,24 @@ onMounted(() => {
         console.error(`Produkt mit ID ${id} nicht gefunden`);
     }
     loading.value = false;
+
+    // 📊 Tracking: view_item event
+    if (selectedProduct.value) {
+        const price = selectedProduct.value.sale
+            ? selectedProduct.value.saleCost
+            : selectedProduct.value.cost
+        trackEvent('view_item', {
+            ecommerce: {
+                currency: 'EUR',
+                value: price,
+                items: [{
+                    item_id: String(numericId),
+                    item_name: selectedProduct.value.name,
+                    price,
+                }]
+            }
+        })
+    }
 });
 
 const isValidLength = computed(() => !isNaN(selectedMaxLength.value));
@@ -233,6 +252,20 @@ const goToWarenkorb = () => {
     };
     shoppingcartStore.addItemWithValidation(item);
 
+    // 📊 Tracking: add_to_cart event
+    const price = parseFloat(cost)
+    trackEvent('add_to_cart', {
+        ecommerce: {
+            currency: 'EUR',
+            value: price,
+            items: [{
+                item_id: String(id),
+                item_name: selectedProduct.value.name,
+                price,
+                quantity: 1,
+            }]
+        }
+    })
 };
 
 const goToEditor = () => {

@@ -95,6 +95,7 @@ const { $auth, $firebaseFirestore } = useNuxtApp();
 
 const voucherCode = ref('');
 const voucher = ref(null); // Hier wird das Ergebnis der Gutscheinprüfung gespeichert
+const { trackEvent } = useTracking();
 
 
 const addVoucherAmount = async (amount, id) => {
@@ -164,6 +165,20 @@ const config = useRuntimeConfig();
 const stripePromise = loadStripe(config.public.stripePublicKey);
 
 const handleCheckout = async () => {
+    // 📊 Tracking: begin_checkout event
+    trackEvent('begin_checkout', {
+        ecommerce: {
+            value: shoppingcartStore.allCost,
+            currency: 'EUR',
+            items: shoppingcartStore.items.map(item => ({
+                item_id: String(item.id),
+                item_name: item.description,
+                price: item.costItem,
+                quantity: item.itemCount ?? 1,
+            }))
+        }
+    })
+
     const shoppingCartStripe = shoppingcartStore.items
         .filter(item => item.id !== VOUCHER_ITEM_ID)
         .map(item => ({

@@ -30,6 +30,7 @@ export default defineNuxtConfig({
     '~/plugins/firebase.client.ts',
     '~/plugins/addToCart.ts',
     '~/plugins/catalog.client.ts',
+    '~/plugins/tracking.client.ts',
   ],
   app: {
     head: {
@@ -69,15 +70,31 @@ export default defineNuxtConfig({
         { rel: 'manifest', href: '/site.webmanifest' }
       ],
       script: [
-        // Load Cookiebot only in production to prevent TypeError blocks in localhost Nuxt SSR
+        // 1. Google Consent Mode v2 defaults – fires FIRST, before Cookiebot and GTM.
+        //    Sets everything to 'denied'. Cookiebot sends an 'update' after the user consents.
+        {
+          innerHTML: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              'ad_storage': 'denied',
+              'ad_user_data': 'denied',
+              'ad_personalization': 'denied',
+              'analytics_storage': 'denied',
+              'wait_for_update': 500
+            });
+          `,
+          type: 'text/javascript',
+        },
+        // 2. Cookiebot – only in production
         ...(isDev ? [] : [{
           src: 'https://consent.cookiebot.com/uc.js',
           async: true,
           'data-cbid': 'f4322814-4443-4310-a401-04698ee3f353',
           'data-blockingmode': 'auto',
         }]),
+        // 3. GTM – type:text/plain so Cookiebot blocks it until the user consents
         {
-          hid: 'gtm-script',
           innerHTML: `
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -85,7 +102,8 @@ export default defineNuxtConfig({
             'https://www.googletagmanager.com/gtm.js?id=' + i + dl;f.parentNode.insertBefore(j,f);
             })(window,document,'script','dataLayer','GTM-PCC4VRPS');
           `,
-          type: 'text/javascript',
+          type: 'text/plain',
+          'data-cookieconsent': 'statistics',
         },
       ],
       noscript: [

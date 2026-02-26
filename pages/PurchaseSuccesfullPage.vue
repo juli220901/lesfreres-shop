@@ -26,6 +26,7 @@ import { collection, addDoc, updateDoc, query, where, getDocs } from 'firebase/f
 
 const shoppingcartStore = useShoppingcartStore();
 const activeUser = ref(false);
+const { trackEvent } = useTracking();
 
 
 // Reaktive Variablen
@@ -123,6 +124,20 @@ onMounted(async () => {
             id_order: dummyData.payment_intent_id
         };
 
+        // 📊 Tracking: purchase event (before saveOrder clears the cart)
+        trackEvent('purchase', {
+            ecommerce: {
+                transaction_id: dummyData.payment_intent_id,
+                value: (dummyData.amount_total / 100).toFixed(2),
+                currency: 'EUR',
+                items: shoppingcartStore.items.map(item => ({
+                    item_id: String(item.id),
+                    item_name: item.description,
+                    price: item.costItem,
+                    quantity: item.itemCount ?? 1,
+                }))
+            }
+        })
         // 🛒 Bestellung in Firestore speichern
         saveOrder(dummyData);
         return;
@@ -143,6 +158,20 @@ onMounted(async () => {
                 id_order: data.payment_intent_id
             }
 
+            // 📊 Tracking: purchase event (before saveOrder clears the cart)
+            trackEvent('purchase', {
+                ecommerce: {
+                    transaction_id: data.payment_intent_id,
+                    value: (data.amount_total / 100).toFixed(2),
+                    currency: 'EUR',
+                    items: shoppingcartStore.items.map(item => ({
+                        item_id: String(item.id),
+                        item_name: item.description,
+                        price: item.costItem,
+                        quantity: item.itemCount ?? 1,
+                    }))
+                }
+            })
             // 🛒 Bestellung in Firestore speichern
             saveOrder(data)
 
