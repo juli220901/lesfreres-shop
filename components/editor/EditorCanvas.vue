@@ -2,11 +2,8 @@
     <div style="width: 100%">
         <!-- Ansicht: Kreis (ToggledView) -->
         <div v-if="isToggledView" class="circle-container" style="margin-top: 20px;">
-            <div v-for="(dot, index) in dots" :key="index" 
-                :style="calculateCirclePosition(index, dots.length)"
-                @dblclick="$emit('doubleClickDot', index, dot)" 
-                @click="$emit('clickDot', index)" 
-                class="circle-item">
+            <div v-for="(dot, index) in dots" :key="index" :style="calculateCirclePosition(index, dots.length)"
+                @dblclick="$emit('doubleClickDot', index, dot)" @click="$emit('clickDot', index)" class="circle-item">
                 <div v-show="index === saveSpaceIndex" style="width: 20px;">*</div>
                 <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" loading="lazy"
                     class="perlen-imageCircle" :style="{
@@ -17,8 +14,7 @@
         </div>
 
         <!-- Ansicht: Gerade Linie (NormalView) -->
-        <div v-if="!isToggledView"
-            style="min-height: 80px; width: 100%; margin-bottom: 15px; display: flex; flex-direction: column;"
+        <div v-if="!isToggledView" style="min-height: 80px; width: 100%; display: flex; flex-direction: column;"
             class="frame" id="scrollBox">
             <div>
                 <div :style="{ width: `${mid * 2}px` }" class="mitte" v-if="mid > 100">
@@ -29,12 +25,12 @@
             </div>
 
             <div class="dot-container">
-                <div v-for="(dot, index) in dots" :key="index" 
-                    @dblclick="$emit('doubleClickDot', index, dot)"
+                <div v-for="(dot, index) in dots" :key="index" @dblclick="$emit('doubleClickDot', index, dot)"
                     @click="$emit('clickDot', index)">
                     <div style="display: flex; justify-content: space-around;">
                         <div v-show="index === saveSpaceIndex" style="width: 20px;"></div>
-                        <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" loading="lazy" class="perlen-image"
+                        <img :alt="`perlen${dot.image}`" :src="`/images/perlen/${dot.image}`" loading="lazy"
+                            class="perlen-image"
                             :style="{ '--zoom': zoom, '--sizeX': dot.sizeX, '--sizeY': dot.sizeY }" />
                     </div>
                 </div>

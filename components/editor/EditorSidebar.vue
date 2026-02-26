@@ -30,14 +30,16 @@
                     <div style="justify-content: center;">
                         <div :class="{ 'cat-container-bold': closureText === activeCategorie, 'cat-container': true }">
                             <div @click="toggleBoom(closureText)">
-                                <button :class="{ 'bold': closureText === activeCategorie, 'closure': true }">{{ closureText }}</button>
+                                <button :class="{ 'bold': closureText === activeCategorie, 'closure': true }">{{
+                                    closureText }}</button>
                             </div>
                         </div>
                     </div>
                     <div style="justify-content: center;">
                         <div :class="{ 'cat-container-bold': allText === activeCategorie, 'cat-container': true }">
                             <div @click="toggleBoom(allText)">
-                                <button :class="{ 'bold': allText === activeCategorie, 'all': true }">{{ allText }}</button>
+                                <button :class="{ 'bold': allText === activeCategorie, 'all': true }">{{ allText
+                                }}</button>
                             </div>
                         </div>
                     </div>
@@ -54,52 +56,74 @@
             <div class="perlen-button-container" v-if="category">
                 <div class="perlen-button-row">
                     <div v-for="(dot, index) in AllPerlen" :key="dot.id + '-1'">
-                        <div v-if="dot.categories.includes(activeCategorie) && activeCategorie != 'Farbig' && activeCategorie != 'Farbig Shiny'">
+                        <div
+                            v-if="dot.categories.includes(activeCategorie) && activeCategorie != 'Farbig' && activeCategorie != 'Farbig Shiny'">
                             <div class="perlenContainer padding5px" v-if="dot.active" @click="$emit('addDot', dot)">
-                                <img :alt="`perlenBild ${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`" loading="lazy" class="dot-size1" />
+                                <img :alt="`perlenBild ${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
+                                    loading="lazy" class="dot-size1" />
                                 <div style="display: flex; justify-content: space-between;">
-                                    <p v-if="dot.cost != 0" style="margin-top: 0px; flex: 1; text-align: left; white-space: nowrap;">{{ dot.cost }} €</p>
+                                    <p v-if="dot.cost != 0"
+                                        style="margin-top: 0px; flex: 1; text-align: left; white-space: nowrap;">{{
+                                            dot.cost }} €</p>
                                     <p v-if="dot.cost === 0" style="margin-top: 0px; flex: 1; text-align: left;"></p>
-                                    <p v-if="dot.cost != 0" style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
-                                    <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{ dot.length }}cm</p>
+                                    <p v-if="dot.cost != 0"
+                                        style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
+                                    <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
+                                        dot.length }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer padding5px" v-else>
-                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`" loading="lazy" class="dot-size1" />
+                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
+                                    loading="lazy" class="dot-size1" />
                                 <div style="display: flex; justify-content: space-between;">
-                                    <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">Sold out</p>
+                                    <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">Sold out
+                                    </p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div v-for="(dot, index) in AllPerlen" :key="dot.id + '-2'">
-                        <div v-if="dot.categories.includes(activeCategorie) && (activeCategorie === 'Farbig' || activeCategorie === 'Farbig Shiny')">
+                        <div
+                            v-if="dot.categories.includes(activeCategorie) && (activeCategorie === 'Farbig' || activeCategorie === 'Farbig Shiny')">
                             <div class="perlenContainer" v-if="dot.active" @click="$emit('addDot', dot)">
-                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`" loading="lazy" class="dot-size2" />
+                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
+                                    loading="lazy" class="dot-size2" />
                                 <p class="showBigNoFlex">{{ dot.special }}</p>
                                 <div style="display: flex; justify-content: space-between;">
-                                    <p v-if="dot.cost != 0" style="margin-top: 0px; flex: 1; text-align: left; white-space: nowrap;">{{ dot.cost }} €</p>
+                                    <p v-if="dot.cost != 0"
+                                        style="margin-top: 0px; flex: 1; text-align: left; white-space: nowrap;">{{
+                                            dot.cost }} €</p>
                                     <p v-if="dot.cost === 0" style="margin-top: 0px; flex: 1; text-align: left;"></p>
-                                    <p v-if="dot.cost != 0" style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
-                                    <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{ dot.length }}cm</p>
+                                    <p v-if="dot.cost != 0"
+                                        style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
+                                    <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
+                                        dot.length }}cm</p>
                                 </div>
                             </div>
                             <div class="perlenContainer" v-else>
-                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`" loading="lazy" style="width:110px; height: 110px" />
-                                <p style="font-size: 18px; margin-top: 3px; display: flex; justify-content: space-between;">Sold out</p>
+                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
+                                    loading="lazy" style="width:110px; height: 110px" />
+                                <p
+                                    style="font-size: 18px; margin-top: 3px; display: flex; justify-content: space-between;">
+                                    Sold out</p>
                             </div>
                         </div>
                     </div>
 
-                    <div v-if="'Gruppen' === activeCategorie" class="perlen-button " style=" width: 100%;display: flex; flex-direction: column; height: auto">
+                    <div v-if="'Gruppen' === activeCategorie" class="perlen-button "
+                        style=" width: 100%;display: flex; flex-direction: column; height: auto">
                         <div>
-                            <p>Nutze Gruppen um Perlen einer Gruppe zufällig zu platzieren. Benutze das Setzen mehrerer Perlen aufeinmal um ein Muster leichter zu kreiren!</p>
+                            <p>Nutze Gruppen um Perlen einer Gruppe zufällig zu platzieren. Benutze das Setzen mehrerer
+                                Perlen aufeinmal um ein Muster leichter zu kreiren!</p>
                         </div>
                         <div class="horizontal" style="flex-wrap: wrap;justify-content: center;">
-                            <div v-for="(gruppe, gruppenName) in gruppenObjekt " :key="gruppenName">
-                                <div v-for="(detail, index) in gruppe.details" :key="index" class="perlenContainer" @click="$emit('addDotRandom', gruppe.dotGroup)">
-                                    <img :alt="`perlenCat${detail.name}`" :src="`/images/perlen/gruppen/${detail.image}`" loading="lazy" class="dot-size4" />
+                            <div v-for="(gruppe, gruppenName) in gruppenObjekt" :key="gruppenName">
+                                <div v-for="(detail, index) in gruppe.details" :key="index" class="perlenContainer"
+                                    @click="$emit('addDotRandom', gruppe.dotGroup)">
+                                    <img :alt="`perlenCat${detail.name}`"
+                                        :src="`/images/perlen/gruppen/${detail.image}`" loading="lazy"
+                                        class="dot-size4" />
                                     <p style="margin-top: 0px;">{{ gruppenName }}</p>
                                 </div>
                             </div>
@@ -107,28 +131,38 @@
                     </div>
 
                     <div v-if="closureText === activeCategorie" class="perlen-button" style="padding-top: 40px;">
-                        <div :class="{ 'activeClosure': dotsStore.closureType === 'gold', 'closureContainer': true }" @click="changeClosure('gold')">
-                            <img alt="Verschluss Gold" src="/images/perlen/closer/GoldClose.webp" class="dot-size5" loading="lazy" />
+                        <div :class="{ 'activeClosure': dotsStore.closureType === 'gold', 'closureContainer': true }"
+                            @click="changeClosure('gold')">
+                            <img alt="Verschluss Gold" src="/images/perlen/closer/GoldClose.webp" class="dot-size5"
+                                loading="lazy" />
                             <p style="margin-top: 0px;">Gold</p>
                         </div>
-                        <div :class="{ 'activeClosure': dotsStore.closureType === 'silver', 'closureContainer': true }" @click="changeClosure('silver')"> 
-                            <img alt="Verschluss Silber" src="/images/perlen/closer/SilverClose.png" class="dot-size5" loading="lazy" />
+                        <div :class="{ 'activeClosure': dotsStore.closureType === 'silver', 'closureContainer': true }"
+                            @click="changeClosure('silver')">
+                            <img alt="Verschluss Silber" src="/images/perlen/closer/SilverClose.png" class="dot-size5"
+                                loading="lazy" />
                             <p style="margin-top: 0px;">Silber</p>
                         </div>
                     </div>
 
                     <div v-if="allText === activeCategorie" v-for="(dot, index) in AllPerlen" :key="dot.id + '-3'">
                         <div v-if="dot.active" class="perlenContainer" @click="$emit('addDot', dot)">
-                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`" class="dot-size1" loading="lazy" />
+                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
+                                class="dot-size1" loading="lazy" />
                             <div style="display: flex; justify-content: space-between;">
-                                <p v-if="dot.cost != 0" style="margin-top: 0px; flex: 1; text-align: left; white-space: nowrap;">{{ dot.cost }} €</p>
+                                <p v-if="dot.cost != 0"
+                                    style="margin-top: 0px; flex: 1; text-align: left; white-space: nowrap;">{{ dot.cost
+                                    }} €</p>
                                 <p v-if="dot.cost === 0" style="margin-top: 0px; flex: 1; text-align: left;"></p>
-                                <p v-if="dot.cost != 0" style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
-                                <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{ dot.length }}cm</p>
+                                <p v-if="dot.cost != 0"
+                                    style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
+                                <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{ dot.length
+                                }}cm</p>
                             </div>
                         </div>
                         <div v-else class="perlenContainer padding5px">
-                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`" class="dot-size1" loading="lazy" />
+                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
+                                class="dot-size1" loading="lazy" />
                             <div style="display: flex; justify-content: space-between;">
                                 <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">Sold out</p>
                             </div>
@@ -139,10 +173,13 @@
 
             <div class="perlen-button-container-info" v-if="!category">
                 <h2 style="text-align: center;">Einführung:</h2>
-                <p style="font-weight: bold;">1. Klicke auf eine Kategorie (links) um die dazugehörigen Perlen zu sehen.</p>
-                <p style="font-weight: bold;">2. Wähle Perlen aus und nutze die Hilfen wie z.B. das setzen mehrere Perlen auf einmal.</p>
+                <p style="font-weight: bold;">1. Klicke auf eine Kategorie (links) um die dazugehörigen Perlen zu sehen.
+                </p>
+                <p style="font-weight: bold;">2. Wähle Perlen aus und nutze die Hilfen wie z.B. das setzen mehrere
+                    Perlen auf einmal.</p>
                 <p style="font-weight: bold;">3. Nutze Gruppen um zufällig, ähnliche Perlen einer Gruppe zu setzen.</p>
-                <p style="font-weight: bold;">4. Klicke auf eine gesetzte Perle um links daneben eine weitere Perle einzufügen.</p>
+                <p style="font-weight: bold;">4. Klicke auf eine gesetzte Perle um links daneben eine weitere Perle
+                    einzufügen.</p>
                 <p style="font-weight: bold;">Oder wechsel zu 'Löschen per Klick' um leichter Perlen zu entfernen.</p>
             </div>
         </div>
@@ -329,7 +366,9 @@ const toggleBoom = (cat) => {
     border: 3px solid green;
 }
 
-.cat, .all, .closure {
+.cat,
+.all,
+.closure {
     background-color: style.$primary-color;
     border: none;
     margin: 5px;
@@ -352,14 +391,38 @@ const toggleBoom = (cat) => {
     }
 }
 
-.dot-size1 { width: 80px; height: 80px; }
-.dot-size2 { width: 110px; height: 110px; }
-.dot-size3 { width: 100px; height: 100px; }
-.dot-size4 { width: 100px; height: 100px; }
-.dot-size5 { width: 100px; height: 100px; }
+.dot-size1 {
+    width: 80px;
+    height: 80px;
+}
+
+.dot-size2 {
+    width: 110px;
+    height: 110px;
+}
+
+.dot-size3 {
+    width: 100px;
+    height: 100px;
+}
+
+.dot-size4 {
+    width: 100px;
+    height: 100px;
+}
+
+.dot-size5 {
+    width: 100px;
+    height: 100px;
+}
 
 @media (max-width: 768px) {
-    .dot-size1, .dot-size2, .dot-size3, .dot-size4, .dot-size5 {
+
+    .dot-size1,
+    .dot-size2,
+    .dot-size3,
+    .dot-size4,
+    .dot-size5 {
         width: 70px;
         height: 70px;
     }

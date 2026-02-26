@@ -1,8 +1,8 @@
 <template>
 
-    <div class="editor">
-        <h1 style="text-align: center;">Gestalte deine persönliche Kette</h1>
+    <h1 style="text-align: center;">Gestalte deine persönliche Kette</h1>
 
+    <div class="editor">
         <EditorToolbar :dotAmount="dotAmount" :actionText="buttonText" :viewText="buttonTextView"
             @updateDotAmount="updateDotAmount" @toggleAction="toggleButton" @deleteAll="deleteAll" @zoomOut="zoomOut"
             @zoomBack="zoomBack" @zoomIn="zoomIn" @toggleView="toggleButtonView" @resetDots="resetDots" />
@@ -450,10 +450,8 @@ const fetchDataFromPiniaStore = async () => {
 .editor {
     position: sticky;
     top: 60px;
-    /* Offset to clear fixed header if any */
     z-index: 100;
-    background-color: white;
-    /* Ensure background is solid so items scroll underneath */
+    background-image: url("/images/startPage/background.jpg");
     padding-bottom: 5px;
 }
 
