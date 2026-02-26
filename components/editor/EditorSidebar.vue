@@ -1,172 +1,133 @@
 <template>
     <div>
         <div class="showSmall sticky-buttons" :style="{ top: isToggledView ? '460px' : '250px' }">
-            <div class="horizontal" style="width: 100%">
-                <div class="dropdown horizontal" style="margin-right: 10px;">
-                    <button class="dropdown-button" @click.stop="toggleDropdown"
-                        style="white-space: nowrap; font-size: 22px; box-sizing: border-box;overflow: hidden;height: 100%;">
-                        Kategorie
+            <div class="horizontal-controls">
+                <div class="dropdown">
+                    <button class="dropdown-button premium-btn" @click.stop="toggleDropdown">
+                        <span>Kategorie</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            viewBox="0 0 16 16">
+                            <path
+                                d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" />
+                        </svg>
                     </button>
-                    <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen">
-                        <p @click="toggleBoom(closureText)">{{ closureText }}</p>
-                        <p @click="toggleBoom(allText)">{{ allText }}</p>
-                        <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
-                            <p @click="toggleBoom(cat)">{{ cat }}</p>
+                    <div class="dropdown-content-premium" v-if="dropdownOpen">
+                        <p @click="toggleBoom(closureText)" :class="{ 'active': closureText === activeCategorie }">{{
+                            closureText }}</p>
+                        <p @click="toggleBoom(allText)" :class="{ 'active': allText === activeCategorie }">{{ allText }}
+                        </p>
+                        <div v-for="(cat, index) in AllCats" :key="index">
+                            <p @click="toggleBoom(cat)" :class="{ 'active': cat === activeCategorie }">{{ cat }}</p>
                         </div>
                     </div>
                 </div>
-                <div style="display: flex; justify-content: right; width: 100%;">
-                    <button @click="$emit('resetDots')">Zurücksetzen</button>
-                </div>
+                <button class="reset-btn premium-btn" @click="$emit('resetDots')">Zurücksetzen</button>
             </div>
         </div>
 
         <div class="categories-container">
-            <div class="showBig" style="width: 12%;">
-                <div class="categories-buttons-container">
-                    <div>
-                        <h3 style="text-align: center;">Kategorien</h3>
+            <div class="showBig categories-sidebar">
+                <div class="categories-list">
+                    <h3 class="sidebar-title">Kategorien</h3>
+                    <div class="category-item-wrapper">
+                        <button :class="{ 'active': closureText === activeCategorie }" class="category-btn"
+                            @click="toggleBoom(closureText)">
+                            {{ closureText }}
+                        </button>
                     </div>
-                    <div style="justify-content: center;">
-                        <div :class="{ 'cat-container-bold': closureText === activeCategorie, 'cat-container': true }">
-                            <div @click="toggleBoom(closureText)">
-                                <button :class="{ 'bold': closureText === activeCategorie, 'closure': true }">{{
-                                    closureText }}</button>
-                            </div>
-                        </div>
+                    <div class="category-item-wrapper">
+                        <button :class="{ 'active': allText === activeCategorie }" class="category-btn"
+                            @click="toggleBoom(allText)">
+                            {{ allText }}
+                        </button>
                     </div>
-                    <div style="justify-content: center;">
-                        <div :class="{ 'cat-container-bold': allText === activeCategorie, 'cat-container': true }">
-                            <div @click="toggleBoom(allText)">
-                                <button :class="{ 'bold': allText === activeCategorie, 'all': true }">{{ allText
-                                    }}</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div v-for="(cat, index) in AllCats" :key="index" style="justify-content: center;">
-                        <div :class="{ 'cat-container-bold': cat === activeCategorie, 'cat-container': true }">
-                            <div @click="toggleBoom(cat)">
-                                <button :class="{ 'bold': cat === activeCategorie, 'cat': true }">{{ cat }}</button>
-                            </div>
-                        </div>
+                    <div v-for="(cat, index) in AllCats" :key="index" class="category-item-wrapper">
+                        <button :class="{ 'active': cat === activeCategorie }" class="category-btn"
+                            @click="toggleBoom(cat)">
+                            {{ cat }}
+                        </button>
                     </div>
                 </div>
             </div>
 
             <div class="perlen-button-container" v-if="category">
                 <div class="perlen-button-row">
-                    <div v-for="(dot, index) in AllPerlen" :key="dot.id + '-1'">
-                        <div
-                            v-if="dot.categories.includes(activeCategorie) && activeCategorie != 'Farbig' && activeCategorie != 'Farbig Shiny'">
-                            <div class="perlenContainer padding5px" v-if="dot.active" @click="$emit('addDot', dot)">
-                                <img :alt="`perlenBild ${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
-                                    loading="lazy" class="dot-size1" />
-                                <div style="display: flex; justify-content: space-between;">
-                                    <p v-if="dot.cost != 0"
-                                        style="margin-top: 0px; flex: 1; text-align: left; white-space: nowrap;">{{
-                                            dot.cost }} €</p>
-                                    <p v-if="dot.cost === 0" style="margin-top: 0px; flex: 1; text-align: left;"></p>
-                                    <p v-if="dot.cost != 0"
-                                        style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
-                                    <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
-                                        dot.length }}cm</p>
-                                </div>
-                            </div>
-                            <div class="perlenContainer padding5px" v-else>
-                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
-                                    loading="lazy" class="dot-size1" />
-                                <div style="display: flex; justify-content: space-between;">
-                                    <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">Sold out
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <!-- Standard and Color Beads -->
+                    <div v-for="dot in filteredPerlen" :key="dot.id"
+                        :class="['bead-card', { 'large': isSpecialCategory, 'disabled': !dot.active }]"
+                        @click="dot.active && $emit('addDot', dot)">
 
-                    <div v-for="(dot, index) in AllPerlen" :key="dot.id + '-2'">
-                        <div
-                            v-if="dot.categories.includes(activeCategorie) && (activeCategorie === 'Farbig' || activeCategorie === 'Farbig Shiny')">
-                            <div class="perlenContainer" v-if="dot.active" @click="$emit('addDot', dot)">
-                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
-                                    loading="lazy" class="dot-size2" />
-                                <p class="showBigNoFlex">{{ dot.special }}</p>
-                                <div style="display: flex; justify-content: space-between;">
-                                    <p v-if="dot.cost != 0"
-                                        style="margin-top: 0px; flex: 1; text-align: left; white-space: nowrap;">{{
-                                            dot.cost }} €</p>
-                                    <p v-if="dot.cost === 0" style="margin-top: 0px; flex: 1; text-align: left;"></p>
-                                    <p v-if="dot.cost != 0"
-                                        style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
-                                    <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{
-                                        dot.length }}cm</p>
-                                </div>
-                            </div>
-                            <div class="perlenContainer" v-else>
-                                <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
-                                    loading="lazy" style="width:110px; height: 110px" />
-                                <p
-                                    style="font-size: 18px; margin-top: 3px; display: flex; justify-content: space-between;">
-                                    Sold out</p>
-                            </div>
+                        <div class="bead-image-wrapper">
+                            <img :alt="`perlenBild ${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
+                                loading="lazy" class="bead-img" />
+                            <div v-if="!dot.active" class="sold-out-badge">Sold out</div>
                         </div>
+
+                        <div class="bead-info">
+                            <span class="bead-price" v-if="dot.cost != 0">{{ dot.cost.toFixed(2) }}€</span>
+                            <span class="bead-divider" v-if="dot.cost != 0"></span>
+                            <span class="bead-length">{{ dot.length }}cm</span>
+                        </div>
+
+                        <p v-if="isSpecialCategory && dot.special" class="bead-special showBigNoFlex">{{ dot.special }}
+                        </p>
                     </div>
 
                     <div v-if="'Gruppen' === activeCategorie" class="perlen-button "
                         style=" width: 100%;display: flex; flex-direction: column; height: auto">
-                        <div>
+                        <div class="groups-info">
                             <p>Nutze Gruppen um Perlen einer Gruppe zufällig zu platzieren. Benutze das Setzen mehrerer
                                 Perlen aufeinmal um ein Muster leichter zu kreiren!</p>
                         </div>
-                        <div class="horizontal" style="flex-wrap: wrap;justify-content: center;">
-                            <div v-for="(gruppe, gruppenName) in gruppenObjekt" :key="gruppenName">
-                                <div v-for="(detail, index) in gruppe.details" :key="index" class="perlenContainer"
+                        <div class="groups-grid">
+                            <div v-for="(gruppe, gruppenName) in gruppenObjekt" :key="gruppenName"
+                                class="group-item-wrapper">
+                                <div v-for="(detail, index) in gruppe.details" :key="index" class="bead-card group-card"
                                     @click="$emit('addDotRandom', gruppe.dotGroup)">
-                                    <img :alt="`perlenCat${detail.name}`"
-                                        :src="`/images/perlen/gruppen/${detail.image}`" loading="lazy"
-                                        class="dot-size4" />
-                                    <p style="margin-top: 0px;">{{ gruppenName }}</p>
+                                    <div class="bead-image-wrapper">
+                                        <img :alt="`perlenCat${detail.name}`"
+                                            :src="`/images/perlen/gruppen/${detail.image}`" loading="lazy"
+                                            class="bead-img" />
+                                    </div>
+                                    <p class="bead-name">{{ gruppenName }}</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div v-if="closureText === activeCategorie" class="perlen-button horizontal"
-                        style="padding-top: 40px; flex-wrap: wrap; justify-content: center;">
-                        <div :class="{ 'activeClosure': dotsStore.closureType === 'gold', 'closureContainer': true }"
+                    <div v-if="closureText === activeCategorie" class="closures-grid">
+                        <div :class="{ 'active': dotsStore.closureType === 'gold' }" class="bead-card closure-card"
                             @click="changeClosure('gold')">
-                            <img alt="Verschluss Gold" src="/images/perlen/closer/GoldClose.webp" class="dot-size5"
-                                loading="lazy" />
-                            <p style="margin-top: 0px;">Gold</p>
+                            <div class="bead-image-wrapper">
+                                <img alt="Verschluss Gold" src="/images/perlen/closer/GoldClose.webp" class="bead-img"
+                                    loading="lazy" />
+                            </div>
+                            <p class="bead-name">Gold</p>
                         </div>
-                        <div :class="{ 'activeClosure': dotsStore.closureType === 'silver', 'closureContainer': true }"
+                        <div :class="{ 'active': dotsStore.closureType === 'silver' }" class="bead-card closure-card"
                             @click="changeClosure('silver')">
-                            <img alt="Verschluss Silber" src="/images/perlen/closer/SilverClose.png" class="dot-size5"
-                                loading="lazy" />
-                            <p style="margin-top: 0px;">Silber</p>
+                            <div class="bead-image-wrapper">
+                                <img alt="Verschluss Silber" src="/images/perlen/closer/SilverClose.png"
+                                    class="bead-img" loading="lazy" />
+                            </div>
+                            <p class="bead-name">Silber</p>
                         </div>
                     </div>
 
-                    <div v-if="allText === activeCategorie" v-for="(dot, index) in AllPerlen" :key="dot.id + '-3'">
-                        <div v-if="dot.active" class="perlenContainer" @click="$emit('addDot', dot)">
+                    <!-- All Beads category -->
+                    <div v-if="allText === activeCategorie" v-for="dot in AllPerlen" :key="dot.id"
+                        :class="['bead-card', { 'disabled': !dot.active }]" @click="dot.active && $emit('addDot', dot)">
+
+                        <div class="bead-image-wrapper">
                             <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
-                                class="dot-size1" loading="lazy" />
-                            <div style="display: flex; justify-content: space-between;">
-                                <p v-if="dot.cost != 0"
-                                    style="margin-top: 0px; flex: 1; text-align: left; white-space: nowrap;">{{ dot.cost
-                                    }} €</p>
-                                <p v-if="dot.cost === 0" style="margin-top: 0px; flex: 1; text-align: left;"></p>
-                                <p v-if="dot.cost != 0"
-                                    style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">|</p>
-                                <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">{{ dot.length
-                                    }}cm</p>
-                            </div>
+                                class="bead-img" loading="lazy" />
+                            <div v-if="!dot.active" class="sold-out-badge">Sold out</div>
                         </div>
-                        <div v-else class="perlenContainer padding5px">
-                            <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
-                                class="dot-size1" loading="lazy" />
-                            <div style="display: flex; justify-content: space-between;">
-                                <p style="margin-top: 0px;margin-left: 5px; flex: 1; text-align: right;">Sold out</p>
-                            </div>
+
+                        <div class="bead-info">
+                            <span class="bead-price" v-if="dot.cost != 0">{{ dot.cost.toFixed(2) }}€</span>
+                            <span class="bead-divider" v-if="dot.cost != 0"></span>
+                            <span class="bead-length">{{ dot.length }}cm</span>
                         </div>
                     </div>
                 </div>
@@ -188,7 +149,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useData } from '~/stores/data';
 import { useDotsStore } from '~/stores/dots';
 
@@ -210,6 +171,17 @@ const allText = ref("Alle");
 const activeCategorie = ref(null);
 const category = ref(false);
 const dropdownOpen = ref(false);
+
+const filteredPerlen = computed(() => {
+    if (!activeCategorie.value || activeCategorie.value === allText.value || activeCategorie.value === closureText.value || activeCategorie.value === 'Gruppen') {
+        return [];
+    }
+    return AllPerlen.filter(dot => dot.categories.includes(activeCategorie.value));
+});
+
+const isSpecialCategory = computed(() => {
+    return activeCategorie.value === 'Farbig' || activeCategorie.value === 'Farbig Shiny';
+});
 
 const toggleDropdown = () => {
     dropdownOpen.value = !dropdownOpen.value;
@@ -252,180 +224,316 @@ const toggleBoom = (cat) => {
 .sticky-buttons {
     position: sticky;
     z-index: 10;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.horizontal-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+}
+
+.premium-btn {
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: style.$radius-sm;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: style.$transition-base;
+    box-shadow: style.$shadow-sm;
+
+    &:hover {
+        background: style.$hover-color;
+        transform: translateY(-1px);
+        box-shadow: style.$shadow-md;
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.dropdown-button span {
+    white-space: nowrap;
+}
+
+.dropdown-content-premium {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 8px;
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: style.$radius-md;
+    box-shadow: style.$shadow-lg;
+    overflow: hidden;
+    min-width: 160px;
+    z-index: 100;
+
+    p {
+        margin: 0;
+        padding: 12px 16px;
+        cursor: pointer;
+        transition: style.$transition-base;
+        font-size: 14px;
+
+        &:hover {
+            background: style.$hover-color;
+        }
+
+        &.active {
+            font-weight: bold;
+            background: style.$secondary-color;
+            border-left: 3px solid black;
+        }
+    }
 }
 
 .categories-container {
     display: flex;
-    margin-top: 10px;
-    min-height: 200px;
-    border-radius: 4px;
-    border: 1px solid #000;
+    margin-top: 0px;
+    min-height: 400px;
+    gap: 20px;
+    padding: 10px;
 
     @media (max-width: 768px) {
-        padding: 0px;
-        border: none;
-        background-color: transparent;
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
     }
 }
 
-.categories-buttons-container {
+.categories-sidebar {
+    width: 200px;
+    background: white;
+    border-radius: style.$radius-md;
+    padding: 20px;
+    box-shadow: style.$shadow-sm;
+    height: fit-content;
+    position: sticky;
+    top: 280px;
+    z-index: 90;
+}
+
+.sidebar-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.categories-list {
     display: flex;
     flex-direction: column;
-    margin: 4px;
-    min-height: 215px;
+    gap: 8px;
+}
+
+.category-btn {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 10px 15px;
+    border-radius: style.$radius-sm;
+    cursor: pointer;
+    font-size: 15px;
+    transition: style.$transition-base;
+    color: #666;
+
+    &:hover {
+        background: style.$hover-color;
+        color: black;
+    }
+
+    &.active {
+        background: black;
+        color: white;
+        font-weight: 500;
+        transform: translateX(4px);
+    }
 }
 
 .perlen-button-container {
     flex: 1;
-    background-image: url("/images/startPage/background.jpg");
+    background: transparent;
+    border-radius: style.$radius-md;
+    padding: 24px;
+    min-height: 400px;
+
+    @media (max-width: 768px) {
+        padding: 16px;
+    }
+}
+
+.perlen-button-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 16px;
+    justify-items: center;
+
+    @media (max-width: 768px) {
+        grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+        gap: 8px;
+    }
+}
+
+.bead-card {
+    background: white;
+    border-radius: style.$radius-md;
+    padding: 10px;
+    width: 100%;
     display: flex;
     flex-direction: column;
-    border: 1px solid black;
-    border-radius: 4px;
-    margin: 8px;
-    min-height: 215px;
-    overflow: hidden;
-    padding: 16px;
+    align-items: center;
+    cursor: pointer;
+    transition: style.$transition-base;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: style.$shadow-sm;
+    position: relative;
     box-sizing: border-box;
 
     @media (max-width: 768px) {
-        padding: 0px;
-        border: none;
+        padding: 6px;
+    }
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: style.$shadow-md;
+        border-color: rgba(0, 0, 0, 0.1);
+    }
+
+    &.active {
+        border: 2px solid black;
+        box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+    }
+
+    &.disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+
+        &:hover {
+            transform: none;
+            box-shadow: style.$shadow-sm;
+        }
+    }
+}
+
+.bead-image-wrapper {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.bead-img {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+}
+
+.bead-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #666;
+    margin-top: auto;
+}
+
+.bead-price {
+    font-weight: 600;
+    color: black;
+}
+
+.bead-divider {
+    width: 1px;
+    height: 12px;
+    background: #ddd;
+}
+
+.bead-special {
+    font-size: 12px;
+    margin-top: 4px;
+    color: #888;
+}
+
+.bead-name {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.sold-out-badge {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.groups-info {
+    grid-column: 1 / -1;
+    background: #f8f9fa;
+    padding: 16px;
+    border-radius: style.$radius-sm;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+    border-left: 4px solid black;
+}
+
+.groups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.closures-grid {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+
+    .closure-card {
+        flex: 0 0 130px;
     }
 }
 
 .perlen-button-container-info {
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    margin: 8px;
-    min-height: 215px;
+    background: white;
+    padding: 40px;
+    border-radius: style.$radius-md;
+    box-shadow: style.$shadow-sm;
+    max-width: 600px;
+    margin: 0 auto;
 
-    @media (max-width: 768px) {
-        border: 1px solid black;
-        border-radius: 4px;
+    h2 {
+        margin-bottom: 24px;
+        font-size: 24px;
     }
-}
 
-.cat-container {
-    margin: 2px;
-    border-radius: 4px;
-    text-align: center;
-    border: 1px solid black;
-    background-color: style.$primary-color;
-}
-
-.cat-container-bold {
-    border-radius: 4px;
-    text-align: center;
-    border: 2px solid black;
-}
-
-.bold {
-    font-weight: bold;
-}
-
-.perlen-button-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.perlenContainer {
-    margin: 0 5px;
-    background-color: style.$primary-color;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border: 1px solid black;
-    border-radius: 4px;
-    flex-direction: column;
-    margin-top: 10px;
-    box-sizing: border-box;
-}
-
-.padding5px {
-    padding: 5px;
-}
-
-.closureContainer {
-    padding: 5px 10px;
-    margin: 10px 5px 0 5px;
-    background-color: style.$primary-color;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border: 1px solid black;
-    border-radius: 4px;
-    flex-direction: column;
-    box-sizing: border-box;
-}
-
-.activeClosure {
-    border: 3px solid green;
-}
-
-.cat,
-.all,
-.closure {
-    background-color: style.$primary-color;
-    border: none;
-    margin: 5px;
-    height: 40px;
-    align-items: center;
-    justify-content: center;
-    font-size: large;
-    color: black;
-    cursor: pointer;
-}
-
-.showBigNoFlex {
-    display: flex;
-    font-size: 18px;
-    margin-top: 3px;
-    justify-content: space-between;
-
-    @media (max-width: 768px) {
-        display: none;
-    }
-}
-
-.dot-size1 {
-    width: 80px;
-    height: 80px;
-}
-
-.dot-size2 {
-    width: 110px;
-    height: 110px;
-}
-
-.dot-size3 {
-    width: 100px;
-    height: 100px;
-}
-
-.dot-size4 {
-    width: 100px;
-    height: 100px;
-}
-
-.dot-size5 {
-    width: 100px;
-    height: 100px;
-}
-
-@media (max-width: 768px) {
-
-    .dot-size1,
-    .dot-size2,
-    .dot-size3,
-    .dot-size4,
-    .dot-size5 {
-        width: 70px;
-        height: 70px;
+    p {
+        margin-bottom: 16px;
+        color: #444;
+        line-height: 1.6;
     }
 }
 </style>

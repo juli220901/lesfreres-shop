@@ -16,13 +16,6 @@
         <!-- Ansicht: Gerade Linie (NormalView) -->
         <div v-if="!isToggledView" style="min-height: 80px; width: 100%; display: flex; flex-direction: column;"
             class="frame" id="scrollBox">
-            <div>
-                <div :style="{ width: `${mid * 2}px` }" class="mitte" v-if="mid > 100">
-                    <div class="borderTop" v-if="mid > 100"
-                        :style="{ width: `${mid}px`, display: 'flex', justifyContent: 'space-around' }">
-                    </div>mitte
-                </div>
-            </div>
 
             <div class="dot-container">
                 <div v-for="(dot, index) in dots" :key="index" @dblclick="$emit('doubleClickDot', index, dot)"
@@ -111,6 +104,8 @@ const calculateCirclePosition = (index, totalDots) => {
     white-space: nowrap;
     align-items: center;
     display: flex;
+    justify-content: center;
+    min-width: 100%;
 }
 
 .dot-container>div {

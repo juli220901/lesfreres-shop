@@ -12,75 +12,39 @@
 
     </div>
 
-    <div style="width: 100%; display: flex; justify-content: center;">
-        <div class="showSmall" style="width: 100%;">
-            <div class="horizontal" style="width: 100%;">
-                <div style="width: 33%; text-align:center;">
-                    <h3 v-if="dataLoaded"> {{ cost.toFixed(2) }}€</h3>
-                    <h3 v-else>0.00€</h3>
+    <div class="responsive-summary-container">
+        <div class="summary-card">
+            <div class="summary-metrics">
+                <div class="summary-item">
+                    <span class="summary-label">Preis:</span>
+                    <span class="summary-value" v-if="dataLoaded">{{ cost.toFixed(2) }}€</span>
+                    <span class="summary-value" v-else>0.00€</span>
                 </div>
-                <div style="width: 33%;display: flex; justify-content: center; align-items: center;">
-                    <button @click="addAllDotsToCart(dots)" class="cart-button">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="currentColor"
-                            class="bi bi-cart" viewBox="0 0 16 16">
-                            <path
-                                d="M0 1.5A.5.5 0 0 1 .5 1h1a.5.5 0 0 1 .485.379L2.89 5H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 14H4a.5.5 0 0 1-.491-.408L1.01 1H.5a.5.5 0 0 1-.5-.5zM3.5 6l1.354 6h8.292l1.25-6H3.5zm6.5 8a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
-                        </svg>
-                    </button>
+                <div class="summary-item">
+                    <span class="summary-label">Länge:</span>
+                    <span class="summary-value" v-if="dataLoaded">{{ length.toFixed(2) }}cm</span>
+                    <span class="summary-value" v-else>0cm</span>
                 </div>
-                <div style="width: 33%; text-align:center;">
-                    <h3 v-if="dataLoaded">{{ length.toFixed(2) }}cm</h3>
-                    <h3 v-else> 0cm</h3>
-                </div>
-
             </div>
-            <div style="margin-top: 10px;display: flex; justify-content: center; align-items: center;">
-                <button @click="saveKetteFirestore(dots)">speichern</button>
+            <div class="summary-actions">
+                <button @click="addAllDotsToCart(dots)" class="action-btn primary">
+                    <span class="showBig">In den Warenkorb</span>
+                    <span class="showSmall">Warenkorb</span>
+                </button>
+                <button @click="saveKetteFirestore(dots)" class="action-btn secondary">Speichern</button>
             </div>
-        </div>
-
-        <div class="showBig" style="width: 100%; justify-items: center;">
-            <table style="width: 100%; border-collapse: collapse; text-align: center;"
-                data-v-inspector="pages/editor/index.vue:187:17">
-                <tbody>
-                    <tr data-v-inspector="pages/editor/index.vue:188:21">
-                        <td style="padding: 10px;" data-v-inspector="pages/editor/index.vue:189:25">
-                            <h3 v-if="dataLoaded" data-v-inspector="pages/editor/index.vue:190:29">Preis: {{
-                                cost.toFixed(2) }}€</h3>
-                            <h3 v-else data-v-inspector="pages/editor/index.vue:191:29">Preis: 0.00€</h3>
-                        </td>
-                        <td style="padding: 10px;" data-v-inspector="pages/editor/index.vue:193:25">
-                            <h3 v-if="dataLoaded" data-v-inspector="pages/editor/index.vue:194:29">Länge: {{
-                                length.toFixed(2) }}cm</h3>
-                            <h3 v-else data-v-inspector="pages/editor/index.vue:195:29">Länge: 0cm</h3>
-                        </td>
-                        <td style="padding: 10px;padding-right: 100px;"
-                            data-v-inspector="pages/editor/index.vue:198:25">
-                            <button @click="addAllDotsToCart(dots)" data-v-inspector="pages/editor/index.vue:198:74">In
-                                den Warenkorb</button>
-                        </td>
-                        <td data-v-inspector="pages/editor/index.vue:201:25">
-                            <button @click="saveKetteFirestore(dots)">speichern</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-
-        </div>
-
-    </div>
-
-
-    <div style="height: 48px; width:100%;">
-        <div v-if="errorMsg">
-            <p class="error-msg">{{ errorMsg }}</p>
-        </div>
-
-        <div v-if="completMsg">
-            <p class="complet-msg">{{ completMsg }}</p>
         </div>
     </div>
 
+    <div v-show="errorMsg || completMsg" style="width:100%; display: flex; justify-content: center; padding: 10px 0;">
+        <div v-if="errorMsg" style="width: 90%;">
+            <p class="error-msg" style="margin: 0;">{{ errorMsg }}</p>
+        </div>
+
+        <div v-if="completMsg" style="width: 90%;">
+            <p class="complet-msg" style="margin: 0;">{{ completMsg }}</p>
+        </div>
+    </div>
 
     <EditorSidebar :isToggledView="isToggledView" @resetDots="resetDots" @addDot="addDot"
         @addDotRandom="addDotRandom" />
@@ -410,156 +374,119 @@ const fetchDataFromPiniaStore = async () => {
     position: sticky;
     top: 60px;
     z-index: 100;
-    background-image: url("/images/startPage/background.jpg");
-    padding-bottom: 5px;
+    background: white;
+    padding-bottom: 10px;
 }
 
-
-
-
-.sticky-buttons {
-    position: sticky;
-    z-index: 10;
-    /* Ensure it is above other elements */
-    top: 250px;
-    /* Adjust top value as needed */
-    /* Ensure background color matches your design */
-}
-
-
-
-
-.categories-buttons-container {
+.responsive-summary-container {
+    padding: 12px;
+    width: 100%;
     display: flex;
-    flex-direction: column;
-    margin: 4px;
-    min-height: 215px;
-    //justify-content: center;
-
-}
-
-.perlen-button-container {
-    flex: 1;
-    background-image: url("/images/startPage/background.jpg");
-
-    display: flex;
-    flex-direction: column;
-    border: 1px solid black;
-    border-radius: 4px;
-    margin: 8px;
-    min-height: 215px;
-    //background-color: $primary-color-2;
-    overflow: hidden;
-    /* oder overflow: auto; je nach Bedarf */
-    padding: 16px;
-    /* Stelle genug Padding ein, um den Innenabstand zu berücksichtigen */
+    justify-content: center;
     box-sizing: border-box;
-    /* Damit Padding und Border nicht zur Gesamtbreite hinzugefügt werden */
+}
+
+.summary-card {
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: style.$radius-md;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: style.$shadow-md;
+    width: 95%;
+    max-width: 800px;
 
     @media (max-width: 768px) {
-        padding: 0px;
-        border: none;
+        padding: 12px 16px;
+        gap: 12px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.summary-metrics {
+    display: flex;
+    gap: 32px;
+    flex: 1;
+    justify-content: center;
+
+    @media (max-width: 768px) {
+        gap: 20px;
+        justify-content: space-around;
+    }
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.summary-label {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+}
+
+.summary-value {
+    font-size: 20px;
+    font-weight: bold;
+    color: black;
+
+    @media (min-width: 769px) {
+        font-size: 24px;
+    }
+}
+
+.summary-actions {
+    display: flex;
+    gap: 10px;
+
+    @media (max-width: 768px) {
+        width: 100%;
+    }
+}
+
+.action-btn {
+    padding: 10px 20px;
+    border-radius: style.$radius-sm;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: style.$transition-base;
+    flex: 1;
+    white-space: nowrap;
+
+    @media (min-width: 769px) {
+        padding: 12px 24px;
+        font-size: 16px;
     }
 
-}
+    &.primary {
+        background: black;
+        color: white;
+        border: none;
 
-.buttonInput {
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
-    border-top-right-radius: 4px;
-    border-bottom-right-radius: 4px;
-    text-align: center;
-    border-top: 2px solid #000;
-    border-right: 2px solid #000;
-    border-left: 2px solid #000;
-    border-bottom: 2px solid #000;
-}
+        &:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+    }
 
-.inputBtn {
-    text-align: center;
-    border-top: 2px solid #000;
-    border-left: 2px solid #000;
-    border-bottom: 2px solid #000;
-    border-right: none;
-    border-top-left-radius: 4px;
-    border-bottom-left-radius: 4px;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-}
+    &.secondary {
+        background: white;
+        color: black;
+        border: 1px solid black;
 
-button,
-img {
-    touch-action: manipulation;
-}
-
-
-
-
-
-
-.button-mid {
-    text-align: center;
-    display: flex;
-    /* Aktiviert Flexbox */
-    flex-direction: row;
-    /* Legt die Hauptachse horizontal */
-    /* Aktiviert Flexbox für die horizontale Anordnung */
-    align-items: center;
-    /* Zentriert die Inhalte vertikal auf der gleichen Achse */
-    justify-content: center;
-}
-
-select {
-    font-family: inherit;
-    /* Erbt die Schriftart des Elternelements */
-    font-size: inherit;
-    /* Erbt die Schriftgröße des Elternelements */
-}
-
-.select::placeholder {
-    /* Beispiel-Stile für den Placeholder */
-    color: gray;
-
-    font-family: inherit;
-    font-size: inherit;
-    text-align: center;
-
-}
-
-.dotContainerMain {
-    border: 1px solid #000;
-    border-radius: 4px;
-    height: 70px;
-    display: flex;
-    margin-left: auto;
-    margin-right: auto;
-    align-items: center;
-    width: 100%;
-    margin-top: 25px;
-}
-
-
-
-.cart-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 50px;
-    /* Adjust as needed */
-    height: 50px;
-    /* Adjust as needed */
-    border: 2px solid #000;
-    /* Border color */
-    border-radius: 8px;
-    /* Optional: rounded corners */
-    background-color: transparent;
-    /* Button background color */
-    padding: 0;
-    cursor: pointer;
-}
-
-.cart-button svg {
-    width: 35px;
-    height: 35px;
+        &:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+    }
 }
 </style>
