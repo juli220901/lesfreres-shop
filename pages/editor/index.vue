@@ -35,7 +35,7 @@
 
             </div>
             <div style="margin-top: 10px;display: flex; justify-content: center; align-items: center;">
-                <button @click="saveKetteFirestore(dots)" class="buttonInput">speichern</button>
+                <button @click="saveKetteFirestore(dots)">speichern</button>
             </div>
         </div>
 
