@@ -90,6 +90,17 @@ const productStore = useProductStore();
 const router = useRouter();
 const dotsStore = useDotsStore();
 const shoppingcartStore = useShoppingcartStore();
+
+useHead({
+    title: 'Warenkorb | Les Freres - Deine Auswahl',
+    meta: [
+        {
+            name: 'description',
+            content: 'Überprüfe deine Auswahl im Warenkorb von Les Freres. Deine hochwertigen und individuellen Schmuckstücke warten auf dich.',
+        },
+    ],
+});
+
 const activeUser = ref(false);
 const { $auth, $firebaseFirestore } = useNuxtApp();
 

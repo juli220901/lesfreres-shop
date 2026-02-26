@@ -65,6 +65,20 @@ const dataStore = useData();
 const dotsStore = useDotsStore();
 const router = useRouter();
 
+useHead({
+    title: 'Kette gestalten | Les Freres - Individuelle Schmuckstücke personalisieren',
+    meta: [
+        {
+            name: 'description',
+            content: 'Gestalten Sie Ihre eigene individuelle Kette bei Les Freres. Wählen Sie Perlen, Farben und Designs, um ein einzigartiges Schmuckstück zu kreieren.',
+        },
+        {
+            name: 'keywords',
+            content: 'Kette gestalten, individueller Schmuck, Perlenkette personalisieren, Les Freres, Schmuck Editor',
+        },
+    ],
+});
+
 const { $addAllDotsToCart, $auth, $firebaseFirestore } = useNuxtApp();
 const saveName = ref("");
 const clickTimeout = ref(null);
