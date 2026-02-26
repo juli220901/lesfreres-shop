@@ -16,6 +16,8 @@
                             closureText }}</p>
                         <p @click="toggleBoom(allText)" :class="{ 'active': allText === activeCategorie }">{{ allText }}
                         </p>
+                        <p @click="toggleBoom('Gruppen')" :class="{ 'active': 'Gruppen' === activeCategorie }">Gruppen
+                        </p>
                         <div v-for="(cat, index) in AllCats" :key="index">
                             <p @click="toggleBoom(cat)" :class="{ 'active': cat === activeCategorie }">{{ cat }}</p>
                         </div>
@@ -41,6 +43,12 @@
                             {{ allText }}
                         </button>
                     </div>
+                    <div class="category-item-wrapper">
+                        <button :class="{ 'active': 'Gruppen' === activeCategorie }" class="category-btn"
+                            @click="toggleBoom('Gruppen')">
+                            Gruppen
+                        </button>
+                    </div>
                     <div v-for="(cat, index) in AllCats" :key="index" class="category-item-wrapper">
                         <button :class="{ 'active': cat === activeCategorie }" class="category-btn"
                             @click="toggleBoom(cat)">
@@ -51,9 +59,16 @@
             </div>
 
             <div class="perlen-button-container" v-if="category">
+                <!-- Info boxes outside of the bead grid -->
+                <div v-if="'Gruppen' === activeCategorie" class="groups-info">
+                    <p>Nutze Gruppen um Perlen einer Gruppe zufällig zu platzieren. Benutze das Setzen mehrerer
+                        Perlen auf einmal um ein Muster leichter zu kreieren!</p>
+                </div>
+
                 <div class="perlen-button-row">
                     <!-- Standard and Color Beads -->
-                    <div v-for="dot in filteredPerlen" :key="dot.id"
+                    <div v-if="!['Gruppen', closureText, allText].includes(activeCategorie)"
+                        v-for="dot in filteredPerlen" :key="dot.id"
                         :class="['bead-card', { 'large': isSpecialCategory, 'disabled': !dot.active }]"
                         @click="dot.active && $emit('addDot', dot)">
 
@@ -73,30 +88,21 @@
                         </p>
                     </div>
 
-                    <div v-if="'Gruppen' === activeCategorie" class="perlen-button "
-                        style=" width: 100%;display: flex; flex-direction: column; height: auto">
-                        <div class="groups-info">
-                            <p>Nutze Gruppen um Perlen einer Gruppe zufällig zu platzieren. Benutze das Setzen mehrerer
-                                Perlen aufeinmal um ein Muster leichter zu kreiren!</p>
-                        </div>
-                        <div class="groups-grid">
-                            <div v-for="(gruppe, gruppenName) in gruppenObjekt" :key="gruppenName"
-                                class="group-item-wrapper">
-                                <div v-for="(detail, index) in gruppe.details" :key="index" class="bead-card group-card"
-                                    @click="$emit('addDotRandom', gruppe.dotGroup)">
-                                    <div class="bead-image-wrapper">
-                                        <img :alt="`perlenCat${detail.name}`"
-                                            :src="`/images/perlen/gruppen/${detail.image}`" loading="lazy"
-                                            class="bead-img" />
-                                    </div>
-                                    <p class="bead-name">{{ gruppenName }}</p>
-                                </div>
+                    <!-- Groups category -->
+                    <template v-if="'Gruppen' === activeCategorie">
+                        <div v-for="(gruppe, gruppenName) in gruppenObjekt" :key="gruppenName" class="bead-card"
+                            @click="$emit('addDotRandom', gruppe.dotGroup)">
+                            <div v-for="(detail, index) in gruppe.details" :key="index" class="bead-image-wrapper">
+                                <img :alt="`perlenCat${detail.name}`" :src="`/images/perlen/gruppen/${detail.image}`"
+                                    loading="lazy" class="bead-img" />
                             </div>
+                            <p class="bead-name">{{ gruppenName }}</p>
                         </div>
-                    </div>
+                    </template>
 
-                    <div v-if="closureText === activeCategorie" class="closures-grid">
-                        <div :class="{ 'active': dotsStore.closureType === 'gold' }" class="bead-card closure-card"
+                    <!-- Closure category -->
+                    <template v-if="closureText === activeCategorie">
+                        <div :class="['bead-card', { 'active': dotsStore.closureType === 'gold' }]"
                             @click="changeClosure('gold')">
                             <div class="bead-image-wrapper">
                                 <img alt="Verschluss Gold" src="/images/perlen/closer/GoldClose.webp" class="bead-img"
@@ -104,7 +110,7 @@
                             </div>
                             <p class="bead-name">Gold</p>
                         </div>
-                        <div :class="{ 'active': dotsStore.closureType === 'silver' }" class="bead-card closure-card"
+                        <div :class="['bead-card', { 'active': dotsStore.closureType === 'silver' }]"
                             @click="changeClosure('silver')">
                             <div class="bead-image-wrapper">
                                 <img alt="Verschluss Silber" src="/images/perlen/closer/SilverClose.png"
@@ -112,7 +118,7 @@
                             </div>
                             <p class="bead-name">Silber</p>
                         </div>
-                    </div>
+                    </template>
 
                     <!-- All Beads category -->
                     <div v-if="allText === activeCategorie" v-for="dot in AllPerlen" :key="dot.id"
@@ -489,30 +495,19 @@ const toggleBoom = (cat) => {
 }
 
 .groups-info {
-    grid-column: 1 / -1;
-    background: #f8f9fa;
-    padding: 16px;
-    border-radius: style.$radius-sm;
-    margin-bottom: 20px;
-    font-size: 14px;
-    line-height: 1.5;
+    background: style.$secondary-color;
+    padding: 16px 20px;
+    border-radius: style.$radius-md;
     border-left: 4px solid black;
-}
-
-.groups-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-    gap: 20px;
+    margin-bottom: 24px;
     width: 100%;
-}
+    box-sizing: border-box;
 
-.closures-grid {
-    display: flex;
-    gap: 20px;
-    width: 100%;
-
-    .closure-card {
-        flex: 0 0 130px;
+    p {
+        margin: 0;
+        font-size: 14px;
+        color: #444;
+        line-height: 1.5;
     }
 }
 
