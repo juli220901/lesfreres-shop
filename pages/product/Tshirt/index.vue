@@ -54,7 +54,7 @@
                                             @touchend="handleTouchEnd(item)" @click="goToProduct(item.id)"
                                             class="imgSmall"
                                             :src="`/images/produkte/${item.image[productStatus[item.id]]}`"
-                                            :alt="`Produktbild ${item.name}`" width="390" height="390" format="webp" />
+                                            :alt="`Produktbild ${item.name}`" width="390" format="webp" />
 
 
                                         <div v-if="item.image.length > 1" class="arrow-container rightArrow">
@@ -66,7 +66,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                    }}</h3>
+                                }}</h3>
 
 
                                 <div class="center2">
@@ -544,20 +544,14 @@ const handleOutsideClick = (event) => {
     .image-wrapper {
         position: relative;
         width: 100%;
-        padding-top: 100%;
-        /* Forces a 1:1 aspect ratio */
-        overflow: hidden;
+        height: auto;
     }
 
     img {
-        position: absolute;
-        top: 0;
-        left: 0;
         width: 100%;
-        height: 100%;
-        object-fit: cover;
+        height: auto;
+        display: block;
         object-position: center;
-        background-color: #fff;
     }
 
     @media (max-width: 768px) {
