@@ -316,7 +316,7 @@ const toggleBoom = (cat) => {
 .categories-container {
     display: flex;
     margin-top: 0px;
-    min-height: 400px;
+    min-height: 800px;
     gap: 20px;
     padding: 10px;
 
