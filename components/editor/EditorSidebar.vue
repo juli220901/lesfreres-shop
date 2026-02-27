@@ -18,7 +18,7 @@
                         </p>
                         <p @click="toggleBoom('Gruppen')" :class="{ 'active': 'Gruppen' === activeCategorie }">Gruppen
                         </p>
-                        <div v-for="(cat, index) in AllCats" :key="index">
+                        <div v-for="(cat, index) in dynamicCategories" :key="index">
                             <p @click="toggleBoom(cat)" :class="{ 'active': cat === activeCategorie }">{{ cat }}</p>
                         </div>
                     </div>
@@ -49,7 +49,7 @@
                             Gruppen
                         </button>
                     </div>
-                    <div v-for="(cat, index) in AllCats" :key="index" class="category-item-wrapper">
+                    <div v-for="(cat, index) in dynamicCategories" :key="index" class="category-item-wrapper">
                         <button :class="{ 'active': cat === activeCategorie }" class="category-btn"
                             @click="toggleBoom(cat)">
                             {{ cat }}
@@ -187,6 +187,14 @@ const filteredPerlen = computed(() => {
 
 const isSpecialCategory = computed(() => {
     return activeCategorie.value === 'Farbig' || activeCategorie.value === 'Farbig Shiny';
+});
+
+const dynamicCategories = computed(() => {
+    return AllCats.filter(cat =>
+        cat !== 'Gruppen' &&
+        cat !== closureText.value &&
+        cat !== allText.value
+    );
 });
 
 const toggleDropdown = () => {
@@ -442,6 +450,10 @@ const toggleBoom = (cat) => {
     justify-content: center;
     margin-bottom: 12px;
     position: relative;
+
+    @media (max-width: 768px) {
+        margin-bottom: 0px;
+    }
 }
 
 .bead-img {
@@ -457,6 +469,10 @@ const toggleBoom = (cat) => {
     font-size: 13px;
     color: #666;
     margin-top: auto;
+
+    @media (max-width: 768px) {
+        display: none;
+    }
 }
 
 .bead-price {
