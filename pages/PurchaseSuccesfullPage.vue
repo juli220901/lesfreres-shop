@@ -95,6 +95,15 @@ const deleteCart = async () => {
 onMounted(async () => {
     const sessionId = route.query.session_id
 
+    // 🔐 Sicherstellen, dass der Login-Status geladen ist, bevor wir speichern
+    await new Promise((resolve) => {
+        const unsubscribe = onAuthStateChanged($auth, (user) => {
+            activeUser.value = user;
+            unsubscribe();
+            resolve();
+        });
+    });
+
     if (!sessionId) {
         router.push('/')
         return
