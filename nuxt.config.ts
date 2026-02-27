@@ -11,7 +11,7 @@ export default defineNuxtConfig({
       stripePublicKey: process.env.STRIPE_PUBLIC_KEY,
       apiBaseUrl: process.env.API_BASE_URL,
       apiStage: process.env.API_STAGE || 'prod',
-      firebaseApiKey: process.env.NUXT_PUBLIC_FIREBASE_API_KEY || process.env.FIREBASE_API_KEY || 'AIzaSyAA0DOs0Yi6fVhhf5nFBrjpwGx_U_PimAw',
+      firebaseApiKey: process.env.FIREBASE_API_KEY,
     }
   },
 
