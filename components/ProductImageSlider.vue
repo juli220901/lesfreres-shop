@@ -144,9 +144,7 @@ const nextImage = (direction) => {
 
         .arrow:hover {
             opacity: 1;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            background-color: white;
+            background-color: transparent;
 
             @media (max-width: 768px) {
                 border: none;

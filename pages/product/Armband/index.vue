@@ -102,7 +102,9 @@
                                             class="imgSmall"
                                             :src="`/images/produkte/${item.image[productStatus[item.id]]}`"
                                             :alt="`Produktbild ${item.name}`" sizes="sm:100vw md:50vw lg:400px"
-                                            loading="lazy" format="webp" />
+                                            :loading="index < 8 ? 'eager' : 'lazy'"
+                                            :fetchpriority="index < 8 ? 'high' : 'auto'" :preload="index < 4"
+                                            format="webp" />
 
                                         <div v-if="item.image.length > 1" class="arrow-container rightArrow">
                                             <button @click="nextImage('right', item)" class="arrow">►</button>
@@ -552,9 +554,7 @@ const handleOutsideClick = (event) => {
 
     .arrow:hover {
         opacity: 1;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        background-color: white;
+        background-color: transparent;
 
         @media (max-width: 768px) {
             border: none;
@@ -579,6 +579,13 @@ const handleOutsideClick = (event) => {
     border: 1px solid #ccc;
     border-radius: 5px;
     height: auto;
+    transition: style.$transition-base;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: style.$shadow-md;
+        border-color: rgba(0, 0, 0, 0.1);
+    }
 
     .image-wrapper {
         position: relative;
