@@ -3,8 +3,10 @@
     <div>
       <h1>Account erstellen</h1>
       <input class="inputAuth" type="text" placeholder="Email" v-model="email" />
-      <input class="inputAuth" type="text" placeholder="Benutzername" v-model="username" @input="checkUsernameAvailability" />
-      <span v-if="usernameMessage" :class="{ 'error': !isUsernameAvailable, 'success': isUsernameAvailable }" style="font-size: 0.8rem; display: block; margin-bottom: 10px;">{{ usernameMessage }}</span>
+      <input class="inputAuth" type="text" placeholder="Benutzername" v-model="username"
+        @input="checkUsernameAvailability" />
+      <span v-if="usernameMessage" :class="{ 'error': !isUsernameAvailable, 'success': isUsernameAvailable }"
+        style="font-size: 0.8rem; display: block; margin-bottom: 10px;">{{ usernameMessage }}</span>
       <input class="inputAuth" type="password" placeholder="Passwort" v-model="password" />
       <input class="inputAuth" type="password" placeholder="Passwort bestätigen" v-model="confirmPassword" />
       <button @click="register">Registrieren via Email</button>
@@ -20,7 +22,7 @@
 <script setup lang="ts">
 // Verwenden von useHead für SEO-Optimierung in Nuxt3
 import { useHead, useNuxtApp } from 'nuxt/app';
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import AuthFormLayout from '~/components/AuthFormLayout.vue';
 import { collection, query, where, getDocs, doc, setDoc, Firestore } from 'firebase/firestore';
 import {
@@ -49,7 +51,11 @@ useHead({
 });
 
 const router = useRouter();
-const auth = getAuth();
+let auth: any;
+
+onMounted(() => {
+  auth = getAuth();
+});
 
 const email = ref('');
 const username = ref('');
@@ -64,7 +70,7 @@ const { $firebaseFirestore } = useNuxtApp();
 
 const checkUsernameAvailability = () => {
   if (usernameCheckTimeout) clearTimeout(usernameCheckTimeout);
-  
+
   const val = username.value.trim();
   if (val.length < 3) {
     isUsernameAvailable.value = false;
@@ -81,7 +87,7 @@ const checkUsernameAvailability = () => {
       const usersRef = collection(db, 'users');
       const q = query(usersRef, where('username', '==', val.toLowerCase()));
       const snap = await getDocs(q);
-      
+
       if (snap.empty) {
         isUsernameAvailable.value = true;
         usernameMessage.value = 'Benutzername ist verfügbar.';
@@ -114,7 +120,7 @@ const register = () => {
     .then(async (userCredential) => {
       console.log('Erfolgreich registriert');
       const user = userCredential.user;
-      
+
       try {
         const db = $firebaseFirestore as Firestore;
         await setDoc(doc(db, 'users', user.uid), {
@@ -174,6 +180,7 @@ const signInWithGoogle = () => {
   color: red;
   margin-top: 10px;
 }
+
 .success {
   color: green;
 }

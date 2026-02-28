@@ -105,14 +105,16 @@ onMounted(() => {
   updateSizeMultiplier(); // Initialgröße basierend auf der Bildschirmbreite
   window.addEventListener('resize', updateSizeMultiplier);
 
-  onAuthStateChanged($auth, (user) => {
-    activeUser.value = user;
-    if (user) {
-      fetchDataFromFirestore(user.uid);
-    } else {
-      allChainsFromUserId.value = [];
-    }
-  });
+  if ($auth) {
+    onAuthStateChanged($auth, (user) => {
+      activeUser.value = user;
+      if (user) {
+        fetchDataFromFirestore(user.uid);
+      } else {
+        allChainsFromUserId.value = [];
+      }
+    });
+  }
 });
 
 // Eventlistener entfernen bei Komponentenausblendung

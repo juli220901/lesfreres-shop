@@ -1,33 +1,33 @@
 <template>
-  <TextPageLayout title="Support">
-    <p class="background-color centerText">
-                Wenn Sie ein Anliegen oder Fragen zu Ihrer Bestellung haben, verwenden Sie gerne dieses Formular. Wir
-                werden uns schnellstmöglich um die Bearbeitung Ihrer Anfrage kümmern.
-            </p>
-      <p class="background-color centerText">
-        Oder schreiben Sie direkt eine E-Mail an <a href="mailto:support@lesfreres.de">support@lesfreres.de</a>
-      </p>
-      <form @submit.prevent="submitForm">
-                <div>
-                    <input class="mailInput" type="email" v-model="email" placeholder="Deine E-Mail-Adresse"
-                        aria-label="Deine E-Mail-Adresse" />
-                </div>
-                <div>
-                    <textarea class="messageInput" v-model="message" placeholder="Deine Nachricht"
-                        aria-label="Deine Nachricht"></textarea>
-                </div>
-                <div>
-                    <button class="btn" type="submit">Absenden</button>
-                </div>
-                <div v-if="showBanner">
-                    <p class="complet-msg">Danke für Ihre Support-Anfrage</p>
-                </div>
-            </form>
-  </TextPageLayout>
+    <TextPageLayout title="Support">
+        <p class="background-color centerText">
+            Wenn Sie ein Anliegen oder Fragen zu Ihrer Bestellung haben, verwenden Sie gerne dieses Formular. Wir
+            werden uns schnellstmöglich um die Bearbeitung Ihrer Anfrage kümmern.
+        </p>
+        <p class="background-color centerText">
+            Oder schreiben Sie direkt eine E-Mail an <a href="mailto:support@lesfreres.de">support@lesfreres.de</a>
+        </p>
+        <form @submit.prevent="submitForm">
+            <div>
+                <input class="mailInput" type="email" v-model="email" placeholder="Deine E-Mail-Adresse"
+                    aria-label="Deine E-Mail-Adresse" />
+            </div>
+            <div>
+                <textarea class="messageInput" v-model="message" placeholder="Deine Nachricht"
+                    aria-label="Deine Nachricht"></textarea>
+            </div>
+            <div>
+                <button class="btn" type="submit">Absenden</button>
+            </div>
+            <div v-if="showBanner">
+                <p class="complet-msg">Danke für Ihre Support-Anfrage</p>
+            </div>
+        </form>
+    </TextPageLayout>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import { collection, addDoc, updateDoc } from "firebase/firestore";
 import { useNuxtApp, useHead } from "#imports";
 import { onAuthStateChanged } from "firebase/auth";
@@ -57,8 +57,12 @@ const showBanner = ref(false);
 const activeUser = ref(false);
 const { $auth, $firebaseFirestore } = useNuxtApp();
 
-onAuthStateChanged($auth, (user) => {
-    activeUser.value = user;
+onMounted(() => {
+    if ($auth) {
+        onAuthStateChanged($auth, (user) => {
+            activeUser.value = user;
+        });
+    }
 });
 
 // Funktion zum Absenden des Formulars
@@ -99,9 +103,9 @@ const submitForm = async () => {
 @use "~/style.scss" as style;
 
 form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .messageInput,

@@ -2,24 +2,32 @@
     <AuthFormLayout>
         <div v-if="activeUser" class="account-container">
             <h1>Mein Account</h1>
-            
+
             <div v-if="username && !isEditingUsername" class="user-profile">
                 <p class="user-username">@{{ username }}</p>
                 <p class="user-email">{{ activeUser.email }}</p>
-                <button class="action-button secondary" @click="startEditingUsername" style="margin-top: 15px; max-width: 200px; margin-left: auto; margin-right: auto; padding: 8px 16px; font-size: 0.9rem;">Benutzername ändern</button>
+                <button class="action-button secondary" @click="startEditingUsername"
+                    style="margin-top: 15px; max-width: 200px; margin-left: auto; margin-right: auto; padding: 8px 16px; font-size: 0.9rem;">Benutzername
+                    ändern</button>
             </div>
             <div v-else class="username-setup">
                 <p v-if="!username" class="user-email">{{ activeUser.email }}</p>
                 <div class="setup-box">
                     <h3>Benutzername {{ username ? 'ändern' : 'festlegen' }}</h3>
-                    <p v-if="!username" class="setup-desc">Bitte wähle einen eindeutigen Benutzernamen, um Ketten kommentieren und liken zu können.</p>
-                    <input class="inputAuth setup-input" type="text" placeholder="Benutzername" v-model="newUsername" @input="checkUsernameAvailability" />
-                    <span v-if="usernameMessage" :class="{ 'error': !isUsernameAvailable, 'success': isUsernameAvailable }" class="username-msg">{{ usernameMessage }}</span>
+                    <p v-if="!username" class="setup-desc">Bitte wähle einen eindeutigen Benutzernamen, um Ketten
+                        kommentieren und liken zu können.</p>
+                    <input class="inputAuth setup-input" type="text" placeholder="Benutzername" v-model="newUsername"
+                        @input="checkUsernameAvailability" />
+                    <span v-if="usernameMessage"
+                        :class="{ 'error': !isUsernameAvailable, 'success': isUsernameAvailable }"
+                        class="username-msg">{{ usernameMessage }}</span>
                     <div style="display: flex; gap: 10px; justify-content: center; margin-top: 10px;">
-                        <button class="action-button primary" @click="saveUsername" :disabled="!isUsernameAvailable || isSavingUsername">
+                        <button class="action-button primary" @click="saveUsername"
+                            :disabled="!isUsernameAvailable || isSavingUsername">
                             {{ isSavingUsername ? 'Speichern...' : 'Speichern' }}
                         </button>
-                        <button v-if="username" class="action-button secondary" @click="cancelEditingUsername" :disabled="isSavingUsername">
+                        <button v-if="username" class="action-button secondary" @click="cancelEditingUsername"
+                            :disabled="isSavingUsername">
                             Abbrechen
                         </button>
                     </div>
@@ -65,10 +73,13 @@
                                     <div class="order-item">
                                         <span class="item-count">{{ item.itemCount || 1 }}x</span>
                                         <span class="item-desc">{{ item.description }}</span>
-                                        <span class="item-price">{{ (item.costItem * (item.itemCount || 1)).toFixed(2) }}€</span>
+                                        <span class="item-price">{{ (item.costItem * (item.itemCount || 1)).toFixed(2)
+                                        }}€</span>
                                     </div>
-                                    <div v-if="item.description === 'Personalisierte Kette' && item.allDots" class="item-actions">
-                                        <button class="action-button secondary small-btn" @click="openShareModal(item)">Ansehen & Posten</button>
+                                    <div v-if="item.description === 'Personalisierte Kette' && item.allDots"
+                                        class="item-actions">
+                                        <button class="action-button secondary small-btn"
+                                            @click="openShareModal(item)">Ansehen & Posten</button>
                                     </div>
                                 </div>
                             </div>
@@ -84,14 +95,8 @@
             <p v-if="message" :class="['message', messageType]">{{ message }}</p>
 
             <Teleport to="body">
-                <ShareChainModal 
-                    v-if="showShareModal" 
-                    :chainDots="chainToShareDots" 
-                    :closureType="chainToShareClosure"
-                    :username="username"
-                    @close="closeShareModal"
-                    @success="handleShareSuccess"
-                />
+                <ShareChainModal v-if="showShareModal" :chainDots="chainToShareDots" :closureType="chainToShareClosure"
+                    :username="username" @close="closeShareModal" @success="handleShareSuccess" />
             </Teleport>
         </div>
         <div v-else>
@@ -125,8 +130,8 @@ import AuthFormLayout from '~/components/AuthFormLayout.vue';
 import ShareChainModal from '~/components/feed/ShareChainModal.vue';
 
 const router = useRouter();
-const auth = getAuth();
 const { $firebaseFirestore } = useNuxtApp();
+let auth: any;
 const activeUser = ref<any>(null);
 const username = ref<string | null>(null);
 const newUsername = ref('');
@@ -150,43 +155,43 @@ const isGoogleUser = computed(() => {
 });
 
 const checkUsernameAvailability = () => {
-  if (usernameCheckTimeout) clearTimeout(usernameCheckTimeout);
-  
-  const val = newUsername.value.trim();
-  if (val.length < 3) {
-    isUsernameAvailable.value = false;
-    usernameMessage.value = 'Der Benutzername muss mindestens 3 Zeichen haben.';
-    return;
-  }
+    if (usernameCheckTimeout) clearTimeout(usernameCheckTimeout);
 
-  usernameMessage.value = 'Prüfe...';
-  isUsernameAvailable.value = false;
-
-  usernameCheckTimeout = setTimeout(async () => {
-    try {
-      const db = $firebaseFirestore as Firestore;
-      const usersRef = collection(db, 'users');
-      const q = query(usersRef, where('username', '==', val.toLowerCase()));
-      const snap = await getDocs(q);
-      
-      // Allow saving if the found username is their own
-      if (snap.empty || (val.toLowerCase() === username.value?.toLowerCase())) {
-        isUsernameAvailable.value = true;
-        usernameMessage.value = 'Benutzername ist verfügbar.';
-      } else {
+    const val = newUsername.value.trim();
+    if (val.length < 3) {
         isUsernameAvailable.value = false;
-        usernameMessage.value = 'Benutzername ist bereits vergeben.';
-      }
-    } catch (err) {
-      console.error('Error checking username', err);
-      usernameMessage.value = 'Fehler bei der Prüfung.';
+        usernameMessage.value = 'Der Benutzername muss mindestens 3 Zeichen haben.';
+        return;
     }
-  }, 500);
+
+    usernameMessage.value = 'Prüfe...';
+    isUsernameAvailable.value = false;
+
+    usernameCheckTimeout = setTimeout(async () => {
+        try {
+            const db = $firebaseFirestore as Firestore;
+            const usersRef = collection(db, 'users');
+            const q = query(usersRef, where('username', '==', val.toLowerCase()));
+            const snap = await getDocs(q);
+
+            // Allow saving if the found username is their own
+            if (snap.empty || (val.toLowerCase() === username.value?.toLowerCase())) {
+                isUsernameAvailable.value = true;
+                usernameMessage.value = 'Benutzername ist verfügbar.';
+            } else {
+                isUsernameAvailable.value = false;
+                usernameMessage.value = 'Benutzername ist bereits vergeben.';
+            }
+        } catch (err) {
+            console.error('Error checking username', err);
+            usernameMessage.value = 'Fehler bei der Prüfung.';
+        }
+    }, 500);
 };
 
 const saveUsername = async () => {
     if (!isUsernameAvailable.value || !activeUser.value) return;
-    
+
     isSavingUsername.value = true;
     try {
         const db = $firebaseFirestore as Firestore;
@@ -196,7 +201,7 @@ const saveUsername = async () => {
             displayUsername: newUsername.value,
             createdAt: new Date()
         }, { merge: true }); // Use merge in case the doc already exists from some other flow
-        
+
         username.value = newUsername.value;
         usernameMessage.value = 'Benutzername erfolgreich gespeichert!';
         messageType.value = 'success';
@@ -351,6 +356,7 @@ const handleShareSuccess = () => {
 };
 
 onMounted(() => {
+    auth = getAuth();
     onAuthStateChanged(auth, async (user) => {
         if (user && user.emailVerified) {
             activeUser.value = user;
@@ -402,19 +408,19 @@ onMounted(() => {
     padding: 24px;
     max-width: 400px;
     margin: 0 auto;
-    
+
     h3 {
         margin-top: 0;
         margin-bottom: 10px;
         font-size: 1.2rem;
     }
-    
+
     .setup-desc {
         font-size: 0.9rem;
         color: #666;
         margin-bottom: 20px;
     }
-    
+
     .setup-input {
         width: 100%;
         margin-bottom: 8px;
@@ -425,9 +431,14 @@ onMounted(() => {
     display: block;
     font-size: 0.85rem;
     margin-bottom: 15px;
-    
-    &.error { color: #dc3545; }
-    &.success { color: #28a745; }
+
+    &.error {
+        color: #dc3545;
+    }
+
+    &.success {
+        color: #28a745;
+    }
 }
 
 .account-actions {
@@ -534,7 +545,7 @@ onMounted(() => {
     gap: 8px;
     padding-bottom: 8px;
     border-bottom: 1px dashed #eee;
-    
+
     &:last-child {
         border-bottom: none;
         padding-bottom: 0;
@@ -565,7 +576,8 @@ onMounted(() => {
 .item-actions {
     display: flex;
     justify-content: flex-start;
-    padding-left: 40px; // align with description
+    padding-left: 40px;
+    /* align with description */
 }
 
 .small-btn {

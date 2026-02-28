@@ -138,10 +138,6 @@ const applyVoucher = () => {
     voucherCode.value = '';
 };
 
-onAuthStateChanged($auth, (user) => {
-    activeUser.value = user;
-});
-
 const updateCount = async (count, key, index) => {
     shoppingcartStore.changeCountByKey(count, key);
 };
@@ -168,6 +164,11 @@ const goToProduct = async (index) => {
 
 onMounted(() => {
     shoppingcartStore.initializeCart();
+    if ($auth) {
+        onAuthStateChanged($auth, (user) => {
+            activeUser.value = user;
+        });
+    }
 });
 
 import { loadStripe } from '@stripe/stripe-js';
@@ -310,7 +311,7 @@ const testCheckout = async () => {
 
 .kasseBtn {
     width: 100%;
-    // margin-right: 300px;
+    /* margin-right: 300px; */
     background-color: black;
     min-height: fit-content;
     font-size: 32px;

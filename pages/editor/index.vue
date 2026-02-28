@@ -164,9 +164,11 @@ const resetDots = async () => {
 };
 
 onMounted(() => {
-    onAuthStateChanged($auth, (user) => {
-        activeUser.value = user;
-    });
+    if ($auth) {
+        onAuthStateChanged($auth, (user) => {
+            activeUser.value = user;
+        });
+    }
     fetchDataFromPiniaStore();
 });
 

@@ -88,7 +88,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import { collection, addDoc, updateDoc } from 'firebase/firestore';
 import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -148,8 +148,12 @@ const {
     showColorway, generateRandomNumbers, getColor
 } = useColorGenerator();
 
-onAuthStateChanged($auth, (user) => {
-    activeUser.value = user;
+onMounted(() => {
+    if ($auth) {
+        onAuthStateChanged($auth, (user) => {
+            activeUser.value = user;
+        });
+    }
 });
 
 

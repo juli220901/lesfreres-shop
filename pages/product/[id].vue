@@ -39,11 +39,11 @@
                                 Bearbeiten
                             </button>
                             <BaseDropdown v-if="isValidLength" :label="`Länge: ${selectedMaxLength}cm`"
-                                :options="selectedProduct.size.filter(s => s.active).map(s => ({ label: `${s.value}cm`, val: s.value }))"
-                                @select="updateSelection($event.val, 'length')" />
+                                :options="selectedProduct.size.filter(s => s.active).map(s => ({ label: `${s.value}cm`, selection: s.value }))"
+                                @select="updateSelection($event.selection, 'length')" />
                             <BaseDropdown v-else :label="`Größe: ${selectedMaxSize}`"
-                                :options="selectedProduct.size.filter(s => s.active).map(s => ({ label: s.value, val: s.value }))"
-                                @select="updateSelection($event.val, 'size')" />
+                                :options="selectedProduct.size.filter(s => s.active).map(s => ({ label: s.value, selection: s.value }))"
+                                @select="updateSelection($event.selection, 'size')" />
 
                             <h2>Preis: <a :class="{ strikethrough: selectedProduct.sale }">
                                     {{ selectedProduct.cost }} €
@@ -229,11 +229,11 @@ const updateDescriptions = () => {
     descriptionul4.value = selectedProduct.value.descriptionul4 || '';
 };
 
-const updateSelection = (val, type) => {
+const updateSelection = (selection, type) => {
     if (type === 'length') {
-        selectedMaxLength.value = parseInt(val, 10);
+        selectedMaxLength.value = parseInt(selection, 10);
     } else if (type === 'size') {
-        selectedMaxSize.value = val;
+        selectedMaxSize.value = selection;
     }
 };
 

@@ -34,10 +34,6 @@ const orderDetails = ref(null)
 const route = useRoute()
 const router = useRouter()
 
-onAuthStateChanged($auth, (user) => {
-    activeUser.value = user;
-});
-
 const saveOrder = async (data) => {
     let user = activeUser.value ? activeUser.value.uid : "noUser";
     const items = shoppingcartStore.items

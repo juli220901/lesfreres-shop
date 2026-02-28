@@ -10,21 +10,18 @@
     </div>
 
     <div v-else-if="feedStore.posts.length === 0" class="empty-state">
-      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-images" viewBox="0 0 16 16">
-        <path d="M4.502 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/>
-        <path d="M14.002 13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5A2 2 0 0 1 2 3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-1.998 2zM14 2H4a1 1 0 0 0-1 1h9.002a2 2 0 0 1 2 2v7A1 1 0 0 0 15 11V3a1 1 0 0 0-1-1zM2.002 4a1 1 0 0 0-1 1v8l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71a.5.5 0 0 1 .577-.094l1.777 1.947V5a1 1 0 0 0-1-1h-10z"/>
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-images"
+        viewBox="0 0 16 16">
+        <path d="M4.502 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" />
+        <path
+          d="M14.002 13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5A2 2 0 0 1 2 3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-1.998 2zM14 2H4a1 1 0 0 0-1 1h9.002a2 2 0 0 1 2 2v7A1 1 0 0 0 15 11V3a1 1 0 0 0-1-1zM2.002 4a1 1 0 0 0-1 1v8l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71a.5.5 0 0 1 .577-.094l1.777 1.947V5a1 1 0 0 0-1-1h-10z" />
       </svg>
       <p>Noch keine Posts hier. Schau später wieder vorbei!</p>
     </div>
 
     <div v-else class="feed-container">
-      <PostCard 
-        v-for="post in feedStore.posts" 
-        :key="post.id" 
-        :post="post" 
-        :currentUserId="currentUserId"
-        @require-login="promptLogin"
-      />
+      <PostCard v-for="post in feedStore.posts" :key="post.id" :post="post" :currentUserId="currentUserId"
+        @require-login="promptLogin" />
     </div>
 
     <!-- Login Modal/Alert overlay -->
@@ -58,7 +55,7 @@ useHead({
 
 const feedStore = useFeedStore();
 const router = useRouter();
-const auth = getAuth();
+let auth: any;
 
 const currentUserId = ref<string | null>(null);
 const showingLoginPrompt = ref(false);
@@ -66,8 +63,9 @@ const showingLoginPrompt = ref(false);
 let authUnsubscribe: (() => void) | null = null;
 
 onMounted(async () => {
+  auth = getAuth();
   await feedStore.fetchPosts();
-  
+
   authUnsubscribe = onAuthStateChanged(auth, (user) => {
     if (user && user.emailVerified) {
       currentUserId.value = user.uid;
@@ -108,20 +106,21 @@ const goToLogin = () => {
 .page-header {
   text-align: center;
   margin-bottom: 32px;
-  
+
   h1 {
     font-size: 2.5rem;
     margin-bottom: 8px;
     font-weight: 700;
   }
-  
+
   p {
     color: #666;
     font-size: 1.1rem;
   }
 }
 
-.loading-state, .empty-state {
+.loading-state,
+.empty-state {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -129,12 +128,12 @@ const goToLogin = () => {
   padding: 64px 0;
   color: #888;
   text-align: center;
-  
+
   svg {
     margin-bottom: 16px;
     opacity: 0.5;
   }
-  
+
   p {
     font-size: 1.2rem;
   }
@@ -167,12 +166,12 @@ const goToLogin = () => {
   max-width: 90%;
   width: 400px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-  
+
   h3 {
     margin-top: 0;
     margin-bottom: 12px;
   }
-  
+
   p {
     color: #666;
     margin-bottom: 24px;
