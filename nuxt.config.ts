@@ -117,6 +117,9 @@ export default defineNuxtConfig({
       ],
     },
   },
+  experimental: {
+    appManifest: false,
+  },
   modules: [
     '@pinia/nuxt',
     '@nuxt/image',
