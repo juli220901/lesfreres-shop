@@ -2,7 +2,29 @@
     <AuthFormLayout>
         <div v-if="activeUser" class="account-container">
             <h1>Mein Account</h1>
-            <p class="user-email">{{ activeUser.email }}</p>
+            
+            <div v-if="username && !isEditingUsername" class="user-profile">
+                <p class="user-username">@{{ username }}</p>
+                <p class="user-email">{{ activeUser.email }}</p>
+                <button class="action-button secondary" @click="startEditingUsername" style="margin-top: 15px; max-width: 200px; margin-left: auto; margin-right: auto; padding: 8px 16px; font-size: 0.9rem;">Benutzername ändern</button>
+            </div>
+            <div v-else class="username-setup">
+                <p v-if="!username" class="user-email">{{ activeUser.email }}</p>
+                <div class="setup-box">
+                    <h3>Benutzername {{ username ? 'ändern' : 'festlegen' }}</h3>
+                    <p v-if="!username" class="setup-desc">Bitte wähle einen eindeutigen Benutzernamen, um Ketten kommentieren und liken zu können.</p>
+                    <input class="inputAuth setup-input" type="text" placeholder="Benutzername" v-model="newUsername" @input="checkUsernameAvailability" />
+                    <span v-if="usernameMessage" :class="{ 'error': !isUsernameAvailable, 'success': isUsernameAvailable }" class="username-msg">{{ usernameMessage }}</span>
+                    <div style="display: flex; gap: 10px; justify-content: center; margin-top: 10px;">
+                        <button class="action-button primary" @click="saveUsername" :disabled="!isUsernameAvailable || isSavingUsername">
+                            {{ isSavingUsername ? 'Speichern...' : 'Speichern' }}
+                        </button>
+                        <button v-if="username" class="action-button secondary" @click="cancelEditingUsername" :disabled="isSavingUsername">
+                            Abbrechen
+                        </button>
+                    </div>
+                </div>
+            </div>
 
             <div class="account-actions">
                 <button @click="handleSignOut" class="action-button secondary">Abmelden</button>
@@ -39,11 +61,15 @@
                         </div>
                         <div class="order-details">
                             <div class="order-items">
-                                <div v-for="(item, index) in order.item" :key="index" class="order-item">
-                                    <span class="item-count">{{ item.itemCount || 1 }}x</span>
-                                    <span class="item-desc">{{ item.description }}</span>
-                                    <span class="item-price">{{ (item.costItem * (item.itemCount || 1)).toFixed(2)
-                                        }}€</span>
+                                <div v-for="(item, index) in order.item" :key="index" class="order-item-container">
+                                    <div class="order-item">
+                                        <span class="item-count">{{ item.itemCount || 1 }}x</span>
+                                        <span class="item-desc">{{ item.description }}</span>
+                                        <span class="item-price">{{ (item.costItem * (item.itemCount || 1)).toFixed(2) }}€</span>
+                                    </div>
+                                    <div v-if="item.description === 'Personalisierte Kette' && item.allDots" class="item-actions">
+                                        <button class="action-button secondary small-btn" @click="openShareModal(item)">Ansehen & Posten</button>
+                                    </div>
                                 </div>
                             </div>
                             <div class="order-footer">
@@ -56,6 +82,17 @@
             </div>
 
             <p v-if="message" :class="['message', messageType]">{{ message }}</p>
+
+            <Teleport to="body">
+                <ShareChainModal 
+                    v-if="showShareModal" 
+                    :chainDots="chainToShareDots" 
+                    :closureType="chainToShareClosure"
+                    :username="username"
+                    @close="closeShareModal"
+                    @success="handleShareSuccess"
+                />
+            </Teleport>
         </div>
         <div v-else>
             <p>Lade Account-Informationen...</p>
@@ -79,22 +116,130 @@ import {
     where,
     orderBy,
     getDocs,
+    doc,
+    getDoc,
+    setDoc,
     Firestore
 } from 'firebase/firestore';
 import AuthFormLayout from '~/components/AuthFormLayout.vue';
+import ShareChainModal from '~/components/feed/ShareChainModal.vue';
 
 const router = useRouter();
 const auth = getAuth();
 const { $firebaseFirestore } = useNuxtApp();
 const activeUser = ref<any>(null);
+const username = ref<string | null>(null);
+const newUsername = ref('');
+const isUsernameAvailable = ref(false);
+const usernameMessage = ref('');
+const isSavingUsername = ref(false);
+const isEditingUsername = ref(false);
+let usernameCheckTimeout: ReturnType<typeof setTimeout> | null = null;
 const orders = ref<any[]>([]);
 const loadingOrders = ref(false);
 const message = ref('');
 const messageType = ref('');
 
+// Share Modal State
+const showShareModal = ref(false);
+const chainToShareDots = ref([]);
+const chainToShareClosure = ref('silver');
+
 const isGoogleUser = computed(() => {
     return activeUser.value?.providerData?.some((p: any) => p.providerId === 'google.com');
 });
+
+const checkUsernameAvailability = () => {
+  if (usernameCheckTimeout) clearTimeout(usernameCheckTimeout);
+  
+  const val = newUsername.value.trim();
+  if (val.length < 3) {
+    isUsernameAvailable.value = false;
+    usernameMessage.value = 'Der Benutzername muss mindestens 3 Zeichen haben.';
+    return;
+  }
+
+  usernameMessage.value = 'Prüfe...';
+  isUsernameAvailable.value = false;
+
+  usernameCheckTimeout = setTimeout(async () => {
+    try {
+      const db = $firebaseFirestore as Firestore;
+      const usersRef = collection(db, 'users');
+      const q = query(usersRef, where('username', '==', val.toLowerCase()));
+      const snap = await getDocs(q);
+      
+      // Allow saving if the found username is their own
+      if (snap.empty || (val.toLowerCase() === username.value?.toLowerCase())) {
+        isUsernameAvailable.value = true;
+        usernameMessage.value = 'Benutzername ist verfügbar.';
+      } else {
+        isUsernameAvailable.value = false;
+        usernameMessage.value = 'Benutzername ist bereits vergeben.';
+      }
+    } catch (err) {
+      console.error('Error checking username', err);
+      usernameMessage.value = 'Fehler bei der Prüfung.';
+    }
+  }, 500);
+};
+
+const saveUsername = async () => {
+    if (!isUsernameAvailable.value || !activeUser.value) return;
+    
+    isSavingUsername.value = true;
+    try {
+        const db = $firebaseFirestore as Firestore;
+        await setDoc(doc(db, 'users', activeUser.value.uid), {
+            uid: activeUser.value.uid,
+            username: newUsername.value.toLowerCase(),
+            displayUsername: newUsername.value,
+            createdAt: new Date()
+        }, { merge: true }); // Use merge in case the doc already exists from some other flow
+        
+        username.value = newUsername.value;
+        usernameMessage.value = 'Benutzername erfolgreich gespeichert!';
+        messageType.value = 'success';
+        isEditingUsername.value = false;
+    } catch (err) {
+        console.error('Error saving username:', err);
+        usernameMessage.value = 'Fehler beim Speichern des Benutzernamens.';
+        messageType.value = 'error';
+    } finally {
+        isSavingUsername.value = false;
+    }
+};
+
+const startEditingUsername = () => {
+    isEditingUsername.value = true;
+    newUsername.value = username.value || '';
+    isUsernameAvailable.value = false;
+    usernameMessage.value = '';
+};
+
+const cancelEditingUsername = () => {
+    isEditingUsername.value = false;
+    newUsername.value = '';
+    isUsernameAvailable.value = false;
+    usernameMessage.value = '';
+};
+
+const fetchUserProfile = async (uid: string) => {
+    try {
+        const db = $firebaseFirestore as Firestore;
+        const userDoc = await getDoc(doc(db, 'users', uid));
+        if (userDoc.exists()) {
+            const data = userDoc.data();
+            if (data.displayUsername) {
+                username.value = data.displayUsername;
+            } else if (data.username) {
+                username.value = data.username;
+            }
+        }
+    } catch (error) {
+        console.error('Error fetching user profile:', error);
+    }
+};
 
 const handleSignOut = async () => {
     try {
@@ -184,10 +329,32 @@ const handleDeleteAccount = async () => {
     }
 };
 
+const openShareModal = (item: any) => {
+    chainToShareDots.value = item.allDots || [];
+    chainToShareClosure.value = item.closureType || 'silver';
+    showShareModal.value = true;
+};
+
+const closeShareModal = () => {
+    showShareModal.value = false;
+    chainToShareDots.value = [];
+};
+
+const handleShareSuccess = () => {
+    closeShareModal();
+    message.value = 'Deine Kette wurde erfolgreich auf der Inspiration-Seite gepostet!';
+    messageType.value = 'success';
+    setTimeout(() => {
+        message.value = '';
+        messageType.value = '';
+    }, 5000);
+};
+
 onMounted(() => {
     onAuthStateChanged(auth, async (user) => {
         if (user && user.emailVerified) {
             activeUser.value = user;
+            await fetchUserProfile(user.uid);
             await fetchOrders(user.uid);
         } else {
             if (user && !user.emailVerified) {
@@ -207,10 +374,60 @@ onMounted(() => {
     padding: 20px;
 }
 
+.user-profile {
+    margin-bottom: 30px;
+}
+
+.user-username {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 5px;
+}
+
 .user-email {
     font-size: 1.1rem;
     color: #666;
     margin-bottom: 30px;
+}
+
+.username-setup {
+    margin-bottom: 40px;
+}
+
+.setup-box {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: style.$radius-sm;
+    padding: 24px;
+    max-width: 400px;
+    margin: 0 auto;
+    
+    h3 {
+        margin-top: 0;
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
+    
+    .setup-desc {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 20px;
+    }
+    
+    .setup-input {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+}
+
+.username-msg {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    
+    &.error { color: #dc3545; }
+    &.success { color: #28a745; }
 }
 
 .account-actions {
@@ -311,6 +528,19 @@ onMounted(() => {
     margin-bottom: 15px;
 }
 
+.order-item-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #eee;
+    
+    &:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+}
+
 .order-item {
     display: grid;
     grid-template-columns: 40px 1fr 80px;
@@ -330,6 +560,18 @@ onMounted(() => {
         text-align: right;
         font-weight: 600;
     }
+}
+
+.item-actions {
+    display: flex;
+    justify-content: flex-start;
+    padding-left: 40px; // align with description
+}
+
+.small-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    max-width: max-content;
 }
 
 .order-footer {

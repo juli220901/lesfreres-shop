@@ -2,6 +2,7 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from "firebase/firestore";
+import { getStorage } from "firebase/storage";
 
 export default defineNuxtPlugin(nuxtApp => {
     // useRuntimeConfig() must be called inside the plugin callback (Nuxt context)
@@ -20,7 +21,9 @@ export default defineNuxtPlugin(nuxtApp => {
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const firebaseFirestore = getFirestore(app);
+    const firebaseStorage = getStorage(app);
 
     nuxtApp.provide('auth', auth);
     nuxtApp.provide('firebaseFirestore', firebaseFirestore);
+    nuxtApp.provide('firebaseStorage', firebaseStorage);
 });

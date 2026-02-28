@@ -36,17 +36,22 @@
       <router-link :to="{ path: '/' }" :class="{ 'active-direction': isActive('/') }"
         style="width: 100%; text-align: center;">
         <p>Startseite</p>
-      </router-link> <router-link :to="{ path: '/product' }" :class="{ 'active-direction': isActive('/product') }"
+      </router-link>
+      <router-link :to="{ path: '/product' }" :class="{ 'active-direction': isActive('/product') }"
         style="width: 100%; text-align: center;">
         <p>Produkte</p>
       </router-link>
-
+      <router-link :to="{ path: '/inspiration' }" :class="{ 'active-direction': isActive('/inspiration') }"
+        style="width: 100%; text-align: center;">
+        <p>Inspiration</p>
+      </router-link>
       <div class="directionContainer">
         <router-link :to="{ path: '/editor' }" :class="{ 'active-direction': isActive('/editor') }"
           style="width: 100%; text-align: center;">
           <p>Kette gestalten</p>
         </router-link>
       </div>
+
       <router-link :to="{ path: '/gespeicherte-ketten' }"
         :class="{ 'active-direction': isActive('/gespeicherte-ketten') }" style="width: 100%; text-align: center;">
         <p>Gespeicherte Ketten</p>
@@ -176,6 +181,16 @@
             <div v-else class="directionContainer">
               <router-link :to="{ path: '/editor' }" :class="{ 'active-direction': isActive('/editor') }">
                 <p>Kette gestalten</p>
+              </router-link>
+            </div>
+
+            <div>
+              <p>|</p>
+            </div>
+
+            <div class="directionContainer">
+              <router-link :to="{ path: '/inspiration' }" :class="{ 'active-direction': isActive('/inspiration') }">
+                <p>Inspiration</p>
               </router-link>
             </div>
 
