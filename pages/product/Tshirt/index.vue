@@ -44,7 +44,16 @@
                                             :alt="`Produktbild ${item.name}`" sizes="sm:100vw md:50vw lg:400px"
                                             :loading="index < 8 ? 'eager' : 'lazy'"
                                             :fetchpriority="index < 8 ? 'high' : 'auto'" :preload="index < 4"
-                                            format="webp" />
+                                            @load="handleImageLoad(index)" format="webp" />
+
+                                        <!-- Preload hidden images -->
+                                        <div v-if="allInitialImagesLoaded" style="display: none;">
+                                            <template v-for="(img, imgIndex) in item.image" :key="imgIndex">
+                                                <NuxtImg v-if="imgIndex !== productStatus[item.id]"
+                                                    :src="`/images/produkte/${img}`" sizes="sm:100vw md:50vw lg:400px"
+                                                    format="webp" />
+                                            </template>
+                                        </div>
 
 
                                         <div v-if="item.image.length > 1" class="arrow-container rightArrow">
@@ -56,7 +65,7 @@
 
                                 <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
                                     item.name
-                                }}</h3>
+                                    }}</h3>
 
 
                                 <div class="center2">
@@ -101,6 +110,9 @@ const productStatus = ref({});
 const isFeatureActive = ref(false);
 const touchStartX = ref(0); // Startpunkt des Touches
 const touchEndX = ref(0);   // Endpunkt des Touches
+const imagesLoadedCount = ref(0);
+const allInitialImagesLoaded = ref(false);
+const loadedIndices = new Set();
 
 useHead({
     title: 'T-Shirts | Les Freres - Individuelle T-Shirts und Ketten gestalten',
@@ -165,6 +177,17 @@ const nextImage = (direction, product) => {
         productStatus.value[product.id] = (productStatus.value[product.id] + 1) % product.image.length;
     }
 
+};
+
+const handleImageLoad = (index) => {
+    if (allInitialImagesLoaded.value) return;
+
+    loadedIndices.add(index);
+    // Wenn die ersten 8 Bilder geladen sind (oder alle, falls weniger als 8)
+    const threshold = Math.min(filteredProducts.value.length, 8);
+    if (loadedIndices.size >= threshold) {
+        allInitialImagesLoaded.value = true;
+    }
 };
 
 const updateWidthForSmallScreens = () => {
