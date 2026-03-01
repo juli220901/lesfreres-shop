@@ -299,26 +299,30 @@ const testCheckout = async () => {
 
 .kasseBtn {
     width: 100%;
-    /* margin-right: 300px; */
     background-color: black;
-    min-height: fit-content;
+    height: auto;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 32px;
     margin-bottom: 10px;
+    border: none;
+    cursor: pointer;
 }
 
 .kasseBtn:hover {
     background-color: white;
+}
 
+.kasseBtn:hover .kasseTxt {
+    color: black;
 }
 
 .kasseTxt {
     color: white;
     margin-top: 5px;
     margin-bottom: 5px;
-}
-
-.kasseTxt:hover {
-    color: black;
 }
 
 /* Extracted redundant classes like .image-stack, .cartItem, .linie* */
@@ -343,7 +347,6 @@ const testCheckout = async () => {
 }
 
 button {
-    max-height: 28px;
     white-space: nowrap;
     /* Verhindert den Textumbruch im Button */
 }
