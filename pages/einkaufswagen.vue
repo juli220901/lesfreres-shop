@@ -60,9 +60,12 @@
             </div>
         </div>
         <div style="margin-top: 10px; display: flex; justify-content: center; align-items: center;">
-            <form @submit.prevent="applyVoucher()" class="horizontal">
-                <input :maxlength="25" class="inputBtn" placeholder="Gutschein-Code eingeben" v-model="voucherCode" />
-                <button class="buttonInput" type="submit">speichern</button>
+            <form @submit.prevent="applyVoucher()" class="horizontal" style="margin: 0; gap: 0;">
+                <input :maxlength="25" class="inputBtn"
+                    style="border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: none; margin: 0; outline: none; padding: 5px 10px;"
+                    placeholder="Gutschein-Code eingeben" v-model="voucherCode" />
+                <button class="buttonInput" type="submit"
+                    style="border-top-left-radius: 0; border-bottom-left-radius: 0; margin: 0; padding: 5px 15px;">einlösen</button>
             </form>
         </div>
     </div>
