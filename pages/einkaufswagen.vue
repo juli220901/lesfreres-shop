@@ -50,7 +50,7 @@
                     </div>
                     <div class="center" style=" padding-right: 30px; display: flex; flex-direction: column; gap: 10px;">
 
-                        <button v-if="!config.public.isTest" class="kasseBtn" @click="handleCheckout">
+                        <button v-if="config.public.isTest" class="kasseBtn" @click="handleCheckout">
                             <p class="kasseTxt">ZUR KASSE</p>
                         </button>
 
