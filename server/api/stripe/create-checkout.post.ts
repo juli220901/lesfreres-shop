@@ -44,7 +44,7 @@ export default defineEventHandler(async (event) => {
 
     try {
         const body = await readBody(event);
-        const { items, voucherCode, shippingCost } = body;
+        const { items, voucherCode } = body; // Wir ignorieren shippingCost vom Client!
 
         // 1. Hole alle Produkte aus Firebase
         const productsSnap = await db.collection("products").get();
@@ -53,7 +53,8 @@ export default defineEventHandler(async (event) => {
             products = productsData;
         }
 
-        // 2. Line-Items validieren
+        // 2. Line-Items validieren und Subtotal (in Cent) berechnen
+        let subtotalCents = 0;
         const lineItems = items
             .filter((item: any) => item.id !== 9999999999 && item.costItem > 0)
             .map((item: any) => {
@@ -63,15 +64,70 @@ export default defineEventHandler(async (event) => {
                     realPrice = product.sale ? product.saleCost : product.cost;
                 }
 
+                const amountCents = Math.round(realPrice * 100);
+                subtotalCents += amountCents * item.itemCount;
+
                 return {
                     price_data: {
                         currency: "eur",
                         product_data: { name: item.description },
-                        unit_amount: Math.round(realPrice * 100),
+                        unit_amount: amountCents,
                     },
                     quantity: item.itemCount,
                 };
             });
+
+        let discountCents = 0;
+        let couponId = null;
+        let metadata = {};
+
+        // 3. Gutschein-Logik (Serverseitig validiert)
+        if (voucherCode) {
+            const voucherSnapshot = await db.collection('vouchers').where('code', '==', voucherCode).get();
+
+            if (!voucherSnapshot.empty) {
+                const firstDoc = voucherSnapshot.docs[0];
+                if (firstDoc) {
+                    const data = firstDoc.data();
+                    if (data.active) {
+                        const isPercent = data.value === 'percent';
+                        const couponParams: Stripe.CouponCreateParams = {
+                            duration: 'once',
+                            max_redemptions: 1,
+                        };
+
+                        if (isPercent) {
+                            const percentVal = data.salePercent ? parseFloat(data.salePercent) : data.sale * 100;
+                            couponParams.percent_off = percentVal;
+
+                            // Berechne Rabatt für Versandkosten-Check
+                            discountCents = Math.round(subtotalCents * (percentVal / 100));
+                            metadata = { voucherCode, voucherPercent: percentVal.toString() };
+                        } else if (data.sale) {
+                            const saleAmountCents = Math.round(data.sale * 100);
+                            couponParams.amount_off = saleAmountCents;
+                            couponParams.currency = 'eur';
+
+                            discountCents = saleAmountCents;
+                            metadata = { voucherCode, voucherSale: data.sale.toString() };
+                        }
+
+                        const stripeCoupon = await stripe.coupons.create(couponParams);
+                        couponId = stripeCoupon.id;
+                    }
+                }
+            }
+        }
+
+        // 4. Versandkosten berechnen (Sicher auf dem Server!)
+        // Discounted Subtotal für Versand-Schwellenwert
+        const discountedTotalCents = Math.max(0, subtotalCents - discountCents);
+        const discountedTotalEur = discountedTotalCents / 100;
+
+        let calculatedShippingCents = 0;
+        if (discountedTotalEur > 0 && discountedTotalEur < 30) {
+            calculatedShippingCents = 499; // 4.99€ in Cent
+        }
 
         const sessionParams: Stripe.Checkout.SessionCreateParams = {
             payment_method_types: ["card", "paypal"],
@@ -84,45 +140,16 @@ export default defineEventHandler(async (event) => {
                 {
                     shipping_rate_data: {
                         display_name: "Standard Versand",
-                        fixed_amount: { amount: shippingCost, currency: "eur" },
+                        fixed_amount: { amount: calculatedShippingCents, currency: "eur" },
                         type: "fixed_amount",
                     },
                 },
             ],
+            metadata: metadata, // Voucher Metadata hier setzen
         };
 
-        // 3. Gutschein-Logik
-        if (voucherCode) {
-            const voucherSnapshot = await db.collection('vouchers').where('code', '==', voucherCode).get();
-
-            if (!voucherSnapshot.empty) {
-                const firstDoc = voucherSnapshot.docs[0];
-                if (!firstDoc) {
-                    // Falls aus irgendeinem Grund das Array leer ist (sollte bei !empty nicht sein)
-                    return;
-                }
-                const data = firstDoc.data();
-                if (data.active) {
-                    const isPercent = data.value === 'percent';
-                    const couponParams: Stripe.CouponCreateParams = {
-                        duration: 'once',
-                        max_redemptions: 1,
-                    };
-
-                    if (isPercent) {
-                        const percentVal = data.salePercent ? parseFloat(data.salePercent) : data.sale * 100;
-                        couponParams.percent_off = percentVal;
-                        sessionParams.metadata = { voucherCode, voucherPercent: percentVal.toString() };
-                    } else if (data.sale) {
-                        couponParams.amount_off = Math.round(data.sale * 100);
-                        couponParams.currency = 'eur';
-                        sessionParams.metadata = { voucherCode, voucherSale: data.sale.toString() };
-                    }
-
-                    const stripeCoupon = await stripe.coupons.create(couponParams);
-                    sessionParams.discounts = [{ coupon: stripeCoupon.id }];
-                }
-            }
+        if (couponId) {
+            sessionParams.discounts = [{ coupon: couponId }];
         }
 
         const session = await stripe.checkout.sessions.create(sessionParams);
