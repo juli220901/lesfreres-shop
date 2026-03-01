@@ -54,7 +54,7 @@
                             <p class="kasseTxt">ZUR KASSE</p>
                         </button>
 
-                        <button v-if="config.public.isTest" class="kasseBtn"
+                        <button v-if="false" class="kasseBtn"
                             style="background-color: orange; border: none; cursor: pointer;" @click="testCheckout">
                             <p class="kasseTxt" style="color: black; font-weight: bold;">TEST CHECKOUT</p>
                         </button>
