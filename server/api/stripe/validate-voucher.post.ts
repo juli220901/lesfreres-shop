@@ -1,7 +1,6 @@
 import Stripe from 'stripe';
 import admin from 'firebase-admin';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
+import serviceAccount from '~/scripts/credentials.json';
 
 export default defineEventHandler(async (event) => {
     const config = useRuntimeConfig();
@@ -21,10 +20,8 @@ export default defineEventHandler(async (event) => {
     // Initialisiere Admin SDK, falls noch nicht geschehen
     if (!admin.apps.length) {
         try {
-            const serviceAccountPath = resolve(process.cwd(), 'scripts/credentials.json');
-            const serviceAccount = JSON.parse(readFileSync(serviceAccountPath, 'utf8'));
             admin.initializeApp({
-                credential: admin.credential.cert(serviceAccount)
+                credential: admin.credential.cert(serviceAccount as admin.ServiceAccount)
             });
         } catch (initError: any) {
             console.error("Firebase Admin Initialisierung fehlgeschlagen:", initError);
