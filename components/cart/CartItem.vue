@@ -4,58 +4,53 @@
       <div>
         <h3>{{ item.description }}</h3>
       </div>
-      
-      <div v-if="item.id != 9999999999" class="horizontal" style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between;">
+
+      <div v-if="item.id != 9999999999" class="horizontal"
+        style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between;">
         <p style="margin-left: 20px;">Preis: {{ item.costItem.toFixed(2) }}€</p>
         <p v-if="item.id != 9999998 && item.id != 20" style="margin-right: 20px;"> Size: {{ item.length }}</p>
-        
-        <BaseDropdown 
-          v-if="item.id == 9999998 || item.id == 20" 
-          :label="`Größe: ${item.length}`" 
-          :options="['S', 'M', 'L']" 
-          @select="$emit('updateSize', $event, index, item.key)" 
-          style="margin-right: 10px;"
-        />
+
+        <BaseDropdown v-if="item.id == 9999998 || item.id == 20" :label="`Größe: ${item.length}`"
+          :options="['S', 'M', 'L']" @select="$emit('updateSize', $event, index, item.key)" style="margin-right: 10px;"
+          :buttonStyle="{ padding: '4px 10px', fontSize: '0.85rem', width: 'auto' }" />
       </div>
-      
-      <div v-if="item.id == 9999999999" class="horizontal" style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between; width: 100%; text-align: center;">
+
+      <div v-if="item.id == 9999999999" class="horizontal"
+        style="margin-bottom: 5px; margin-top: -5px; justify-content: space-between; width: 100%; text-align: center;">
         <p style="width: 100%; text-align: center;">Wert: {{ item.costItem.toFixed(2) }}€</p>
       </div>
-      
-      <div style="display: flex; justify-content: center;">
-        <button style="margin-left: 5px;" @click="$emit('remove', item.key)">Löschen</button>
-        <div style="width: 5px;"></div>
-        <button v-if="item.id != 9999999999" @click="$emit('edit', index)" :disabled="!item.customized" :style="item.customized ? '' : 'opacity: 0.5; cursor: not-allowed;'">
+
+      <div style="display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button class="cart-btn" @click="$emit('remove', item.key)">Löschen</button>
+        <button class="cart-btn" v-if="item.id != 9999999999" @click="$emit('edit', index)"
+          :disabled="!item.customized">
           Bearbeiten
         </button>
-        <div style="width: 5px;"></div>
-        
-        <BaseDropdown 
-          v-if="item.id != 9999999999" 
-          :label="`Menge: ${item.itemCount}`" 
-          :options="[1, 2, 3]" 
-          @select="$emit('updateCount', $event, item.key, index)" 
-        />
+
+        <BaseDropdown v-if="item.id != 9999999999" :label="`Menge: ${item.itemCount}`" :options="[1, 2, 3]"
+          @select="$emit('updateCount', $event, item.key, index)"
+          :buttonStyle="{ padding: '4px 10px', fontSize: '0.85rem', width: 'auto' }" />
       </div>
       <div style="height: 10px;"></div>
     </div>
 
     <div v-if="item.customized" class="image-container" style="height: 100px;">
-      <img v-for="(dot, dotIndex) in item.allDots" :key="dotIndex"
-           :src="`/images/perlen/${dot.image}`" alt="Perle"
-           :style="{ width: `${(dot.sizeX * 40)}px`, height: `${(dot.sizeY * 40)}px` }" />
+      <img v-for="(dot, dotIndex) in item.allDots" :key="dotIndex" :src="`/images/perlen/${dot.image}`" alt="Perle"
+        :style="{ width: `${(dot.sizeX * 40)}px`, height: `${(dot.sizeY * 40)}px` }" />
     </div>
     <div v-else-if="item.id === 9999998" class="imageContainer" style="padding: 5px;">
       <div class="image-stack">
-        <NuxtImg @click="$emit('goToProduct', item.id)" :src="`/images/Generator/${item.generatorImages[0]}`" alt="produkt" class="img" />
-        <NuxtImg @click="$emit('goToProduct', item.id)" :src="`/images/Generator/${item.generatorImages[1]}`" alt="produkt" class="img" />
-        <NuxtImg @click="$emit('goToProduct', item.id)" :src="`/images/Generator/${item.generatorImages[2]}`" alt="produkt" class="img" />
+        <NuxtImg @click="$emit('goToProduct', item.id)" :src="`/images/Generator/${item.generatorImages[0]}`"
+          alt="produkt" class="img" />
+        <NuxtImg @click="$emit('goToProduct', item.id)" :src="`/images/Generator/${item.generatorImages[1]}`"
+          alt="produkt" class="img" />
+        <NuxtImg @click="$emit('goToProduct', item.id)" :src="`/images/Generator/${item.generatorImages[2]}`"
+          alt="produkt" class="img" />
       </div>
     </div>
     <div v-else class="imageContainer" style="padding: 5px;">
-      <NuxtImg @click="$emit('goToProduct', item.id)" class="borderBlack"
-               :src="`/images/produkte/${item.image[0]}`" :alt="`Produktbild ${item.description}`"
-               :placeholder="[140, 140]" width="140" height="140" />
+      <NuxtImg @click="$emit('goToProduct', item.id)" class="borderBlack" :src="`/images/produkte/${item.image[0]}`"
+        :alt="`Produktbild ${item.description}`" :placeholder="[140, 140]" width="140" height="140" />
     </div>
   </div>
 </template>
@@ -135,6 +130,31 @@ defineEmits(['remove', 'edit', 'updateCount', 'updateSize', 'goToProduct']);
   cursor: pointer;
   border: 2px solid black;
   border-radius: 4px;
+}
+
+.cart-btn {
+  background-color: transparent;
+  color: #111;
+  border: 1px solid #111;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    background-color: #111;
+    color: #fff;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-color: #ccc;
+    color: #999;
+  }
 }
 
 @media(max-width: 768px) {
