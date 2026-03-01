@@ -23,8 +23,7 @@ function getBaseCost(len: number): number {
 
 export default defineEventHandler(async (event) => {
     const config = useRuntimeConfig();
-    const stage = config.public.stripeStage;
-    const stripeKey = stage === 'prod' ? config.stripeLiveKey : config.stripeTestKey;
+    const stripeKey = config.stripeKey;
 
     if (!stripeKey) {
         throw createError({
@@ -37,12 +36,9 @@ export default defineEventHandler(async (event) => {
         apiVersion: '2025-02-24.acacia',
     });
 
-    const successUrl = stage === 'prod'
-        ? 'https://lesfreres.de/purchaseSuccesfullPage?session_id={CHECKOUT_SESSION_ID}'
-        : 'http://localhost:3000/purchaseSuccesfullPage?session_id={CHECKOUT_SESSION_ID}';
-    const cancelUrl = stage === 'prod'
-        ? 'https://lesfreres.de/einkaufswagen'
-        : 'http://localhost:3000/einkaufswagen';
+    const frontendUrl = config.public.frontendUrl;
+    const successUrl = `${frontendUrl}/purchaseSuccesfullPage?session_id={CHECKOUT_SESSION_ID}`;
+    const cancelUrl = `${frontendUrl}/einkaufswagen`;
 
     // Initialisiere Admin SDK
     if (!admin.apps.length) {

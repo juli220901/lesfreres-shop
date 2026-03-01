@@ -3,10 +3,7 @@ import Stripe from 'stripe';
 export default defineEventHandler(async (event) => {
     // 1. Hole Stripe Stage aus der Runtime Config
     const config = useRuntimeConfig();
-    const stage = config.public.stripeStage; // 'test' oder 'prod'
-
-    // Stripe-Schlüssel abhängig vom Stage
-    const stripeKey = stage === 'prod' ? config.stripeLiveKey : config.stripeTestKey;
+    const stripeKey = config.stripeKey;
 
     // Fehler werfen, falls Key fehlt
     if (!stripeKey) {

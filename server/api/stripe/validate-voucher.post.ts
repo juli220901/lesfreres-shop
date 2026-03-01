@@ -5,8 +5,7 @@ import { resolve } from 'path';
 
 export default defineEventHandler(async (event) => {
     const config = useRuntimeConfig();
-    const stage = config.public.stripeStage;
-    const stripeKey = stage === 'prod' ? config.stripeLiveKey : config.stripeTestKey;
+    const stripeKey = config.stripeKey;
 
     if (!stripeKey) {
         throw createError({

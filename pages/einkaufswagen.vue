@@ -111,12 +111,8 @@ const { trackEvent } = useTracking();
 import { loadStripe } from '@stripe/stripe-js';
 const config = useRuntimeConfig();
 
-// Stripe dynamischen Public Key holen, basierend auf der aktuellen Stage
-const currentStripePublicKey = config.public.stripeStage === 'prod'
-    ? config.public.stripePublicKeyLive || config.public.stripePublicKey
-    : config.public.stripePublicKeyTest || config.public.stripePublicKey;
-
-const stripePromise = loadStripe(currentStripePublicKey);
+// Stripe Public Key aus der Konfiguration holen
+const stripePromise = loadStripe(config.public.stripePublicKey);
 
 
 const addVoucherAmount = async (amount, id) => {
