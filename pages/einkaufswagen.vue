@@ -108,6 +108,16 @@ const voucherCode = ref('');
 const voucher = ref(null); // Hier wird das Ergebnis der Gutscheinprüfung gespeichert
 const { trackEvent } = useTracking();
 
+import { loadStripe } from '@stripe/stripe-js';
+const config = useRuntimeConfig();
+
+// Stripe dynamischen Public Key holen, basierend auf der aktuellen Stage
+const currentStripePublicKey = config.public.stripeStage === 'prod'
+    ? config.public.stripePublicKeyLive || config.public.stripePublicKey
+    : config.public.stripePublicKeyTest || config.public.stripePublicKey;
+
+const stripePromise = loadStripe(currentStripePublicKey);
+
 
 const addVoucherAmount = async (amount, id) => {
     const newItem = {
@@ -171,10 +181,6 @@ onMounted(() => {
     }
 });
 
-import { loadStripe } from '@stripe/stripe-js';
-
-const config = useRuntimeConfig();
-const stripePromise = loadStripe(config.public.stripePublicKey);
 
 const handleCheckout = async () => {
     // 📊 Tracking: begin_checkout event
@@ -191,19 +197,10 @@ const handleCheckout = async () => {
         }
     })
 
-    const shoppingCartStripe = shoppingcartStore.items
-        .filter(item => item.id !== VOUCHER_ITEM_ID)
-        .map(item => ({
-            costItem: item.costItem * 100,
-            itemCount: item.itemCount,
-            description: item.description,
-        }));
-
     try {
         const stripe = await stripePromise;
-        const stage = config.public.apiStage;
-        const apiUrl = `${config.public.apiBaseUrl}/test/create-checkout?stage=${stage}`;
-
+        // Nutze interne Nuxt Route anstelle von AWS Lambda
+        const apiUrl = `/api/stripe/create-checkout`;
 
         const response = await fetch(apiUrl, {
             method: "POST",
@@ -211,9 +208,9 @@ const handleCheckout = async () => {
                 "Content-Type": "application/json",
             },
             body: JSON.stringify({
-                items: shoppingCartStripe,
-                shippingCost: shoppingcartStore.shippingCost * 100,
+                items: shoppingcartStore.items,
                 voucherCode: shoppingcartStore.voucher, // Gutscheincode senden
+                shippingCost: Math.round(shoppingcartStore.shippingCost * 100), // In Cent
             }),
         });
 
@@ -236,7 +233,7 @@ const handleCheckout = async () => {
 };
 
 
-const checkVoucherCode = async (code) => {
+const checkVoucherCode = async (inputVoucherCode) => {
     // Entfernen Sie den bestehenden Gutscheinartikel
     const existingVoucherIndex = shoppingcartStore.items.findIndex(item => item.id === VOUCHER_ITEM_ID);
     if (existingVoucherIndex !== -1) {
@@ -247,16 +244,15 @@ const checkVoucherCode = async (code) => {
 
 
     try {
-
-        const stage = config.public.apiStage;
-        const apiUrl = `${config.public.apiBaseUrl}/test/voucher?stage=${stage}`;
+        // Nutze interne Nuxt Route anstelle von AWS Lambda
+        const apiUrl = `/api/stripe/validate-voucher`;
 
         const response = await fetch(apiUrl, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ voucherCode: code }), // Code an das Backend schicken
+            body: JSON.stringify({ voucherCode: inputVoucherCode }),
         });
 
         // Überprüfe, ob die Antwort erfolgreich war
@@ -268,27 +264,20 @@ const checkVoucherCode = async (code) => {
         const voucherData = await response.json();
 
         // Wenn der Gutschein erfolgreich ist, speichere ihn
-        if (voucherData.valid) {
+        if (voucherData && voucherData.valid) {
             // Hier kannst du das voucher-Objekt erstellen und speichern
             const voucher = {
-                code: code,
-                discount_amount: voucherData.amount / 100, // Beispiel: Rabattbetrag
-                discount_percent: voucherData.percent, // Beispiel: Rabattbetrag
+                code: inputVoucherCode,
+                discount_amount: voucherData.amount ? voucherData.amount / 100 : null, // Rabattbetrag in EUR (war Cent)
+                discount_percent: voucherData.percent, // Rabattprozent
             };
 
-
-
             if (voucher.discount_amount) {
-                addVoucherAmount((-voucher.discount_amount), voucher.code)
+                addVoucherAmount((-voucher.discount_amount), voucher.code);
                 shoppingcartStore.applyVoucherCode(voucher.code);
-            }
-            else if (voucher.discount_percent) {
+            } else if (voucher.discount_percent) {
                 shoppingcartStore.applyVoucher(voucher);
             }
-
-
-
-            // Füge den Gutschein in den Warenkorb ein (optional)
         } else {
             alert("Ungültiger Gutscheincode.");
         }
@@ -296,7 +285,6 @@ const checkVoucherCode = async (code) => {
         console.error("Fehler bei der Gutscheinanfrage:", error);
         alert("Es gab einen Fehler bei der Gutscheinprüfung. Bitte versuche es später erneut.");
     }
-
 };
 
 const testCheckout = async () => {

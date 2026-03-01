@@ -7,8 +7,13 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-12-17',
 
   runtimeConfig: {
+    stripeTestKey: process.env.STRIPE_TEST,
+    stripeLiveKey: process.env.STRIPE_LIVE,
     public: {
-      stripePublicKey: process.env.STRIPE_PUBLIC_KEY,
+      stripeStage: process.env.STRIPE_STAGE || (isDev ? 'test' : 'prod'),
+      stripePublicKeyTest: process.env.STRIPE_PUBLIC_KEY_test,
+      stripePublicKeyLive: process.env.STRIPE_PUBLIC_KEY_live,
+      stripePublicKey: process.env.STRIPE_PUBLIC_KEY, // Keeping for backward compatibility temporarily
       apiBaseUrl: process.env.API_BASE_URL,
       apiStage: process.env.API_STAGE || 'prod',
       firebaseApiKey: process.env.FIREBASE_API_KEY,

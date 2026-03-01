@@ -84,8 +84,25 @@
                                 </div>
                             </div>
                             <div class="order-footer">
-                                <span class="order-total-label">Gesamtbetrag</span>
-                                <span class="order-total-value">{{ calculateOrderTotal(order) }}€</span>
+                                <div v-if="order.voucher" class="order-voucher">
+                                    <span class="voucher-label">Gutschein ({{ order.voucher }})</span>
+                                    <span class="voucher-value" v-if="order.voucherPercent">-{{ order.voucherPercent
+                                    }}%</span>
+                                    <span class="voucher-value" v-else-if="order.voucherSale">-{{ order.voucherSale
+                                    }}€</span>
+                                    <span class="voucher-value" v-else>Angewendet</span>
+                                </div>
+                                <div v-if="order.shipping_cost || (order.paypalDetails?.shipping_cost?.amount_total)"
+                                    class="order-shipping">
+                                    <span class="shipping-label">Versand</span>
+                                    <span class="shipping-value">{{ ((order.shipping_cost ??
+                                        (order.paypalDetails?.shipping_cost?.amount_total / 100)) || 0).toFixed(2)
+                                        }}€</span>
+                                </div>
+                                <div class="order-total-row">
+                                    <span class="order-total-label">Gesamtbetrag</span>
+                                    <span class="order-total-value">{{ calculateOrderTotal(order) }}€</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -268,7 +285,15 @@ const fetchOrders = async (uid: string) => {
         orders.value = querySnapshot.docs.map(doc => ({
             id: doc.id,
             ...doc.data()
-        }));
+        })).sort((a: any, b: any) => {
+            const getMillis = (ts: any) => {
+                if (!ts) return 0;
+                if (ts.toDate) return ts.toDate().getTime();
+                if (ts.seconds) return ts.seconds * 1000;
+                return new Date(ts).getTime() || 0;
+            };
+            return getMillis(b.timestamp) - getMillis(a.timestamp);
+        });
     } catch (error) {
         console.error('Error fetching orders:', error);
     } finally {
@@ -276,9 +301,16 @@ const fetchOrders = async (uid: string) => {
     }
 };
 
-const formatDate = (dateStr: string) => {
-    if (!dateStr) return '';
-    const date = new Date(dateStr);
+const formatDate = (dateObj: any) => {
+    if (!dateObj) return '';
+    let date: Date;
+    if (dateObj.toDate) {
+        date = dateObj.toDate();
+    } else if (dateObj.seconds) {
+        date = new Date(dateObj.seconds * 1000);
+    } else {
+        date = new Date(dateObj);
+    }
     return date.toLocaleDateString('de-DE', {
         day: '2-digit',
         month: '2-digit',
@@ -289,6 +321,11 @@ const formatDate = (dateStr: string) => {
 };
 
 const calculateOrderTotal = (order: any) => {
+    // Stripe format
+    if (order.paypalDetails?.amount_total) {
+        return (order.paypalDetails.amount_total / 100).toFixed(2);
+    }
+    // PayPal format
     if (order.paypalDetails?.purchase_units?.[0]?.amount?.value) {
         return order.paypalDetails.purchase_units[0].amount.value;
     }
@@ -588,23 +625,62 @@ onMounted(() => {
 
 .order-footer {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
     padding-top: 15px;
     border-top: 1px dashed #eee;
+    gap: 8px;
 
-    .order-total-label {
+    .order-voucher {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #e67e22;
+        /* Warning/Orange color for voucher */
         font-size: 14px;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #666;
-        font-weight: 600;
+
+        .voucher-label {
+            font-weight: 500;
+        }
+
+        .voucher-value {
+            font-weight: 600;
+        }
     }
 
-    .order-total-value {
-        font-size: 18px;
-        font-weight: bold;
-        color: black;
+    .order-shipping {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #666;
+        font-size: 14px;
+
+        .shipping-label {
+            font-weight: 500;
+        }
+
+        .shipping-value {
+            font-weight: 600;
+        }
+    }
+
+    .order-total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .order-total-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .order-total-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: black;
+        }
     }
 }
 

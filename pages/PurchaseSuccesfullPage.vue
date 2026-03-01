@@ -40,10 +40,11 @@ const saveOrder = async (data) => {
 
     // Helper function to remove undefined fields
     const removeUndefinedFields = (obj) => {
+        if (!obj) return;
         Object.keys(obj).forEach(key => {
             if (obj[key] === undefined) {
                 delete obj[key];
-            } else if (typeof obj[key] === 'object' && !Array.isArray(obj[key])) {
+            } else if (typeof obj[key] === 'object' && !Array.isArray(obj[key]) && obj[key] !== null) {
                 removeUndefinedFields(obj[key]);
             }
         });
@@ -59,21 +60,32 @@ const saveOrder = async (data) => {
             return cleanedItem;
         }),
         amount: shoppingcartStore.itemCount,
+        voucher: data.metadata?.voucherCode || null,
+        voucherPercent: data.metadata?.voucherPercent ? Number(data.metadata.voucherPercent) : null,
+        voucherSale: data.metadata?.voucherSale ? Number(data.metadata.voucherSale) : null,
+        shipping_cost: data.shipping_cost?.amount_total ? data.shipping_cost.amount_total / 100 : 0,
         paypalDetails: data,
         timestamp: new Date().toISOString(),
     };
 
     removeUndefinedFields(myObject);
 
-    const collectionRef = collection($firebaseFirestore, 'orders');
-
     try {
-        const docRef = await addDoc(collectionRef, myObject);
-        await updateDoc(docRef, { id: docRef.id });
-    } catch (error) {
-        console.error('Fehler beim Hinzufügen des Dokuments:', error);
-    }
+        await $fetch('/api/orders/create', {
+            method: 'POST',
+            body: myObject
+        });
 
+        console.log('Order successfully saved to the database!');
+        // Assuming dotsStore is defined elsewhere or will be added.
+        // await dotsStore.resetStore(); 
+        // The original deleteCart() is called after the try/catch block.
+        // If shoppingcartStore.removeAllItems() is meant to be part of the success path,
+        // it should be here or deleteCart() should be called here.
+        // For now, keeping deleteCart() outside as per original structure.
+    } catch (e) {
+        console.error('Fehler beim Hinzufügen des Dokuments: ', e);
+    }
 
     deleteCart()
 
@@ -149,14 +161,20 @@ onMounted(async () => {
     }
 
     try {
+        // Anfrage an die interne API, um die Session-Daten von Stripe zu erhalten
+        const response = await fetch(`/api/stripe/verify-checkout?session_id=${sessionId}`)
 
-        // !! ändern bei prod !!
-        const stage = 'prod'; // Oder 'prod', je nach Umgebung
-        // Anfrage an die API, um die Session-Daten von Stripe zu erhalten
-        const response = await fetch(`https://9jl6mbbgjk.execute-api.eu-north-1.amazonaws.com/test/verify-checkout?session_id=${sessionId}&stage=${stage}`)
+        // Error handling if response is not ok
+        if (!response.ok) {
+            console.error('API Error:', await response.text())
+            router.push('/error')
+            return
+        }
+
         const data = await response.json()
 
-        if (data.status === 'paid') {
+        // Nuxt gibt die Properties direkt im Body zurück
+        if (data && data.status === 'paid') {
             orderDetails.value = {
                 id: data.id,
                 amount: (data.amount_total / 100).toFixed(2), // Betrag in EUR

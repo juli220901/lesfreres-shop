@@ -1627,12 +1627,14 @@
         ['ID', o._id || '–'],
         ['Datum', fmtDate(o.timestamp)],
         ['User ID', o.userId || '–'],
-        ['Betrag', `€${amountEur}`],
+        ['Gesamtbetrag (inkl. Versand)', `€${amountEur}`],
+        o.voucher ? ['Gutschein', `${o.voucher} (-${o.voucherPercent ? o.voucherPercent + '%' : (o.voucherSale ? '€' + o.voucherSale : '?')})`] : null,
+        ['Versand', `€${((o.shipping_cost ?? 0)).toFixed(2)}`],
         ['Zahlung', pd.status || '–'],
         ['Payment Intent', pd.payment_intent_id || '–'],
         ['Checkout ID', pd.id || '–'],
         ['Bearbeitet', o.processed === 'yes'],
-      ].map(([k, v]) => {
+      ].filter(Boolean).map(([k, v]) => {
         let val = v;
         if (v === true) val = `<span class="val-yes">✓ Ja</span>`;
         if (v === false) val = `<span class="val-no">✗ Nein</span>`;
