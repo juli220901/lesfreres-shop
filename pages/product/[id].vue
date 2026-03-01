@@ -5,7 +5,7 @@
         <div v-else-if="selectedProduct">
             <div class="container">
                 <div class="containerTop">
-                    <h1 class="showSmall" style="margin-top: 120px; text-align: center;">
+                    <h1 class="showSmall page-title mobile-title">
                         {{ selectedProduct.name }}
                     </h1>
 
@@ -14,56 +14,57 @@
 
 
 
-                    <div class="right generellContainer">
+                    <div class="right generellContainer product-details">
 
-                        <h1 class="showBig" style="margin-top: 50px;">
+                        <h1 class="showBig page-title desktop-title">
                             {{ selectedProduct.name }}
                         </h1>
-                        <h2 v-show="selectedProduct.sale"> Spezial Preis: {{ selectedProduct.saleCost }} €</h2>
 
-                        <button @click="goToWarenkorb()" style="font-size: 30px;">
-                            Warenkorb
+                        <div class="price-section">
+                            <h2 v-show="selectedProduct.sale" class="sale-price">Spezial Preis: {{
+                                selectedProduct.saleCost }} €</h2>
+                            <h2 class="regular-price">Preis: <span :class="{ strikethrough: selectedProduct.sale }">{{
+                                selectedProduct.cost }} €</span></h2>
+                        </div>
+
+                        <button @click="goToWarenkorb()" class="primary-btn add-to-cart-btn">
+                            Warenkorb hinzufügen
                         </button>
 
 
 
-                        <div style="margin-top: 20px;">
-                            <button v-if="isValidLength" style="margin-right: 10px;"
+                        <div class="action-buttons">
+                            <button v-if="isValidLength" class="secondary-btn"
                                 @click="selectedProduct.customize && goToEditor()"
                                 :disabled="!selectedProduct.customize"
-                                :style="selectedProduct.customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
+                                :class="{ 'disabled-btn': !selectedProduct.customize }">
                                 Bearbeiten
                             </button>
-                            <button v-else style="margin-right: 10px;" @click="goToGenerator()"
-                                :style="selectedProduct.customize ? '' : 'opacity: 0.5; cursor: not-allowed;'">
+                            <button v-else class="secondary-btn" @click="goToGenerator()"
+                                :class="{ 'disabled-btn': !selectedProduct.customize }">
                                 Bearbeiten
                             </button>
-                            <BaseDropdown v-if="isValidLength" :label="`Länge: ${selectedMaxLength}cm`"
-                                :options="selectedProduct.size.filter(s => s.active).map(s => ({ label: `${s.value}cm`, selection: s.value }))"
-                                @select="updateSelection($event.selection, 'length')" />
-                            <BaseDropdown v-else :label="`Größe: ${selectedMaxSize}`"
-                                :options="selectedProduct.size.filter(s => s.active).map(s => ({ label: s.value, selection: s.value }))"
-                                @select="updateSelection($event.selection, 'size')" />
 
-                            <h2>Preis: <a :class="{ strikethrough: selectedProduct.sale }">
-                                    {{ selectedProduct.cost }} €
-                                </a></h2>
+                            <div class="dropdown-wrapper">
+                                <BaseDropdown v-if="isValidLength" :label="`Länge: ${selectedMaxLength}cm`"
+                                    :options="selectedProduct.size.filter(s => s.active).map(s => ({ label: `${s.value}cm`, selection: s.value }))"
+                                    @select="updateSelection($event.selection, 'length')" style="width: 100%;"
+                                    :buttonStyle="{ padding: '12px 24px', justifyContent: 'center' }" />
+                                <BaseDropdown v-else :label="`Größe: ${selectedMaxSize}`"
+                                    :options="selectedProduct.size.filter(s => s.active).map(s => ({ label: s.value, selection: s.value }))"
+                                    @select="updateSelection($event.selection, 'size')" style="width: 100%;"
+                                    :buttonStyle="{ padding: '12px 24px', justifyContent: 'center' }" />
+                            </div>
                         </div>
                         <div class="marginTop">
                             <p v-if="description1">{{ description1 }}</p>
                             <p v-if="description2">{{ description2 }}</p>
                             <h3 v-if="descriptionheader"> {{ descriptionheader }}</h3>
-                            <ul v-if="descriptionul1">
-                                <li>{{ descriptionul1 }}</li>
-                            </ul>
-                            <ul v-if="descriptionul2">
-                                <li>{{ descriptionul2 }}</li>
-                            </ul>
-                            <ul v-if="descriptionul3">
-                                <li>{{ descriptionul3 }}</li>
-                            </ul>
-                            <ul v-if="descriptionul4">
-                                <li>{{ descriptionul4 }}</li>
+                            <ul v-if="descriptionul1 || descriptionul2 || descriptionul3 || descriptionul4">
+                                <li v-if="descriptionul1">{{ descriptionul1 }}</li>
+                                <li v-if="descriptionul2">{{ descriptionul2 }}</li>
+                                <li v-if="descriptionul3">{{ descriptionul3 }}</li>
+                                <li v-if="descriptionul4">{{ descriptionul4 }}</li>
                             </ul>
                         </div>
                     </div>
@@ -280,67 +281,229 @@ const goToGenerator = () => {
 </script>
 
 <style scoped lang="scss">
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+
+    @media (max-width: 900px) {
+        margin: 15px auto;
+    }
+}
+
+.containerTop {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    margin-bottom: 60px;
+    justify-content: center;
+
+    @media (max-width: 900px) {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+.page-title {
+    font-size: 2.5rem;
+    color: #111;
+    margin-bottom: 20px;
+    font-weight: bold;
+
+    @media (max-width: 900px) {
+        font-size: 1.8rem;
+        line-height: 1.2;
+    }
+}
+
+.mobile-title {
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+.desktop-title {
+    margin-top: 0;
+}
+
+.product-details {
+    flex: 1;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+
+    @media (max-width: 900px) {
+        max-width: 100%;
+        /* Begrenzung aufheben */
+        width: 100%;
+        text-align: center;
+        align-items: center;
+        margin: 0 auto;
+        padding-left: 20px;
+        padding-right: 20px;
+        box-sizing: border-box;
+    }
+}
+
+.price-section {
+    margin-bottom: 30px;
+}
+
+.regular-price {
+    font-size: 1.5rem;
+    color: #333;
+    font-weight: 400;
+    margin: 0;
+}
+
+.sale-price {
+    font-size: 1.5rem;
+    color: #d9534f;
+    font-weight: 500;
+    margin: 0 0 5px 0;
+}
+
+.primary-btn {
+    background-color: #111;
+    color: #fff;
+    border: none;
+    padding: 18px 30px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: 100%;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    /* Verhindert Überstehen */
+
+    @media (max-width: 900px) {
+        padding: 14px 20px;
+        /* Kompakter auf Mobile */
+        font-size: 1rem;
+        width: 95%;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+    }
+
+    &:hover {
+        background-color: #333;
+        transform: translateY(-2px);
+    }
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 10px;
+
+    @media (max-width: 900px) {
+        justify-content: center;
+        flex-wrap: nowrap;
+        width: 100%;
+    }
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: #111;
+    border: 1px solid #111;
+    padding: 12px 24px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    flex: 1;
+    text-align: center;
+
+    &:hover:not(.disabled-btn) {
+        background-color: #111;
+        color: #fff;
+    }
+}
+
+.disabled-btn {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-color: #ccc;
+    color: #999;
+}
+
+.dropdown-wrapper {
+    flex-grow: 1;
+    min-width: 200px;
+}
+
 .marginTop {
     margin-top: 40px;
+    color: #555;
+    line-height: 1.6;
 
-    @media (max-width: 768px) {
-        margin-top: 5px;
+    h3 {
+        color: #111;
+        margin-top: 25px;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
 
+    ul {
+        list-style-type: none;
+        padding-left: 0;
+
+        @media (max-width: 900px) {
+            display: inline-block;
+            /* Damit der Text-Block als Ganzes zentrierbar bleibt */
+            text-align: left;
+            /* Text in der Liste bleibt linksbündig */
+        }
+
+        li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+
+            &:before {
+                content: "•";
+                position: absolute;
+                left: 0;
+                color: #111;
+            }
+        }
     }
 }
 
 .textBox {
-    padding-left: 20%;
-    padding-right: 20%;
-
-    @media (max-width: 768px) {
-        padding-left: 5%;
-        padding-right: 5%;
-        padding-top: 80px;
-    }
-}
-
-.container {
-    padding: 20px;
-    margin-top: 15px;
-}
-
-ul {
-    list-style-type: disc;
-    margin-left: 0;
-    padding-left: 20px;
-    text-align: left;
-}
-
-.containerTop {
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: row;
-    max-height: 700px;
-    justify-content: center;
-
-    @media (max-width: 768px) {
-        flex-direction: column;
-    }
-}
-
-.center {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-}
-
-.right {
-    padding: 7px;
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 40px;
+    background-color: #fafafa;
+    border-radius: 8px;
+    color: #444;
+    line-height: 1.8;
     text-align: center;
+
+    h4 {
+        font-size: 1.5rem;
+        color: #111;
+        margin-bottom: 20px;
+        font-weight: 300;
+    }
+
+    @media (max-width: 768px) {
+        margin: 40px 20px;
+        padding: 30px 20px;
+    }
 }
 
-.button {
-    font-size: medium;
-    border: 2px solid black;
-    background-color: white;
-    border-radius: 5px;
-    color: black;
+.strikethrough {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 1.2rem;
+    margin-left: 10px;
 }
 </style>

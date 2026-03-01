@@ -49,3 +49,63 @@ onUnmounted(() => {
   document.removeEventListener('click', handleClickOutside);
 });
 </script>
+
+<style scoped lang="scss">
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-button {
+  background-color: transparent;
+  color: #111;
+  border: 1px solid #111;
+  padding: 10px 16px;
+  /* Etwas kompakter */
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  /* Verhindert Überstehen durch Padding */
+
+  &:hover {
+    background-color: #111;
+    color: #fff;
+  }
+}
+
+.dropdown-content {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  background-color: #fff;
+  min-width: 100%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  padding: 0;
+  margin: 0;
+  z-index: 10;
+  border: 1px solid #eee;
+  overflow: hidden;
+
+  p {
+    color: #333;
+    padding: 12px 16px;
+    margin: 0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 0.95rem;
+
+    &:hover {
+      background-color: #f5f5f5;
+    }
+  }
+}
+</style>

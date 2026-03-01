@@ -3,7 +3,8 @@
 
         <div class="container">
 
-            <h1 class=" center" style="text-align: center;">T-Shirts</h1>
+            <h1 class="page-title">T-Shirts</h1>
+            <p class="page-subtitle">Entdecke unsere einzigartigen T-Shirts</p>
 
 
             <div class="filterContainer" style="flex-direction: column;">
@@ -63,19 +64,23 @@
 
                                 </div>
 
-                                <h3 @click="goToProduct(item.id)" style="text-align: center; margin-bottom: 0px;">{{
-                                    item.name
+                                <h3 @click="goToProduct(item.id)"
+                                    style="text-align: center; margin-top: 15px; margin-bottom: 5px; font-weight: 400; font-size: 1.2rem; cursor: pointer; color: #111;">
+                                    {{
+                                        item.name
                                     }}</h3>
 
 
                                 <div class="center2">
 
                                     <div class="costContainer">
-                                        <h4 v-show="item.sale" style="align-items: center; margin: 15px 5px 15px 0;">
+                                        <h4 v-show="item.sale"
+                                            style="align-items: center; margin: 5px 5px 15px 0; color: #d9534f; font-weight: 500;">
                                             {{ item.saleCost }}€
                                         </h4>
 
-                                        <h4 style="text-align: center; " :class="{ strikethrough: item.sale }">
+                                        <h4 style="text-align: center; margin: 5px 0 15px 0; font-weight: 500; color: #333;"
+                                            :class="{ strikethrough: item.sale }">
                                             {{ item.cost }}€
                                         </h4>
                                     </div>
@@ -526,20 +531,33 @@ const handleOutsideClick = (event) => {
     gap: 10px;
 }
 
+.page-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #111;
+    margin-bottom: 15px;
+}
+
+.page-subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
 .item-container {
     position: relative; // Hinzufügen
     overflow: hidden;
 
-    background-color: style.$primary-color;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     height: auto;
-    transition: style.$transition-base;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 
     &:hover {
-        transform: translateY(-4px);
-        box-shadow: style.$shadow-md;
-        border-color: rgba(0, 0, 0, 0.1);
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
     }
 
     .image-wrapper {
