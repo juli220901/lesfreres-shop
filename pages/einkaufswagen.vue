@@ -211,7 +211,18 @@ const handleCheckout = async () => {
         });
 
         if (!response.ok) {
-            throw new Error("Fehler bei der Erstellung der Checkout-Session.");
+            let errorMsg = "Fehler bei der Erstellung der Checkout-Session.";
+            try {
+                const errData = await response.json();
+                if (errData && errData.statusMessage) {
+                    errorMsg = errData.statusMessage;
+                } else if (errData && errData.message) {
+                    errorMsg = errData.message;
+                }
+            } catch (e) {
+                // Ignore parse errors from generic 500 HTML responses
+            }
+            throw new Error(`Server Error: ${errorMsg}`);
         }
 
         const session = await response.json();
