@@ -50,13 +50,8 @@
                     </div>
                     <div class="center" style=" padding-right: 30px; display: flex; flex-direction: column; gap: 10px;">
 
-                        <button v-if="false" class="kasseBtn" @click="handleCheckout">
+                        <button v-if="config.public.isTest" class="kasseBtn" @click="handleCheckout">
                             <p class="kasseTxt">ZUR KASSE</p>
-                        </button>
-
-                        <button v-if="false" class="kasseBtn"
-                            style="background-color: orange; border: none; cursor: pointer;" @click="testCheckout">
-                            <p class="kasseTxt" style="color: black; font-weight: bold;">TEST CHECKOUT</p>
                         </button>
 
                     </div>
@@ -211,7 +206,18 @@ const handleCheckout = async () => {
         });
 
         if (!response.ok) {
-            throw new Error("Fehler bei der Erstellung der Checkout-Session.");
+            let errorMsg = "Fehler bei der Erstellung der Checkout-Session.";
+            try {
+                const errData = await response.json();
+                if (errData && errData.statusMessage) {
+                    errorMsg = errData.statusMessage;
+                } else if (errData && errData.message) {
+                    errorMsg = errData.message;
+                }
+            } catch (e) {
+                // Ignore parse errors from generic 500 HTML responses
+            }
+            throw new Error(`Server Error: ${errorMsg}`);
         }
 
         const session = await response.json();

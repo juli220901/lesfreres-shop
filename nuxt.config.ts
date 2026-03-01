@@ -13,6 +13,7 @@ export default defineNuxtConfig({
       stripePublicKey: process.env.STRIPE_PUBLIC_KEY,
       apiBaseUrl: process.env.API_BASE_URL,
       firebaseApiKey: process.env.FIREBASE_API_KEY,
+      isTest: String(process.env.ISTEST) === 'true',
     }
   },
 

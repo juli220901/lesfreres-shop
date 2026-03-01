@@ -1,18 +1,13 @@
 import admin from 'firebase-admin';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
+import serviceAccount from '~/scripts/credentials.json';
 
 export default defineEventHandler(async (event) => {
     // Initialisiere Admin SDK, falls noch nicht geschehen
     if (!admin.apps.length) {
         try {
-            const serviceAccountPath = resolve(process.cwd(), 'scripts/credentials.json');
-            const serviceAccount = JSON.parse(readFileSync(serviceAccountPath, 'utf8'));
-
             admin.initializeApp({
-                credential: admin.credential.cert(serviceAccount)
+                credential: admin.credential.cert(serviceAccount as admin.ServiceAccount)
             });
-            console.log("Firebase Admin SDK erfolgreich initialisiert.");
         } catch (initError: any) {
             console.error("Fehler bei der Firebase Admin Initialisierung:", initError);
             throw createError({
@@ -42,6 +37,7 @@ export default defineEventHandler(async (event) => {
 
             if (!voucherQuery.empty) {
                 const docSnap = voucherQuery.docs[0];
+                if (!docSnap) return;
                 const voucherData = docSnap.data();
 
                 // Wir deaktivieren den Gutschein nur, wenn reuse false ist UND er noch aktiv war
