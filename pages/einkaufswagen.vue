@@ -50,11 +50,11 @@
                     </div>
                     <div class="center" style=" padding-right: 30px; display: flex; flex-direction: column; gap: 10px;">
 
-                        <button v-if="true" class="kasseBtn" @click="handleCheckout">
+                        <button v-if="!config.public.isTest" class="kasseBtn" @click="handleCheckout">
                             <p class="kasseTxt">ZUR KASSE</p>
                         </button>
 
-                        <button v-if="false" class="kasseBtn"
+                        <button v-if="config.public.isTest" class="kasseBtn"
                             style="background-color: orange; border: none; cursor: pointer;" @click="testCheckout">
                             <p class="kasseTxt" style="color: black; font-weight: bold;">TEST CHECKOUT</p>
                         </button>
