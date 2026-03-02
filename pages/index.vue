@@ -18,7 +18,7 @@
       </router-link>
 
       <router-link :to="`/product/TShirt`" class="category">
-        <NuxtImg class="category-image" src="/images/produkte/1.jpeg" alt="Les Freres T-Shirts in verschiedenen Farben"
+        <NuxtImg class="category-image" src="/images/produkte/1.jpg" alt="Les Freres T-Shirts in verschiedenen Farben"
           sizes="sm:100vw md:400px" loading="lazy" format="webp" />
         <h2 class="category-title">T-Shirts</h2>
       </router-link>

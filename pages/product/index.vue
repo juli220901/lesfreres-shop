@@ -21,7 +21,7 @@
                 <!-- Kategorie: T-Shirts -->
                 <router-link :to="`/product/TShirt`" class="category-card">
                     <div class="image-wrapper">
-                        <NuxtImg class="imgCategory" src="/images/produkte/1.jpeg" alt="T-Shirt-Kategorie - Les Freres"
+                        <NuxtImg class="imgCategory" src="/images/produkte/1.jpg" alt="T-Shirt-Kategorie - Les Freres"
                             sizes="sm:100vw md:50vw lg:600px" quality="90" fetchpriority="high" format="webp" />
                         <div class="overlay"></div>
                     </div>
