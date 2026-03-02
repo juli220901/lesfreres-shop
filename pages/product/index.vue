@@ -98,16 +98,18 @@ useHead({
     background: #fff;
     cursor: pointer;
 
-    &:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    @media (min-width: 769px) {
+        &:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
 
-        .imgCategory {
-            transform: scale(1.08);
-        }
+            .imgCategory {
+                transform: scale(1.08);
+            }
 
-        .arrow {
-            transform: translateX(8px);
+            .arrow {
+                transform: translateX(8px);
+            }
         }
     }
 }
