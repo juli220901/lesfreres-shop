@@ -12,7 +12,7 @@
       </router-link>
 
       <router-link :to="`/editor`" class="category">
-        <NuxtImg class="category-image" src="/images/produkte/3.jpeg" alt="Gestalte deine personalisierte Kette"
+        <NuxtImg class="category-image" src="/images/produkte/3.jpg" alt="Gestalte deine personalisierte Kette"
           sizes="sm:100vw md:400px" loading="lazy" format="webp" />
         <h2 class="category-title">Personalisiere deine Kette</h2>
       </router-link>

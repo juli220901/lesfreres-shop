@@ -8,8 +8,8 @@
                 <!-- Kategorie: Ketten -->
                 <router-link :to="`/product/Armband`" class="category-card">
                     <div class="image-wrapper">
-                        <NuxtImg class="imgCategory" src="/images/produkte/2.jpeg" alt="Kettenkategorie - Les Freres"
-                            sizes="sm:100vw md:50vw lg:400px" preload fetchpriority="high" format="webp" />
+                        <NuxtImg class="imgCategory" src="/images/produkte/3.jpg" alt="Kettenkategorie - Les Freres"
+                            sizes="sm:100vw md:50vw lg:600px" quality="90" preload fetchpriority="high" format="webp" />
                         <div class="overlay"></div>
                     </div>
                     <div class="card-content">
@@ -22,7 +22,7 @@
                 <router-link :to="`/product/TShirt`" class="category-card">
                     <div class="image-wrapper">
                         <NuxtImg class="imgCategory" src="/images/produkte/1.jpeg" alt="T-Shirt-Kategorie - Les Freres"
-                            sizes="sm:100vw md:50vw lg:400px" fetchpriority="high" format="webp" />
+                            sizes="sm:100vw md:50vw lg:600px" quality="90" fetchpriority="high" format="webp" />
                         <div class="overlay"></div>
                     </div>
                     <div class="card-content">
