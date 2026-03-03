@@ -73,6 +73,17 @@ struct ProfileView: View {
                     Text("Meine Ketten")
                 }
                 
+                // Orders Section
+                Section {
+                    NavigationLink {
+                        OrderHistoryView()
+                    } label: {
+                        Label("Meine Bestellungen", systemImage: "shippingbox")
+                    }
+                } header: {
+                    Text("Bestellungen")
+                }
+                
                 // Quick Actions
                 Section("Schnellzugriff") {
                     NavigationLink {

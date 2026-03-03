@@ -10,7 +10,6 @@ struct SwipeableChainCard: View {
     let onEdit: () -> Void
     let onDelete: () -> Void
     let onAddToCart: () -> Void
-    let onShare: () -> Void
     
     @State private var offset: CGFloat = 0
     @State private var isDeleting = false
@@ -76,14 +75,7 @@ struct SwipeableChainCard: View {
                 
                 Spacer()
                 
-                Button {
-                    onShare()
-                } label: {
-                    Image(systemName: "square.and.arrow.up")
-                        .font(.title2)
-                        .foregroundColor(.accentColor)
-                }
-                .buttonStyle(.plain)
+
                 
                 Button {
                     onAddToCart()

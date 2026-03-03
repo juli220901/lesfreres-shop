@@ -15,7 +15,6 @@ struct SavedChainsView: View {
     @State private var isLoading = true
     @State private var successMessage: String?
     @State private var errorMessage: String?
-    @State private var chainToShare: SavedChain?
     
     var body: some View {
         Group {
@@ -52,9 +51,6 @@ struct SavedChainsView: View {
                 notificationBanner(message: message, isError: true)
             }
         }
-        .sheet(item: $chainToShare) { chain in
-            ShareChainView(chain: chain)
-        }
     }
     
     private var chainList: some View {
@@ -73,8 +69,7 @@ struct SavedChainsView: View {
             chain: chain,
             onEdit: { openInEditor(chain) },
             onDelete: { deleteChain(chain) },
-            onAddToCart: { addToCart(chain) },
-            onShare: { chainToShare = chain }
+            onAddToCart: { addToCart(chain) }
         )
     }
     

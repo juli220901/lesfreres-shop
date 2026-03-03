@@ -129,8 +129,6 @@ struct CartView: View {
                 if let url = checkoutURL {
                     CheckoutWebView(url: url) {
                         Task {
-                            let order = Order(items: cartStore.items, total: cartStore.total)
-                            await FirebaseService.shared.saveOrder(order: order)
                             cartStore.clear()
                         }
                     }

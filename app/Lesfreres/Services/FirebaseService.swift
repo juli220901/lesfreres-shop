@@ -151,20 +151,89 @@ final class FirebaseService: ObservableObject {
         #endif
     }
 
-    func saveOrder(order: Order) async {
+    func fetchOrders(userId: String) async -> [WebOrder] {
         #if canImport(FirebaseFirestore)
         let db = Firestore.firestore()
-        let payload: [String: Any] = [
-            "id": order.id.uuidString,
-            "date": Timestamp(date: order.date),
-            "total": order.total,
-            "items": order.items.map { ["name": $0.name, "quantity": $0.quantity, "unitPrice": $0.unitPrice] }
-        ]
+        
         do {
-            _ = try await db.collection("orders").addDocument(data: payload)
+            let snapshot = try await db.collection("orders")
+                .whereField("userId", isEqualTo: userId)
+                .order(by: "timestamp", descending: true)
+                .getDocuments()
+            
+            return snapshot.documents.compactMap { doc in
+                let data = doc.data()
+                
+                // Parse items
+                let itemsData = data["item"] as? [[String: Any]] ?? []
+                let items: [WebOrderItem] = itemsData.compactMap { itemData in
+                    guard let description = itemData["description"] as? String,
+                          let costItem = itemData["costItem"] as? Double else {
+                        return nil
+                    }
+                    
+                    var dots: [SavedChainDot]? = nil
+                    if let dotsData = itemData["allDots"] as? [[String: Any]] {
+                        dots = dotsData.compactMap { dotData in
+                            guard let image = dotData["image"] as? String,
+                                  let length = dotData["length"] as? Double,
+                                  let cost = dotData["cost"] as? Double,
+                                  let sizeX = dotData["sizeX"] as? Double,
+                                  let sizeY = dotData["sizeY"] as? Double else {
+                                return nil
+                            }
+                            return SavedChainDot(image: image, length: length, cost: cost, sizeX: sizeX, sizeY: sizeY)
+                        }
+                    }
+                    
+                    return WebOrderItem(
+                        description: description,
+                        costItem: costItem,
+                        itemCount: itemData["itemCount"] as? Int ?? 1,
+                        allDots: dots,
+                        closureType: itemData["closureType"] as? String
+                    )
+                }
+                
+                var timestampDate: Date? = nil
+                if let ts = data["timestamp"] as? Timestamp {
+                    timestampDate = ts.dateValue()
+                } else if let tsNum = data["timestamp"] as? Double {
+                    timestampDate = Date(timeIntervalSince1970: tsNum / 1000)
+                }
+                
+                let paypalDetails = data["paypalDetails"] as? [String: Any]
+                
+                let amountTotal = paypalDetails?["amount_total"] as? Double
+                let shippingCostDict = paypalDetails?["shipping_cost"] as? [String: Any]
+                let stripeShippingCost = shippingCostDict?["amount_total"] as? Double
+                
+                let purchaseUnits = paypalDetails?["purchase_units"] as? [[String: Any]]
+                var paypalAmountValue: String? = nil
+                if let firstUnit = purchaseUnits?.first, let amountDict = firstUnit["amount"] as? [String: Any] {
+                    paypalAmountValue = amountDict["value"] as? String
+                }
+                
+                return WebOrder(
+                    id: doc.documentID,
+                    timestamp: timestampDate,
+                    processed: data["processed"] as? String,
+                    items: items,
+                    shippingCost: data["shipping_cost"] as? Double,
+                    voucher: data["voucher"] as? String,
+                    voucherPercent: data["voucherPercent"] as? Double,
+                    voucherSale: data["voucherSale"] as? Double,
+                    amountTotal: amountTotal,
+                    stripeShippingCost: stripeShippingCost,
+                    paypalAmountValue: paypalAmountValue
+                )
+            }
         } catch {
-            print("Firestore saveOrder error: \(error)")
+            print("Firestore fetchOrders error: \(error)")
+            return []
         }
+        #else
+        return []
         #endif
     }
     
