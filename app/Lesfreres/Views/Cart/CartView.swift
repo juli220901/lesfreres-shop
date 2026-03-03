@@ -18,6 +18,7 @@ struct CartView: View {
     @State private var errorMessage: String?
     @State private var showEditorForItem: CartItem?
     @State private var productToShow: Product?
+    @State private var showPurchaseSuccessful = false
 
     var body: some View {
         NavigationStack {
@@ -110,19 +111,23 @@ struct CartView: View {
                     .padding(DesignTokens.paddingMedium)
                     .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
                     .padding(.horizontal)
-                }
-            }
-            .navigationTitle("Warenkorb")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Checkout") {
+
+                    Button {
                         Haptics.tap()
                         Task { await startCheckout() }
+                    } label: {
+                        Text("Bezahlen")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 8)
                     }
                     .buttonStyle(.borderedProminent)
                     .disabled(cartStore.items.isEmpty || isLoading)
+                    .padding(.horizontal)
+                    .padding(.bottom, 8)
                 }
             }
+            .navigationTitle("Warenkorb")
             .overlay {
                 if isLoading {
                     ZStack {
@@ -171,6 +176,9 @@ struct CartView: View {
                 }
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
+            }
+            .navigationDestination(isPresented: $showPurchaseSuccessful) {
+                PurchaseSuccessfulView()
             }
         }
     }
@@ -343,6 +351,7 @@ struct CartView: View {
             isSavingOrder = false
             isLoading = false
             cartStore.clear()
+            showPurchaseSuccessful = true
 
         case .canceled:
             break // Nutzer hat abgebrochen – nichts tun
