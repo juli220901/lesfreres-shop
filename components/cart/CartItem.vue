@@ -96,10 +96,9 @@ defineEmits(['remove', 'edit', 'updateCount', 'updateSize', 'goToProduct']);
   overflow-x: auto;
   width: 90%;
   margin: auto;
-  margin-left: 10px;
   height: auto;
   align-items: center;
-  margin-right: 10px;
+  justify-content: center;
 }
 
 .imageContainer {
