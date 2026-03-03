@@ -202,17 +202,11 @@ final class FirebaseService: ObservableObject {
                     timestampDate = Date(timeIntervalSince1970: tsNum / 1000)
                 }
                 
-                let paypalDetails = data["paypalDetails"] as? [String: Any]
+                let stripeDetails = data["stripeDetails"] as? [String: Any]
                 
-                let amountTotal = paypalDetails?["amount_total"] as? Double
-                let shippingCostDict = paypalDetails?["shipping_cost"] as? [String: Any]
+                let amountTotal = stripeDetails?["amount_total"] as? Double
+                let shippingCostDict = stripeDetails?["shipping_cost"] as? [String: Any]
                 let stripeShippingCost = shippingCostDict?["amount_total"] as? Double
-                
-                let purchaseUnits = paypalDetails?["purchase_units"] as? [[String: Any]]
-                var paypalAmountValue: String? = nil
-                if let firstUnit = purchaseUnits?.first, let amountDict = firstUnit["amount"] as? [String: Any] {
-                    paypalAmountValue = amountDict["value"] as? String
-                }
                 
                 return WebOrder(
                     id: doc.documentID,
@@ -224,8 +218,7 @@ final class FirebaseService: ObservableObject {
                     voucherPercent: data["voucherPercent"] as? Double,
                     voucherSale: data["voucherSale"] as? Double,
                     amountTotal: amountTotal,
-                    stripeShippingCost: stripeShippingCost,
-                    paypalAmountValue: paypalAmountValue
+                    stripeShippingCost: stripeShippingCost
                 )
             }
         } catch {

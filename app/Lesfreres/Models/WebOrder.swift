@@ -15,17 +15,13 @@ struct WebOrder: Identifiable, Hashable {
     let voucherPercent: Double?
     let voucherSale: Double?
     
-    // Payment details
+    // Payment details (Stripe)
     let amountTotal: Double? // Stripe total in cents
     let stripeShippingCost: Double? // Stripe shipping in cents
-    let paypalAmountValue: String? // PayPal total string
 
     var calculatedTotal: Double {
         if let amount = amountTotal {
             return amount / 100.0
-        }
-        if let valStr = paypalAmountValue, let val = Double(valStr) {
-            return val
         }
         return items.reduce(0) { $0 + ($1.costItem * Double($1.itemCount ?? 1)) }
     }

@@ -64,7 +64,7 @@ const saveOrder = async (data) => {
         voucherPercent: data.metadata?.voucherPercent ? Number(data.metadata.voucherPercent) : null,
         voucherSale: data.metadata?.voucherSale ? Number(data.metadata.voucherSale) : null,
         shipping_cost: data.shipping_cost?.amount_total ? data.shipping_cost.amount_total / 100 : 0,
-        paypalDetails: data,
+        stripeDetails: data,
         timestamp: new Date().toISOString(),
     };
 
