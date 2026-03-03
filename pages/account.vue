@@ -74,7 +74,7 @@
                                         <span class="item-count">{{ item.itemCount || 1 }}x</span>
                                         <span class="item-desc">{{ item.description }}</span>
                                         <span class="item-price">{{ (item.costItem * (item.itemCount || 1)).toFixed(2)
-                                        }}€</span>
+                                            }}€</span>
                                     </div>
                                     <div v-if="item.description === 'Personalisierte Kette' && item.allDots"
                                         class="item-actions">
@@ -87,17 +87,17 @@
                                 <div v-if="order.voucher" class="order-voucher">
                                     <span class="voucher-label">Gutschein ({{ order.voucher }})</span>
                                     <span class="voucher-value" v-if="order.voucherPercent">-{{ order.voucherPercent
-                                    }}%</span>
+                                        }}%</span>
                                     <span class="voucher-value" v-else-if="order.voucherSale">-{{ order.voucherSale
-                                    }}€</span>
+                                        }}€</span>
                                     <span class="voucher-value" v-else>Angewendet</span>
                                 </div>
-                                <div v-if="order.shipping_cost || (order.paypalDetails?.shipping_cost?.amount_total)"
+                                <div v-if="order.shipping_cost || (order.stripeDetails?.shipping_cost?.amount_total)"
                                     class="order-shipping">
                                     <span class="shipping-label">Versand</span>
                                     <span class="shipping-value">{{ ((order.shipping_cost ??
-                                        (order.paypalDetails?.shipping_cost?.amount_total / 100)) || 0).toFixed(2)
-                                        }}€</span>
+                                        (order.stripeDetails?.shipping_cost?.amount_total / 100)) || 0).toFixed(2)
+                                    }}€</span>
                                 </div>
                                 <div class="order-total-row">
                                     <span class="order-total-label">Gesamtbetrag</span>
@@ -321,15 +321,10 @@ const formatDate = (dateObj: any) => {
 };
 
 const calculateOrderTotal = (order: any) => {
-    // Stripe format
-    if (order.paypalDetails?.amount_total) {
-        return (order.paypalDetails.amount_total / 100).toFixed(2);
+    if (order.stripeDetails?.amount_total) {
+        return (order.stripeDetails.amount_total / 100).toFixed(2);
     }
-    // PayPal format
-    if (order.paypalDetails?.purchase_units?.[0]?.amount?.value) {
-        return order.paypalDetails.purchase_units[0].amount.value;
-    }
-    // Fallback if paypalDetails is missing
+    // Fallback: Summe aus Items berechnen
     const total = order.item?.reduce((acc: number, item: any) => {
         return acc + (item.costItem * (item.itemCount || 1));
     }, 0) || 0;

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+<!-- start via:npx serve admin -p 4000 -->
 
 <head>
   <meta charset="UTF-8" />
@@ -1389,7 +1390,7 @@
       if (S.q) items = items.filter(o =>
         (o.userId || '').toLowerCase().includes(S.q) ||
         (o._id || '').toLowerCase().includes(S.q) ||
-        (o.paypalDetails?.payment_intent_id || '').toLowerCase().includes(S.q)
+        (o.stripeDetails?.payment_intent_id || '').toLowerCase().includes(S.q)
       );
       const grid = document.getElementById('grid');
       document.getElementById('result-info').textContent = items.length === S.orders.length ? `${S.orders.length} Bestellungen` : `${items.length} von ${S.orders.length} Bestellungen`;
@@ -1407,8 +1408,8 @@
             <tr class="order-row" data-idx="${i}">
               <td style="color:var(--muted);white-space:nowrap">${fmtDate(o.timestamp)}</td>
               <td style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.userId || '–')}</td>
-              <td style="font-weight:600">€${((o.paypalDetails?.amount_total ?? 0) / 100).toFixed(2)}</td>
-              <td><span class="badge badge-${o.paypalDetails?.status === 'paid' ? 'paid' : 'pending'}">${o.paypalDetails?.status || '–'}</span></td>
+              <td style="font-weight:600">€${((o.stripeDetails?.amount_total ?? 0) / 100).toFixed(2)}</td>
+              <td><span class="badge badge-${o.stripeDetails?.status === 'paid' ? 'paid' : 'pending'}">${o.stripeDetails?.status || '–'}</span></td>
               <td><label class="toggle-switch" onclick="event.stopPropagation()">
                 <input type="checkbox" ${o.processed === 'yes' ? 'checked' : ''} onchange="toggleProcessed(this, '${o._id}')">
                 <span class="toggle-track"></span>
@@ -1612,7 +1613,7 @@
       document.getElementById('overlay').classList.add('open');
     }
     function renderOrderPanel(o, editing) {
-      const pd = o.paypalDetails || {};
+      const pd = o.stripeDetails || {};
       const amountEur = ((pd.amount_total ?? 0) / 100).toFixed(2);
       const processedVal = o.processed || 'no';
 
@@ -1627,6 +1628,9 @@
         ['ID', o._id || '–'],
         ['Datum', fmtDate(o.timestamp)],
         ['User ID', o.userId || '–'],
+        ['Name', o.customerInfo?.name || '–'],
+        ['Email', o.customerInfo?.email || '–'],
+        ['Adresse', o.customerInfo?.address ? `${o.customerInfo.address.line1}${o.customerInfo.address.line2 ? ', ' + o.customerInfo.address.line2 : ''}, ${o.customerInfo.address.postal_code} ${o.customerInfo.address.city}, ${o.customerInfo.address.country}` : '–'],
         ['Gesamtbetrag (inkl. Versand)', `€${amountEur}`],
         o.voucher ? ['Gutschein', `${o.voucher} (-${o.voucherPercent ? o.voucherPercent + '%' : (o.voucherSale ? '€' + o.voucherSale : '?')})`] : null,
         ['Versand', `€${((o.shipping_cost ?? 0)).toFixed(2)}`],
