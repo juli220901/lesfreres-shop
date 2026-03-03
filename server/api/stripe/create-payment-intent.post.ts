@@ -115,7 +115,8 @@ export default defineEventHandler(async (event) => {
         const discountedTotal = Math.max(0, subtotalCents - discountCents);
         const shippingCents = discountedTotal > 0 && discountedTotal < 3000 ? 499 : 0;
 
-        const totalCents = Math.max(0, discountedTotal + shippingCents);
+        // Stripe requires a minimum charge of 0.50 EUR (50 cents)
+        const totalCents = Math.max(50, discountedTotal + shippingCents);
 
         // 5. PaymentIntent erstellen (für native Stripe iOS SDK)
         const paymentIntentParams: Stripe.PaymentIntentCreateParams = {

@@ -4,14 +4,17 @@
 //
 
 import SwiftUI
+import StripePaymentSheet
 
 struct CartView: View {
     @EnvironmentObject private var cartStore: CartStore
     @EnvironmentObject private var editorStore: EditorStore
     @EnvironmentObject private var settingsStore: AppSettingsStore
-    @State private var checkoutURL: URL?
-    @State private var showCheckout = false
+    @EnvironmentObject private var authStore: AuthStore
+    @State private var paymentSheet: PaymentSheet?
+    @State private var paymentSheetConfig: PaymentSheetConfig?
     @State private var isLoading = false
+    @State private var isSavingOrder = false
     @State private var errorMessage: String?
     @State private var showEditorForItem: CartItem?
     @State private var productToShow: Product?
@@ -122,15 +125,17 @@ struct CartView: View {
             }
             .overlay {
                 if isLoading {
-                    ProgressView("Checkout wird vorbereitet...")
-                }
-            }
-            .sheet(isPresented: $showCheckout) {
-                if let url = checkoutURL {
-                    CheckoutWebView(url: url) {
-                        Task {
-                            cartStore.clear()
+                    ZStack {
+                        Color.black.opacity(0.3).ignoresSafeArea()
+                        VStack(spacing: 12) {
+                            ProgressView()
+                                .scaleEffect(1.2)
+                            Text(isSavingOrder ? "Bestellung wird gespeichert..." : "Checkout wird vorbereitet...")
+                                .font(.subheadline)
+                                .foregroundStyle(.primary)
                         }
+                        .padding(24)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
                     }
                 }
             }
@@ -287,22 +292,74 @@ struct CartView: View {
     @MainActor
     private func startCheckout() async {
         isLoading = true
-        defer { isLoading = false }
         do {
             let service = CheckoutService()
             guard let baseURL = URL(string: settingsStore.checkoutBaseURL) else {
                 errorMessage = "Checkout-URL ist ungültig."
+                isLoading = false
                 return
             }
-            checkoutURL = try await service.createCheckoutURL(
+            let config = try await service.preparePaymentSheet(
                 items: cartStore.items,
-                voucherCode: cartStore.voucherCode,
-                shippingCost: cartStore.shippingCost,
+                voucherCode: cartStore.appliedVoucherCode.isEmpty ? nil : cartStore.appliedVoucherCode,
                 baseURL: baseURL
             )
-            showCheckout = true
+            paymentSheetConfig = config
+            paymentSheet = CheckoutService.makePaymentSheet(config: config)
+            isLoading = false
+            // Payment Sheet präsentieren
+            paymentSheet?.present(from: topViewController()) { result in
+                Task { await self.handlePaymentResult(result) }
+            }
         } catch {
+            isLoading = false
             errorMessage = error.localizedDescription
         }
+    }
+
+    @MainActor
+    private func handlePaymentResult(_ result: PaymentSheetResult) async {
+        switch result {
+        case .completed:
+            // Zahlung erfolgreich → Bestellung speichern
+            isSavingOrder = true
+            isLoading = true
+            let service = CheckoutService()
+            let config = paymentSheetConfig
+            let items = cartStore.items
+            let voucher = cartStore.appliedVoucherCode.isEmpty ? nil : cartStore.appliedVoucherCode
+            let userId = authStore.currentUser?.uid
+            if let baseURL = URL(string: settingsStore.checkoutBaseURL), let cfg = config {
+                await service.saveOrder(
+                    paymentIntentId: String(cfg.clientSecret.split(separator: "_secret_").first ?? ""),
+                    cartItems: items,
+                    voucherCode: voucher,
+                    amountCents: cfg.amount,
+                    shippingCents: cfg.shippingCents,
+                    userId: userId,
+                    baseURL: baseURL
+                )
+            }
+            isSavingOrder = false
+            isLoading = false
+            cartStore.clear()
+
+        case .canceled:
+            break // Nutzer hat abgebrochen – nichts tun
+
+        case .failed(let error):
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    /// Holt den aktuell sichtbaren ViewController für die PaymentSheet-Präsentation.
+    private func topViewController() -> UIViewController {
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let root = scene.windows.first?.rootViewController else {
+            return UIViewController()
+        }
+        var top = root
+        while let presented = top.presentedViewController { top = presented }
+        return top
     }
 }

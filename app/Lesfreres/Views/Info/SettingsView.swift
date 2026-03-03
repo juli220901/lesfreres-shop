@@ -16,12 +16,19 @@ struct SettingsView: View {
     var body: some View {
         Form {
             Section("Checkout") {
-                TextField("Base URL", text: $settingsStore.checkoutBaseURL)
-                    .textInputAutocapitalization(.never)
-                    .modifier(URLKeyboardModifier())
-                Text("Beispiel: https://deine-domain.de")
+                Picker("Umgebung", selection: $settingsStore.checkoutBaseURL) {
+                    Text("🟢 Produktion")
+                        .tag("https://www.lesfreres.de")
+                    Text("🧪 Test")
+                        .tag("https://test.d3995srhy0ykxf.amplifyapp.com")
+                }
+                .pickerStyle(.segmented)
+                
+                Text(settingsStore.checkoutBaseURL)
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
             }
 
             Section("Datenimport") {

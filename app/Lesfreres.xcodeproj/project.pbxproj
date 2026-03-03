@@ -11,6 +11,7 @@
 		C6185C032F32AF67002DDB54 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = C6185C022F32AF67002DDB54 /* FirebaseFirestore */; };
 		C6185C1B2F32B56F002DDB54 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = C6185C1A2F32B56F002DDB54 /* GoogleService-Info.plist */; };
 		C63D51632F33FC9D00F29E76 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = C63D51622F33FC9D00F29E76 /* FirebaseStorage */; };
+		C6560C9E2F573A70000EC90D /* StripePaymentSheet in Frameworks */ = {isa = PBXBuildFile; productRef = C6560C9D2F573A70000EC90D /* StripePaymentSheet */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -73,6 +74,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C6560C9E2F573A70000EC90D /* StripePaymentSheet in Frameworks */,
 				C6185C012F32AF58002DDB54 /* FirebaseAuth in Frameworks */,
 				C6185C032F32AF67002DDB54 /* FirebaseFirestore in Frameworks */,
 				C63D51632F33FC9D00F29E76 /* FirebaseStorage in Frameworks */,
@@ -148,6 +150,7 @@
 				C6185C002F32AF58002DDB54 /* FirebaseAuth */,
 				C6185C022F32AF67002DDB54 /* FirebaseFirestore */,
 				C63D51622F33FC9D00F29E76 /* FirebaseStorage */,
+				C6560C9D2F573A70000EC90D /* StripePaymentSheet */,
 			);
 			productName = Lesfreres;
 			productReference = C61836DB2F3019F7002DDB54 /* Lesfreres.app */;
@@ -233,6 +236,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				C618374C2F3020E4002DDB54 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				C6560C9C2F573A70000EC90D /* XCRemoteSwiftPackageReference "stripe-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C61836DC2F3019F7002DDB54 /* Products */;
@@ -626,6 +630,14 @@
 				minimumVersion = 12.8.0;
 			};
 		};
+		C6560C9C2F573A70000EC90D /* XCRemoteSwiftPackageReference "stripe-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stripe/stripe-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 25.7.1;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -643,6 +655,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C618374C2F3020E4002DDB54 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseStorage;
+		};
+		C6560C9D2F573A70000EC90D /* StripePaymentSheet */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C6560C9C2F573A70000EC90D /* XCRemoteSwiftPackageReference "stripe-ios" */;
+			productName = StripePaymentSheet;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -266,11 +266,14 @@ final class FirebaseService: ObservableObject {
             // Get discount type and values
             let valueType = data["value"] as? String ?? ""
             let saleAmount = data["sale"] as? Double ?? 0  // Fixed amount in euros
-            let salePercent = data["salePercent"] as? Double ?? 0  // Percentage
+            var salePercent = data["salePercent"] as? Double ?? 0  // Percentage
             
             // If value is "percent", use salePercent as percentage
             // Otherwise use sale as fixed euro amount
             if valueType == "percent" {
+                if salePercent == 0 && saleAmount > 0 {
+                    salePercent = saleAmount * 100
+                }
                 return VoucherResult(
                     valid: true,
                     discountAmount: 0,
