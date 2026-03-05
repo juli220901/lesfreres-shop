@@ -288,6 +288,23 @@ struct CartView: View {
     private func cartItemImage(item: CartItem) -> some View {
         if let imageName = item.product.image.first, !imageName.isEmpty {
             RemoteImageView(fileName: imageName, storageFolder: "products")
+        } else if let design = item.customDesign, !design.dots.isEmpty {
+            // Ketten-Perlen-Vorschau für personalisierte Ketten
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 0) {
+                    ForEach(Array(design.dots.enumerated()), id: \.offset) { _, dot in
+                        RemoteImageView(fileName: dot.bead.image, storageFolder: "beads")
+                            .frame(
+                                width: dot.bead.sizeX * 18,
+                                height: dot.bead.sizeY * 18
+                            )
+                    }
+                }
+                .frame(height: 56)
+            }
+            .frame(width: 56, height: 56)
+            .background(Color(.systemGray6))
+            .disabled(true)
         } else {
             Image(systemName: "link")
                 .font(.title)
