@@ -11,10 +11,14 @@
 			<string>google sign-in</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>190090436487-jsv6ghs72sa6b56jmi7fldsbgpsk7fd0.apps.googleusercontent.com</string>
+				<string>com.googleusercontent.apps.190090436487-jsv6ghs72sa6b56jmi7fldsbgpsk7fd0</string>
 			</array>
 		</dict>
 		<dict/>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Diese App benötigt möglichen Kamerazugriff durch verwendete Bibliotheken.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Wähle ein Foto aus deiner Bibliothek, um es im Feed zu teilen.</string>
 </dict>
 </plist>
