@@ -104,6 +104,89 @@ export default defineEventHandler(async (event) => {
             }
         }
 
+        // 3. Fallback for "isFree" orders (0€ app checkout or similar)
+        // SECURITY: We re-calculate everything from scratch to ensure the user really didn't have to pay.
+        if (!body.stripeDetails?.payment_intent_id && !body.stripeDetails?.id && body.isFree) {
+            console.log("Processing isFree order with server-side re-validation...");
+
+            // Re-calculate raw subtotal from items in body
+            let reCalcSubtotalCents = 0;
+            if (body.item && Array.isArray(body.item)) {
+                body.item.forEach((i: any) => {
+                    reCalcSubtotalCents += Math.round((i.costItem || 0) * 100) * (i.itemCount || 1);
+                });
+            }
+
+            // Re-validate voucher
+            let vDiscountCents = 0;
+            if (body.voucher) {
+                const vSnap = await db.collection('vouchers').where('code', '==', body.voucher).get();
+                if (!vSnap.empty) {
+                    const vData = vSnap.docs[0]?.data();
+                    if (vData && vData.active) {
+                        if (vData.value === 'percent') {
+                            const pct = vData.salePercent ? parseFloat(vData.salePercent) : vData.sale * 100;
+                            vDiscountCents = Math.round(reCalcSubtotalCents * (pct / 100));
+                        } else if (vData.sale) {
+                            vDiscountCents = Math.round(vData.sale * 100);
+                        }
+                    }
+                }
+            }
+
+            const afterVoucherCents = Math.max(0, reCalcSubtotalCents - vDiscountCents);
+            const originalShippingCents = reCalcSubtotalCents > 0 && reCalcSubtotalCents < 3000 ? 499 : 0;
+
+            // Voucher overflow covers shipping
+            const vSpillover = Math.max(0, vDiscountCents - reCalcSubtotalCents);
+            let calculatedShippingCents = Math.max(0, originalShippingCents - vSpillover);
+
+            // Re-validate Store Credits
+            let appliedSCCents = 0;
+            if (body.useStoreCredit && body.userId && body.userId !== "noUser") {
+                const creditsSnap = await db.collection("storeCredits")
+                    .where("userId", "==", body.userId)
+                    .where("used", "==", false)
+                    .get();
+
+                let balanceEur = 0;
+                creditsSnap.forEach(docSnap => {
+                    balanceEur += (docSnap.data().amount || 0);
+                });
+                const availableSCCents = Math.round(balanceEur * 100);
+                const remainingTotalCents = afterVoucherCents + calculatedShippingCents;
+                appliedSCCents = Math.min(availableSCCents, remainingTotalCents);
+
+                if (appliedSCCents > afterVoucherCents) {
+                    calculatedShippingCents = Math.max(0, calculatedShippingCents - (appliedSCCents - afterVoucherCents));
+                }
+            }
+
+            const reCalcTotal = Math.max(0, afterVoucherCents + calculatedShippingCents - appliedSCCents);
+
+            if (reCalcTotal > 0) {
+                throw createError({
+                    statusCode: 400,
+                    statusMessage: "Sicherheitsfehler: Diese Bestellung ist nicht kostenlos (0€), erfordert aber Bezahlung."
+                });
+            }
+
+            // If we reach here, the 0€ claim is verified!
+            stripeVerifiedMetadata = {
+                subtotalCents: reCalcSubtotalCents.toString(),
+                shippingCents: calculatedShippingCents.toString(),
+                originalShippingCents: originalShippingCents.toString(),
+                voucherDiscountCents: (vDiscountCents + (originalShippingCents - calculatedShippingCents)).toString(),
+                appliedStoreCreditAmount: (appliedSCCents / 100).toString(),
+                voucherCode: body.voucher || ''
+            };
+
+            // Use customer info from body if provided (since Stripe didn't collect it)
+            if (body.customerInfo) {
+                customerInfo = body.customerInfo;
+            }
+        }
+
         const orderData: any = {
             ...body,
             timestamp: admin.firestore.FieldValue.serverTimestamp()

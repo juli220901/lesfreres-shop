@@ -167,18 +167,25 @@ export default defineEventHandler(async (event) => {
 
         const discountedTotal = Math.max(0, afterVoucherCents + calculatedShippingCents - appliedStoreCreditCents);
 
+        if (discountedTotal <= 0) {
+            return {
+                isFree: true,
+                amount: 0,
+                shippingCents: calculatedShippingCents,
+                metadata,
+                appliedStoreCreditAmount: appliedStoreCreditCents > 0 ? (appliedStoreCreditCents / 100).toString() : undefined
+            };
+        }
+
         // Stripe requires a minimum charge of 0.50 EUR (50 cents)
         const totalCents = Math.max(50, discountedTotal);
 
-        // 5. PaymentIntent erstellen (für native Stripe iOS SDK)
-        const paymentIntentParams: Stripe.PaymentIntentCreateParams = {
+        const paymentIntent = await stripe.paymentIntents.create({
             amount: totalCents,
             currency: 'eur',
-            payment_method_types: ['card'],
             metadata: metadata,
-        };
-
-        const paymentIntent = await stripe.paymentIntents.create(paymentIntentParams);
+            automatic_payment_methods: { enabled: true },
+        });
 
         return {
             clientSecret: paymentIntent.client_secret,
