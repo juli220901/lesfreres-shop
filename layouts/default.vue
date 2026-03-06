@@ -404,12 +404,16 @@ const submitNewsletter = async () => {
     const docRef = querySnapshot.docs[0];
     const docData = docRef.data();
     if (docData.allowed !== 'yes') {
-      // not yet allowed — no action needed
+      await updateDoc(docRef.ref, {
+        allowed: 'yes',
+        subscribedAt: new Date().toISOString(),
+      });
     }
   } else {
     const docRef = await addDoc(newsletterRef, {
       email: emailValue,
       allowed: 'yes',
+      subscribedAt: new Date().toISOString(),
     });
     await updateDoc(docRef, { id: docRef.id });
   }
