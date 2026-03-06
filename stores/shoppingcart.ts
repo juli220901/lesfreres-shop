@@ -143,25 +143,38 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       this.calculateTotalCost();
     },
     calculateTotalCost() {
-
       this.allCost = 0;
       this.allCostWithoutShipping = 0;
       this.allCostWithoutShippingSale = 0;
 
       let totalCents = 0;
       let totalSaleCents = 0;
+      let voucherCents = 0;
 
       this.items.forEach((item) => {
         const itemCents = Math.round(item.costItem * 100);
-        totalCents += itemCents * item.itemCount;
-        totalSaleCents += itemCents * item.itemCount;
+        if (item.id === 9999999999) {
+          // It's a fixed-amount voucher (negative cost)
+          voucherCents = Math.abs(itemCents);
+        } else {
+          totalCents += itemCents * item.itemCount;
+          totalSaleCents += itemCents * item.itemCount;
+        }
       });
 
       const rawSubtotalCents = totalCents; // Save BEFORE any discounts
 
+      // Apply percentage voucher first if present
       if (this.voucherPercent != 0) {
         totalCents = Math.round(totalCents * (1 - (this.voucherPercent / 100)));
       }
+
+      // Apply fixed amount voucher
+      const subtotalAfterPercentCents = totalCents;
+      const productDiscountFromVoucherCents = Math.min(voucherCents, subtotalAfterPercentCents);
+      totalCents -= productDiscountFromVoucherCents;
+
+      const leftoverVoucherCents = voucherCents - productDiscountFromVoucherCents;
 
       this.allCostWithoutShipping = totalCents / 100;
       this.allCostWithoutShippingSale = totalSaleCents / 100;
@@ -169,20 +182,27 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
       // Calculate shipping based on raw subtotal before any discounts
       this.calculateShippingCost(rawSubtotalCents / 100);
 
-      // Apply store credit AFTER shipping is determined so credits can cover shipping too
+      // Remaining voucher covers shipping
+      let effectiveShippingCents = Math.round(this.shippingCost * 100);
+      if (leftoverVoucherCents > 0) {
+        effectiveShippingCents = Math.max(0, effectiveShippingCents - leftoverVoucherCents);
+      }
+      this.shippingCost = effectiveShippingCents / 100;
+
+      // Apply store credit AFTER shipping is determined
+      const totalAfterVoucherAndShippingCents = Math.round(this.allCostWithoutShipping * 100) + effectiveShippingCents;
+
       if (this.useStoreCredit && this.storeCreditAmount > 0) {
-        const totalWithShippingCents = Math.round(this.allCostWithoutShipping * 100) + Math.round(this.shippingCost * 100);
         let scCents = Math.round(this.storeCreditAmount * 100);
-        if (scCents > totalWithShippingCents) {
-          scCents = totalWithShippingCents;
+        if (scCents > totalAfterVoucherAndShippingCents) {
+          scCents = totalAfterVoucherAndShippingCents;
         }
         this.appliedStoreCreditDisplay = scCents / 100;
-        // Reduce allCost by the applied store credit
-        this.allCost = Math.max(0, (totalWithShippingCents - scCents) / 100);
+        this.allCost = Math.max(0, (totalAfterVoucherAndShippingCents - scCents) / 100);
       } else {
         this.appliedStoreCreditDisplay = 0;
+        this.allCost = totalAfterVoucherAndShippingCents / 100;
       }
-
     },
     calculateShippingCost(rawSubtotal?: number) {
       // Use raw subtotal (before discounts) to determine free-shipping eligibility.

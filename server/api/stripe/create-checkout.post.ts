@@ -118,10 +118,9 @@ export default defineEventHandler(async (event) => {
                 };
             });
 
-        let totalDiscountCents = 0;
         let metadata: any = {};
-
         // 3. Gutschein-Logik (Serverseitig validiert)
+        let totalVoucherDiscountCents = 0;
         if (voucherCode) {
             const voucherSnapshot = await db.collection('vouchers').where('code', '==', voucherCode).get();
 
@@ -133,17 +132,31 @@ export default defineEventHandler(async (event) => {
                         const isPercent = data.value === 'percent';
                         if (isPercent) {
                             const percentVal = data.salePercent ? parseFloat(data.salePercent) : data.sale * 100;
-                            totalDiscountCents += Math.round(subtotalCents * (percentVal / 100));
+                            totalVoucherDiscountCents = Math.round(subtotalCents * (percentVal / 100));
                             metadata = { ...metadata, voucherCode, voucherPercent: percentVal.toString() };
                         } else if (data.sale) {
-                            const saleAmountCents = Math.round(data.sale * 100);
-                            totalDiscountCents += saleAmountCents;
+                            totalVoucherDiscountCents = Math.round(data.sale * 100);
                             metadata = { ...metadata, voucherCode, voucherSale: data.sale.toString() };
                         }
                     }
                 }
             }
         }
+
+        // 4. Versandkosten berechnen (first, using RAW subtotal)
+        const originalShippingCents = subtotalCents > 0 && subtotalCents < 3000 ? 499 : 0;
+        let calculatedShippingCents = originalShippingCents;
+
+        // Apply voucher spillover to shipping
+        const voucherProductDiscountCents = Math.min(totalVoucherDiscountCents, subtotalCents);
+        const voucherLeftoverCents = totalVoucherDiscountCents - voucherProductDiscountCents;
+
+        if (voucherLeftoverCents > 0) {
+            calculatedShippingCents = Math.max(0, calculatedShippingCents - voucherLeftoverCents);
+        }
+
+        const afterVoucherCents = subtotalCents - voucherProductDiscountCents;
+        const voucherDiscountCents = voucherProductDiscountCents + (originalShippingCents - calculatedShippingCents);
 
         // 3.1 Store Credit-Logik (Serverseitig validiert)
         let appliedStoreCreditCents = 0;
@@ -157,44 +170,39 @@ export default defineEventHandler(async (event) => {
             creditsSnap.forEach(docSnap => {
                 balanceEur += (docSnap.data().amount || 0);
             });
-            // Store credit will be applied AFTER shipping — see below
             const availableStoreCreditCents = Math.round(balanceEur * 100);
-            // Temporarily store for use below
-            (event as any)._availableStoreCreditCents = availableStoreCreditCents;
-        }
 
-        // 4. Versandkosten berechnen (first, so credits can cover shipping too)
-        const afterVoucherCents = Math.max(0, subtotalCents - totalDiscountCents);
-        let calculatedShippingCents = subtotalCents > 0 && subtotalCents < 3000 ? 499 : 0;
+            // Apply store credit to the remaining total (products after voucher + shipping after voucher spillover)
+            const remainingTotalCents = afterVoucherCents + calculatedShippingCents;
+            appliedStoreCreditCents = Math.min(availableStoreCreditCents, remainingTotalCents);
 
-        // Apply store credit AFTER shipping is calculated
-        if (useStoreCredit && userId && (event as any)._availableStoreCreditCents > 0) {
-            const availableStoreCreditCents = (event as any)._availableStoreCreditCents;
-            const totalWithShippingCents = afterVoucherCents + calculatedShippingCents;
-            appliedStoreCreditCents = Math.min(availableStoreCreditCents, totalWithShippingCents);
-
-            // If credits cover the shipping portion, reduce shipping to 0
+            // If credits cover the remaining shipping portion
             const coverageAfterProduct = appliedStoreCreditCents - afterVoucherCents;
             if (coverageAfterProduct > 0) {
                 calculatedShippingCents = Math.max(0, calculatedShippingCents - coverageAfterProduct);
             }
+        }
 
-            totalDiscountCents += Math.min(appliedStoreCreditCents, afterVoucherCents);
+        let totalLineItemDiscountCents = voucherProductDiscountCents + Math.min(appliedStoreCreditCents, afterVoucherCents);
 
-            if (appliedStoreCreditCents > 0) {
-                metadata = {
-                    ...metadata,
-                    appliedStoreCreditAmount: (appliedStoreCreditCents / 100).toString(),
-                    originalShippingCents: String(subtotalCents > 0 && subtotalCents < 3000 ? 499 : 0),
-                    userId: userId
-                };
-            }
+        // Always set these basic metadata fields
+        metadata = {
+            ...metadata,
+            userId: userId || "noUser",
+            subtotalCents: subtotalCents.toString(),
+            shippingCents: calculatedShippingCents.toString(),
+            originalShippingCents: originalShippingCents.toString(),
+            voucherDiscountCents: voucherDiscountCents.toString()
+        };
+
+        if (appliedStoreCreditCents > 0) {
+            metadata.appliedStoreCreditAmount = (appliedStoreCreditCents / 100).toString();
         }
 
         // 3.2 Combine product discounts into a single Stripe Coupon (on line items only)
         let couponId = null;
-        if (totalDiscountCents > 0) {
-            const safeDiscountCents = Math.min(totalDiscountCents, subtotalCents);
+        if (totalLineItemDiscountCents > 0) {
+            const safeDiscountCents = Math.min(totalLineItemDiscountCents, subtotalCents);
             const couponParams: Stripe.CouponCreateParams = {
                 duration: 'once',
                 max_redemptions: 1,
@@ -222,6 +230,9 @@ export default defineEventHandler(async (event) => {
                     },
                 },
             ],
+            payment_intent_data: {
+                metadata: metadata
+            },
             metadata: metadata, // Voucher Metadata hier setzen
         };
 

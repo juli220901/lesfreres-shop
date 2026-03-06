@@ -187,7 +187,8 @@ const updateSize = async (size, index, key) => {
 
 
 const openEditor = async (index) => {
-    dotsStore.setDots(shoppingcartStore.items[index].allDots, shoppingcartStore.items[index].length, shoppingcartStore.items[index].closureType);
+    const item = shoppingcartStore.items[index];
+    dotsStore.setDots(item.allDots, item.length, item.closureType, item.inspirationAuthorId);
     router.push({ path: `/editor` });
 };
 

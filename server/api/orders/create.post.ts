@@ -36,7 +36,7 @@ export default defineEventHandler(async (event) => {
                 try {
                     const pi = await stripe.paymentIntents.retrieve(paymentIntentId, { expand: ['latest_charge'] });
                     // Use Stripe-side metadata as source of truth (cannot be manipulated by client)
-                    stripeVerifiedMetadata = (pi.metadata || {}) as Record<string, string>;
+                    stripeVerifiedMetadata = { ...stripeVerifiedMetadata, ...(pi.metadata || {}) } as Record<string, string>;
 
                     const shipping = pi.shipping;
                     const charge = pi.latest_charge as Stripe.Charge | null;
@@ -75,12 +75,13 @@ export default defineEventHandler(async (event) => {
             // 2. Fall back to Checkout Session (handles 0€ orders where Stripe creates no PaymentIntent)
             // verify-checkout returns the session ID as `id` in the response body
             const checkoutSessionId = body.stripeDetails?.id;
-            if (!customerInfo && checkoutSessionId) {
+            if (checkoutSessionId) {
                 try {
                     const session = await stripe.checkout.sessions.retrieve(checkoutSessionId, {
                         expand: ['customer_details']
                     });
-                    stripeVerifiedMetadata = (session.metadata || {}) as Record<string, string>;
+                    // Merge session metadata (often more complete for Web)
+                    stripeVerifiedMetadata = { ...stripeVerifiedMetadata, ...(session.metadata || {}) } as Record<string, string>;
 
                     const cd = session.customer_details as Stripe.Checkout.Session.CustomerDetails | null;
                     const sa = session.shipping_details?.address || cd?.address;
@@ -198,19 +199,39 @@ export default defineEventHandler(async (event) => {
             }
         }
 
-        // Wenn ein Gutschein verwendet wurde, prüfe ob reuse === false. Wenn ja, markiere ihn als inaktiv (verbraucht)
+        // Wenn ein Gutschein verwendet wurde, prüfe ob reuse === false. Wenn ja, markiere ihn als inaktiv (verbraucht) oder ziehe das Guthaben ab
         if (body.voucher) {
             const voucherQuery = await db.collection('vouchers').where('code', '==', body.voucher).get();
 
             if (!voucherQuery.empty) {
                 const docSnap = voucherQuery.docs[0];
-                if (!docSnap) return;
-                const voucherData = docSnap.data();
+                if (docSnap) {
+                    const voucherData = docSnap.data();
 
-                // Wir deaktivieren den Gutschein nur, wenn reuse false ist UND er noch aktiv war
-                if (voucherData.reuse === false && voucherData.active !== false) {
-                    await docSnap.ref.update({ active: false });
-                    console.log(`Gutschein ${body.voucher} wurde erfolgreich deaktiviert.`);
+                    if (voucherData.reuse === false && voucherData.active !== false) {
+                        const discountCents = parseInt(stripeVerifiedMetadata.voucherDiscountCents || '0');
+                        const isPercent = voucherData.value === 'percent';
+
+                        if (isPercent) {
+                            // Percentage vouchers are always deactivated after one use if reuse: false
+                            await docSnap.ref.update({ active: false });
+                            console.log(`Prozent-Gutschein ${body.voucher} wurde deaktiviert.`);
+                        } else {
+                            // Fixed-amount voucher: subtract from balance
+                            const currentBalance = parseFloat(voucherData.sale || '0');
+                            const usedAmount = discountCents / 100;
+                            const newBalance = Math.max(0, currentBalance - usedAmount);
+
+                            const updateData: any = { sale: newBalance };
+                            if (newBalance <= 0) {
+                                updateData.active = false;
+                                console.log(`Gutschein ${body.voucher} aufgebraucht und deaktiviert.`);
+                            } else {
+                                console.log(`Gutschein ${body.voucher} Restguthaben: ${newBalance}€`);
+                            }
+                            await docSnap.ref.update(updateData);
+                        }
+                    }
                 }
             }
         }

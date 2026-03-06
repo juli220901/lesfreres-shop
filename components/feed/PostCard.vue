@@ -168,7 +168,7 @@ const openEditor = () => {
   if (props.post.chainDots && props.post.chainDots.length > 0) {
     const totalLength = props.post.chainDots.reduce((acc, dot) => acc + (dot.length || 0), 0);
     // Track the original author so they get store credit, but don't track it if the current user views their own chain
-    const inspirationAuthorId = (props.currentUserId && props.currentUserId !== props.post.authorId) ? props.post.authorId : null;
+    const inspirationAuthorId = (props.currentUserId === props.post.authorId) ? null : props.post.authorId;
     dotsStore.setDots(props.post.chainDots as any, totalLength, props.post.closureType || 'silver', inspirationAuthorId);
     if (props.post.caption) {
       dotsStore.setSaveName(props.post.caption);
