@@ -360,11 +360,18 @@ struct CartView: View {
                 baseURL: baseURL
             )
             paymentSheetConfig = config
-            paymentSheet = CheckoutService.makePaymentSheet(config: config)
-            isLoading = false
-            // Payment Sheet präsentieren
-            paymentSheet?.present(from: topViewController()) { result in
-                Task { await self.handlePaymentResult(result) }
+            
+            if config.isFree {
+                // Skip Stripe and complete immediately
+                isLoading = false
+                await self.handlePaymentResult(.completed)
+            } else {
+                paymentSheet = CheckoutService.makePaymentSheet(config: config)
+                isLoading = false
+                // Payment Sheet präsentieren
+                paymentSheet?.present(from: topViewController()) { result in
+                    Task { await self.handlePaymentResult(result) }
+                }
             }
         } catch {
             isLoading = false
@@ -393,6 +400,7 @@ struct CartView: View {
                     shippingCents: cfg.shippingCents,
                     appliedStoreCreditAmount: cfg.appliedStoreCreditAmount,
                     userId: userId,
+                    isFree: cfg.isFree,
                     baseURL: baseURL
                 )
             }

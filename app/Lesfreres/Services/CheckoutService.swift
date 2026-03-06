@@ -14,6 +14,7 @@ struct PaymentSheetConfig {
     let amount: Int          // in Cent
     let shippingCents: Int
     let appliedStoreCreditAmount: String?
+    let isFree: Bool
 }
 
 // MARK: - CheckoutService
@@ -80,6 +81,18 @@ struct CheckoutService {
         }
 
         let result = try JSONDecoder().decode(PaymentIntentResponse.self, from: data)
+        
+        if result.isFree == true {
+            return PaymentSheetConfig(
+                clientSecret: "",
+                publishableKey: "",
+                amount: result.amount ?? 0,
+                shippingCents: result.shippingCents ?? 0,
+                appliedStoreCreditAmount: result.appliedStoreCreditAmount,
+                isFree: true
+            )
+        }
+
         guard let clientSecret = result.clientSecret, let publishableKey = result.publishableKey else {
             throw CheckoutError.missingData
         }
@@ -89,7 +102,8 @@ struct CheckoutService {
             publishableKey: publishableKey,
             amount: result.amount ?? 0,
             shippingCents: result.shippingCents ?? 0,
-            appliedStoreCreditAmount: result.appliedStoreCreditAmount
+            appliedStoreCreditAmount: result.appliedStoreCreditAmount,
+            isFree: false
         )
     }
 
@@ -102,6 +116,7 @@ struct CheckoutService {
         shippingCents: Int,
         appliedStoreCreditAmount: String?,
         userId: String?,
+        isFree: Bool = false,
         baseURL: URL
     ) async {
         let endpoint = baseURL.appendingPathComponent("api/orders/create")
@@ -113,7 +128,8 @@ struct CheckoutService {
             var orderItem: [String: Any] = [
                 "description": item.displayName,
                 "costItem": item.unitPrice,
-                "itemCount": item.quantity
+                "itemCount": item.quantity,
+                "customized": item.customDesign != nil
             ]
             if let design = item.customDesign {
                 let dots = design.dots.map { dot -> [String: Any] in [
@@ -149,7 +165,8 @@ struct CheckoutService {
             "item": orderItems,
             "stripeDetails": stripeDetailsPayload,
             "shipping_cost": Double(shippingCents) / 100.0,
-            "timestamp": ISO8601DateFormatter().string(from: Date())
+            "timestamp": ISO8601DateFormatter().string(from: Date()),
+            "isFree": isFree
         ]
 
         if let code = voucherCode, !code.isEmpty {
@@ -203,6 +220,7 @@ struct PaymentIntentResponse: Codable {
     let amount: Int?
     let shippingCents: Int?
     let appliedStoreCreditAmount: String?
+    let isFree: Bool?
 }
 
 struct ServerErrorResponse: Codable {
