@@ -16,6 +16,7 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
     allCostWithoutShippingSale: 0,
     useStoreCredit: false,
     storeCreditAmount: 0,
+    appliedStoreCreditDisplay: 0, // actual amount deducted (incl. shipping portion)
   }),
   actions: {
     async initializeCart() {
@@ -156,31 +157,42 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
         totalSaleCents += itemCents * item.itemCount;
       });
 
+      const rawSubtotalCents = totalCents; // Save BEFORE any discounts
+
       if (this.voucherPercent != 0) {
         totalCents = Math.round(totalCents * (1 - (this.voucherPercent / 100)));
-      }
-
-      if (this.useStoreCredit && this.storeCreditAmount > 0) {
-        let scCents = Math.round(this.storeCreditAmount * 100);
-        // The application of store credit cannot drop the cost below 0
-        if (scCents > totalCents) {
-          scCents = totalCents;
-        }
-        totalCents -= scCents;
       }
 
       this.allCostWithoutShipping = totalCents / 100;
       this.allCostWithoutShippingSale = totalSaleCents / 100;
 
-      this.calculateShippingCost();
+      // Calculate shipping based on raw subtotal before any discounts
+      this.calculateShippingCost(rawSubtotalCents / 100);
+
+      // Apply store credit AFTER shipping is determined so credits can cover shipping too
+      if (this.useStoreCredit && this.storeCreditAmount > 0) {
+        const totalWithShippingCents = Math.round(this.allCostWithoutShipping * 100) + Math.round(this.shippingCost * 100);
+        let scCents = Math.round(this.storeCreditAmount * 100);
+        if (scCents > totalWithShippingCents) {
+          scCents = totalWithShippingCents;
+        }
+        this.appliedStoreCreditDisplay = scCents / 100;
+        // Reduce allCost by the applied store credit
+        this.allCost = Math.max(0, (totalWithShippingCents - scCents) / 100);
+      } else {
+        this.appliedStoreCreditDisplay = 0;
+      }
 
     },
-    calculateShippingCost() {
-      if (this.allCostWithoutShipping < 30 && this.allCostWithoutShipping > 0) {
+    calculateShippingCost(rawSubtotal?: number) {
+      // Use raw subtotal (before discounts) to determine free-shipping eligibility.
+      const subtotalForShipping = rawSubtotal ?? this.allCostWithoutShipping;
+      if (subtotalForShipping > 0 && subtotalForShipping < 30) {
         this.shippingCost = 4.99;
       } else {
         this.shippingCost = 0;
       }
+      // allCost is set here; it may be overridden by store credit logic above
       this.allCost = (Math.round(this.shippingCost * 100) + Math.round(this.allCostWithoutShipping * 100)) / 100;
     },
   },

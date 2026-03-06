@@ -111,7 +111,11 @@ export default defineEventHandler(async (event) => {
             }
         }
 
-        // 3.1 Store Credit-Logik (Serverseitig validiert)
+        // 4. Versandkosten zuerst berechnen (basierend auf rohem Subtotal vor Discounts)
+        const afterVoucherCents = Math.max(0, subtotalCents - discountCents);
+        const shippingCents = subtotalCents > 0 && subtotalCents < 3000 ? 499 : 0;
+
+        // 3.1 Store Credit-Logik — nach Versandberechnung, damit Credits auch Versand abdecken
         let appliedStoreCreditCents = 0;
         if (useStoreCredit && userId) {
             const creditsSnap = await db.collection("storeCredits")
@@ -125,27 +129,29 @@ export default defineEventHandler(async (event) => {
             });
             const availableStoreCreditCents = Math.round(balanceEur * 100);
 
-            // Cap the store credit discount to the remaining balance after voucher
-            const remainingCostCents = Math.max(0, subtotalCents - discountCents);
-            appliedStoreCreditCents = Math.min(availableStoreCreditCents, remainingCostCents);
-
-            discountCents += appliedStoreCreditCents;
+            // Cap store credit against (subtotal after voucher + shipping)
+            const totalWithShippingCents = afterVoucherCents + shippingCents;
+            appliedStoreCreditCents = Math.min(availableStoreCreditCents, totalWithShippingCents);
 
             if (appliedStoreCreditCents > 0) {
                 metadata = {
                     ...metadata,
                     appliedStoreCreditAmount: (appliedStoreCreditCents / 100).toString(),
+                    originalShippingCents: String(shippingCents),
                     userId: userId
                 };
             }
         }
 
-        // 4. Versandkosten serverseitig berechnen
-        const discountedTotal = Math.max(0, subtotalCents - discountCents);
-        const shippingCents = discountedTotal > 0 && discountedTotal < 3000 ? 499 : 0;
+        // Compute how much of the credit is absorbed by shipping
+        const creditOnProduct = Math.min(appliedStoreCreditCents, afterVoucherCents);
+        const creditOnShipping = appliedStoreCreditCents - creditOnProduct;
+        const effectiveShippingCents = Math.max(0, shippingCents - creditOnShipping);
+
+        const discountedTotal = Math.max(0, afterVoucherCents + shippingCents - appliedStoreCreditCents);
 
         // Stripe requires a minimum charge of 0.50 EUR (50 cents)
-        const totalCents = Math.max(50, discountedTotal + shippingCents);
+        const totalCents = Math.max(50, discountedTotal);
 
         // 5. PaymentIntent erstellen (für native Stripe iOS SDK)
         const paymentIntentParams: Stripe.PaymentIntentCreateParams = {
@@ -165,7 +171,7 @@ export default defineEventHandler(async (event) => {
             clientSecret: paymentIntent.client_secret,
             publishableKey: stripePublicKey,
             amount: totalCents,
-            shippingCents,
+            shippingCents: effectiveShippingCents,
             appliedStoreCreditAmount: appliedStoreCreditCents > 0 ? (appliedStoreCreditCents / 100).toString() : undefined
         };
 

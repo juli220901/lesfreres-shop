@@ -24,61 +24,102 @@ export default defineEventHandler(async (event) => {
         const body = await readBody(event);
 
         let customerInfo = null;
+        let stripeVerifiedMetadata: Record<string, string> = {};
 
-        // Versuche, Kundeninfos direkt von Stripe zu holen, wenn eine payment_intent_id vorhanden ist
-        const paymentIntentId = body.stripeDetails?.payment_intent_id;
-        if (paymentIntentId) {
-            const config = useRuntimeConfig();
-            if (config.stripeKey) {
+        const config = useRuntimeConfig();
+        if (config.stripeKey) {
+            const stripe = new Stripe(config.stripeKey, { apiVersion: '2025-02-24.acacia' });
+
+            // 1. Try PaymentIntent first (iOS app + normal web checkout)
+            const paymentIntentId = body.stripeDetails?.payment_intent_id;
+            if (paymentIntentId) {
                 try {
-                    const stripe = new Stripe(config.stripeKey, { apiVersion: '2025-02-24.acacia' });
-                    // Hole PaymentIntent inklusive der neuesten Zahlung
-                    const pi = await stripe.paymentIntents.retrieve(paymentIntentId, {
-                        expand: ['latest_charge']
-                    });
+                    const pi = await stripe.paymentIntents.retrieve(paymentIntentId, { expand: ['latest_charge'] });
+                    // Use Stripe-side metadata as source of truth (cannot be manipulated by client)
+                    stripeVerifiedMetadata = (pi.metadata || {}) as Record<string, string>;
 
-                    if (pi) {
-                        // Präferenz: 1. Shipping von PaymentIntent (Web Checkout), 2. Billing Details von Latest Charge (iOS PaymentSheet)
-                        const shipping = pi.shipping;
-                        const charge = pi.latest_charge as Stripe.Charge | null;
-                        const billing = charge?.billing_details;
+                    const shipping = pi.shipping;
+                    const charge = pi.latest_charge as Stripe.Charge | null;
+                    const billing = charge?.billing_details;
 
-                        if (shipping && shipping.address) {
-                            customerInfo = {
-                                name: shipping.name || billing?.name || '',
-                                email: billing?.email || '',
-                                address: {
-                                    line1: shipping.address.line1 || '',
-                                    line2: shipping.address.line2 || '',
-                                    city: shipping.address.city || '',
-                                    postal_code: shipping.address.postal_code || '',
-                                    country: shipping.address.country || ''
-                                }
-                            };
-                        } else if (billing && billing.address) {
-                            customerInfo = {
-                                name: billing.name || '',
-                                email: billing.email || '',
-                                address: {
-                                    line1: billing.address.line1 || '',
-                                    line2: billing.address.line2 || '',
-                                    city: billing.address.city || '',
-                                    postal_code: billing.address.postal_code || '',
-                                    country: billing.address.country || ''
-                                }
-                            };
-                        }
+                    if (shipping?.address) {
+                        customerInfo = {
+                            name: shipping.name || billing?.name || '',
+                            email: billing?.email || '',
+                            address: {
+                                line1: shipping.address.line1 || '',
+                                line2: shipping.address.line2 || '',
+                                city: shipping.address.city || '',
+                                postal_code: shipping.address.postal_code || '',
+                                country: shipping.address.country || ''
+                            }
+                        };
+                    } else if (billing?.address) {
+                        customerInfo = {
+                            name: billing.name || '',
+                            email: billing.email || '',
+                            address: {
+                                line1: billing.address.line1 || '',
+                                line2: billing.address.line2 || '',
+                                city: billing.address.city || '',
+                                postal_code: billing.address.postal_code || '',
+                                country: billing.address.country || ''
+                            }
+                        };
                     }
-                } catch (stripeError) {
-                    console.error("Fehler beim Abrufen der Stripe-Daten:", stripeError);
-                    // Wir werfen hier keinen Fehler, damit die Bestellung trotzdem gespeichert wird, auch wenn Stripe-Fetch fehlschlägt
+                } catch (e) {
+                    console.error("Fehler beim Abrufen des PaymentIntents:", e);
+                }
+            }
+
+            // 2. Fall back to Checkout Session (handles 0€ orders where Stripe creates no PaymentIntent)
+            // verify-checkout returns the session ID as `id` in the response body
+            const checkoutSessionId = body.stripeDetails?.id;
+            if (!customerInfo && checkoutSessionId) {
+                try {
+                    const session = await stripe.checkout.sessions.retrieve(checkoutSessionId, {
+                        expand: ['customer_details']
+                    });
+                    stripeVerifiedMetadata = (session.metadata || {}) as Record<string, string>;
+
+                    const cd = session.customer_details as Stripe.Checkout.Session.CustomerDetails | null;
+                    const sa = session.shipping_details?.address || cd?.address;
+                    if (cd || sa) {
+                        customerInfo = {
+                            name: cd?.name || '',
+                            email: cd?.email || '',
+                            address: {
+                                line1: sa?.line1 || '',
+                                line2: sa?.line2 || '',
+                                city: sa?.city || '',
+                                postal_code: sa?.postal_code || '',
+                                country: sa?.country || ''
+                            }
+                        };
+                    }
+                } catch (e) {
+                    console.error("Fehler beim Abrufen der Checkout-Session:", e);
                 }
             }
         }
 
         const orderData: any = {
             ...body,
-            timestamp: admin.firestore.FieldValue.serverTimestamp() // Nutze Server-Zeit für Korrektheit
+            timestamp: admin.firestore.FieldValue.serverTimestamp()
+        };
+
+        // Use Stripe-verified metadata (server-side) for discount summary — NOT client-sent values
+        const appliedSC = parseFloat(stripeVerifiedMetadata.appliedStoreCreditAmount || '0');
+        const shippingCharged = parseFloat(stripeVerifiedMetadata.shippingCents || '0') / 100;
+        const originalShipping = parseFloat(stripeVerifiedMetadata.originalShippingCents || '0') / 100;
+        const rawSubtotal = parseFloat(stripeVerifiedMetadata.subtotalCents || '0') / 100;
+
+        orderData.discountSummary = {
+            voucherCode: body.voucher || null,
+            appliedStoreCreditAmount: appliedSC > 0 ? appliedSC : null,
+            shippingCharged: shippingCharged,
+            originalShippingCharged: originalShipping > 0 ? originalShipping : shippingCharged,
+            subtotalBeforeDiscounts: rawSubtotal > 0 ? rawSubtotal : null,
         };
 
         if (customerInfo) {
@@ -107,9 +148,8 @@ export default defineEventHandler(async (event) => {
         }
 
         // --- STORE CREDIT BURNING ---
-        const appliedStoreCreditAmount = body.stripeDetails?.metadata?.appliedStoreCreditAmount;
-        if (appliedStoreCreditAmount && parseFloat(appliedStoreCreditAmount) > 0 && body.userId && body.userId !== "noUser") {
-            let amountToBurn = parseFloat(appliedStoreCreditAmount);
+        if (appliedSC > 0 && body.userId && body.userId !== "noUser") {
+            let amountToBurn = appliedSC;
             const creditsToBurnSnap = await db.collection('storeCredits')
                 .where('userId', '==', body.userId)
                 .where('used', '==', false)

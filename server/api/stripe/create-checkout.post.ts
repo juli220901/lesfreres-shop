@@ -157,27 +157,43 @@ export default defineEventHandler(async (event) => {
             creditsSnap.forEach(docSnap => {
                 balanceEur += (docSnap.data().amount || 0);
             });
+            // Store credit will be applied AFTER shipping — see below
             const availableStoreCreditCents = Math.round(balanceEur * 100);
+            // Temporarily store for use below
+            (event as any)._availableStoreCreditCents = availableStoreCreditCents;
+        }
 
-            // Cap the store credit discount to the remaining balance after voucher
-            const remainingCostCents = Math.max(0, subtotalCents - totalDiscountCents);
-            appliedStoreCreditCents = Math.min(availableStoreCreditCents, remainingCostCents);
+        // 4. Versandkosten berechnen (first, so credits can cover shipping too)
+        const afterVoucherCents = Math.max(0, subtotalCents - totalDiscountCents);
+        let calculatedShippingCents = subtotalCents > 0 && subtotalCents < 3000 ? 499 : 0;
 
-            totalDiscountCents += appliedStoreCreditCents;
+        // Apply store credit AFTER shipping is calculated
+        if (useStoreCredit && userId && (event as any)._availableStoreCreditCents > 0) {
+            const availableStoreCreditCents = (event as any)._availableStoreCreditCents;
+            const totalWithShippingCents = afterVoucherCents + calculatedShippingCents;
+            appliedStoreCreditCents = Math.min(availableStoreCreditCents, totalWithShippingCents);
+
+            // If credits cover the shipping portion, reduce shipping to 0
+            const coverageAfterProduct = appliedStoreCreditCents - afterVoucherCents;
+            if (coverageAfterProduct > 0) {
+                calculatedShippingCents = Math.max(0, calculatedShippingCents - coverageAfterProduct);
+            }
+
+            totalDiscountCents += Math.min(appliedStoreCreditCents, afterVoucherCents);
 
             if (appliedStoreCreditCents > 0) {
                 metadata = {
                     ...metadata,
                     appliedStoreCreditAmount: (appliedStoreCreditCents / 100).toString(),
+                    originalShippingCents: String(subtotalCents > 0 && subtotalCents < 3000 ? 499 : 0),
                     userId: userId
                 };
             }
         }
 
-        // 3.2 Combine discounts into a single Stripe Coupon
+        // 3.2 Combine product discounts into a single Stripe Coupon (on line items only)
         let couponId = null;
         if (totalDiscountCents > 0) {
-            // Um Fehler in Stripe zu vermeiden (Rabatt > Kaufsumme), kappen wir bei subtotalCents
             const safeDiscountCents = Math.min(totalDiscountCents, subtotalCents);
             const couponParams: Stripe.CouponCreateParams = {
                 duration: 'once',
@@ -188,16 +204,7 @@ export default defineEventHandler(async (event) => {
             const stripeCoupon = await stripe.coupons.create(couponParams);
             couponId = stripeCoupon.id;
         }
-
-        // 4. Versandkosten berechnen (Sicher auf dem Server!)
-        // Discounted Subtotal für Versand-Schwellenwert
-        const discountedTotalCents = Math.max(0, subtotalCents - totalDiscountCents);
-        const discountedTotalEur = discountedTotalCents / 100;
-
-        let calculatedShippingCents = 0;
-        if (discountedTotalEur > 0 && discountedTotalEur < 30) {
-            calculatedShippingCents = 499; // 4.99€ in Cent
-        }
+        // calculatedShippingCents already set above (reduced to 0 if store credit covers it)
 
         const sessionParams: Stripe.Checkout.SessionCreateParams = {
             payment_method_types: ["card", "paypal"],

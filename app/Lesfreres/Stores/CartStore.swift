@@ -108,13 +108,16 @@ final class CartStore: ObservableObject {
     
     var appliedStoreCredit: Double {
         guard useStoreCredit, storeCreditBalance > 0 else { return 0 }
-        let remainingSubtotal = max(0, subtotal - discountAmount)
-        return min(storeCreditBalance, remainingSubtotal)
+        // Apply store credit against the full total including shipping,
+        // so credits can also cover the shipping cost.
+        let totalWithShipping = max(0, subtotal - discountAmount + shippingCost)
+        return min(storeCreditBalance, totalWithShipping)
     }
 
     var shippingCost: Double {
-        let afterVoucherDiscount = subtotal - discountAmount
-        return afterVoucherDiscount >= 30 ? 0 : 4.99
+        // Free shipping threshold is always checked against the raw subtotal
+        // (before voucher or store credit), so discounts can't accidentally waive shipping.
+        return subtotal > 0 && subtotal < 30 ? 4.99 : 0
     }
 
     var total: Double {

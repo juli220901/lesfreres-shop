@@ -34,12 +34,8 @@
                         v-if="shoppingcartStore.useStoreCredit && storeCreditBalance > 0">
                         <p style="width: 50%;">Store Credit</p>
                         <p style="width: 20%; text-align: center;"></p>
-                        <p style="width: 25%; text-align: center;" v-if="shoppingcartStore.voucherPercent != 0">- {{
-                            Math.min(shoppingcartStore.allCostWithoutShippingSale * (1 -
-                                (shoppingcartStore.voucherPercent / 100)), storeCreditBalance).toFixed(2) }} €</p>
-                        <p style="width: 25%; text-align: center;" v-else>- {{
-                            Math.min(shoppingcartStore.allCostWithoutShippingSale, storeCreditBalance).toFixed(2) }} €
-                        </p>
+                        <p style="width: 25%; text-align: center;">- {{
+                            shoppingcartStore.appliedStoreCreditDisplay.toFixed(2) }} €</p>
                     </div>
                     <div class="horizontal linieTopGrey">
                         <p style="width: 50%;">Versand</p>
