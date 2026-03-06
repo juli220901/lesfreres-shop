@@ -10,12 +10,14 @@ struct ChainDesign: Identifiable, Hashable, Codable {
     var name: String
     var dots: [ChainDot]
     var closureType: ClosureType
+    var inspirationAuthorId: String?
 
-    init(name: String = "", dots: [ChainDot] = [], closureType: ClosureType = .silver) {
+    init(name: String = "", dots: [ChainDot] = [], closureType: ClosureType = .silver, inspirationAuthorId: String? = nil) {
         self.id = UUID()
         self.name = name
         self.dots = dots
         self.closureType = closureType
+        self.inspirationAuthorId = inspirationAuthorId
     }
 
     var length: Double {

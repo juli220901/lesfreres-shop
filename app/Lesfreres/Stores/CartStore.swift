@@ -15,6 +15,10 @@ final class CartStore: ObservableObject {
     @Published var voucherDiscountPercent: Double = 0
     @Published var voucherError: String?
     @Published var isValidatingVoucher = false
+    
+    // MARK: - Store Credit State
+    @Published var storeCreditBalance: Double = 0
+    @Published var useStoreCredit: Bool = false
 
     func add(product: Product, quantity: Int = 1, size: String? = nil, design: ChainDesign? = nil) {
         if let index = items.firstIndex(where: { $0.product.id == product.id && $0.selectedSize == size && $0.customDesign == design }) {
@@ -72,6 +76,16 @@ final class CartStore: ObservableObject {
         voucherDiscountPercent = 0
         voucherError = nil
     }
+    
+    // MARK: - Store Credit Functions
+    
+    func fetchStoreCreditBalance(userId: String) async {
+        let balance = await FirebaseService.shared.fetchStoreCredits(userId: userId)
+        storeCreditBalance = balance
+        if balance == 0 {
+            useStoreCredit = false
+        }
+    }
 
     // MARK: - Computed Properties
     
@@ -91,12 +105,19 @@ final class CartStore: ObservableObject {
         }
         return 0
     }
+    
+    var appliedStoreCredit: Double {
+        guard useStoreCredit, storeCreditBalance > 0 else { return 0 }
+        let remainingSubtotal = max(0, subtotal - discountAmount)
+        return min(storeCreditBalance, remainingSubtotal)
+    }
 
     var shippingCost: Double {
-        (subtotal - discountAmount) >= 30 ? 0 : 4.99
+        let afterVoucherDiscount = subtotal - discountAmount
+        return afterVoucherDiscount >= 30 ? 0 : 4.99
     }
 
     var total: Double {
-        max(0, subtotal - discountAmount + shippingCost)
+        max(0, subtotal - discountAmount - appliedStoreCredit + shippingCost)
     }
 }

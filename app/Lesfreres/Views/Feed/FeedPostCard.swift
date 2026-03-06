@@ -180,11 +180,15 @@ struct FeedPostCard: View {
             }
         }
         
+        // Track the original author so they get store credit, but don't track it if the current user views their own chain
+        let originAuthorId = (authStore.currentUser?.uid != post.authorId) ? post.authorId : nil
+        
         // Set the design in editor store
         editorStore.chainDesign = ChainDesign(
             name: "Geteilte Kette",
             dots: chainDots,
-            closureType: ClosureType(rawValue: post.closureType ?? "") ?? .silver
+            closureType: ClosureType(rawValue: post.closureType ?? "") ?? .silver,
+            inspirationAuthorId: originAuthorId
         )
         
         // Navigate to editor tab

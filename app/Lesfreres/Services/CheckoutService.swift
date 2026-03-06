@@ -13,6 +13,7 @@ struct PaymentSheetConfig {
     let publishableKey: String
     let amount: Int          // in Cent
     let shippingCents: Int
+    let appliedStoreCreditAmount: String?
 }
 
 // MARK: - CheckoutService
@@ -23,6 +24,8 @@ struct CheckoutService {
     func preparePaymentSheet(
         items: [CartItem],
         voucherCode: String?,
+        useStoreCredit: Bool,
+        userId: String?,
         baseURL: URL
     ) async throws -> PaymentSheetConfig {
         let endpoint = baseURL.appendingPathComponent("api/stripe/create-payment-intent")
@@ -48,7 +51,8 @@ struct CheckoutService {
                         costItem: item.unitPrice,
                         itemCount: item.quantity,
                         customized: true,
-                        allDots: allDots
+                        allDots: allDots,
+                        inspirationAuthorId: design.inspirationAuthorId
                     )
                 } else {
                     return CheckoutItem(
@@ -57,11 +61,14 @@ struct CheckoutService {
                         costItem: item.unitPrice,
                         itemCount: item.quantity,
                         customized: false,
-                        allDots: nil
+                        allDots: nil,
+                        inspirationAuthorId: nil
                     )
                 }
             },
-            voucherCode: voucherCode.flatMap { $0.isEmpty ? nil : $0 }
+            voucherCode: voucherCode.flatMap { $0.isEmpty ? nil : $0 },
+            useStoreCredit: useStoreCredit,
+            userId: userId
         )
 
         request.httpBody = try JSONEncoder().encode(payload)
@@ -81,7 +88,8 @@ struct CheckoutService {
             clientSecret: clientSecret,
             publishableKey: publishableKey,
             amount: result.amount ?? 0,
-            shippingCents: result.shippingCents ?? 0
+            shippingCents: result.shippingCents ?? 0,
+            appliedStoreCreditAmount: result.appliedStoreCreditAmount
         )
     }
 
@@ -92,6 +100,7 @@ struct CheckoutService {
         voucherCode: String?,
         amountCents: Int,
         shippingCents: Int,
+        appliedStoreCreditAmount: String?,
         userId: String?,
         baseURL: URL
     ) async {
@@ -116,20 +125,29 @@ struct CheckoutService {
                 ]}
                 orderItem["allDots"] = dots
                 orderItem["closureType"] = design.closureType.rawValue
+                if let authorId = design.inspirationAuthorId {
+                    orderItem["inspirationAuthorId"] = authorId
+                }
             }
             return orderItem
+        }
+
+        var stripeDetailsPayload: [String: Any] = [
+            "status": "paid",
+            "payment_intent_id": paymentIntentId,
+            "amount_total": amountCents,
+            "shipping_cost": ["amount_total": shippingCents]
+        ]
+        
+        if let storeCredit = appliedStoreCreditAmount {
+            stripeDetailsPayload["metadata"] = ["appliedStoreCreditAmount": storeCredit]
         }
 
         var body: [String: Any] = [
             "processed": "no",
             "userId": userId ?? "noUser",
             "item": orderItems,
-            "stripeDetails": [
-                "status": "paid",
-                "payment_intent_id": paymentIntentId,
-                "amount_total": amountCents,
-                "shipping_cost": ["amount_total": shippingCents]
-            ],
+            "stripeDetails": stripeDetailsPayload,
             "shipping_cost": Double(shippingCents) / 100.0,
             "timestamp": ISO8601DateFormatter().string(from: Date())
         ]
@@ -169,11 +187,14 @@ struct CheckoutItem: Codable {
     let itemCount: Int
     let customized: Bool
     let allDots: [CheckoutDot]?
+    let inspirationAuthorId: String?
 }
 
 struct PaymentIntentRequest: Codable {
     let items: [CheckoutItem]
     let voucherCode: String?
+    let useStoreCredit: Bool?
+    let userId: String?
 }
 
 struct PaymentIntentResponse: Codable {
@@ -181,6 +202,7 @@ struct PaymentIntentResponse: Codable {
     let publishableKey: String?
     let amount: Int?
     let shippingCents: Int?
+    let appliedStoreCreditAmount: String?
 }
 
 struct ServerErrorResponse: Codable {

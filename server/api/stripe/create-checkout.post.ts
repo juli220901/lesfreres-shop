@@ -54,7 +54,7 @@ export default defineEventHandler(async (event) => {
 
     try {
         const body = await readBody(event);
-        const { items, voucherCode } = body; // Wir ignorieren shippingCost vom Client!
+        const { items, voucherCode, useStoreCredit, userId } = body; // Wir ignorieren shippingCost vom Client!
 
         // 1. Hole alle Produkte und Perlen aus Firebase für die Validierung
         const productsSnap = await db.collection("products").get();
@@ -118,9 +118,8 @@ export default defineEventHandler(async (event) => {
                 };
             });
 
-        let discountCents = 0;
-        let couponId = null;
-        let metadata = {};
+        let totalDiscountCents = 0;
+        let metadata: any = {};
 
         // 3. Gutschein-Logik (Serverseitig validiert)
         if (voucherCode) {
@@ -132,37 +131,67 @@ export default defineEventHandler(async (event) => {
                     const data = firstDoc.data();
                     if (data.active) {
                         const isPercent = data.value === 'percent';
-                        const couponParams: Stripe.CouponCreateParams = {
-                            duration: 'once',
-                            max_redemptions: 1,
-                        };
-
                         if (isPercent) {
                             const percentVal = data.salePercent ? parseFloat(data.salePercent) : data.sale * 100;
-                            couponParams.percent_off = percentVal;
-
-                            // Berechne Rabatt für Versandkosten-Check
-                            discountCents = Math.round(subtotalCents * (percentVal / 100));
-                            metadata = { voucherCode, voucherPercent: percentVal.toString() };
+                            totalDiscountCents += Math.round(subtotalCents * (percentVal / 100));
+                            metadata = { ...metadata, voucherCode, voucherPercent: percentVal.toString() };
                         } else if (data.sale) {
                             const saleAmountCents = Math.round(data.sale * 100);
-                            couponParams.amount_off = saleAmountCents;
-                            couponParams.currency = 'eur';
-
-                            discountCents = saleAmountCents;
-                            metadata = { voucherCode, voucherSale: data.sale.toString() };
+                            totalDiscountCents += saleAmountCents;
+                            metadata = { ...metadata, voucherCode, voucherSale: data.sale.toString() };
                         }
-
-                        const stripeCoupon = await stripe.coupons.create(couponParams);
-                        couponId = stripeCoupon.id;
                     }
                 }
             }
         }
 
+        // 3.1 Store Credit-Logik (Serverseitig validiert)
+        let appliedStoreCreditCents = 0;
+        if (useStoreCredit && userId) {
+            const creditsSnap = await db.collection("storeCredits")
+                .where("userId", "==", userId)
+                .where("used", "==", false)
+                .get();
+
+            let balanceEur = 0;
+            creditsSnap.forEach(docSnap => {
+                balanceEur += (docSnap.data().amount || 0);
+            });
+            const availableStoreCreditCents = Math.round(balanceEur * 100);
+
+            // Cap the store credit discount to the remaining balance after voucher
+            const remainingCostCents = Math.max(0, subtotalCents - totalDiscountCents);
+            appliedStoreCreditCents = Math.min(availableStoreCreditCents, remainingCostCents);
+
+            totalDiscountCents += appliedStoreCreditCents;
+
+            if (appliedStoreCreditCents > 0) {
+                metadata = {
+                    ...metadata,
+                    appliedStoreCreditAmount: (appliedStoreCreditCents / 100).toString(),
+                    userId: userId
+                };
+            }
+        }
+
+        // 3.2 Combine discounts into a single Stripe Coupon
+        let couponId = null;
+        if (totalDiscountCents > 0) {
+            // Um Fehler in Stripe zu vermeiden (Rabatt > Kaufsumme), kappen wir bei subtotalCents
+            const safeDiscountCents = Math.min(totalDiscountCents, subtotalCents);
+            const couponParams: Stripe.CouponCreateParams = {
+                duration: 'once',
+                max_redemptions: 1,
+                amount_off: safeDiscountCents,
+                currency: 'eur'
+            };
+            const stripeCoupon = await stripe.coupons.create(couponParams);
+            couponId = stripeCoupon.id;
+        }
+
         // 4. Versandkosten berechnen (Sicher auf dem Server!)
         // Discounted Subtotal für Versand-Schwellenwert
-        const discountedTotalCents = Math.max(0, subtotalCents - discountCents);
+        const discountedTotalCents = Math.max(0, subtotalCents - totalDiscountCents);
         const discountedTotalEur = discountedTotalCents / 100;
 
         let calculatedShippingCents = 0;

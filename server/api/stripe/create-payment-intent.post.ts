@@ -45,7 +45,7 @@ export default defineEventHandler(async (event) => {
 
     try {
         const body = await readBody(event);
-        const { items, voucherCode } = body;
+        const { items, voucherCode, useStoreCredit, userId } = body;
 
         // 1. Produkte + Perlen aus Firebase laden (für Preisvalidierung)
         const productsSnap = await db.collection('products').get();
@@ -111,6 +111,35 @@ export default defineEventHandler(async (event) => {
             }
         }
 
+        // 3.1 Store Credit-Logik (Serverseitig validiert)
+        let appliedStoreCreditCents = 0;
+        if (useStoreCredit && userId) {
+            const creditsSnap = await db.collection("storeCredits")
+                .where("userId", "==", userId)
+                .where("used", "==", false)
+                .get();
+
+            let balanceEur = 0;
+            creditsSnap.forEach(docSnap => {
+                balanceEur += (docSnap.data().amount || 0);
+            });
+            const availableStoreCreditCents = Math.round(balanceEur * 100);
+
+            // Cap the store credit discount to the remaining balance after voucher
+            const remainingCostCents = Math.max(0, subtotalCents - discountCents);
+            appliedStoreCreditCents = Math.min(availableStoreCreditCents, remainingCostCents);
+
+            discountCents += appliedStoreCreditCents;
+
+            if (appliedStoreCreditCents > 0) {
+                metadata = {
+                    ...metadata,
+                    appliedStoreCreditAmount: (appliedStoreCreditCents / 100).toString(),
+                    userId: userId
+                };
+            }
+        }
+
         // 4. Versandkosten serverseitig berechnen
         const discountedTotal = Math.max(0, subtotalCents - discountCents);
         const shippingCents = discountedTotal > 0 && discountedTotal < 3000 ? 499 : 0;
@@ -137,6 +166,7 @@ export default defineEventHandler(async (event) => {
             publishableKey: stripePublicKey,
             amount: totalCents,
             shippingCents,
+            appliedStoreCreditAmount: appliedStoreCreditCents > 0 ? (appliedStoreCreditCents / 100).toString() : undefined
         };
 
     } catch (error: any) {

@@ -30,6 +30,17 @@
                         <p style="width: 20%; text-align: center;"></p>
                         <p style="width: 25%; text-align: center;">- {{ shoppingcartStore.voucherPercent }} %</p>
                     </div>
+                    <div class="horizontal linieTopGrey"
+                        v-if="shoppingcartStore.useStoreCredit && storeCreditBalance > 0">
+                        <p style="width: 50%;">Store Credit</p>
+                        <p style="width: 20%; text-align: center;"></p>
+                        <p style="width: 25%; text-align: center;" v-if="shoppingcartStore.voucherPercent != 0">- {{
+                            Math.min(shoppingcartStore.allCostWithoutShippingSale * (1 -
+                                (shoppingcartStore.voucherPercent / 100)), storeCreditBalance).toFixed(2) }} €</p>
+                        <p style="width: 25%; text-align: center;" v-else>- {{
+                            Math.min(shoppingcartStore.allCostWithoutShippingSale, storeCreditBalance).toFixed(2) }} €
+                        </p>
+                    </div>
                     <div class="horizontal linieTopGrey">
                         <p style="width: 50%;">Versand</p>
                         <p style="width: 20%; text-align: center;"></p>
@@ -59,7 +70,8 @@
                 </div>
             </div>
         </div>
-        <div style="margin-top: 10px; display: flex; justify-content: center; align-items: center;">
+        <div
+            style="margin-top: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
             <form @submit.prevent="applyVoucher()" class="horizontal" style="margin: 0; gap: 0;">
                 <input :maxlength="25" class="inputBtn"
                     style="border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: none; margin: 0; outline: none; padding: 5px 10px;"
@@ -67,6 +79,12 @@
                 <button class="buttonInput" type="submit"
                     style="border-top-left-radius: 0; border-bottom-left-radius: 0; margin: 0; padding: 5px 15px;">einlösen</button>
             </form>
+            <div v-if="storeCreditBalance > 0" class="store-credit-toggle" style="margin-top: 15px;">
+                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; justify-content: center;">
+                    <input type="checkbox" :checked="shoppingcartStore.useStoreCredit" @change="toggleStoreCredit" />
+                    <span>{{ storeCreditBalance.toFixed(2) }}€ Store Credit einl&ouml;sen</span>
+                </label>
+            </div>
         </div>
     </div>
 </template>
@@ -77,7 +95,7 @@ import { useShoppingcartStore } from '~/stores/shoppingcart';
 import { useRouter } from 'vue-router';
 import { useDotsStore } from '~/stores/dots';
 import { onAuthStateChanged } from 'firebase/auth';
-import { collection, addDoc, updateDoc, query, where, getDocs } from 'firebase/firestore';
+import { collection, addDoc, updateDoc, query, where, getDocs, Firestore } from 'firebase/firestore';
 import { useNuxtApp } from '#imports';
 import { useProductStore } from '~/stores/product';
 import CartItem from '~/components/cart/CartItem.vue';
@@ -112,6 +130,26 @@ const config = useRuntimeConfig();
 // Stripe Public Key aus der Konfiguration holen
 const stripePromise = loadStripe(config.public.stripePublicKey);
 
+const storeCreditBalance = ref(0);
+const loadingStoreCredit = ref(false);
+
+const fetchStoreCredits = async (uid) => {
+    loadingStoreCredit.value = true;
+    try {
+        const response = await $fetch(`/api/user/store-credits?userId=${uid}`);
+        const balance = response.balance || 0;
+        storeCreditBalance.value = balance;
+        shoppingcartStore.setStoreCreditAmount(balance);
+    } catch (error) {
+        console.error('Error fetching store credits:', error);
+    } finally {
+        loadingStoreCredit.value = false;
+    }
+};
+
+const toggleStoreCredit = () => {
+    shoppingcartStore.toggleStoreCredit(!shoppingcartStore.useStoreCredit);
+};
 
 const addVoucherAmount = async (amount, id) => {
     const newItem = {
@@ -169,8 +207,11 @@ const goToProduct = async (index) => {
 onMounted(() => {
     shoppingcartStore.initializeCart();
     if ($auth) {
-        onAuthStateChanged($auth, (user) => {
+        onAuthStateChanged($auth, async (user) => {
             activeUser.value = user;
+            if (user && user.emailVerified) {
+                await fetchStoreCredits(user.uid);
+            }
         });
     }
 });
@@ -205,6 +246,8 @@ const handleCheckout = async () => {
                 items: shoppingcartStore.items,
                 voucherCode: shoppingcartStore.voucher, // Gutscheincode senden
                 shippingCost: Math.round(shoppingcartStore.shippingCost * 100), // In Cent
+                useStoreCredit: shoppingcartStore.useStoreCredit,
+                userId: activeUser.value?.uid // User ID für Store Credit Prüfung
             }),
         });
 

@@ -10,6 +10,7 @@ struct ProfileView: View {
     @EnvironmentObject private var appState: AppState
     @State private var recentChains: [SavedChain] = []
     @State private var isLoadingChains = true
+    @State private var storeCreditBalance: Double = 0.0
     
     var body: some View {
         NavigationStack {
@@ -40,6 +41,19 @@ struct ProfileView: View {
                             }
                         }
                         .padding(.vertical, DesignTokens.paddingSmall)
+                    }
+                }
+                
+                // Store Credit Section
+                if storeCreditBalance > 0 {
+                    Section {
+                        HStack {
+                            Label("Verfügbares Guthaben", systemImage: "star.circle.fill")
+                                .foregroundStyle(.orange)
+                            Spacer()
+                            Text(String(format: "%.2f €", storeCreditBalance))
+                                .fontWeight(.bold)
+                        }
                     }
                 }
                 
@@ -130,6 +144,7 @@ struct ProfileView: View {
             .navigationTitle("Mein Profil")
             .task {
                 await loadRecentChains()
+                await loadStoreCreditBalance()
             }
         }
     }
@@ -168,6 +183,11 @@ struct ProfileView: View {
         let chains = await FirebaseService.shared.fetchSavedChains(userId: userId)
         recentChains = Array(chains.prefix(3))
         isLoadingChains = false
+    }
+    
+    private func loadStoreCreditBalance() async {
+        guard let userId = authStore.currentUser?.uid else { return }
+        storeCreditBalance = await FirebaseService.shared.fetchStoreCredits(userId: userId)
     }
 }
 

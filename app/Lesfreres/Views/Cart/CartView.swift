@@ -78,6 +78,19 @@ struct CartView: View {
                             }
                         }
                         
+                        // Store Credit Toggle
+                        if cartStore.storeCreditBalance > 0 {
+                            Toggle(isOn: $cartStore.useStoreCredit) {
+                                HStack {
+                                    Text("Store Credit anwenden")
+                                    Spacer()
+                                    Text(String(format: "%.2f €", cartStore.storeCreditBalance))
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            .tint(.black)
+                        }
+                        
                         HStack {
                             Text("Zwischensumme")
                             Spacer()
@@ -87,10 +100,20 @@ struct CartView: View {
                         // Discount row (if applicable)
                         if cartStore.discountAmount > 0 {
                             HStack {
-                                Text("Rabatt")
+                                Text("Voucher Rabatt")
                                     .foregroundStyle(.green)
                                 Spacer()
                                 Text(String(format: "-%.2f €", cartStore.discountAmount))
+                                    .foregroundStyle(.green)
+                            }
+                        }
+                        
+                        if cartStore.appliedStoreCredit > 0 {
+                            HStack {
+                                Text("Store Credit Rabatt")
+                                    .foregroundStyle(.green)
+                                Spacer()
+                                Text(String(format: "-%.2f €", cartStore.appliedStoreCredit))
                                     .foregroundStyle(.green)
                             }
                         }
@@ -179,6 +202,11 @@ struct CartView: View {
             }
             .navigationDestination(isPresented: $showPurchaseSuccessful) {
                 PurchaseSuccessfulView()
+            }
+            .task {
+                if let userId = authStore.currentUser?.uid {
+                    await cartStore.fetchStoreCreditBalance(userId: userId)
+                }
             }
         }
     }
@@ -327,6 +355,8 @@ struct CartView: View {
             let config = try await service.preparePaymentSheet(
                 items: cartStore.items,
                 voucherCode: cartStore.appliedVoucherCode.isEmpty ? nil : cartStore.appliedVoucherCode,
+                useStoreCredit: cartStore.useStoreCredit,
+                userId: authStore.currentUser?.uid,
                 baseURL: baseURL
             )
             paymentSheetConfig = config
@@ -361,6 +391,7 @@ struct CartView: View {
                     voucherCode: voucher,
                     amountCents: cfg.amount,
                     shippingCents: cfg.shippingCents,
+                    appliedStoreCreditAmount: cfg.appliedStoreCreditAmount,
                     userId: userId,
                     baseURL: baseURL
                 )

@@ -91,6 +91,73 @@ export default defineEventHandler(async (event) => {
         // Füge die ID zum Dokument hinzu (wie zuvor im Frontend)
         await docRef.update({ id: docRef.id });
 
+        // --- STORE CREDIT EARNING ---
+        if (body.item && Array.isArray(body.item)) {
+            for (const orderItem of body.item) {
+                if (orderItem.inspirationAuthorId && orderItem.inspirationAuthorId !== body.userId) {
+                    await db.collection('storeCredits').add({
+                        amount: 1,
+                        used: false,
+                        userId: orderItem.inspirationAuthorId,
+                        earnedFromOrderId: docRef.id,
+                        timestamp: admin.firestore.FieldValue.serverTimestamp()
+                    });
+                }
+            }
+        }
+
+        // --- STORE CREDIT BURNING ---
+        const appliedStoreCreditAmount = body.stripeDetails?.metadata?.appliedStoreCreditAmount;
+        if (appliedStoreCreditAmount && parseFloat(appliedStoreCreditAmount) > 0 && body.userId && body.userId !== "noUser") {
+            let amountToBurn = parseFloat(appliedStoreCreditAmount);
+            const creditsToBurnSnap = await db.collection('storeCredits')
+                .where('userId', '==', body.userId)
+                .where('used', '==', false)
+                .get();
+
+            // In-Memory-Sortierung (älteste zuerst), um einen "requires composite index" Fehler zu vermeiden
+            const creditsDocs = creditsToBurnSnap.docs.sort((a, b) => {
+                const tA = (a.data().timestamp?.toMillis?.() || 0);
+                const tB = (b.data().timestamp?.toMillis?.() || 0);
+                return tA - tB;
+            });
+
+            for (const creditDoc of creditsDocs) {
+                if (amountToBurn <= 0) break;
+
+                const creditData = creditDoc.data();
+                const availableInDoc = creditData.amount || 0;
+
+                if (availableInDoc <= amountToBurn) {
+                    // Fully burn this document
+                    await creditDoc.ref.update({
+                        used: true,
+                        usedInOrderId: docRef.id,
+                        usedTimestamp: admin.firestore.FieldValue.serverTimestamp()
+                    });
+                    amountToBurn -= availableInDoc;
+                } else if (availableInDoc > amountToBurn) {
+                    // Partially burn this document
+                    await creditDoc.ref.update({
+                        amount: availableInDoc - amountToBurn
+                    });
+
+                    // Create a new "used" document for the burned portion
+                    await db.collection('storeCredits').add({
+                        amount: amountToBurn,
+                        used: true,
+                        userId: body.userId,
+                        usedInOrderId: docRef.id,
+                        earnedFromOrderId: creditData.earnedFromOrderId || null,
+                        timestamp: creditData.timestamp,
+                        usedTimestamp: admin.firestore.FieldValue.serverTimestamp()
+                    });
+
+                    amountToBurn = 0;
+                }
+            }
+        }
+
         // Wenn ein Gutschein verwendet wurde, prüfe ob reuse === false. Wenn ja, markiere ihn als inaktiv (verbraucht)
         if (body.voucher) {
             const voucherQuery = await db.collection('vouchers').where('code', '==', body.voucher).get();

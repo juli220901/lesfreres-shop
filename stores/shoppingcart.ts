@@ -14,6 +14,8 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
     voucherPercent: 0,//hier
     allCostWithoutShipping: 0,
     allCostWithoutShippingSale: 0,
+    useStoreCredit: false,
+    storeCreditAmount: 0,
   }),
   actions: {
     async initializeCart() {
@@ -68,6 +70,16 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
 
     },
 
+    async toggleStoreCredit(useIt: boolean) {
+      this.useStoreCredit = useIt;
+      this.calculateTotalCost();
+    },
+
+    async setStoreCreditAmount(amount: number) {
+      this.storeCreditAmount = amount;
+      this.calculateTotalCost();
+    },
+
 
 
     async addItemWithValidation(item: Item) {
@@ -85,6 +97,7 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
         itemCount: item.itemCount,
         generatorImages: item.generatorImages,
         image: item.image ? JSON.parse(JSON.stringify(item.image)) : undefined, // Default to an empty string if undefined
+        inspirationAuthorId: item.inspirationAuthorId || undefined,
       }
 
       this.items.push(itemType);
@@ -145,6 +158,15 @@ export const useShoppingcartStore = defineStore('shoppingcart', {
 
       if (this.voucherPercent != 0) {
         totalCents = Math.round(totalCents * (1 - (this.voucherPercent / 100)));
+      }
+
+      if (this.useStoreCredit && this.storeCreditAmount > 0) {
+        let scCents = Math.round(this.storeCreditAmount * 100);
+        // The application of store credit cannot drop the cost below 0
+        if (scCents > totalCents) {
+          scCents = totalCents;
+        }
+        totalCents -= scCents;
       }
 
       this.allCostWithoutShipping = totalCents / 100;

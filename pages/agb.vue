@@ -85,10 +85,17 @@
         <div class="agb-section">
             <h2>Widerrufsrecht für Verbraucher</h2>
             <p>(1) Verbrauchern steht grundsätzlich ein Widerrufsrecht zu.</p>
-            <p>(2) Nähere Informationen zum Widerrufsrecht, einschließlich der Bedingungen, Fristen und Verfahren
+            <p>(2) <strong>Ausschluss des Widerrufsrechts:</strong> Das Widerrufsrecht besteht gemäß § 312g Abs. 2 Nr. 1
+                BGB nicht bei Verträgen zur Lieferung von Waren, die nicht vorgefertigt sind und für deren Herstellung
+                eine individuelle Auswahl oder Bestimmung durch den Verbraucher maßgeblich ist oder die eindeutig auf
+                die persönlichen Bedürfnisse des Verbrauchers zugeschnitten sind. Dies betrifft insbesondere alle über
+                unseren Online-Editor "Perle für Perle" nach Ihren Vorgaben individuell gestalteten Ketten. Eine
+                Rückgabe wegen Nichtgefallen ist bei diesen Artikeln ausgeschlossen.</p>
+            <p>(3) Nähere Informationen zum Widerrufsrecht für nicht-personalisierte Artikel, einschließlich der
+                Bedingungen, Fristen und Verfahren
                 für die Ausübung des Widerrufsrechts, finden Sie auf unserer speziellen <a
                     href="/retouren">Unterseite</a> für Retouren.</p>
-            <p>(3) Ein Muster-Widerrufsformular sowie die vollständige Widerrufsbelehrung sind über unsere
+            <p>(4) Ein Muster-Widerrufsformular sowie die vollständige Widerrufsbelehrung sind über unsere
                 <a href="/retouren">Unterseite</a> für Retouren zugänglich.
             </p>
         </div>

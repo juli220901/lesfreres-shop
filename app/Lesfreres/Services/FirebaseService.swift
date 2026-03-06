@@ -995,4 +995,34 @@ final class FirebaseService: ObservableObject {
         return nil
         #endif
     }
+    // MARK: - Store Credits
+    
+    /// Holt den aktuellen Store Credit Kontostand (in €) für einen Benutzer
+    func fetchStoreCredits(userId: String) async -> Double {
+        #if canImport(FirebaseFirestore)
+        let db = Firestore.firestore()
+        
+        do {
+            let snapshot = try await db.collection("storeCredits")
+                .whereField("userId", isEqualTo: userId)
+                .whereField("used", isEqualTo: false)
+                .getDocuments()
+            
+            var totalAmount: Double = 0
+            for document in snapshot.documents {
+                if let amount = document.data()["amount"] as? Double {
+                    totalAmount += amount
+                } else if let amountInt = document.data()["amount"] as? Int {
+                    totalAmount += Double(amountInt)
+                }
+            }
+            return totalAmount
+        } catch {
+            print("Firestore fetchStoreCredits error: \(error)")
+            return 0.0
+        }
+        #else
+        return 0.0
+        #endif
+    }
 }
