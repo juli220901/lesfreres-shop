@@ -20,5 +20,7 @@
 	<string>Diese App benötigt möglichen Kamerazugriff durch verwendete Bibliotheken.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Wähle ein Foto aus deiner Bibliothek, um es im Feed zu teilen.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>
