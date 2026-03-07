@@ -1,6 +1,6 @@
 <template>
 
-    <h1 style="text-align: center;">Gestalte deine persönliche Kette</h1>
+    <h1 class="editor-main-title">Gestalte deine persönliche Kette</h1>
 
     <div class="editor">
         <EditorToolbar :dotAmount="dotAmount" :actionText="buttonText" :viewText="buttonTextView"
@@ -28,7 +28,8 @@
             </div>
             <div class="summary-actions">
                 <button @click="deleteAll()" class="action-btn delete-icon-btn" title="Kette leeren">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="3 6 5 6 21 6"></polyline>
                         <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
                     </svg>
@@ -203,11 +204,11 @@ const isValidSaveName = async () => {
 };
 
 const buttonText = computed(() => {
-    return isToggled.value ? 'Einsetzen per Klick' : 'Löschen per Klick';
+    return isToggled.value ? 'Einsetzen' : 'Löschen';
 });
 
 const buttonTextView = computed(() => {
-    return isToggledView.value ? 'Gerade Ansicht' : 'Vorschau (beta)';
+    return isToggledView.value ? '2D Ansicht' : '3D Vorschau';
 });
 
 
@@ -392,6 +393,19 @@ const fetchDataFromPiniaStore = async () => {
 <style scoped lang="scss">
 @use '~/style.scss' as style;
 
+.editor-main-title {
+    text-align: center;
+    margin: 15px 10px;
+    font-size: 2.2rem;
+}
+
+@media (max-width: 768px) {
+    .editor-main-title {
+        font-size: 1.7rem;
+        margin: 10px 5px;
+    }
+}
+
 .editor {
     position: sticky;
     top: 60px;
@@ -521,7 +535,7 @@ const fetchDataFromPiniaStore = async () => {
     align-items: center;
     justify-content: center;
     flex: 0 0 auto;
-    
+
     &:hover {
         background: #fff0f0;
         color: #cc0000;

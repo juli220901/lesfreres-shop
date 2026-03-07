@@ -1,13 +1,13 @@
 <template>
     <div class="sticky">
         <div class="button-row-top" style="margin-bottom: 15px;">
-            <div class="showSmall" style="width: 100%;">
-                <div class="button-row-top" style="justify-content: center; width: 100%;">
-                    <div class="dropdown" style="margin-right: 10px;">
-                        <button class="dropdown-button toolbar-btn" @click.stop="toggleDropdown">
-                            Perlen pro <br> Klick: {{ dotAmount }}
+            <div class="showSmall" style="width: 100%; padding: 0 10px; box-sizing: border-box;">
+                <div class="mobile-toolbar-grid">
+                    <div class="dropdown w-full">
+                        <button class="dropdown-button toolbar-btn w-full" @click.stop="toggleDropdown">
+                            Anzahl: {{ dotAmount }}
                         </button>
-                        <div class="dropdown-content" style="z-index: 10" v-if="dropdownOpen">
+                        <div class="dropdown-content w-full" style="z-index: 10" v-if="dropdownOpen">
                             <p @click="updateAmount(1)">1</p>
                             <p @click="updateAmount(2)">2</p>
                             <p @click="updateAmount(3)">3</p>
@@ -20,18 +20,17 @@
                             <p @click="updateAmount(10)">10</p>
                         </div>
                     </div>
-                    <button class="toolbar-btn" @click="$emit('toggleAction')">{{ actionText }}</button>
-                </div>
 
-                <div class="button-row-top" style="justify-content: center; width: 100%; margin-top: 10px;">
-                    <div class="zoomBtn button-mid toolbar-btn" style="margin-left: 10px;margin-right: 10px;">
-                        <button class="noBtn" style="margin-right: 5px; width: 40px;"
-                            @click="$emit('zoomOut')">-</button>
-                        <p @click="$emit('zoomBack')" style="text-align: center; margin: 0px; cursor: pointer;">Zoom</p>
-                        <button class="noBtn" style="margin-left: 5px; width: 40px;" @click="$emit('zoomIn')">+</button>
+                    <button class="toolbar-btn w-full text-truncate" @click="$emit('toggleAction')">{{ actionText
+                    }}</button>
+
+                    <div class="zoomBtn button-mid toolbar-btn w-full flex-between">
+                        <button class="noBtn" @click="$emit('zoomOut')">-</button>
+                        <p @click="$emit('zoomBack')" class="zoom-text">Zoom</p>
+                        <button class="noBtn" @click="$emit('zoomIn')">+</button>
                     </div>
 
-                    <button class="toolbar-btn" style="margin-right: 10px;" @click="$emit('toggleView')">{{ viewText
+                    <button class="toolbar-btn w-full text-truncate" @click="$emit('toggleView')">{{ viewText
                     }}</button>
                 </div>
             </div>
@@ -140,6 +139,45 @@ onUnmounted(() => {
     text-align: center;
     box-sizing: border-box;
     margin: 0;
+}
+
+.mobile-toolbar-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.text-truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px !important;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between !important;
+    align-items: center;
+    padding: 0 10px !important;
+}
+
+.flex-between .noBtn {
+    width: 30px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 1.2rem;
+}
+
+.zoom-text {
+    flex: 1;
+    text-align: center;
+    margin: 0;
+    font-size: 14px;
 }
 
 .button-left {
