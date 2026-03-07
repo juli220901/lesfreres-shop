@@ -4,6 +4,7 @@
 //
 
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct EditorView: View {
     @EnvironmentObject private var editorStore: EditorStore
@@ -11,19 +12,22 @@ struct EditorView: View {
     @EnvironmentObject private var authStore: AuthStore
     @State private var insertIndex: Int? = nil
     @State private var saveMessage: String?
+    @State private var draggedBeadID: UUID? = nil
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                EditorCanvasView(insertIndex: $insertIndex)
+                EditorCanvasView(insertIndex: $insertIndex, draggedBeadID: $draggedBeadID)
                     .frame(height: 172)
                     .padding(.top, 28)
                     .padding(.bottom, 0)
+                    .zIndex(1)
 
                 EditorToolbarView()
                     .padding(.horizontal, DesignTokens.paddingMedium)
                     .padding(.top, 2)
                     .padding(.bottom, 2)
+                    .zIndex(0)
 
                 Divider()
 
@@ -135,28 +139,64 @@ struct EditorView: View {
                     }
                 }
 
-                HStack(spacing: DesignTokens.paddingSmall) {
-                    Button("Design speichern") {
-                        Haptics.tap()
-                        Task {
-                            guard let userId = authStore.currentUser?.uid else {
-                                saveMessage = "Bitte zuerst einloggen."
-                                return
+                if draggedBeadID != nil {
+                    // Trash Can Drop Zone
+                    VStack(spacing: 8) {
+                        Image(systemName: "trash")
+                            .font(.system(size: 26, weight: .light))
+                            .foregroundColor(Color.red.opacity(0.85))
+                            .frame(width: 60, height: 60)
+                            .background(Color.red.opacity(0.06))
+                            .clipShape(Circle())
+                        Text("Zum Löschen hier loslassen")
+                            .font(.system(size: 13, weight: .regular))
+                            .foregroundColor(Color.red.opacity(0.7))
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, DesignTokens.paddingMedium)
+                    .onDrop(of: [UTType.text], isTargeted: nil) { providers in
+                        if let uuid = draggedBeadID {
+                            withAnimation(.easeInOut(duration: 0.2)) {
+                                if let idx = editorStore.chainDesign.dots.firstIndex(where: { $0.id == uuid }) {
+                                    editorStore.chainDesign.dots.remove(at: idx)
+                                }
+                                draggedBeadID = nil
                             }
-                            await FirebaseService.shared.saveChain(design: editorStore.chainDesign, userId: userId)
-                            saveMessage = "Design gespeichert."
+                            Haptics.tap()
+                            return true
                         }
+                        
+                        draggedBeadID = nil
+                        guard let provider = providers.first else { return false }
+                        _ = provider.loadObject(ofClass: NSString.self) { object, _ in
+                            // Failsafe for external drops, but usually it's handled above
+                        }
+                        return true
                     }
-                    .buttonStyle(SecondaryButtonStyle())
+                } else {
+                    HStack(spacing: DesignTokens.paddingSmall) {
+                        Button("Design speichern") {
+                            Haptics.tap()
+                            Task {
+                                guard let userId = authStore.currentUser?.uid else {
+                                    saveMessage = "Bitte zuerst einloggen."
+                                    return
+                                }
+                                await FirebaseService.shared.saveChain(design: editorStore.chainDesign, userId: userId)
+                                saveMessage = "Design gespeichert."
+                            }
+                        }
+                        .buttonStyle(SecondaryButtonStyle())
 
-                    Button("In den Warenkorb") {
-                        Haptics.tap()
-                        cartStore.add(product: customProduct, quantity: 1, size: nil, design: editorStore.chainDesign)
+                        Button("In den Warenkorb") {
+                            Haptics.tap()
+                            cartStore.add(product: customProduct, quantity: 1, size: nil, design: editorStore.chainDesign)
+                        }
+                        .buttonStyle(PrimaryButtonStyle())
                     }
-                    .buttonStyle(PrimaryButtonStyle())
+                    .padding(.horizontal)
+                    .padding(.bottom, DesignTokens.paddingSmall)
                 }
-                .padding(.horizontal)
-                .padding(.bottom, DesignTokens.paddingSmall)
 
                 if let saveMessage {
                     Text(saveMessage)

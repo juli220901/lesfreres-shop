@@ -63,6 +63,11 @@ final class EditorStore: ObservableObject {
         chainDesign.dots.removeAll { $0.id == dot.id }
     }
 
+    /// Entfernt alle Perlen aus der Kette
+    func clearChain() {
+        chainDesign.dots.removeAll()
+    }
+
     /// Add random beads from the given group (one random bead per insertCount)
     func addRandomBead(from group: BeadGroup) {
         guard insertCount > 0, !group.beads.isEmpty else { return }

@@ -47,8 +47,20 @@ struct ProductDetailView: View {
                         Text(product.name)
                             .font(.title.bold())
                             .multilineTextAlignment(.center)
-                        Text(priceText)
-                            .font(.title3.weight(.semibold))
+                        if product.sale {
+                            HStack(spacing: 8) {
+                                Text(String(format: "%.2f €", product.cost))
+                                    .font(.title3)
+                                    .strikethrough()
+                                    .foregroundStyle(.secondary)
+                                Text(String(format: "%.2f €", product.saleCost))
+                                    .font(.title3.weight(.bold))
+                                    .foregroundStyle(.red)
+                            }
+                        } else {
+                            Text(String(format: "%.2f €", product.cost))
+                                .font(.title3.weight(.semibold))
+                        }
                         if let description = product.description1 {
                             Text(description)
                                 .foregroundStyle(.secondary)
@@ -161,10 +173,6 @@ struct ProductDetailView: View {
         .toolbar(.hidden, for: .navigationBar)
     }
 
-    private var priceText: String {
-        let price = product.sale ? product.saleCost : product.cost
-        return String(format: "%.2f €", price)
-    }
 
     @ViewBuilder
     private var productDetailsSection: some View {

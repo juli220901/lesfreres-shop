@@ -24,8 +24,6 @@
                 </div>
 
                 <div class="button-row-top" style="justify-content: center; width: 100%; margin-top: 10px;">
-                    <button class="toolbar-btn" @click="$emit('deleteAll')">Alles löschen</button>
-
                     <div class="zoomBtn button-mid toolbar-btn" style="margin-left: 10px;margin-right: 10px;">
                         <button class="noBtn" style="margin-right: 5px; width: 40px;"
                             @click="$emit('zoomOut')">-</button>
@@ -78,8 +76,6 @@
                     <div class="button-rigth">
                         <button class="toolbar-btn" style="margin-right: 10px;" @click="$emit('toggleView')">{{ viewText
                         }}</button>
-                        <button class="toolbar-btn" @click="$emit('deleteAll')" style="margin-left: 10px;">Alles
-                            löschen</button>
                     </div>
                 </div>
             </div>

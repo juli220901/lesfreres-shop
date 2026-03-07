@@ -27,6 +27,12 @@
                 </div>
             </div>
             <div class="summary-actions">
+                <button @click="deleteAll()" class="action-btn delete-icon-btn" title="Kette leeren">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                </button>
                 <button @click="addAllDotsToCart(dots)" class="action-btn primary">
                     <span class="showBig">In den Warenkorb</span>
                     <span class="showSmall">Warenkorb</span>
@@ -503,6 +509,28 @@ const fetchDataFromPiniaStore = async () => {
             background: #f0f0f0;
             transform: translateY(-2px);
         }
+    }
+}
+
+.delete-icon-btn {
+    padding: 10px;
+    background: transparent;
+    color: #ff4444;
+    border: 1px solid rgba(255, 68, 68, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    
+    &:hover {
+        background: #fff0f0;
+        color: #cc0000;
+        border-color: #ff4444;
+        transform: translateY(-2px);
+    }
+
+    @media (min-width: 769px) {
+        padding: 12px;
     }
 }
 </style>

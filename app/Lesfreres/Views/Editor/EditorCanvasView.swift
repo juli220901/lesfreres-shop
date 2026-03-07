@@ -6,10 +6,12 @@
 
 import SwiftUI
 import UniformTypeIdentifiers
+import ObjectiveC
 
 struct EditorCanvasView: View {
     @EnvironmentObject private var editorStore: EditorStore
     @Binding var insertIndex: Int?
+    @Binding var draggedBeadID: UUID?
     @State private var gestureScale: CGFloat = 1.0
     @State private var isDragging: Bool = false
     @State private var contentSize: CGSize = .zero
@@ -114,17 +116,54 @@ struct EditorCanvasView: View {
                     showGap: validInsertIndex == index,
                     gapWidth: effectiveGapWidth,
                     baseSize: effectiveBaseSize,
+                    draggedBeadID: draggedBeadID,
                     onIndexChanged: {
                         isDragging = true
                         insertIndex = index
                     },
-                    onDrop: { beadName in
+                    onDrop: { payload in
                         isDragging = false
                         insertIndex = nil
-                        if let bead = editorStore.beads.first(where: { $0.name == beadName }) {
-                            editorStore.insert(bead: bead, at: index)
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                                insertIndex = index + editorStore.insertCount
+                        
+                        if payload.hasPrefix("move:") {
+                            let parts = payload.split(separator: ":")
+                            if parts.count == 3 {
+                                let uuidStr = String(parts[1])
+                                if let uuid = UUID(uuidString: uuidStr),
+                                   let existingIndex = editorStore.chainDesign.dots.firstIndex(where: { $0.id == uuid }) {
+                                    
+                                    let dotToMove = editorStore.chainDesign.dots[existingIndex]
+                                    var targetIndex = index
+                                    
+                                    if existingIndex < targetIndex {
+                                        targetIndex -= 1
+                                    }
+                                    
+                                    if existingIndex != targetIndex {
+                                        withAnimation(.easeInOut(duration: 0.2)) {
+                                            editorStore.chainDesign.dots.remove(at: existingIndex)
+                                            editorStore.chainDesign.dots.insert(dotToMove, at: targetIndex)
+                                            draggedBeadID = nil
+                                        }
+                                        Haptics.tap()
+                                    } else {
+                                        draggedBeadID = nil
+                                    }
+                                } else {
+                                    draggedBeadID = nil
+                                }
+                            } else {
+                                draggedBeadID = nil
+                            }
+                        } else {
+                            draggedBeadID = nil
+                            if let bead = editorStore.beads.first(where: { $0.name == payload }) {
+                                withAnimation(.easeInOut(duration: 0.2)) {
+                                    editorStore.insert(bead: bead, at: index)
+                                }
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                                    insertIndex = index + editorStore.insertCount
+                                }
                             }
                         }
                     },
@@ -151,12 +190,20 @@ struct EditorCanvasView: View {
                 } label: {
                     RemoteImageView(fileName: dot.bead.image, storageFolder: "beads")
                         .frame(width: width, height: height)
+                        .opacity(draggedBeadID == dot.id ? 0.2 : 1.0)
                 }
                 .buttonStyle(.plain)
                 .onTapGesture(count: 2) {
                     // Double-tap to delete
                     editorStore.remove(dot: dot)
                     Haptics.tap()
+                }
+                .onDrag {
+                    insertIndex = nil
+                    DispatchQueue.main.async { draggedBeadID = dot.id }
+                    let provider = NSItemProvider(object: "move:\(dot.id.uuidString):\(dot.bead.name)" as NSString)
+                    provider.onDragEnd(for: dot.id)
+                    return provider
                 }
             }
             // Letzter Slot (nach letzter Perle)
@@ -168,17 +215,56 @@ struct EditorCanvasView: View {
                     showGap: validInsertIndex == editorStore.chainDesign.dots.count,
                     gapWidth: effectiveGapWidth,
                     baseSize: effectiveBaseSize,
+                    draggedBeadID: draggedBeadID,
                     onIndexChanged: {
                         isDragging = true
                         insertIndex = editorStore.chainDesign.dots.count
                     },
-                    onDrop: { beadName in
+                    onDrop: { payload in
                         isDragging = false
                         insertIndex = nil
-                        if let bead = editorStore.beads.first(where: { $0.name == beadName }) {
-                            editorStore.insert(bead: bead, at: editorStore.chainDesign.dots.count)
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                                insertIndex = editorStore.chainDesign.dots.count
+                        
+                        let targetIdx = editorStore.chainDesign.dots.count
+                        
+                        if payload.hasPrefix("move:") {
+                            let parts = payload.split(separator: ":")
+                            if parts.count == 3 {
+                                let uuidStr = String(parts[1])
+                                if let uuid = UUID(uuidString: uuidStr),
+                                   let existingIndex = editorStore.chainDesign.dots.firstIndex(where: { $0.id == uuid }) {
+                                    
+                                    let dotToMove = editorStore.chainDesign.dots[existingIndex]
+                                    var targetIndex = targetIdx
+                                    
+                                    if existingIndex < targetIndex {
+                                        targetIndex -= 1
+                                    }
+                                    
+                                    if existingIndex != targetIndex {
+                                        withAnimation(.easeInOut(duration: 0.2)) {
+                                            editorStore.chainDesign.dots.remove(at: existingIndex)
+                                            editorStore.chainDesign.dots.insert(dotToMove, at: targetIndex)
+                                            draggedBeadID = nil
+                                        }
+                                        Haptics.tap()
+                                    } else {
+                                        draggedBeadID = nil
+                                    }
+                                } else {
+                                    draggedBeadID = nil
+                                }
+                            } else {
+                                draggedBeadID = nil
+                            }
+                        } else {
+                            draggedBeadID = nil
+                            if let bead = editorStore.beads.first(where: { $0.name == payload }) {
+                                withAnimation(.easeInOut(duration: 0.2)) {
+                                    editorStore.insert(bead: bead, at: targetIdx)
+                                }
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                                    insertIndex = targetIdx
+                                }
                             }
                         }
                     },
@@ -201,6 +287,13 @@ struct EditorCanvasView: View {
                 }
         )
         .animation(.easeInOut(duration: 0.15), value: validInsertIndex)
+        .onReceive(NotificationCenter.default.publisher(for: .dragDidEnd)) { notification in
+            if let userInfo = notification.userInfo, let id = userInfo["id"] as? UUID {
+                if draggedBeadID == id {
+                    draggedBeadID = nil
+                }
+            }
+        }
     }
     
     private var insertionGap: some View {
@@ -219,6 +312,7 @@ private struct ChainDropSlotView: View {
     let showGap: Bool
     let gapWidth: CGFloat
     let baseSize: CGFloat
+    let draggedBeadID: UUID?
     let onIndexChanged: () -> Void
     let onDrop: (String) -> Void
     let onDropExit: () -> Void
@@ -238,6 +332,7 @@ private struct ChainDropSlotView: View {
                         .frame(width: slotWidth, height: fullHeight)
                         .contentShape(Rectangle())
                         .onDrop(of: [UTType.text], delegate: SlotDropDelegate(
+                            draggedBeadID: draggedBeadID,
                             onIndexChanged: onIndexChanged,
                             onDrop: onDrop,
                             onDropExit: onDropExit
@@ -251,6 +346,7 @@ private struct ChainDropSlotView: View {
 // MARK: - Drop Delegate pro Slot
 
 private struct SlotDropDelegate: DropDelegate {
+    let draggedBeadID: UUID?
     let onIndexChanged: () -> Void
     let onDrop: (String) -> Void
     let onDropExit: () -> Void
@@ -269,6 +365,12 @@ private struct SlotDropDelegate: DropDelegate {
     }
 
     func performDrop(info: DropInfo) -> Bool {
+        if let id = draggedBeadID {
+            let movePayload = "move:\(id.uuidString):local"
+            onDrop(movePayload)
+            return true
+        }
+
         guard let provider = info.itemProviders(for: [UTType.text]).first else {
             return false
         }
@@ -287,5 +389,32 @@ private struct ContentSizePreferenceKey: PreferenceKey {
     static var defaultValue: CGSize = .zero
     static func reduce(value: inout CGSize, nextValue: () -> CGSize) {
         value = nextValue()
+    }
+}
+
+// MARK: - Safe Drag End Detection
+extension Notification.Name {
+    static let dragDidEnd = Notification.Name("dragDidEnd")
+}
+
+private class DragStateObserver: NSObject {
+    let id: UUID
+    init(id: UUID) {
+        self.id = id
+    }
+    deinit {
+        let capturedId = self.id
+        DispatchQueue.main.async {
+            NotificationCenter.default.post(name: .dragDidEnd, object: nil, userInfo: ["id": capturedId])
+        }
+    }
+}
+
+private var dragStateObserverKey: UInt8 = 0
+
+extension NSItemProvider {
+    func onDragEnd(for id: UUID) {
+        let observer = DragStateObserver(id: id)
+        objc_setAssociatedObject(self, &dragStateObserverKey, observer, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
     }
 }

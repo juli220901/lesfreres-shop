@@ -76,18 +76,25 @@ private struct ProductCardView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(product.name)
                     .font(.headline)
-                Text(priceText)
-                    .font(.subheadline.weight(.semibold))
+                if product.sale {
+                    HStack(spacing: 4) {
+                        Text(String(format: "%.2f €", product.cost))
+                            .font(.subheadline)
+                            .strikethrough()
+                            .foregroundStyle(.secondary)
+                        Text(String(format: "%.2f €", product.saleCost))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.red)
+                    }
+                } else {
+                    Text(String(format: "%.2f €", product.cost))
+                        .font(.subheadline.weight(.semibold))
+                }
             }
             Spacer()
         }
         .frame(minHeight: DesignTokens.minProductRowHeight)
         .padding(DesignTokens.paddingMedium)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
-    }
-
-    private var priceText: String {
-        let price = product.sale ? product.saleCost : product.cost
-        return String(format: "%.2f €", price)
     }
 }
