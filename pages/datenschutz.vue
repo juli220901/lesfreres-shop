@@ -704,7 +704,10 @@ const unsubmitNewsletter = async () => {
 }
 
 .buttonInput {
-    border-radius: 4px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
     background-color: #000;
     color: #fff;
     border: none;
@@ -712,7 +715,14 @@ const unsubmitNewsletter = async () => {
 }
 
 .inputBtn {
-    border: 2px solid #000;
+    border-top: 2px solid #000;
+    border-left: 2px solid #000;
+    border-bottom: 2px solid #000;
+    border-right: none;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
     padding: 5px;
 }
 </style>

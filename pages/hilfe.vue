@@ -7,10 +7,11 @@
         <p class="background-color centerText">
             Oder schreiben Sie direkt eine E-Mail an <a href="mailto:support@lesfreres.de">support@lesfreres.de</a>
         </p>
-        <form @submit.prevent="submitForm">
+        <form @submit.prevent="submitForm" novalidate>
             <div>
                 <input class="mailInput" type="email" v-model="email" placeholder="Deine E-Mail-Adresse"
                     aria-label="Deine E-Mail-Adresse" />
+                <p v-if="emailError" class="error-msg">{{ emailError }}</p>
             </div>
             <div>
                 <textarea class="messageInput" v-model="message" placeholder="Deine Nachricht"
@@ -54,8 +55,16 @@ useHead({
 const email = ref("");
 const message = ref("");
 const showBanner = ref(false);
+const emailError = ref("");
 const activeUser = ref(false);
 const { $auth, $firebaseFirestore } = useNuxtApp();
+
+const validateEmail = (emailInput) => {
+    if (!emailInput) return "Bitte gib deine E-Mail-Adresse ein.";
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(emailInput)) return "Bitte gib eine gültige E-Mail-Adresse ein.";
+    return "";
+};
 
 onMounted(() => {
     if ($auth) {
@@ -67,6 +76,16 @@ onMounted(() => {
 
 // Funktion zum Absenden des Formulars
 const submitForm = async () => {
+    const validationError = validateEmail(email.value);
+    emailError.value = validationError;
+    if (validationError) return;
+
+    if (!message.value.trim()) {
+        emailError.value = "Bitte gib eine Nachricht ein.";
+        return;
+    }
+    emailError.value = "";
+
     let user = activeUser.value ? activeUser.value.uid : "noUser";
 
     const msg = {
@@ -105,7 +124,7 @@ const submitForm = async () => {
 form {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
 }
 
 .messageInput,
@@ -113,8 +132,9 @@ form {
     font-size: 18px;
     border: 2px solid black;
     border-radius: 5px;
-    width: 80%;
-    margin-bottom: 20px;
+    width: 95%;
+    margin: 0 auto 20px auto;
+    display: block;
 }
 
 .messageInput {
@@ -123,9 +143,18 @@ form {
 
 .mailInput {
     margin-top: 50px;
+    padding: 12px 14px;
 }
 
 a {
     font-weight: bold;
+}
+
+.error-msg {
+    color: red;
+    font-size: 14px;
+    margin: -15px auto 10px auto;
+    width: 95%;
+    display: block;
 }
 </style>

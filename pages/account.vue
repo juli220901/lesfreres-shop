@@ -40,8 +40,24 @@
                 <div v-if="!isGoogleUser" class="password-change-section">
                     <button @click="handlePasswordReset" class="action-button">Passwort zurücksetzen</button>
                 </div>
+            </div>
 
-                <button @click="handleDeleteAccount" class="action-button delete-button">Account löschen</button>
+            <!-- Store Credit Section -->
+            <div class="store-credit-section" v-if="storeCreditBalance > 0 || loadingStoreCredit">
+                <div class="section-header">
+                    <h2>Dein Store Credit</h2>
+                    <div class="header-line"></div>
+                </div>
+
+                <div v-if="loadingStoreCredit" class="loading-state">
+                    <p>Lade Store Credit...</p>
+                </div>
+                <div v-else class="credit-box">
+                    <div class="credit-content">
+                        <span class="credit-amount">{{ storeCreditBalance.toFixed(2) }}€</span>
+                        <p class="credit-desc">Verfügbares Guthaben</p>
+                    </div>
+                </div>
             </div>
 
             <!-- Order History Section -->
@@ -74,7 +90,7 @@
                                         <span class="item-count">{{ item.itemCount || 1 }}x</span>
                                         <span class="item-desc">{{ item.description }}</span>
                                         <span class="item-price">{{ (item.costItem * (item.itemCount || 1)).toFixed(2)
-                                            }}€</span>
+                                        }}€</span>
                                     </div>
                                     <div v-if="item.description === 'Personalisierte Kette' && item.allDots"
                                         class="item-actions">
@@ -87,9 +103,9 @@
                                 <div v-if="order.voucher" class="order-voucher">
                                     <span class="voucher-label">Gutschein ({{ order.voucher }})</span>
                                     <span class="voucher-value" v-if="order.voucherPercent">-{{ order.voucherPercent
-                                        }}%</span>
+                                    }}%</span>
                                     <span class="voucher-value" v-else-if="order.voucherSale">-{{ order.voucherSale
-                                        }}€</span>
+                                    }}€</span>
                                     <span class="voucher-value" v-else>Angewendet</span>
                                 </div>
                                 <div v-if="order.shipping_cost || (order.stripeDetails?.shipping_cost?.amount_total)"
@@ -97,7 +113,7 @@
                                     <span class="shipping-label">Versand</span>
                                     <span class="shipping-value">{{ ((order.shipping_cost ??
                                         (order.stripeDetails?.shipping_cost?.amount_total / 100)) || 0).toFixed(2)
-                                    }}€</span>
+                                        }}€</span>
                                 </div>
                                 <div class="order-total-row">
                                     <span class="order-total-label">Gesamtbetrag</span>
@@ -110,6 +126,12 @@
             </div>
 
             <p v-if="message" :class="['message', messageType]">{{ message }}</p>
+
+            <div style="margin-top: 50px; text-align: center;">
+                <button @click="handleDeleteAccount" class="action-button delete-button"
+                    style="background-color: transparent; color: #dc3545; border: 1px solid #dc3545; font-size: 0.9rem;">Account
+                    löschen</button>
+            </div>
 
             <Teleport to="body">
                 <ShareChainModal v-if="showShareModal" :chainDots="chainToShareDots" :closureType="chainToShareClosure"
@@ -159,6 +181,8 @@ const isEditingUsername = ref(false);
 let usernameCheckTimeout: ReturnType<typeof setTimeout> | null = null;
 const orders = ref<any[]>([]);
 const loadingOrders = ref(false);
+const storeCreditBalance = ref<number>(0);
+const loadingStoreCredit = ref(false);
 const message = ref('');
 const messageType = ref('');
 
@@ -269,6 +293,18 @@ const handleSignOut = async () => {
         router.push('/anmelden');
     } catch (error) {
         console.error('Logout error:', error);
+    }
+};
+
+const fetchStoreCredits = async (uid: string) => {
+    loadingStoreCredit.value = true;
+    try {
+        const response: any = await $fetch(`/api/user/store-credits?userId=${uid}`);
+        storeCreditBalance.value = response.balance || 0;
+    } catch (error) {
+        console.error('Error fetching store credits:', error);
+    } finally {
+        loadingStoreCredit.value = false;
     }
 };
 
@@ -393,6 +429,7 @@ onMounted(() => {
         if (user && user.emailVerified) {
             activeUser.value = user;
             await fetchUserProfile(user.uid);
+            await fetchStoreCredits(user.uid);
             await fetchOrders(user.uid);
         } else {
             if (user && !user.emailVerified) {
@@ -481,7 +518,42 @@ onMounted(() => {
     margin: 0 auto;
 }
 
+.store-credit-section {
+    margin-top: 60px;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
 
+.credit-box {
+    background: linear-gradient(135deg, #111, #333);
+    border-radius: style.$radius-md;
+    padding: 24px;
+    color: white;
+    box-shadow: style.$shadow-md;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.credit-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.credit-amount {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+}
+
+.credit-desc {
+    color: #ccc;
+    margin: 0;
+    font-size: 0.9rem;
+}
 
 .order-history-section {
     margin-top: 60px;

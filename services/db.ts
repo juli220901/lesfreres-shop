@@ -12,6 +12,7 @@ export type Item = {
     itemCount: number;
     key?: number;
     generatorImages?: string[];
+    inspirationAuthorId?: string | null;
 };
 
 let dbPromise: Promise<IDBPDatabase<any>> | undefined;

@@ -1,6 +1,6 @@
 <template>
 
-    <h1 style="text-align: center;">Gestalte deine persönliche Kette</h1>
+    <h1 class="editor-main-title">Gestalte deine persönliche Kette</h1>
 
     <div class="editor">
         <EditorToolbar :dotAmount="dotAmount" :actionText="buttonText" :viewText="buttonTextView"
@@ -8,7 +8,9 @@
             @zoomBack="zoomBack" @zoomIn="zoomIn" @toggleView="toggleButtonView" @resetDots="resetDots" />
 
         <EditorCanvas :dots="dots" :isToggledView="isToggledView" :zoom="zoom" :mid="mid"
-            :saveSpaceIndex="saveSpaceIndex" @clickDot="handleClick" @doubleClickDot="handleDoubleClick" />
+            :saveSpaceIndex="saveSpaceIndex" @clickDot="handleClick" @doubleClickDot="handleDoubleClick"
+            @updateSaveSpaceIndex="saveSpaceIndex = $event" @dropNewDot="handleDropNewDot" @moveDot="handleMoveDot"
+            @dragBeadStart="isDraggingBead = true" @dragBeadEnd="isDraggingBead = false" />
 
     </div>
 
@@ -27,6 +29,13 @@
                 </div>
             </div>
             <div class="summary-actions">
+                <button @click="deleteAll()" class="action-btn delete-icon-btn" title="Kette leeren">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                </button>
                 <button @click="addAllDotsToCart(dots)" class="action-btn primary">
                     <span class="showBig">In den Warenkorb</span>
                     <span class="showSmall">Warenkorb</span>
@@ -48,6 +57,22 @@
 
     <EditorSidebar :isToggledView="isToggledView" @resetDots="resetDots" @addDot="addDot"
         @addDotRandom="addDotRandom" />
+
+    <Transition name="fade">
+        <div v-if="isDraggingBead" class="trash-zone" @dragover.prevent @drop="handleDropDelete"
+            :class="{ 'hover': isHoveringTrash }">
+            <div class="trash-content" @dragenter="isHoveringTrash = true" @dragleave="isHoveringTrash = false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                </svg>
+                <span>Perle löschen</span>
+            </div>
+        </div>
+    </Transition>
 
 </template>
 
@@ -91,6 +116,8 @@ const dotAmount = ref(1);
 
 const isToggled = ref(false);
 const isToggledView = ref(false);
+const isDraggingBead = ref(false);
+const isHoveringTrash = ref(false);
 
 const dots = ref([]);
 const dotsForReset = ref([]);
@@ -197,11 +224,11 @@ const isValidSaveName = async () => {
 };
 
 const buttonText = computed(() => {
-    return isToggled.value ? 'Einsetzen per Klick' : 'Löschen per Klick';
+    return isToggled.value ? 'Einsetzen' : 'Löschen';
 });
 
 const buttonTextView = computed(() => {
-    return isToggledView.value ? 'Gerade Ansicht' : 'Vorschau (beta)';
+    return isToggledView.value ? '2D Ansicht' : '3D Vorschau';
 });
 
 
@@ -232,7 +259,7 @@ const handleClick = (index) => {
             }, 300);
         }
     }
-};
+}
 
 
 
@@ -256,7 +283,6 @@ const handleDoubleClick = (index) => {
     clickTimeout.value = null;
     removeDot(index);
     resetClick();
-
 };
 
 const removeDot = (index) => {
@@ -266,7 +292,6 @@ const removeDot = (index) => {
 };
 
 const handleSingleClick = (index) => {
-
     if (true) {
         saveSpace.value = true;
         if (saveSpaceIndex.value === index) {
@@ -286,9 +311,10 @@ const addDotRandom = (dots) => {
     addDot(dots);
 };
 
-const addDot = (dot) => {
+const addDot = (dot, targetIndex = null) => {
     saveOldDots();
-    for (let i = 0; i < dotAmount.value; i++) {
+    const amount = targetIndex !== null ? 1 : dotAmount.value;
+    for (let i = 0; i < amount; i++) {
         let dot_ = [];
         if (dot.length >= 1) {
             const randomIndex = Math.floor(Math.random() * dot.length);
@@ -300,7 +326,10 @@ const addDot = (dot) => {
         const maxLength = parseFloat(40);
         if (currentLength <= maxLength) {
             const noneIndex = dots.value.findIndex(dot_ => dot_.image === 'none');
-            if (saveSpace.value) {
+            
+            if (targetIndex !== null) {
+                dots.value.splice(targetIndex + i, 0, { image: dot_.image, length: dot_.length, cost: dot_.cost, sizeX: dot_.sizeX, sizeY: dot_.sizeY });
+            } else if (saveSpace.value) {
                 dots.value.splice(saveSpaceIndex.value, 0, { image: dot_.image, length: dot_.length, cost: dot_.cost, sizeX: dot_.sizeX, sizeY: dot_.sizeY });
             } else if (noneIndex !== -1) {
                 dots.value.splice(noneIndex, 1, { image: dot_.image, length: dot_.length, cost: dot_.cost, sizeX: dot_.sizeX, sizeY: dot_.sizeY });
@@ -313,6 +342,36 @@ const addDot = (dot) => {
         }
     }
     saveSpaceIndex.value = null;
+};
+
+const handleDropNewDot = ({ index, dots: newDots }) => {
+    addDot(newDots, index);
+};
+
+const handleMoveDot = ({ from, to }) => {
+    saveOldDots();
+    const dotToMove = dots.value[from];
+    dots.value.splice(from, 1);
+    
+    // Adjust target index if it was after the source index
+    const adjustedTo = from < to ? to - 1 : to;
+    dots.value.splice(adjustedTo, 0, dotToMove);
+};
+
+const handleDropDelete = (event) => {
+    isHoveringTrash.value = false;
+    isDraggingBead.value = false;
+    const rawData = event.dataTransfer.getData('application/json');
+    if (!rawData) return;
+
+    try {
+        const data = JSON.parse(rawData);
+        if (data.type === 'move-dot' && typeof data.index === 'number') {
+            removeDot(data.index);
+        }
+    } catch (e) {
+        console.error('Failed to parse drop delete data', e);
+    }
 };
 
 const scrollRight = () => {
@@ -385,6 +444,19 @@ const fetchDataFromPiniaStore = async () => {
 
 <style scoped lang="scss">
 @use '~/style.scss' as style;
+
+.editor-main-title {
+    text-align: center;
+    margin: 15px 10px;
+    font-size: 2.2rem;
+}
+
+@media (max-width: 768px) {
+    .editor-main-title {
+        font-size: 1.7rem;
+        margin: 10px 5px;
+    }
+}
 
 .editor {
     position: sticky;
@@ -504,5 +576,77 @@ const fetchDataFromPiniaStore = async () => {
             transform: translateY(-2px);
         }
     }
+}
+
+.delete-icon-btn {
+    padding: 10px;
+    background: transparent;
+    color: #ff4444;
+    border: 1px solid rgba(255, 68, 68, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+
+    &:hover {
+        background: #fff0f0;
+        color: #cc0000;
+        border-color: #ff4444;
+        transform: translateY(-2px);
+    }
+
+    @media (min-width: 769px) {
+        padding: 12px;
+    }
+}
+
+.trash-zone {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    pointer-events: auto;
+
+    &.hover {
+        .trash-content {
+            background: #ff4444;
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 8px 32px rgba(255, 68, 68, 0.4);
+        }
+    }
+}
+
+.trash-content {
+    background: white;
+    padding: 20px 40px;
+    border-radius: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border: 2px dashed #ff4444;
+    color: #ff4444;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    span {
+        font-weight: 600;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+    transition: all 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+    transform: translate(-50%, 20px);
 }
 </style>

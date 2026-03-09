@@ -1631,9 +1631,12 @@
         ['Name', o.customerInfo?.name || '–'],
         ['Email', o.customerInfo?.email || '–'],
         ['Adresse', o.customerInfo?.address ? `${o.customerInfo.address.line1}${o.customerInfo.address.line2 ? ', ' + o.customerInfo.address.line2 : ''}, ${o.customerInfo.address.postal_code} ${o.customerInfo.address.city}, ${o.customerInfo.address.country}` : '–'],
-        ['Gesamtbetrag (inkl. Versand)', `€${amountEur}`],
-        o.voucher ? ['Gutschein', `${o.voucher} (-${o.voucherPercent ? o.voucherPercent + '%' : (o.voucherSale ? '€' + o.voucherSale : '?')})`] : null,
-        ['Versand', `€${((o.shipping_cost ?? 0)).toFixed(2)}`],
+        o.discountSummary?.subtotalBeforeDiscounts ? ['Zwischensumme (vor Rabatt)', `€${o.discountSummary.subtotalBeforeDiscounts.toFixed(2)}`] : null,
+        ['Gesamtbetrag (gezahlt)', `€${amountEur}`],
+        o.discountSummary?.voucherCode ? ['Gutschein', `${o.discountSummary.voucherCode} (-${o.voucherPercent ? o.voucherPercent + '%' : (o.voucherSale ? '€' + o.voucherSale : '?')})`] : (o.voucher ? ['Gutschein', o.voucher] : null),
+        o.discountSummary?.appliedStoreCreditAmount ? ['Store Credit angewendet', `-€${o.discountSummary.appliedStoreCreditAmount.toFixed(2)}`] : null,
+        ['Versand (gezahlt)', `€${(o.discountSummary?.shippingCharged ?? o.shipping_cost ?? 0).toFixed(2)}`],
+        (o.discountSummary?.originalShippingCharged !== undefined && o.discountSummary?.originalShippingCharged !== o.discountSummary?.shippingCharged) ? ['Original Versandkosten', `€${o.discountSummary.originalShippingCharged.toFixed(2)}`] : null,
         ['Zahlung', pd.status || '–'],
         ['Payment Intent', pd.payment_intent_id || '–'],
         ['Checkout ID', pd.id || '–'],
@@ -1664,6 +1667,7 @@
       const saveBar = editing ? `<div class="edit-actions"><button class="btn-cancel" onclick="cancelEdit()">Abbrechen</button><button class="btn-save" id="save-btn" onclick="saveOrder()">💾 Speichern</button></div>` : '';
       document.getElementById('panel-content').innerHTML = `<div class="panel-body"><div class="detail-section"><h4>Details</h4>${fields}</div>${itemSection}${saveBar}</div>`;
     }
+
     window.saveOrder = async () => {
       const btn = document.getElementById('save-btn');
       btn.disabled = true; btn.textContent = 'Speichert…';
@@ -1742,11 +1746,11 @@
       } catch { return String(ts); }
     }
     function showSkeleton() {
-      document.getElementById('grid').innerHTML = Array.from({ length: 12 }).map(() => `<div class="skeleton-card"><div class="skeleton skeleton-img"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div>`).join('');
+      document.getElementById('grid').innerHTML = Array.from({ length: 12 }).map(() => `< div class="skeleton-card" ><div class="skeleton skeleton-img"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div > `).join('');
       document.getElementById('result-info').textContent = 'Lädt…';
     }
     function showError(msg) {
-      document.getElementById('grid').innerHTML = `<div class="empty"><h3 style="color:var(--red)">Fehler</h3><p>${msg}</p></div>`;
+      document.getElementById('grid').innerHTML = `< div class="empty" ><h3 style="color:var(--red)">Fehler</h3><p>${msg}</p></div >`;
     }
     let toastTm;
     window.toast = msg => {

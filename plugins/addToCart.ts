@@ -1,10 +1,11 @@
 import { useShoppingcartStore } from '~/stores/shoppingcart';
-
+import { useDotsStore } from '~/stores/dots';
 
 
 
 export default defineNuxtPlugin(nuxtApp => {
     const shoppingcartStore = useShoppingcartStore();
+    const dotsStore = useDotsStore();
     const addAllDotsToCart = async (
         input: string[][],
         cost: number, // Direkte Verwendung von 'number' Typ
@@ -34,7 +35,8 @@ export default defineNuxtPlugin(nuxtApp => {
                 customized: true,
                 id: 0,
                 itemCount: 1,
-                image: []
+                image: [],
+                inspirationAuthorId: dotsStore.inspirationAuthorId
             });
 
             // 📊 Tracking: add_to_cart event for custom items

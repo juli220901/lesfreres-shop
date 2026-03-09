@@ -1,6 +1,6 @@
 <template>
-  <TextPageLayout title="Rücksendungen">
-    <div class="content">
+    <TextPageLayout title="Rücksendungen">
+        <div class="content">
             <h4>Rücksendungen:</h4>
             <p>
                 Alle Artikel können innerhalb von 14 Tagen nach Ankunft zurückgesendet werden. Zurückgesendete Waren
@@ -9,7 +9,17 @@
                 Rücksendeabteilung beschädigt oder benutzt sind.
             </p>
             <p>
-                Wir empfehlen für Ihre Rücksendung den DHL Premium Versand zu nutzen. Wir übernehmen keine
+                <strong>Ausschluss des Widerrufsrechts für personalisierte Ketten:</strong><br>
+                Bitte beachten Sie, dass das gesetzliche Widerrufsrecht gemäß § 312g Abs. 2 Nr. 1 BGB für Waren
+                ausgeschlossen ist, die nach Kundenspezifikation angefertigt werden oder eindeutig auf die persönlichen
+                Bedürfnisse zugeschnitten sind. Da alle unsere Ketten individuell über unseren Online-Editor "Perle für
+                Perle" nach Ihren Vorgaben zusammengestellt und für Sie montiert werden, ist eine Rückgabe oder ein
+                Umtausch wegen Nichtgefallen bei diesen Artikeln ausgeschlossen. Sollte Ihre Kette jedoch einen Mangel
+                aufweisen, greifen selbstverständlich Ihre gesetzlichen Gewährleistungsrechte.
+            </p>
+            <p>
+                Wir empfehlen für Ihre Rücksendung (für nicht-personalisierte Artikel) den DHL Premium Versand zu
+                nutzen. Wir übernehmen keine
                 Versandkosten oder Steuergebühren, die mit Rücksendungen jeglicher Art verbunden sind.
                 Bitte folgen Sie für Rücksendungen jeglicher Art den Anweisungen auf
                 <a href="/documents/returnForm.pdf" download="Rücksendeformular.pdf" class="download-link">
@@ -17,7 +27,7 @@
                 </a>.
             </p>
         </div>
-  </TextPageLayout>
+    </TextPageLayout>
 </template>
 
 <script setup>

@@ -45,7 +45,7 @@ export default defineEventHandler(async (event) => {
 
     try {
         const body = await readBody(event);
-        const { items, voucherCode } = body;
+        const { items, voucherCode, useStoreCredit, userId } = body;
 
         // 1. Produkte + Perlen aus Firebase laden (für Preisvalidierung)
         const productsSnap = await db.collection('products').get();
@@ -90,8 +90,8 @@ export default defineEventHandler(async (event) => {
                 itemSummary.push({ description: item.description || item.name || 'Produkt', amountCents, quantity: item.itemCount });
             });
 
-        // 3. Gutschein verarbeiten
-        let discountCents = 0;
+        // 3. Gutschein-Logik (Serverseitig validiert)
+        let totalVoucherDiscountCents = 0;
         let metadata: Record<string, string> = {};
 
         if (voucherCode) {
@@ -101,42 +101,98 @@ export default defineEventHandler(async (event) => {
                 if (vData?.active) {
                     if (vData.value === 'percent') {
                         const pct = vData.salePercent ? parseFloat(vData.salePercent) : vData.sale * 100;
-                        discountCents = Math.round(subtotalCents * (pct / 100));
+                        totalVoucherDiscountCents = Math.round(subtotalCents * (pct / 100));
                         metadata = { voucherCode, voucherPercent: String(pct) };
                     } else if (vData.sale) {
-                        discountCents = Math.round(vData.sale * 100);
+                        totalVoucherDiscountCents = Math.round(vData.sale * 100);
                         metadata = { voucherCode, voucherSale: String(vData.sale) };
                     }
                 }
             }
         }
 
-        // 4. Versandkosten serverseitig berechnen
-        const discountedTotal = Math.max(0, subtotalCents - discountCents);
-        const shippingCents = discountedTotal > 0 && discountedTotal < 3000 ? 499 : 0;
+        // 4. Versandkosten berechnen (first, using RAW subtotal)
+        const originalShippingCents = subtotalCents > 0 && subtotalCents < 3000 ? 499 : 0;
+        let calculatedShippingCents = originalShippingCents;
 
-        // Stripe requires a minimum charge of 0.50 EUR (50 cents)
-        const totalCents = Math.max(50, discountedTotal + shippingCents);
+        // Apply voucher spillover to shipping
+        const voucherProductDiscountCents = Math.min(totalVoucherDiscountCents, subtotalCents);
+        const voucherLeftoverCents = totalVoucherDiscountCents - voucherProductDiscountCents;
 
-        // 5. PaymentIntent erstellen (für native Stripe iOS SDK)
-        const paymentIntentParams: Stripe.PaymentIntentCreateParams = {
-            amount: totalCents,
-            currency: 'eur',
-            payment_method_types: ['card'],
-            metadata: {
-                ...metadata,
-                shippingCents: String(shippingCents),
-                subtotalCents: String(subtotalCents),
-            },
+        if (voucherLeftoverCents > 0) {
+            calculatedShippingCents = Math.max(0, calculatedShippingCents - voucherLeftoverCents);
+        }
+
+        const afterVoucherCents = subtotalCents - voucherProductDiscountCents;
+        const voucherDiscountCents = voucherProductDiscountCents + (originalShippingCents - calculatedShippingCents);
+
+        // 3.1 Store Credit-Logik (Serverseitig validiert)
+        let appliedStoreCreditCents = 0;
+        if (useStoreCredit && userId) {
+            const creditsSnap = await db.collection("storeCredits")
+                .where("userId", "==", userId)
+                .where("used", "==", false)
+                .get();
+
+            let balanceEur = 0;
+            creditsSnap.forEach(docSnap => {
+                balanceEur += (docSnap.data().amount || 0);
+            });
+            const availableStoreCreditCents = Math.round(balanceEur * 100);
+
+            // Apply store credit to the remaining total (products after voucher + shipping after voucher spillover)
+            const remainingTotalCents = afterVoucherCents + calculatedShippingCents;
+            appliedStoreCreditCents = Math.min(availableStoreCreditCents, remainingTotalCents);
+
+            // If credits cover the remaining shipping portion
+            const coverageAfterProduct = appliedStoreCreditCents - afterVoucherCents;
+            if (coverageAfterProduct > 0) {
+                calculatedShippingCents = Math.max(0, calculatedShippingCents - coverageAfterProduct);
+            }
+        }
+
+        // Always set these basic metadata fields
+        metadata = {
+            ...metadata,
+            userId: userId || "noUser",
+            subtotalCents: String(subtotalCents),
+            shippingCents: String(calculatedShippingCents),
+            originalShippingCents: String(originalShippingCents),
+            voucherDiscountCents: String(voucherDiscountCents)
         };
 
-        const paymentIntent = await stripe.paymentIntents.create(paymentIntentParams);
+        if (appliedStoreCreditCents > 0) {
+            metadata.appliedStoreCreditAmount = (appliedStoreCreditCents / 100).toString();
+        }
+
+        const discountedTotal = Math.max(0, afterVoucherCents + calculatedShippingCents - appliedStoreCreditCents);
+
+        if (discountedTotal <= 0) {
+            return {
+                isFree: true,
+                amount: 0,
+                shippingCents: calculatedShippingCents,
+                metadata,
+                appliedStoreCreditAmount: appliedStoreCreditCents > 0 ? (appliedStoreCreditCents / 100).toString() : undefined
+            };
+        }
+
+        // Stripe requires a minimum charge of 0.50 EUR (50 cents)
+        const totalCents = Math.max(50, discountedTotal);
+
+        const paymentIntent = await stripe.paymentIntents.create({
+            amount: totalCents,
+            currency: 'eur',
+            metadata: metadata,
+            automatic_payment_methods: { enabled: true },
+        });
 
         return {
             clientSecret: paymentIntent.client_secret,
             publishableKey: stripePublicKey,
             amount: totalCents,
-            shippingCents,
+            shippingCents: calculatedShippingCents,
+            appliedStoreCreditAmount: appliedStoreCreditCents > 0 ? (appliedStoreCreditCents / 100).toString() : undefined
         };
 
     } catch (error: any) {
