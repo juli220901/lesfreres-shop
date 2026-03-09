@@ -70,6 +70,8 @@
                     <div v-if="!['Gruppen', closureText, allText].includes(activeCategorie)"
                         v-for="dot in filteredPerlen" :key="dot.id"
                         :class="['bead-card', { 'large': isSpecialCategory, 'disabled': !dot.active }]"
+                        draggable="true"
+                        @dragstart="handleDragStart($event, dot)"
                         @click="dot.active && $emit('addDot', dot)">
 
                         <div class="bead-image-wrapper">
@@ -91,6 +93,8 @@
                     <!-- Groups category -->
                     <template v-if="'Gruppen' === activeCategorie">
                         <div v-for="(gruppe, gruppenName) in gruppenObjekt" :key="gruppenName" class="bead-card"
+                            draggable="true"
+                            @dragstart="handleDragStart($event, gruppe.dotGroup)"
                             @click="$emit('addDotRandom', gruppe.dotGroup)">
                             <div v-for="(detail, index) in gruppe.details" :key="index" class="bead-image-wrapper">
                                 <img :alt="`perlenCat${detail.name}`" :src="`/images/perlen/gruppen/${detail.image}`"
@@ -122,7 +126,10 @@
 
                     <!-- All Beads category -->
                     <div v-if="allText === activeCategorie" v-for="dot in AllPerlen" :key="dot.id"
-                        :class="['bead-card', { 'disabled': !dot.active }]" @click="dot.active && $emit('addDot', dot)">
+                        :class="['bead-card', { 'disabled': !dot.active }]"
+                        draggable="true"
+                        @dragstart="handleDragStart($event, dot)"
+                        @click="dot.active && $emit('addDot', dot)">
 
                         <div class="bead-image-wrapper">
                             <img :alt="`perlenCat${dot.image}`" :src="`/images/perlen/${dot.imageEditor}`"
@@ -229,6 +236,20 @@ const toggleBoom = (cat) => {
         category.value = true;
     }
     dropdownOpen.value = false;
+};
+
+const handleDragStart = (event, dot) => {
+    if (!dot) return;
+    
+    // If it's a group, we might want to handle it differently, or just pass the whole group
+    // The requirement says "ziehe eine Perle", but groups add random beads.
+    // For now, let's pass the data as JSON
+    const data = Array.isArray(dot) ? dot : [dot];
+    event.dataTransfer.setData('application/json', JSON.stringify({
+        type: 'new-dot',
+        dots: data
+    }));
+    event.dataTransfer.dropEffect = 'copy';
 };
 </script>
 
