@@ -97,40 +97,6 @@ import { useNuxtApp } from '#imports';
 import GeneratorPreview from '~/components/GeneratorPreview.vue';
 import { useColorGenerator } from '~/composables/useColorGenerator';
 
-const isLoading = ref(false);
-
-const triggerWebhook = async (code, details) => {
-
-    let email = details.payer.email_address
-
-
-    isLoading.value = true;
-    try {
-        const response = await fetch('https://hooks.zapier.com/hooks/catch/19055268/2oynfw4/', {
-            method: 'POST',
-            headers: {
-            },
-            body: JSON.stringify({
-                // Hier kannst du die Daten angeben, die du an den Webhook senden möchtest
-                message: code,
-                mail: email,
-                timestamp: new Date().toISOString()
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error(`Fehler beim Auslösen des Webhooks: ${response.statusText}`);
-        }
-
-        const responseData = await response.json();
-        console.log('Webhook erfolgreich ausgelöst:', responseData);
-    } catch (error) {
-        console.error('Fehler beim Auslösen des Webhooks:', error);
-    } finally {
-        isLoading.value = false;
-    }
-};
-
 
 const router = useRouter(); // Erhalte die router-Instanz
 
@@ -178,8 +144,6 @@ const addVoucher = async (details) => {
     } catch (error) {
         console.error('Fehler beim Hinzufügen des Dokuments:', error);
     }
-
-    triggerWebhook(code, details);
 
 }
 
