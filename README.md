@@ -18,8 +18,14 @@ Ketten und T-Shirts.
 ![AWS Amplify](https://img.shields.io/badge/AWS_Amplify-Hosting-FF9900?logo=awsamplify&logoColor=white)
 
 <p align="center">
-  <img src="docs/images/startseite.png" width="49%" alt="Startseite">
-  <img src="docs/images/kollektionen.png" width="49%" alt="Kollektionen">
+  <img src="docs/images/editor.png" width="100%" alt="Ketten-Editor mit fertig gesteckter Kette, Preis und Länge">
+  <br><em>Ketten-Editor: Perlen setzen, Preis und Länge werden live berechnet.</em>
+</p>
+
+<p align="center">
+  <img src="docs/images/startseite.png" width="32%" alt="Startseite">
+  <img src="docs/images/kollektionen.png" width="32%" alt="Kollektionen">
+  <img src="docs/images/produkt.png" width="32%" alt="Produktseite Star Armband Grün">
 </p>
 
 ## Funktionen
