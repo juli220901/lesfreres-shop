@@ -132,7 +132,7 @@ const loadingStoreCredit = ref(false);
 const fetchStoreCredits = async (uid) => {
     loadingStoreCredit.value = true;
     try {
-        const response = await $fetch(`/api/user/store-credits?userId=${uid}`);
+        const response = await $fetch(`/api/user/store-credits`, { headers: await authHeaders() });
         const balance = response.balance || 0;
         storeCreditBalance.value = balance;
         shoppingcartStore.setStoreCreditAmount(balance);

@@ -73,6 +73,7 @@ const saveOrder = async (data) => {
     try {
         await $fetch('/api/orders/create', {
             method: 'POST',
+            headers: await authHeaders(),
             body: myObject
         });
 

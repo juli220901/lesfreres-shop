@@ -1,6 +1,4 @@
 import Stripe from 'stripe';
-import admin from 'firebase-admin';
-import serviceAccount from '~/scripts/credentials.json';
 import productsData from '~/scripts/produkte.json';
 
 // Gleiche Base-Cost Staffelung wie create-checkout und Frontend Editor
@@ -32,16 +30,7 @@ export default defineEventHandler(async (event) => {
     const stripe = new Stripe(stripeKey, { apiVersion: '2025-02-24.acacia' });
 
     // Firebase Admin initialisieren
-    if (!admin.apps.length) {
-        try {
-            admin.initializeApp({
-                credential: admin.credential.cert(serviceAccount as admin.ServiceAccount)
-            });
-        } catch (e: any) {
-            console.error('Firebase Admin Init Fehler:', e);
-        }
-    }
-    const db = admin.firestore();
+    const db = getAdminDb();
 
     try {
         const body = await readBody(event);

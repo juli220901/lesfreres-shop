@@ -1,6 +1,4 @@
 import Stripe from 'stripe';
-import admin from 'firebase-admin';
-import serviceAccount from '~/scripts/credentials.json';
 import productsData from '~/scripts/produkte.json';
 
 // Hilfsfunktion für die Base-Cost Staffelung (identisch zum Frontend Editor)
@@ -40,17 +38,7 @@ export default defineEventHandler(async (event) => {
     const cancelUrl = `${frontendUrl}/einkaufswagen`;
 
     // Initialisiere Admin SDK
-    if (!admin.apps.length) {
-        try {
-            admin.initializeApp({
-                credential: admin.credential.cert(serviceAccount as admin.ServiceAccount)
-            });
-        } catch (initError: any) {
-            console.error("Firebase Admin Initialisierung fehlgeschlagen:", initError);
-        }
-    }
-
-    const db = admin.firestore();
+    const db = getAdminDb();
 
     try {
         const body = await readBody(event);

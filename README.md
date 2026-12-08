@@ -1,125 +1,110 @@
-# Les Freres Online Store
+# Les Frères – Online-Shop
 
-Nuxt-3-Shop für personalisierbare Schmuckstücke (z. B. Armbänder/Ketten) mit Checkout, Gutschein-Logik und Produkt-Generator. Das Projekt ist auf Deutsch lokalisiert und nutzt Stripe für Zahlungen sowie Firebase für Auth/Firestore.
+**Perlenketten und Armbänder selbst gestalten.**
+Webshop für mein eigenes Schmucklabel *Les Frères*: Kundinnen und Kunden stecken
+im Editor Perle für Perle ihre eigene Kette zusammen, speichern Designs, teilen sie
+in der Community und bestellen mit Stripe. Dazu gibt es Kollektionen mit fertigen
+Ketten und T-Shirts.
 
-## Features
+> **Status:** Der Shop ist nicht mehr aktiv. [lesfreres.de](https://www.lesfreres.de)
+> läuft weiter als Vorführung, der Kauf ist deaktiviert. Die passende iOS-App liegt
+> in [lesfreres_app](https://github.com/juli220901/lesfreres_app).
 
-- Produktseiten, Kategorien und statische Inhaltsseiten
-- Einkaufswagen mit Gutscheinprüfung
-- Stripe Checkout (inkl. Versandoptionen)
-- Nuxt Server-API für Stripe-Operationen
-- Firebase Auth & Firestore (Plugin-Integration)
-- Sitemap-Generierung inkl. Ausschlüsse
-- Nuxt Image und Device-Detection
+![Nuxt](https://img.shields.io/badge/Nuxt_3-00DC82?logo=nuxt.js&logoColor=white)
+![Vue](https://img.shields.io/badge/Vue_3-4FC08D?logo=vue.js&logoColor=white)
+![Pinia](https://img.shields.io/badge/Pinia-FFD859?logo=pinia&logoColor=black)
+![Firebase](https://img.shields.io/badge/Firebase-Auth_·_Firestore_·_Storage-FFCA28?logo=firebase&logoColor=black)
+![Stripe](https://img.shields.io/badge/Stripe-Checkout-635BFF?logo=stripe&logoColor=white)
+![AWS Amplify](https://img.shields.io/badge/AWS_Amplify-Hosting-FF9900?logo=awsamplify&logoColor=white)
 
-## Tech-Stack
+<p align="center">
+  <img src="docs/images/startseite.png" width="49%" alt="Startseite">
+  <img src="docs/images/kollektionen.png" width="49%" alt="Kollektionen">
+</p>
 
-- Nuxt 3 / Vue 3
-- Pinia (State-Management)
-- Stripe (Checkout + Promotion Codes)
-- Firebase (Auth + Firestore)
-- Sass
+## Funktionen
 
-## Voraussetzungen
+- **Ketten-Editor:** Perlen nach Kategorien (Buchstaben, Farbig, Shiny, Smileys,
+  Zahlen, Gruppen) setzen, mehrere Perlen pro Klick, Zoom und 3D-Vorschau
+- **T-Shirt-Generator:** zufällige Farbkombinationen aus drei Motiv-Ebenen erzeugen und anfragen
+- **Community:** Designs teilen, liken, kommentieren. Wer ein Design inspiriert,
+  das jemand kauft, bekommt Shop-Guthaben.
+- **Shop:** Kollektionen, Produktseiten mit Größen, Warenkorb mit Gutscheinen und Guthaben
+- **Checkout:** Stripe Checkout inkl. Versandoptionen, Bestellungen werden serverseitig
+  geprüft und gespeichert (inkl. 0-€-Bestellungen über Gutschein oder Guthaben)
+- **Konto:** Registrierung, gespeicherte Ketten, Bestellübersicht, Datenschutz-Einstellungen
+- SEO mit Sitemap, Meta-Tags und optimierten Bildern
 
-- Node.js (empfohlen: aktuelle LTS)
-- npm (oder pnpm/yarn/bun)
-- Stripe Test- oder Live-Keys
-- Firebase Projekt (falls Auth/Firestore genutzt wird)
+## Technik
 
-## Setup
+| Bereich | Umsetzung |
+| --- | --- |
+| Frontend | Nuxt 3, Vue 3, Pinia, Sass, Nuxt Image |
+| Daten | Firebase Auth, Cloud Firestore, Firebase Storage (direkt aus dem Browser) |
+| Server-API | Nuxt/Nitro-Routen mit Firebase Admin SDK und Stripe |
+| Zahlung | Stripe Checkout und Payment Intents, Gutscheine als Promotion Codes |
+| Hosting | AWS Amplify (Build per `amplify.yml`) |
 
-```bash
-npm install
+### Server-API
+
+| Route | Aufgabe |
+| --- | --- |
+| `POST /api/stripe/create-checkout` | Stripe-Checkout-Session anlegen, Preise serverseitig aus dem Katalog |
+| `POST /api/stripe/create-payment-intent` | Payment Intent für die iOS-App |
+| `GET  /api/stripe/verify-checkout` | Zahlungsstatus einer Session prüfen |
+| `POST /api/stripe/validate-voucher` | Gutscheincode prüfen |
+| `GET  /api/user/store-credits` | Guthaben des **angemeldeten** Nutzers |
+| `POST /api/orders/create` | Bestellung speichern, Gutschein und Guthaben verbuchen |
+
+Routen mit Nutzerbezug prüfen das Firebase-Login-Token
+(`Authorization: Bearer <ID-Token>`, siehe `server/utils/firebaseAdmin.ts` und
+`composables/authHeaders.ts`). Die Nutzer-ID wird nie ungeprüft aus der Anfrage übernommen.
+
+### Aufbau
+
 ```
+.
+├── pages/            # Routen (Editor, Generator, Shop, Konto, Rechtliches …)
+├── components/       # UI-Komponenten
+├── stores/           # Pinia-Stores (Warenkorb, Produkte, Perlen)
+├── composables/      # u. a. authHeaders für API-Aufrufe
+├── plugins/          # Firebase-Initialisierung
+├── server/api/       # Server-Routen (Stripe, Bestellungen, Guthaben)
+├── server/utils/     # Firebase Admin, Token-Prüfung
+├── scripts/          # Produktkatalog und Hilfsskripte
+├── admin/            # Internes Admin-Panel (nicht öffentlich ausgeliefert)
+└── public/           # Bilder und statische Dateien
+```
+
+## Konfiguration
+
+Alle Schlüssel kommen aus **Umgebungsvariablen**, keiner liegt im Repository.
+Lokal: `.env.example` nach `.env` kopieren. In Produktion: AWS Amplify → App →
+*Umgebungsvariablen*.
+
+| Variable | Wofür | Öffentlich? |
+| --- | --- | --- |
+| `STRIPE` | Stripe Secret Key (`sk_test_…` / `sk_live_…`) | nein |
+| `STRIPE_PUBLIC_KEY` | Stripe Publishable Key | ja |
+| `FIREBASE_API_KEY` | Firebase-Web-Konfiguration | ja (steckt im Frontend) |
+| `FIREBASE_SERVICE_ACCOUNT` | Firebase-Admin-Dienstkonto als JSON-String. **Leer = Bestellung, Gutscheine und Guthaben sind deaktiviert** (Antwort 503), der Rest der Seite läuft normal. | nein |
+| `FRONTEND_URL`, `API_BASE_URL` | URLs für Redirects und API | ja |
+| `ISTEST` | `true` blendet den Kauf-Button ein | ja |
+
+Die Sicherheit der Daten, die der Browser direkt liest und schreibt, hängt an den
+**Firestore- und Storage-Regeln** in der Firebase-Konsole.
 
 ## Entwicklung
 
 ```bash
-npm run dev
+npm install
+cp .env.example .env   # Werte eintragen
+npm run dev            # http://localhost:3000
 ```
 
-App läuft standardmäßig unter `http://localhost:3000`.
-
-## Build & Preview
+Build wie auf Amplify:
 
 ```bash
 npm run build
-npm run preview
+node .output/server/index.mjs
 ```
-
-## Wichtige Konfiguration
-
-### Umgebungsvariablen
-
-Die Stripe-API nutzt derzeit `STRIPE_TEST` aus der Umgebung:
-
-```bash
-STRIPE_TEST="sk_test_..."
-```
-
-Optional kannst du diese Variable auch für Live-Keys verwenden. Achte darauf, die passende Checkout-URL/Mode zu verwenden.
-
-### Firebase
-
-Die Firebase-Konfiguration wird in `plugins/firebase.ts` gepflegt. Trage dort deine Projektwerte ein:
-
-- `apiKey`
-- `authDomain`
-- `projectId`
-- `storageBucket`
-- `messagingSenderId`
-- `appId`
-- `measurementId`
-
-## Server-API (Nuxt)
-
-Die Stripe-Logik befindet sich in `server/api/`:
-
-- `create-checkout-session.ts` erstellt die Checkout-Session
-- `verify-checkout-session.ts` validiert den Zahlungsstatus
-- `verify-voucher.ts` prüft Promotion Codes
-
-Hinweis: `create-checkout-session.ts` verwendet aktuell lokale Success/Cancel-URLs. Für Produktion solltest du diese URLs an deine Domain anpassen.
-
-## Projektstruktur (Auszug)
-
-```
-.
-├── data/                 # Produkt-/Bead-Daten (z. B. perlen.ts)
-├── pages/                # Routen/Seiten (Nuxt Pages)
-├── plugins/              # Nuxt Plugins (Firebase, Cart)
-├── public/               # Statische Assets
-├── server/api/            # Server-Routen (Stripe)
-├── services/             # Service-Layer (z. B. DB)
-├── stores/               # Pinia Stores
-├── layouts/              # Nuxt Layouts
-├── nuxt.config.ts        # Nuxt Konfiguration
-└── style.scss            # Globales Styling
-```
-
-## Stores & Daten
-
-- `stores/shoppingcart.ts` verwaltet Warenkorb und Preise
-- `stores/product.ts` & `stores/data.ts` enthalten Produkt- und Datensichten
-- `data/perlen.ts` enthält die Perlen-/Produktdatenbasis
-
-## Sitemap & SEO
-
-Die Sitemap wird über `nuxt-simple-sitemap` erzeugt. Ausgeschlossen sind aktuell:
-
-- `PurchaseSuccesfullPage`
-- `/documents/returnForm.pdf`
-
-Meta-Tags (Beschreibung, Verifizierungen, Viewport) werden zentral in `nuxt.config.ts` gepflegt.
-
-## Deployment
-
-Empfohlen: Nuxt-Standard-Deployment (Node-Server oder Static Generate). Details:
-`https://nuxt.com/docs/getting-started/deployment`
-
-## Troubleshooting
-
-- **Stripe Fehler**: Prüfe `STRIPE_TEST` und ob die Keys zum verwendeten Modus passen.
-- **Checkout-Redirects**: Passe `success_url` und `cancel_url` in `create-checkout-session.ts` an.
-- **Firebase Fehler**: Stelle sicher, dass die Config vollständig ist und die Dienste im Firebase-Projekt aktiv sind.

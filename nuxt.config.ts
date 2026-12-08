@@ -8,6 +8,8 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     stripeKey: process.env.STRIPE,
+    // Firebase-Admin-Schlüssel als JSON-String, nur serverseitig. Nie einchecken.
+    firebaseServiceAccount: process.env.FIREBASE_SERVICE_ACCOUNT || '',
     public: {
       frontendUrl: process.env.FRONTEND_URL || 'http://localhost:3000',
       stripePublicKey: process.env.STRIPE_PUBLIC_KEY,

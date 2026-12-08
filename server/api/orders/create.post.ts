@@ -1,27 +1,24 @@
 import Stripe from 'stripe';
 import admin from 'firebase-admin';
-import serviceAccount from '~/scripts/credentials.json';
 
 export default defineEventHandler(async (event) => {
     // Initialisiere Admin SDK, falls noch nicht geschehen
-    if (!admin.apps.length) {
-        try {
-            admin.initializeApp({
-                credential: admin.credential.cert(serviceAccount as admin.ServiceAccount)
-            });
-        } catch (initError: any) {
-            console.error("Fehler bei der Firebase Admin Initialisierung:", initError);
-            throw createError({
-                statusCode: 500,
-                statusMessage: "Konnte Firebase Admin nicht initialisieren.",
-            });
-        }
-    }
-
-    const db = admin.firestore();
+    const db = getAdminDb();
 
     try {
         const body = await readBody(event);
+
+        // Wer eine Nutzer-ID mitschickt (z. B. für Guthaben), muss auch als
+        // dieser Nutzer angemeldet sein.
+        if (body.userId && body.userId !== "noUser") {
+            const verifiedUid = await getVerifiedUid(event);
+            if (verifiedUid !== body.userId) {
+                throw createError({
+                    statusCode: 403,
+                    statusMessage: "Nutzer-ID passt nicht zum Login.",
+                });
+            }
+        }
 
         let customerInfo = null;
         let stripeVerifiedMetadata: Record<string, string> = {};
@@ -324,6 +321,7 @@ export default defineEventHandler(async (event) => {
             id: docRef.id
         };
     } catch (error: any) {
+        if (error.statusCode) throw error;
         console.error("Fehler beim Speichern der Bestellung im Backend:", error);
         throw createError({
             statusCode: 500,

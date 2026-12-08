@@ -299,7 +299,7 @@ const handleSignOut = async () => {
 const fetchStoreCredits = async (uid: string) => {
     loadingStoreCredit.value = true;
     try {
-        const response: any = await $fetch(`/api/user/store-credits?userId=${uid}`);
+        const response: any = await $fetch(`/api/user/store-credits`, { headers: await authHeaders() });
         storeCreditBalance.value = response.balance || 0;
     } catch (error) {
         console.error('Error fetching store credits:', error);

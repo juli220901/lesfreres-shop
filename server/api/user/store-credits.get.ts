@@ -1,30 +1,13 @@
-import admin from 'firebase-admin';
-import serviceAccount from '~/scripts/credentials.json';
 
 export default defineEventHandler(async (event) => {
     // Initialisiere Admin SDK, falls noch nicht geschehen
-    if (!admin.apps.length) {
-        try {
-            admin.initializeApp({
-                credential: admin.credential.cert(serviceAccount as admin.ServiceAccount)
-            });
-        } catch (initError: any) {
-            console.error("Fehler bei der Firebase Admin Initialisierung:", initError);
-            throw createError({
-                statusCode: 500,
-                statusMessage: "Konnte Firebase Admin nicht initialisieren.",
-            });
-        }
-    }
-
-    const db = admin.firestore();
-    const query = getQuery(event);
-    const userId = query.userId as string;
-
+    const db = getAdminDb();
+    // Die Nutzer-ID kommt aus dem geprüften Login-Token, nicht aus der URL.
+    const userId = await getVerifiedUid(event);
     if (!userId) {
         throw createError({
-            statusCode: 400,
-            statusMessage: "Missing userId",
+            statusCode: 401,
+            statusMessage: "Nicht angemeldet.",
         });
     }
 

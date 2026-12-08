@@ -29,3 +29,12 @@ logs
 
 #Live System ist anders
 
+
+# Firebase-Admin-Schlüssel: nie einchecken (Schlüssel gehört in die Umgebungsvariable FIREBASE_SERVICE_ACCOUNT)
+credentials.json
+serviceAccountKey*.json
+
+# Exporte mit Kunden- oder Bestelldaten nie einchecken
+scripts/backup*.json
+scripts/orders*.xlsx
+~$*
